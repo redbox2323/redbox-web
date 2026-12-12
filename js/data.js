@@ -1,0 +1,5627 @@
+/* ==========================================================
+   RED BOX — DATA WEBU
+   Tady se edituje veškerý obsah. Popis polí je v README.md.
+   ========================================================== */
+
+window.SITE = {
+  "name": "RED BOX",
+  "sub": "music",
+  "tagline": "Artist representation, songwriting, music production.",
+  "claim": "Crafting beats, shaping stories, bringing sound to life.",
+  "email": "redbox2323@gmail.com",
+  "socials": {
+    "instagram": "https://www.instagram.com/redboxmusicpro/",
+    "facebook": "",
+    "youtube": "",
+    "tiktok": "",
+    "spotify": ""
+  },
+  "currency": "Kč",
+  "player": "spotify",
+  "contactFormEndpoint": ""
+};
+
+window.ARTISTS = [
+  {
+    "slug": "maisha-ray",
+    "name": "Maisha Ray",
+    "tagline": "Soul voice from Los Angeles — R&B, trip hop, jazz.",
+    "genres": [
+      "R&B",
+      "Soul",
+      "Trip Hop",
+      "Electronic",
+      "Hip-Hop",
+      "Jazz"
+    ],
+    "origin": "Los Angeles, CA",
+    "bio": [
+      "Maisha Ray weaves heartfelt stories and emotions into soulful blends of R&B, hip-hop, and jazz. Her music creates a calm, inspiring space that resonates deeply with listeners. She also collaborates with the rap collective West Coast Mess (WCM), bringing her distinctive voice to a raw, powerful hip-hop context. This fusion highlights her versatility and deep connection to contemporary urban music.",
+      "I'm Just A Tourist - Maisha’s most colorful album so far — born from travels, expressing the feelings, memories and atmosphere of places. Like a diary of a singer’s tour through European and US clubs — raw, imperfect, and real. The sound moves from soulful, vocal-driven electronica to mellow chill-out textures and playful French house grooves, then dives into darker trip-hop and heavier electro rhythms. The whole album is a story, a journey back home."
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/maisharay.music/",
+      "spotify": "https://open.spotify.com/artist/2sN07rDQ7nwypg5BFqNYg2",
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "spotify": "2sN07rDQ7nwypg5BFqNYg2",
+    "photo": "assets/artists/maisha-ray-card.jpg",
+    "header": "assets/artists/maisha-ray-header.jpg",
+    "avatar": "assets/artists/maisha-ray-avatar.jpg",
+    "popular": [
+      "1yg1fVnM0Ld7lxClPjhJKh",
+      "262Zku6yWxOL3lp1vwFJXv",
+      "5YIw9twrrUamKBu2ktYi1P",
+      "3It4rn8i7lt8ARZmGyg6I1",
+      "7jsyolQ2K5mjpjMa3dBYh1"
+    ]
+  },
+  {
+    "slug": "west-coast-mess",
+    "name": "West Coast Mess",
+    "short": "WCM",
+    "tagline": "Genre-blending rap collective. Play it loud, brother!",
+    "genres": [
+      "Hip-Hop",
+      "Rap",
+      "Rock",
+      "Blues",
+      "Reggae",
+      "Electronic"
+    ],
+    "origin": "Long Beach / L.A., CA",
+    "bio": [
+      "Straight out of L.A., West Coast Mess (WCM) is a genre-blending collective uniting musicians from hip-hop, rock, blues, reggae, and electronic scenes into a raw, uncompromising sound. Their music fuses rap, DJ-driven beats, distorted bass, live instruments, and intense stage energy — always grounded in reality, never in trends.",
+      "With their latest work, Don’t shoot the messenger, WCM delivers a message about the world we’re living in right now — about pressure, overload, anxiety, constant noise, broken attention, lost connection, and the quiet struggle to stay human in all of it. No slogans. No easy answers. Just feelings people actually carry every day.",
+      "Creative beats, heavy bass, and sharp lyrics move between pressure and calm, anger and empathy, critique and care. The sound is raw but controlled, dark but human. The lyrics are direct, current, and unapologetically honest, reflecting today’s reality without filters or shortcuts.",
+      "Don’t shoot the messenger. Hear the message."
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/westcoast.mess/",
+      "spotify": "https://open.spotify.com/artist/7sw7C6YjI8MXM2QzZWgn0y",
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "spotify": "7sw7C6YjI8MXM2QzZWgn0y",
+    "photo": "assets/artists/west-coast-mess-card.jpg",
+    "header": "assets/artists/west-coast-mess-header.jpg",
+    "avatar": "assets/artists/west-coast-mess-avatar.jpg",
+    "popular": [
+      "1137xpbSyx6JjJqwpd3UFL",
+      "07GsjiZnPDJ8p4NH0UzR37",
+      "5ZbZ7N1w2Z4gg8o28EJdUN",
+      "1nMaD8AnnLej41vCdzPNdx",
+      "4clodCAF5QovrTO824ehSE"
+    ]
+  },
+  {
+    "slug": "taylor-milles",
+    "name": "Taylor Milles",
+    "tagline": "Americana folk-rock with worn guitars and honest words.",
+    "genres": [
+      "Americana",
+      "Folk",
+      "Country",
+      "Rock"
+    ],
+    "origin": "Seattle, WA",
+    "bio": [
+      "Taylor Milles is an Americana folk-rock artist whose music blends heartfelt storytelling, acoustic grit and emotional depth. His sound is a mix of folk, country and rock with no fancy tricks — just honest words, worn guitars and a voice that’s been through some stuff. It’s music for people who like things straight, simple and true.",
+      "Taylor Milles’ album With My Family is a heartfelt fusion of traditional Americana and the raw, atmospheric sound shaped on the Seattle coast. It’s about everything family means to us — wife, children, parents, friends, neighbors and even co-workers — seen from every angle. This time Taylor brought in the Americana group Tumble Brothers, and their voices and vibe fit right in. The album surprises with unusual combinations, striking solos and powerful performances, creating a rich soundscape that blends acoustic warmth with the edge of Western rock. What stays at the heart, however, are the songs themselves. Strong lyrics, heartfelt melodies and bold instrumental performances make it Taylor’s most complete record to date."
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/taylormilles.music/",
+      "spotify": "https://open.spotify.com/artist/6OXSKAP9W5H5B4pRuTdBLE",
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "spotify": "6OXSKAP9W5H5B4pRuTdBLE",
+    "photo": "assets/artists/taylor-milles-card.jpg",
+    "header": "assets/artists/taylor-milles-header.jpg",
+    "avatar": "assets/artists/taylor-milles-avatar.jpg",
+    "popular": [
+      "6BzjWyM9NdBE2R1SV51Zax",
+      "1ykoRPNF0wUPc1NRxDHOok",
+      "1H86obTaicerkX1zopuaQq",
+      "6ijBZYTmhWEJxWA5ltml3m",
+      "5Tw9pS6AGQQtJ6ED8ztr93"
+    ]
+  },
+  {
+    "slug": "ludwig-smith",
+    "name": "Ludwig Smith",
+    "tagline": "Songwriter and storyteller between folk, pop and electro.",
+    "genres": [
+      "Folk",
+      "Pop",
+      "Electro",
+      "Ballads"
+    ],
+    "origin": "",
+    "bio": [
+      "Ludwig Smith is a songwriter and storyteller, known for his expressive lyrics and versatile style. He creates music that blends folk, pop, electro, and intimate ballads with emotional depth. Beyond his own records, Ludwig also writes for other artists across genres — from folk and indie to electronic and hip-hop.",
+      "Unseen Worlds, the latest album by Ludwig Smith, blends breakbeat rhythms and psychedelic electronic textures with retro energy and modern production. More dynamic and rhythm-focused than previous releases, it still carries Ludwig Smith’s signature — strong lyrics, deep themes, and perfectly crafted songs with melodic, singable choruses. Electronic in sound, songwriter-driven at heart.",
+      "Turn the Lights On is an album about the light we search for — in ourselves and in others. Ludwig Smith touches the edge between light and darkness, doing so with disarming tenderness. His voice feels like a story from within — unpretentious, yet magnetically true. Love here isn’t sentiment, but a gravitational force shaping everything that remains. The whole album feels like an acceptance of the end — more spiritual than sad. A quiet reconciliation with impermanence, and a faith that everything eventually returns to the sky and to the light."
+    ],
+    "socials": {
+      "spotify": "https://open.spotify.com/artist/1elmtdS6ujlS5ChfFG6z2w",
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "spotify": "1elmtdS6ujlS5ChfFG6z2w",
+    "photo": "assets/artists/ludwig-smith-card.jpg",
+    "header": "assets/artists/ludwig-smith-header.jpg",
+    "avatar": "assets/artists/ludwig-smith-avatar.jpg",
+    "popular": [
+      "6fG3qIm7rWtJWshKQ6AceJ",
+      "4LTMYO3jzyjKuJGmHTV0ei",
+      "44Mm2hcC7Yq2pmq2Gmuakj",
+      "4bWyO5LE4ZBE7RZuSIziR7",
+      "6n2ootCU8Bs9qoaUSW6oxb"
+    ]
+  },
+  {
+    "slug": "red-box-music",
+    "name": "Red Box Music",
+    "tagline": "A creative hub for diverse musical projects. Music without limits.",
+    "genres": [
+      "Children's",
+      "Meditation",
+      "Electronic",
+      "World",
+      "Christmas"
+    ],
+    "origin": "",
+    "bio": [
+      "Red Box Music is a creative hub for diverse musical projects, bringing together artists, producers, and visionary sounds across multiple genres. Music without limits."
+    ],
+    "socials": {
+      "instagram": "",
+      "spotify": "https://open.spotify.com/artist/3MdnwwIZ0cVPZhM33rJdZl",
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "spotify": "3MdnwwIZ0cVPZhM33rJdZl",
+    "photo": "assets/artists/red-box-music-card.jpg",
+    "header": "assets/artists/red-box-music-header.jpg",
+    "avatar": "assets/artists/red-box-music-avatar.jpg",
+    "popular": [
+      "79el19GwpQz8ZNm3D0yUJO",
+      "4M4eJlvCK1ge1M71gUDCQO",
+      "1MtznEC728thv1wtO0UNHO",
+      "3Y2C3VaGYRuztGyPuF7qYa",
+      "5TGOFtDJNk5NShoixHMDt3"
+    ]
+  }
+];
+
+window.RELEASES = [
+  {
+    "slug": "jak-se-mi-to-mohlo-stat",
+    "title": "Jak se mi to mohlo stát?!",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-12-07",
+    "cover": "assets/covers/6Df1ft6FIVFSl2yOWnTbrl.jpg",
+    "spotify": "6Df1ft6FIVFSl2yOWnTbrl",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Jak se mi to mohlo stát?",
+        "spotify": "0yYg8xwEhhldoiiuOnY2Xu",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Alimenty",
+        "spotify": "0GZmBZy2CZ9pDdC59iUhVd",
+        "duration": 195,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Klíště",
+        "spotify": "0um3VBDQ0XHOlqUnwOOvjx",
+        "duration": 200,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Slůně",
+        "spotify": "5NbiqK2IgHlgHsXRnEkb9o",
+        "duration": 131,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Jířa",
+        "spotify": "29b32pj6wCisdWNi6FS7Cc",
+        "duration": 175,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ryby",
+        "spotify": "3FFfGz0Y2EcqhFtCrk06UW",
+        "duration": 169,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Čardáš",
+        "spotify": "19bNO3NSsKbxR8wH6lduaZ",
+        "duration": 231,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Černá díra",
+        "spotify": "2SZibusZNhGdFSydOU0uRt",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Zjevení",
+        "spotify": "3Y2C3VaGYRuztGyPuF7qYa",
+        "duration": 236,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ta síla",
+        "spotify": "498fKTHTIyBdzea41pEeU0",
+        "duration": 225,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Doprava",
+        "spotify": "600wNcwQf7l2oba7EdXMPC",
+        "duration": 289,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Modrý žáby",
+        "spotify": "43VK0ddYOfQtAHwx2O32Vk",
+        "duration": 255,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "sex-with-the-machine",
+    "title": "Sex with the Machine",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-11-17",
+    "cover": "assets/covers/3sxDburh8KSwZkiWp1XiBM.jpg",
+    "spotify": "3sxDburh8KSwZkiWp1XiBM",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Let's Have Some",
+        "spotify": "0kmVQWOsPfeitz501hzg7j",
+        "duration": 173,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Technik",
+        "spotify": "0mSNfeafDbBAnvQOVakxcL",
+        "duration": 180,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Happy Funktion",
+        "spotify": "0zRthgbxn93WUTcVvcKNEK",
+        "duration": 173,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Junge, komm",
+        "spotify": "48mkbKmN0U9Wjv6n5rL9VQ",
+        "duration": 147,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Corina 2030",
+        "spotify": "0Bp6oYU8NSkcKvXgo5wsgO",
+        "duration": 124,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dark Explorer",
+        "spotify": "3DfFfBlIiIQ6jQBn16uwNR",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Touch Me, Baby",
+        "spotify": "4zQg2aSsoVgRuQH7sw7yzR",
+        "duration": 177,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Electric Habibi",
+        "spotify": "5hFu73AW7XUmC8lzBGKW4I",
+        "duration": 157,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lazy Monster",
+        "spotify": "48QSDAlRffVrm8lRKqA7m9",
+        "duration": 153,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "So High",
+        "spotify": "6ocJCg1fIEGRmoEWZJArZz",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Miles to Go",
+        "spotify": "1PSCZHaQNjdwzKP4ucDxEO",
+        "duration": 187,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Peace of Mind",
+        "spotify": "6Wfcqmd6xKbCbAX56PB2G3",
+        "duration": 193,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ich liebe dich",
+        "spotify": "37GHN64yc24iEHhY7rTWcT",
+        "duration": 192,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "ta-jarni-obloha",
+    "title": "Ta jarní obloha",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-11-13",
+    "cover": "assets/covers/3eKKibeMCgW83SqXKKbrgS.jpg",
+    "spotify": "3eKKibeMCgW83SqXKKbrgS",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Ta jarní obloha",
+        "spotify": "1MtznEC728thv1wtO0UNHO",
+        "duration": 275,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Koleda",
+        "spotify": "2kF3iyDViGOH8lYu9zO2Tr",
+        "duration": 243,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Vrabčák",
+        "spotify": "36NRZeEpZx1VBwRolhtbgY",
+        "duration": 112,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Domek brouka",
+        "spotify": "77R3EOVFNICI5ifd08hcwu",
+        "duration": 79,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Liška",
+        "spotify": "1e7jPf3ol69mVvbY6vwRVt",
+        "duration": 145,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hadi a hadice",
+        "spotify": "1Rrr9YXzeuNdoLjnRunKJF",
+        "duration": 131,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Chamtivá žába",
+        "spotify": "1zv9hQY2riy9PSHQfPg4Ry",
+        "duration": 223,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Traktor",
+        "spotify": "2rkVkRjY1WznePFGqBqzev",
+        "duration": 156,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Kaluže",
+        "spotify": "185HDT1ryTXio5mRUmbOKj",
+        "duration": 112,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Kombajny",
+        "spotify": "4o2OIkb3zavOeCGUU61uCu",
+        "duration": 137,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hasiči",
+        "spotify": "4Q7fDqIyTfTWwKTaVngDDv",
+        "duration": 144,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Vrtulníky na výletě",
+        "spotify": "5PlF4Xx5g9842WRz831VPI",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tulákovy Vánoce",
+        "spotify": "5TzzPfY021MmYzEdTFHlMA",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Doma",
+        "spotify": "15UGS6hdhb9pJLeYk8jBVh",
+        "duration": 247,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hvězdička Nanao",
+        "spotify": "3AmmicRFMPVNA71HER3LL6",
+        "duration": 229,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Balóny",
+        "spotify": "5TGOFtDJNk5NShoixHMDt3",
+        "duration": 255,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ta zimní obloha - Instrumental",
+        "spotify": "00eWk21VNH5WDu5NiBaqUa",
+        "duration": 238,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "zatoulal-se-chlapecek",
+    "title": "Zatoulal se chlapeček",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-11-01",
+    "cover": "assets/covers/5FIWuq1SedZ9O7XS5YmEPo.jpg",
+    "spotify": "5FIWuq1SedZ9O7XS5YmEPo",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Zatoulal se chlapeček",
+        "spotify": "18ua9geFf0YQRr7PKUkpmA",
+        "duration": 263,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Bubeníček",
+        "spotify": "6BYHS22oorhPbGcCBUQO0x",
+        "duration": 170,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Medvěd",
+        "spotify": "2yBNgNbN1HvFoHeWU3MV2g",
+        "duration": 255,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Chleba s máslem",
+        "spotify": "1WBdy97MxtcqS1PIZeMYXU",
+        "duration": 248,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Kakadu",
+        "spotify": "4IBrLpfI2v1jLdUlOEQb9H",
+        "duration": 207,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Popcorn",
+        "spotify": "1aUy2zzbUgXn1Oza94ONSV",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Počítání",
+        "spotify": "4vVlAI2J4JWJwuken6LhN0",
+        "duration": 189,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lotus Seven",
+        "spotify": "0TsxvprWy7e5vSsqL44ubU",
+        "duration": 199,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tablet",
+        "spotify": "4yfyusOPiZln9vmhf4pEAk",
+        "duration": 253,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Rodič tvrdej chleba má",
+        "spotify": "7npCJm6HuwbmJdKcUsjpgF",
+        "duration": 238,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Velryba",
+        "spotify": "4bWgN0kPHZky1TpGsUcxEZ",
+        "duration": 229,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Na písku",
+        "spotify": "22sEaB6MipwML9w4o45hl7",
+        "duration": 241,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Na písku - Instrumental",
+        "spotify": "4ulN4sQOackmVNffDZ6LL8",
+        "duration": 203,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "hudba-hracek",
+    "title": "Hudba hraček",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-10-23",
+    "cover": "assets/covers/7gbS0CxZmrqRDWTokwJDRI.jpg",
+    "spotify": "7gbS0CxZmrqRDWTokwJDRI",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Klíček",
+        "spotify": "1hfndtCIIfM2zbJrXgyO0M",
+        "duration": 255,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hrošík",
+        "spotify": "7JBIvhT0kFhGZgprmgpz36",
+        "duration": 207,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sýkorka",
+        "spotify": "2jtj0UgdeDhAdyIeb63ZxW",
+        "duration": 119,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "O houbách",
+        "spotify": "6X7lwvuAXcLLD1gQAhPERu",
+        "duration": 141,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ježek a žížala",
+        "spotify": "00chlv6xXu41VRdR1Q8sq6",
+        "duration": 163,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Táto, pojď sem",
+        "spotify": "2fHPr5rysaI3UAoyMLuNTw",
+        "duration": 152,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Bubák",
+        "spotify": "24DBPsoeWJG1fvK1r0zheM",
+        "duration": 67,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dobrá nálada",
+        "spotify": "6PpSSfQL0Mww7yKYtXg4UI",
+        "duration": 79,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Zeleninka",
+        "spotify": "3irlMtcaOnrwEhnz6RwY39",
+        "duration": 78,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Slunce blunce",
+        "spotify": "5Yl7yogcTQRqXmBu1QvIMW",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Koník",
+        "spotify": "3m4HSz6HXF2jSuBKswUYGj",
+        "duration": 229,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hrací skříňka",
+        "spotify": "5M22KSGqWaMCTyeqlVZf3S",
+        "duration": 189,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Kostičky",
+        "spotify": "6XeGHjoY3hWpT2xrLqXI5J",
+        "duration": 259,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Uspávanka",
+        "spotify": "0fpB0FrKaPSQbpQES49AZf",
+        "duration": 265,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dýmka míru",
+        "spotify": "22ltGZGyW9ztKd4x91ksrM",
+        "duration": 264,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mírová dohra",
+        "spotify": "6PAzKIX8jjrLSaOxKx4vEh",
+        "duration": 242,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "connections",
+    "title": "Connections",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2026-10-07",
+    "cover": "assets/covers/58ccbOzEFzk7bK4eb9AODz.jpg",
+    "spotify": "58ccbOzEFzk7bK4eb9AODz",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Same Time",
+        "spotify": "4bWyO5LE4ZBE7RZuSIziR7",
+        "duration": 239,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Into the Beat",
+        "spotify": "58tdKqZ3hGy60GLx9uJR8h",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Your Side of Town",
+        "spotify": "1XrY4rtgDoSQ2gXbZi5Upu",
+        "duration": 210,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Big Bang",
+        "spotify": "60OzCTspOpcWkkC1qJUBfb",
+        "duration": 196,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One Stop Later",
+        "spotify": "1u99HD7uQhfrN7nSCfXsmb",
+        "duration": 234,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Me Too",
+        "spotify": "4DCaG8eQL2WKhF73cXfJM9",
+        "duration": 238,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Easy",
+        "spotify": "6fG3qIm7rWtJWshKQ6AceJ",
+        "duration": 248,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Call Me When You Get Home",
+        "spotify": "6QtKnZJzATLMCidftlZ063",
+        "duration": 200,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Things We're Good At",
+        "spotify": "6vHyvKc716b0UjH8nHNB3A",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lights On",
+        "spotify": "1LgfwpvW1Zi9IXT7pHFcW5",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Before You Say It",
+        "spotify": "7GoLDZwxF6JJcjbiG3ZL8H",
+        "duration": 231,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "All This Time",
+        "spotify": "0CFwjCFxxbU3s8CJFmTSxQ",
+        "duration": 268,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "im-angry",
+    "title": "I'm Angry",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2026-07-21",
+    "cover": "assets/covers/4RBIUsCfqgvp01M4rrNr1I.jpg",
+    "spotify": "4RBIUsCfqgvp01M4rrNr1I",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "I'm Angry",
+        "spotify": "0RPQ4ab8AP7AsNVZhOyjcU",
+        "duration": 214,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Price of Attention",
+        "spotify": "01dyCG6VRyigj1FCbT5tDR",
+        "duration": 236,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ghosts in the Machine",
+        "spotify": "3jcZwdJbcvmZ0RgoJXC3yl",
+        "duration": 228,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "False Prophets",
+        "spotify": "0sUqDkgHN3iVI3Q78GIOYG",
+        "duration": 207,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Double Standards",
+        "spotify": "2yOVYbdQvLkhAdEU4VSGD9",
+        "duration": 197,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Human Trash",
+        "spotify": "1rcuil1Km7PytDytzToLmb",
+        "duration": 221,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "New Commandments",
+        "spotify": "6aFIUbu8nTigCq7feumOIX",
+        "duration": 175,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Human Error",
+        "spotify": "6HgZbw5bsm772OtX59ZnnQ",
+        "duration": 183,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "We Chose This",
+        "spotify": "1UL0YC8HIksZzjs6ixmokI",
+        "duration": 209,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "No Excuses",
+        "spotify": "69wubEwxUoEOCU0J6fOUGg",
+        "duration": 221,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Borders",
+        "spotify": "1Fmx9plOlxo6iOp9f8FkO7",
+        "duration": 225,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Price of Everything",
+        "spotify": "6sPUhSD9ummmNvLFWEkjkJ",
+        "duration": 276,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "magic-fragments",
+    "title": "Magic Fragments",
+    "artist": "maisha-ray",
+    "type": "Album",
+    "date": "2026-07-01",
+    "cover": "assets/covers/21325wEggfDNl0aLIizqNt.jpg",
+    "spotify": "21325wEggfDNl0aLIizqNt",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Morning Sign",
+        "spotify": "1SpT9OpRz8w0onKvjrNwes",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Coffee Ring",
+        "spotify": "2XuZ09LtkVbmRdqjaCUUjI",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Little Spells",
+        "spotify": "0dnLK6gx9ktFF01QklBFoX",
+        "duration": 253,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Open Window",
+        "spotify": "2rQe9Kd2tFneS6kCJbKfmf",
+        "duration": 227,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Last Metro",
+        "spotify": "77QP1DEwTxF9QLZqZooFME",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "White Curtains",
+        "spotify": "5yAwvBPFRXbDwxYXOZt1rb",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Golden Sparks",
+        "spotify": "2BDja3fMmTGg7ybdSYGuWk",
+        "duration": 201,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Voice Note",
+        "spotify": "72u2tuTjItcAVerojIAcoN",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lavender Water",
+        "spotify": "5IcyA05OczG6YN3tk9r498",
+        "duration": 253,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Borrowed Light",
+        "spotify": "6cXMsjlUxTjoPsHYlYBZmt",
+        "duration": 243,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Five Minute Rain",
+        "spotify": "56iQOffsgBEZAh8ynvBudK",
+        "duration": 206,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Magic Fragments",
+        "spotify": "4glrusjnm8cJbfPI3Q1A4T",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "friendly-fire",
+    "title": "Friendly Fire",
+    "artist": "taylor-milles",
+    "type": "Album",
+    "date": "2026-06-01",
+    "cover": "assets/covers/52x9YXg7rgFzimiafE9U40.jpg",
+    "spotify": "52x9YXg7rgFzimiafE9U40",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Raised on a Flag",
+        "spotify": "1fydlHiqvHHs3PAlFTi5vm",
+        "duration": 261,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sunday Before the Storm",
+        "spotify": "5nB3XwBtPpPkYrP3PSIU7q",
+        "duration": 270,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "They Said It's Right",
+        "spotify": "4pPwy9jWLoPJTVf6ngsSmC",
+        "duration": 241,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "First Time I Didn't Ask",
+        "spotify": "6GbzCRXWJgyPwWPzLwC9Mt",
+        "duration": 278,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dust Doesn't Talk Back",
+        "spotify": "4FQwE0wUY0faDZfU0se93L",
+        "duration": 266,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "A Man I Don't Call",
+        "spotify": "6f3wkCXOi6Ilndw5Jlb7H9",
+        "duration": 293,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Two Versions of Me",
+        "spotify": "0GidbF5v8Ola8wD53QQvNu",
+        "duration": 300,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "She Sleeps Next to a Ghost",
+        "spotify": "2fGKBdQJ4FFKqu58EwTw8N",
+        "duration": 320,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "No Parade for This",
+        "spotify": "1ykoRPNF0wUPc1NRxDHOok",
+        "duration": 281,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Don't Hate Them",
+        "spotify": "3BFTB0d3qZXK9ml58Pdxt5",
+        "duration": 245,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "What Strength Really Is",
+        "spotify": "07QEo08ChNmZuAktABzXhZ",
+        "duration": 199,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Still Wearing It",
+        "spotify": "0H9obknXhIpzgaa8aG4r4a",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Friendly Fire",
+        "spotify": "5adSCgsM8DeyAhPDtDNXD5",
+        "duration": 329,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "afterglow-is-gone",
+    "title": "Afterglow Is Gone",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2026-05-11",
+    "cover": "assets/covers/0vf39gL6oLGjqSms5Es1SO.jpg",
+    "spotify": "0vf39gL6oLGjqSms5Es1SO",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Signal Lost",
+        "spotify": "4QnU2kYMxeqLUMUKGqaIfc",
+        "duration": 264,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Afterglow Is Gone",
+        "spotify": "3hKRQV357sbpzfuNpI3YAX",
+        "duration": 264,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Everyone's Fine",
+        "spotify": "5A7ognyRwEct2zlLpZXuXc",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Just Another Day",
+        "spotify": "5a5tZi2Zz5RPeVtkwFI2oe",
+        "duration": 218,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Small Talk Kills Me",
+        "spotify": "0l64nVhyaINge8uJdvEUQN",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Stay / Leave",
+        "spotify": "1jrUcMzC1SNy44xYLjwkIl",
+        "duration": 242,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Say It Out Loud",
+        "spotify": "6js1fQv2qr1uBfHxnWoYxO",
+        "duration": 221,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Too Clear",
+        "spotify": "2RAVQYSK71ac0NrldwiSFN",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Back Again",
+        "spotify": "4qoytYuv9Ol9nn1Yi7cX6u",
+        "duration": 216,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Guess I Am Okay",
+        "spotify": "5Z2r9g3Xb8vAkN4KXswrt6",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Perfectly Empty",
+        "spotify": "34Dcy9qsfKs5Wh9ffVXKwn",
+        "duration": 268,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Nothing To Say",
+        "spotify": "2xahYHuaWNqhwhGPy5wOJR",
+        "duration": 295,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "v-kvetine",
+    "title": "V květině",
+    "artist": "red-box-music",
+    "type": "Single",
+    "date": "2026-04-23",
+    "cover": "assets/covers/0ImO6FmDWlVZEMGV3aR0Ob.jpg",
+    "spotify": "0ImO6FmDWlVZEMGV3aR0Ob",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "V květině",
+        "spotify": "2TH1kplO5UWNCTPGwz4Yzs",
+        "duration": 196,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "system-songs",
+    "title": "System Songs",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2026-03-27",
+    "cover": "assets/covers/7rJfBBHY30AaTwwep26hrw.jpg",
+    "spotify": "7rJfBBHY30AaTwwep26hrw",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "1984 Again",
+        "spotify": "7CAQ4RGjxDNHImDiOAWOHZ",
+        "duration": 257,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Telescreen",
+        "spotify": "2QNas8npXS3Ff52rz0jEec",
+        "duration": 247,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Newspeak",
+        "spotify": "6xWoqrxaKGmOQFzkrybg5F",
+        "duration": 218,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "More Noise More Truth",
+        "spotify": "620Wgw3KHaA8tcujIsE0Ca",
+        "duration": 186,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Two Minutes Hate",
+        "spotify": "1ju7M6lSa6GSitCRCE9RfQ",
+        "duration": 164,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "War is Peace",
+        "spotify": "2tABNcDGTIHENmPj3ZEPHU",
+        "duration": 206,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ministries",
+        "spotify": "3h6eo6WwAPzrdEUb1KK1p0",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Freedom Is Slavery",
+        "spotify": "2GFOdkQTvt21H07IRczNmS",
+        "duration": 362,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Room 101",
+        "spotify": "4K2iIB3mZ6Uz3BHBhJa6dj",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Under The Chestnut Tree",
+        "spotify": "0FQpHXchtxFIYTt1yRuppn",
+        "duration": 188,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Song Of The System",
+        "spotify": "5rxc1IcxINlGyO8DoHuW70",
+        "duration": 232,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Everything Good For You",
+        "spotify": "1cmJq87S0s7lgVM3JY6B9H",
+        "duration": 200,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Pig Rule",
+        "spotify": "76ZpRr7H0hQzMWrE1FNBNB",
+        "duration": 142,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hello Mr President",
+        "spotify": "5ZbZ7N1w2Z4gg8o28EJdUN",
+        "duration": 168,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "power-of-gravity",
+    "title": "Power of Gravity",
+    "artist": "maisha-ray",
+    "type": "Album",
+    "date": "2026-02-02",
+    "cover": "assets/covers/4iLG3LN2eCclVPA3txOmh5.jpg",
+    "spotify": "4iLG3LN2eCclVPA3txOmh5",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Power of Gravity",
+        "spotify": "3r2TdTdtO1KZfFp0ShWEgA",
+        "duration": 203,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "It’s the Pull",
+        "spotify": "7ETvhoigx5LM0ihnbPJVuy",
+        "duration": 230,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Without Touch",
+        "spotify": "3It4rn8i7lt8ARZmGyg6I1",
+        "duration": 260,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Something in the Room",
+        "spotify": "6RYIQc5V7ZS6TQb4TGiBHr",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Don’t Know Why",
+        "spotify": "1yg1fVnM0Ld7lxClPjhJKh",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Held",
+        "spotify": "1VUiLuXo1Q7ZDoJyaJ1o4h",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Low Frequency Love",
+        "spotify": "3GyNJ1EgyvcPzdQNMcFROi",
+        "duration": 203,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "When You Stay",
+        "spotify": "7jsyolQ2K5mjpjMa3dBYh1",
+        "duration": 199,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Something Dangerous",
+        "spotify": "3wX7uGDNDoNLC7XV7Toskh",
+        "duration": 248,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Still Pulling Me Back",
+        "spotify": "2kfnJTA8JEqb0SVV9dAZwV",
+        "duration": 280,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Letting Go Has Weight",
+        "spotify": "1E8j647bbqZWPlZMzCsuFU",
+        "duration": 224,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Choose My Gravity",
+        "spotify": "262Zku6yWxOL3lp1vwFJXv",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "into-unseen-worlds",
+    "title": "Into Unseen Worlds",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2026-01-27",
+    "cover": "assets/covers/3Mpm1vdEBpGJXq2VS1p92u.jpg",
+    "spotify": "3Mpm1vdEBpGJXq2VS1p92u",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Unseen Worlds",
+        "spotify": "1NavVpSRzTqqy3PX7iD8se",
+        "duration": 254,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dream Logic",
+        "spotify": "1iDTGEJVqdQaZitC8oMtxS",
+        "duration": 262,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Before Words",
+        "spotify": "4tfiRHs0pvD9HxPctV1ehU",
+        "duration": 313,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Into Hidden Layers",
+        "spotify": "1RT7se2Z8Tl6BH1SMA58Ig",
+        "duration": 297,
+        "feat": [
+          "Nadia Solen"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Light Around Me",
+        "spotify": "5emGuLtHkGboZkgCUzpzbX",
+        "duration": 259,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Infinite Skies",
+        "spotify": "65UAGW8keHR1SByBsMQxVM",
+        "duration": 296,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Nothing Missing",
+        "spotify": "6n2ootCU8Bs9qoaUSW6oxb",
+        "duration": 252,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "World Behind the Mirror",
+        "spotify": "2los43VEcpcBMH9AHaBGKh",
+        "duration": 290,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Everything Opens",
+        "spotify": "4ah5UMZo1GKKxGTm3pfmkS",
+        "duration": 314,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "House of Light",
+        "spotify": "5t8rT85IUu5KDn0v8joSSa",
+        "duration": 277,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Let Me Burn",
+        "spotify": "18ZleWsvMHhIeaVEUiVxUL",
+        "duration": 422,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Soft Happiness",
+        "spotify": "5lVIOBUQEAov9cReK8euB6",
+        "duration": 296,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "open-land-wide-sky",
+    "title": "Open Land Wide Sky",
+    "artist": "taylor-milles",
+    "type": "Album",
+    "date": "2026-01-11",
+    "cover": "assets/covers/7uDhKJ160Bwvro8Er7PAdy.jpg",
+    "spotify": "7uDhKJ160Bwvro8Er7PAdy",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Open Land Wide Sky",
+        "spotify": "02aBfE28L2HFyDP60IyI8f",
+        "duration": 231,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "This Ground Knows Me",
+        "spotify": "6f4z1qDV7p5tbdC4S3s9Jx",
+        "duration": 180,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Raised by Open Land",
+        "spotify": "2cIt5DC8iNIHSNDKHARXvo",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Miles of America",
+        "spotify": "2S6FDOfHagCc4gBefj8X3Y",
+        "duration": 181,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Gravel Road Freedom",
+        "spotify": "2dhhXlJguYpim9cmmUulqJ",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Where Words Don’t Matter",
+        "spotify": "7zjM4pWDhYII5kUYD8E58T",
+        "duration": 199,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Fields My Father Walked",
+        "spotify": "134YoafblbWqQAjgvgs28H",
+        "duration": 246,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sunday in a Small Town",
+        "spotify": "4iSZyILvazFqZyWzdQf9xP",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Home Is Bigger Than Walls",
+        "spotify": "5WEe8UEpRcDRWyLpbj791p",
+        "duration": 207,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Quiet Pride",
+        "spotify": "4xMAsjtEw0qdW3Gwcy5Yeh",
+        "duration": 231,
+        "feat": [
+          "Maggie Rae"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Same Sky Same Stars",
+        "spotify": "3gtzGCYom5GxL4ekuCnhcO",
+        "duration": 210,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Light Over the Heartland",
+        "spotify": "6bD2vziFetmeTSZM6PTdGJ",
+        "duration": 200,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "dont-shoot-the-messenger",
+    "title": "Don't Shoot the Messenger",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2026-01-03",
+    "cover": "assets/covers/5oVtlGmhtyxY95b3tWPiE3.jpg",
+    "spotify": "5oVtlGmhtyxY95b3tWPiE3",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Don't Shoot the Messenger",
+        "spotify": "1AsWbIrM7CwvC01TzrtEs6",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Algorithm Owns Me",
+        "spotify": "1rdZrzjEpDqbgrYpw0UhAb",
+        "duration": 190,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Death's My Coach",
+        "spotify": "2GGa4sRnm8OvZW5dAwQuPK",
+        "duration": 206,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Empty Notifications",
+        "spotify": "2bPPJBJEUrJyA9TZrzNrXL",
+        "duration": 178,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Welcome to Survival Mode",
+        "spotify": "5jVvylBJqt1xcFthV738in",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Too Many Voices",
+        "spotify": "7LOSGSKKz5J82INTFMthqW",
+        "duration": 208,
+        "feat": [
+          "Ludwig Smith"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Masked Up Everyday",
+        "spotify": "0YszHozqhKWOZ64kJerDbP",
+        "duration": 183,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Panic on Pause",
+        "spotify": "6VcBe4Q4czhjSbG7qYr4xo",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Please Hold",
+        "spotify": "6JS6JJIANPEbWrGnCUZ9fv",
+        "duration": 218,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "People Who Never Show Up",
+        "spotify": "6N4ZURE3ieq7QqTfINDPRp",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "We're Still Dancing",
+        "spotify": "00d2DIkVx7aY3mJA2DsKhE",
+        "duration": 195,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Last Warning",
+        "spotify": "08BvOujRaNZd5MimQZRySy",
+        "duration": 242,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I'm Still Here",
+        "spotify": "1i6v1MtT1EO25tY7Gl9059",
+        "duration": 123,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "steps-to-peace",
+    "title": "Steps To Peace",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-12-12",
+    "cover": "assets/covers/3IwiwD5ECuGuGLrbmutyeD.jpg",
+    "spotify": "3IwiwD5ECuGuGLrbmutyeD",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "So Ham",
+        "spotify": "1MxiDMm0oIR7880X5ykHCX",
+        "duration": 161,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Om Shanti Shanti Shanti",
+        "spotify": "4SJKPwjbAafj4AlJaFVOnf",
+        "duration": 303,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Harae Tamae Kiyome Tamae",
+        "spotify": "0DB5MxRQJWO9ugxSnO0i95",
+        "duration": 303,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Gate Gate Paragate",
+        "spotify": "4M4eJlvCK1ge1M71gUDCQO",
+        "duration": 236,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sabbe Satta Sukhi Hontu",
+        "spotify": "79el19GwpQz8ZNm3D0yUJO",
+        "duration": 260,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lokah Samastah Sukhino",
+        "spotify": "3gr7cRcgls4JIsawQe0cIy",
+        "duration": 209,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ra Ma Da Sa",
+        "spotify": "046terGbPRFmY7P2sohkNb",
+        "duration": 329,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ubi Caritas",
+        "spotify": "7gXn0FgXnrFxnAuOmntDoX",
+        "duration": 260,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ishq Allah Ma'bud Allah",
+        "spotify": "1GiqX4usQ8XkDNmNCy5CkE",
+        "duration": 226,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Nam Myoho Renge Kyo",
+        "spotify": "4Ha18CidP5jRSw14AopSZa",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Om Mani Padme Hum",
+        "spotify": "6TZNSo9anN7W1lRQ1WXdSr",
+        "duration": 319,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ho'oponopono",
+        "spotify": "0LToPAI5qsPFb9P7CoemM1",
+        "duration": 230,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "the-light-of-christmas",
+    "title": "The Light of Christmas",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-12-03",
+    "cover": "assets/covers/456BNT3lUG48wpCb5JIKMK.jpg",
+    "spotify": "456BNT3lUG48wpCb5JIKMK",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "He Came in Quiet Snow",
+        "spotify": "4km8U1F1MRlp2HOxU1l4n3",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Winter’s Hearts",
+        "spotify": "6pmPx6CjncRlAkq2eiZ2rb",
+        "duration": 168,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Snowfall Alleluia",
+        "spotify": "3wfXhSunQ45a0OhoIk0PLo",
+        "duration": 227,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Bethlehem Bells",
+        "spotify": "4zrcSpElQ6EaFdnznjS1Th",
+        "duration": 210,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Silent Star",
+        "spotify": "2rRjUA1ETTNZucuaFVBZAy",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Shepherd’s Lullaby",
+        "spotify": "6bNrz9uOJEG8imEAqy1YU6",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Winter Grace",
+        "spotify": "4fiYmDH95PVnYKkneAsS4n",
+        "duration": 211,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Adest Aurora",
+        "spotify": "5MuxaIOmNFBxAVVuq71ctU",
+        "duration": 167,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "O Stella Clara",
+        "spotify": "19kmCUZXHa5pAf5xkAlAt5",
+        "duration": 269,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Gloria Nova",
+        "spotify": "3pbHqXNK302PBYuT4Q7wyB",
+        "duration": 246,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Light for the Smallest",
+        "spotify": "2dMkmsGtO4v2sZn5GbshMj",
+        "duration": 229,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Quiet Night",
+        "spotify": "6dhtVU9gHa99WKn8zdYPC4",
+        "duration": 220,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Peace to All",
+        "spotify": "3tXtKW0ksFw1tEEgGvmZ9O",
+        "duration": 156,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "more-detskych-pisnicek",
+    "title": "Moře dětských písniček",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-11-25",
+    "cover": "assets/covers/7kyeFQoWu7tQC2Z9rUCXI2.jpg",
+    "spotify": "7kyeFQoWu7tQC2Z9rUCXI2",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Dobrý den, moře",
+        "spotify": "10Aul4JUpAyF6cZDiim8nu",
+        "duration": 114,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Unavený krab",
+        "spotify": "1YiFkCXGjn1QAIjpCRhz1A",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Chobot chobotničák",
+        "spotify": "4pXdYbUNy16d4QmlBrqhBd",
+        "duration": 146,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tung Tung Sahur",
+        "spotify": "1eT36CsHH11lFsaJi24Qwv",
+        "duration": 158,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Naštvaná ryba",
+        "spotify": "3ThL2jwAvhf7QcYBi1nsiB",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Veselá rybička",
+        "spotify": "4HDF743Ubt5zkfVMtp79PM",
+        "duration": 141,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Stonožka",
+        "spotify": "4Vyf9dO27k5fnjt9Or64oY",
+        "duration": 201,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Uka ty svaly!",
+        "spotify": "6UAOUpBO9MgpUCiigg6kPD",
+        "duration": 105,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Zpomalený šnek",
+        "spotify": "6xNJf4JVgcff5hGpOfg355",
+        "duration": 141,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Parkour King",
+        "spotify": "4jdpPa2oL8pvBqKX2SrtHE",
+        "duration": 133,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Medúza bez kostí",
+        "spotify": "07aRhlHd4Q9WVDbnsrsBFe",
+        "duration": 113,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Nesměj se krabovi",
+        "spotify": "0JJhxwwPvPD3EBRZ4Uop8j",
+        "duration": 160,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Pomalá želva",
+        "spotify": "5zWcHq2MULm16GPGxM29HJ",
+        "duration": 145,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tichá velryba",
+        "spotify": "010ZmU8r6C0hGNeud56YYh",
+        "duration": 205,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Smutná rybka",
+        "spotify": "6EsgLQ4vjn1BKr8ZA17j3s",
+        "duration": 151,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dobrou noc, moře",
+        "spotify": "4apkKqRDGdicrJZ7M8o4xk",
+        "duration": 136,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Wednesday (Bonus)",
+        "spotify": "15f6zIJiiZGCsqYxBHpFPg",
+        "duration": 223,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "songs-of-ancient-china",
+    "title": "Songs of Ancient China",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-11-13",
+    "cover": "assets/covers/4ATrlZR0ahWAU50X1MQvjq.jpg",
+    "spotify": "4ATrlZR0ahWAU50X1MQvjq",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Empty Mountains",
+        "spotify": "79HdbSe4l611UQIZerca1c",
+        "duration": 206,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Seeking the Hermit",
+        "spotify": "2rYWKaBdL6YWl9PobmFcMT",
+        "duration": 177,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Man Has Gone",
+        "spotify": "6Es6EIIibjuj0gNjESvJaQ",
+        "duration": 211,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Spring Will Go",
+        "spotify": "0DgqPlnqSy85AIhC6eXhGd",
+        "duration": 183,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Willows by the Fen Bridge",
+        "spotify": "72Ifxt7KsEcT6CNrejfMf2",
+        "duration": 173,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Silk Fan",
+        "spotify": "5pqqwddZq5LFssiaHobmRZ",
+        "duration": 194,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Song of White Heads",
+        "spotify": "4RXOGMzzo1bLPzeTQTy3wr",
+        "duration": 183,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Four Quarters of Crab",
+        "spotify": "6PmEmeNSPa0Ft01jNzlLs0",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Moonlit Solitude",
+        "spotify": "686iqmoEzfKEtzJagfV78s",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Maple Bridge at Night",
+        "spotify": "2vFwhj0dh942JT67CgZjXR",
+        "duration": 229,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Pearls",
+        "spotify": "7gBa9Tk0KcBULRWpB8QaT3",
+        "duration": 221,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Pilgrim Awakens",
+        "spotify": "148EOwK8jaG1maKmrunh1x",
+        "duration": 255,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "By the River Meadows",
+        "spotify": "7belLJuyIeTVcR8VaNIqdU",
+        "duration": 138,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Chrysanthemums",
+        "spotify": "3BSFdXPnzgsn6eLggciWKP",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tian Di Ren",
+        "spotify": "3FQH2qtx6yaAH0ZT7dnufL",
+        "duration": 252,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "turn-the-lights-on",
+    "title": "Turn the Lights On",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2025-10-05",
+    "cover": "assets/covers/11D4iQFpXphiYzeY7MzEe5.jpg",
+    "spotify": "11D4iQFpXphiYzeY7MzEe5",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Turn the Lights On",
+        "spotify": "6yep2lnsY5SKFrWIfMHU1Q",
+        "duration": 205,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Fireworks in My Blood",
+        "spotify": "1RbJV91LvrZJgc8aO1flnj",
+        "duration": 256,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Neon Hearts",
+        "spotify": "6mhLyX4bLfv216gJVCVw8e",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Paper Skies",
+        "spotify": "2l48rMPxY4qtzE1wQhXPnX",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dancing in the Shadows",
+        "spotify": "0fHXCh2iOkUAFsoQsKgqdG",
+        "duration": 294,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Gravity of Love",
+        "spotify": "70TAPT3zLILtJTAdl2uACA",
+        "duration": 216,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Electric Paradise",
+        "spotify": "338JSRuCxBAW2ifOodp5DH",
+        "duration": 211,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Underwater Glow",
+        "spotify": "66xsp12quw3XAaXfp9bLr9",
+        "duration": 210,
+        "feat": [
+          "Nadia Solen"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tomorrow’s Bloom",
+        "spotify": "73EtsT0O2jGVrnkrN9wNhq",
+        "duration": 258,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Silent Disco",
+        "spotify": "66ec3GoB2CRPHpwKfBrlcM",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Halo Rising",
+        "spotify": "34wANn61AAjx6ca3qX4PJn",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Time to Leave",
+        "spotify": "0DC6ezCTzTR6ZXzY9ms3xw",
+        "duration": 210,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One More Sunrise",
+        "spotify": "0OOkHFbY6w5C6eX8XftcqB",
+        "duration": 188,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Coffee at Midnight",
+        "spotify": "6hhbgyBfVSoHa5sBW3U7g2",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "with-my-family",
+    "title": "With My Family",
+    "artist": "taylor-milles",
+    "type": "Album",
+    "date": "2025-09-15",
+    "cover": "assets/covers/0uJ7QQAy6TVFGPwqg1QPFA.jpg",
+    "spotify": "0uJ7QQAy6TVFGPwqg1QPFA",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "With My Family",
+        "spotify": "4SaPQpt1IlElsmx6nZ8rNF",
+        "duration": 270,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "My Father's Hands",
+        "spotify": "6ijBZYTmhWEJxWA5ltml3m",
+        "duration": 238,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Brothers in the Dust",
+        "spotify": "2ZVkY8soBDU2cI0v4GHUZv",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Your Side of Me",
+        "spotify": "6LDZ9phcFNyJaCPV7AkZky",
+        "duration": 262,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Worker's Prayer",
+        "spotify": "5KlUS60vTiag8jKUb6Gbk3",
+        "duration": 197,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Land We Share",
+        "spotify": "2FQMhShgMWCzfek7uxoiOs",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Beneath Mount Si",
+        "spotify": "3y6PIKyEhBbaJgpVmVyicH",
+        "duration": 288,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Bible on the Table",
+        "spotify": "212OLZjO55BVQPKALFLsh4",
+        "duration": 259,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "A Woman's Spirit",
+        "spotify": "5U9R6aFus63moMhzEB89Vl",
+        "duration": 261,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Children Running Free",
+        "spotify": "7pyJcwWSMzoqM0vaIIwu0x",
+        "duration": 195,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Roots and Roads",
+        "spotify": "7LX0hEQ9ejvbZ7XOvIMBhz",
+        "duration": 279,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One Nation Yard",
+        "spotify": "573icnRA681wC9MtOAK9zU",
+        "duration": 173,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Last Chair",
+        "spotify": "4A1qug9KOmJj9u7yAwDtQl",
+        "duration": 232,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Grandma's Pie",
+        "spotify": "1mwSiPmUmMScs33DQzaB7V",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "im-just-a-tourist",
+    "title": "I'm Just A Tourist",
+    "artist": "maisha-ray",
+    "type": "Album",
+    "date": "2025-09-02",
+    "cover": "assets/covers/6kFdmH1Rj8bycbBZxi8o4w.jpg",
+    "spotify": "6kFdmH1Rj8bycbBZxi8o4w",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "I'm Just A Tourist",
+        "spotify": "2gyaxrAgKeFujaDRjA4xnJ",
+        "duration": 232,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Barcelona",
+        "spotify": "3fbG1ZG8lbh8qTi7fDYE7P",
+        "duration": 186,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Brass And Bones",
+        "spotify": "04NDcUxoJCaZMdH3mZtHuX",
+        "duration": 248,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Café Banale",
+        "spotify": "4bs8xFd6VWA9BpoaTRjHf1",
+        "duration": 269,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "In Zadar",
+        "spotify": "2jnLy5yPc33QoTQfJj8giE",
+        "duration": 292,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Rome's On Fire",
+        "spotify": "4gxIKTxW0B13Bzhauz7Xh4",
+        "duration": 257,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Kafka's Prague",
+        "spotify": "55yee1BTOj5C9sHfPsz3aS",
+        "duration": 314,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Berlin",
+        "spotify": "6sFr7hHAVHXTVbtDhip4NX",
+        "duration": 320,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Bridges Of Light (AMS)",
+        "spotify": "0Xvx19ZKpw7UVKQyvRJ8KS",
+        "duration": 273,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Town Unknown",
+        "spotify": "1Ec2LmqM8pdl9iBIVeR9sk",
+        "duration": 374,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Packing Light",
+        "spotify": "4brvNYo6kPGCdDj4fWJg3D",
+        "duration": 237,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Just Got Back",
+        "spotify": "1tLMATe0s4VGCSem8EDuOj",
+        "duration": 243,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "this-is-war",
+    "title": "This Is War",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2025-08-13",
+    "cover": "assets/covers/2gifSq7uSvCUoB58Nh9t8g.jpg",
+    "spotify": "2gifSq7uSvCUoB58Nh9t8g",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "This Is War",
+        "spotify": "0yXiTQGwBtdp42rsHc8ddZ",
+        "duration": 198,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Don't Tell Me To Calm Down",
+        "spotify": "07GsjiZnPDJ8p4NH0UzR37",
+        "duration": 243,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "City Is Burnin'",
+        "spotify": "1137xpbSyx6JjJqwpd3UFL",
+        "duration": 198,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sick System",
+        "spotify": "0d33EaEIGNHZvqWzdNn4SO",
+        "duration": 206,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Frozen Empire",
+        "spotify": "4HAOSS3aPGCQIDghogLpZE",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Planet of Apes",
+        "spotify": "2jyh1ypJ3RYOwsP794eBY9",
+        "duration": 220,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Generation Burn",
+        "spotify": "2jR19NCN7cHYJsfQuti1yE",
+        "duration": 194,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Feed the Beast",
+        "spotify": "1Pz2jukQzJRW7j4O9eoO8I",
+        "duration": 226,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Blood Borders",
+        "spotify": "5uhrfEPJeRDS5tQTrm5M7f",
+        "duration": 233,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Freedom On Sale",
+        "spotify": "26qYjBI2KCR48nGn8c0Zco",
+        "duration": 195,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Focus the Fire",
+        "spotify": "2dcqa4caPMoiRmCAm5lcmS",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Quiet Doesn't Mean Weak",
+        "spotify": "6wLXFWF7fhjEeJ7yjDBF3o",
+        "duration": 244,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One by One",
+        "spotify": "35hQSgcPah0LR4cCw9StHY",
+        "duration": 211,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Know Where I Stand",
+        "spotify": "6G4nxOSyKJNgecz7BmnTuR",
+        "duration": 221,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Raise the Vibe",
+        "spotify": "2jHAEvAZMEi8VW5YsJVn9O",
+        "duration": 220,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "War the World Needs",
+        "spotify": "5eAzllErmtdj3boUwu7UcW",
+        "duration": 224,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One War One Love",
+        "spotify": "1EmfVdFi5uOe0dVi8ObD0R",
+        "duration": 205,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "you-me-we",
+    "title": "You Me We",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2025-07-17",
+    "cover": "assets/covers/0bCNu3IcK3BWWfmIzOfCIV.jpg",
+    "spotify": "0bCNu3IcK3BWWfmIzOfCIV",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Golden Girl",
+        "spotify": "46CbPDJsNHxEADwmkmTfUz",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Queen of Diamonds",
+        "spotify": "45zsLpEkmNuYx6z3kdAuKD",
+        "duration": 224,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "It's Just a Play",
+        "spotify": "2WcEOxP9W6yuAKEKQQ09iS",
+        "duration": 253,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mr. Wish",
+        "spotify": "7ofl54AtHckJFnm0nrVoES",
+        "duration": 212,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mona, Mon Amour",
+        "spotify": "2IwClcAu1zdQCglvhJlV7t",
+        "duration": 175,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "In Every Flower",
+        "spotify": "4nUmQNkisFDUEkIHpIlh8P",
+        "duration": 178,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Edge of the World",
+        "spotify": "4VoCGMWYhelNeTpkJ4c8JV",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Fairy Tale",
+        "spotify": "3c1gKwWgdlWxtuzsGD6rTj",
+        "duration": 168,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Don't Say, Don't Play",
+        "spotify": "25ZpDwONkAYk8ug38ZFrZQ",
+        "duration": 205,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Above",
+        "spotify": "4LTMYO3jzyjKuJGmHTV0ei",
+        "duration": 211,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "After the Storm",
+        "spotify": "2zz8QKeLc4S8pHrnjSf7iq",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Calvary",
+        "spotify": "6hsNvGj5yrrdkRczjAnwXc",
+        "duration": 254,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Let It Be Love",
+        "spotify": "0jgtpIdh9PuN5cZxvGhJSX",
+        "duration": 149,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Golden Girl Bonus Track - Dance Mix",
+        "spotify": "5RVzHV2Q1qHfng6ZwHOKTG",
+        "duration": 261,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "back-to-the-man",
+    "title": "Back to the Man",
+    "artist": "taylor-milles",
+    "type": "Album",
+    "date": "2025-06-23",
+    "cover": "assets/covers/74e9hDroRMn3HCGY3YB5IM.jpg",
+    "spotify": "74e9hDroRMn3HCGY3YB5IM",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Back to the Man",
+        "spotify": "7M4vmSdEsCJ3p7YB9AeUyA",
+        "duration": 187,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Stand Like a Man",
+        "spotify": "5c5hziNSnYUNhfJb9VwCgM",
+        "duration": 200,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Fix What You Can",
+        "spotify": "0p4Ktn3bE8sF6ndX77xUkB",
+        "duration": 225,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Half a Tank, Full Heart",
+        "spotify": "0qm9qwtxK5O42F9fTNOv7k",
+        "duration": 227,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One Day My Son",
+        "spotify": "7MrXXgCWR3GDfUXBMUxjVX",
+        "duration": 241,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Before It's Gone",
+        "spotify": "44VujWagKGZCVn2n1HKM3N",
+        "duration": 168,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "She Can Feel You",
+        "spotify": "3BObdYv7WChkOwqk2Q57lE",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "To My Daughter",
+        "spotify": "73tQDoO2GKZdoBVuF2bQ9X",
+        "duration": 151,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Work Is Never Done",
+        "spotify": "37MWX8sOIIeWQzu32RFlrX",
+        "duration": 187,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "In the Shed",
+        "spotify": "5ikT9CHXPIyvsWjjqxMtmW",
+        "duration": 199,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Faith and Wood",
+        "spotify": "3CBc0xW8TVjWk7p4IccYAS",
+        "duration": 188,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Let the World Be Loud",
+        "spotify": "6taUBMFa4bN8TBSHFX9afe",
+        "duration": 180,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Still Scared, Still Here",
+        "spotify": "1H86obTaicerkX1zopuaQq",
+        "duration": 205,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Keep It Between Us",
+        "spotify": "4WxU2p56MUxBnfkLNyNSK1",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "goddess",
+    "title": "Goddess",
+    "artist": "maisha-ray",
+    "type": "Album",
+    "date": "2025-06-06",
+    "cover": "assets/covers/3oS0xaWR3RzNHf1LZoeeoL.jpg",
+    "spotify": "3oS0xaWR3RzNHf1LZoeeoL",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "The Gate",
+        "spotify": "1Yhp6e56WxxNdT7e0K9LIB",
+        "duration": 187,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Too Much Woman",
+        "spotify": "52nFvN1OzIuTlmWG4ODpJj",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Don't Push",
+        "spotify": "198IWteLCzGK8LYjqe2LHe",
+        "duration": 177,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Silk Skin",
+        "spotify": "4U9cLnrx8lRBz7oSX7jJHK",
+        "duration": 221,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Tears Are Gold",
+        "spotify": "5HeQyoigFcbyRtrejuQeQc",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Glass Heart",
+        "spotify": "6d9RMr0CFnrlstBPQExHRA",
+        "duration": 177,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "No Means No",
+        "spotify": "20PwklIzpuYJisIxn8TgKi",
+        "duration": 210,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "In My Body",
+        "spotify": "5MxX4KG87msI8sJKBFh77P",
+        "duration": 193,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Moon Cycles",
+        "spotify": "3cWiTao8OEpNGhavaS4EfY",
+        "duration": 225,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Break and Bloom",
+        "spotify": "61mhTaaxQf2BAdLhmPsqZm",
+        "duration": 202,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Daughter Generations",
+        "spotify": "3j9fprBoSyRV1a8D7eFQ5w",
+        "duration": 237,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Still Voice",
+        "spotify": "4MZ0WFsChRGcQywJOX4ryl",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Goddess",
+        "spotify": "4Eri94HsKVB9Q3T8VEdA2r",
+        "duration": 230,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "This Is a Gift",
+        "spotify": "0PLCDWorwjZj4Jsa605w4N",
+        "duration": 199,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "real-life-shit",
+    "title": "REAL LIFE SHIT",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2025-05-27",
+    "cover": "assets/covers/1CwXsT3oMLONyrLlIwSKUm.jpg",
+    "spotify": "1CwXsT3oMLONyrLlIwSKUm",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "No Metaphors",
+        "spotify": "2N5hWEioANRAgFmNKgCOtK",
+        "duration": 207,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Pain Don’t Leave!",
+        "spotify": "2hTnWMvv4WT4iPITc9HuXw",
+        "duration": 170,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Half Dead",
+        "spotify": "5VqM5DkYzPRQdZYx8P4M6S",
+        "duration": 189,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Last Nerve",
+        "spotify": "5xgHK8l2ATqmxRYnzkiLFr",
+        "duration": 175,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Two Digits",
+        "spotify": "6hOyY8esTMZGsAnGLji4rj",
+        "duration": 181,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "No Therapy Left",
+        "spotify": "0dUWMYAgESGYep38RwXhbQ",
+        "duration": 158,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "No Filter Nights",
+        "spotify": "5wfRE3gm4xQIUhyIUVtKIa",
+        "duration": 169,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Daddy Issues",
+        "spotify": "0dAAXpLWVsT0YiL7IvCnSb",
+        "duration": 198,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "You Ain’t Real",
+        "spotify": "0IAq17LiFOqy04xzPhphTD",
+        "duration": 177,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Silence Is Louder",
+        "spotify": "55cd56yUs8i2G2CyqdZ6Ux",
+        "duration": 206,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Clean Me Up Later",
+        "spotify": "7GUpXDXMtnPRUUL3mZM61N",
+        "duration": 189,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hey Bro",
+        "spotify": "2lglPKb1CqQwr1mtWMjwiG",
+        "duration": 195,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Life Happens.",
+        "spotify": "6x4R0y7DvDEIk5RlHUstxz",
+        "duration": 239,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "This Is Real Love",
+        "spotify": "4dVrLr7dvEvfnD5fYaAaQ7",
+        "duration": 234,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Post-Apo Story (Bonus Track)",
+        "spotify": "3uED2TYFTWcSLlpMsop0cu",
+        "duration": 214,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "sacred-touch",
+    "title": "Sacred Touch",
+    "artist": "maisha-ray",
+    "type": "Album",
+    "date": "2025-03-08",
+    "cover": "assets/covers/0J3YnP4t1cwXNzWMS3osyj.jpg",
+    "spotify": "0J3YnP4t1cwXNzWMS3osyj",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Nobody Loves Me",
+        "spotify": "4MNmh2vCoK5Casf1GjgJfk",
+        "duration": 212,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Fading Signals",
+        "spotify": "0hGcbTunzW9tDrDSZf6CrZ",
+        "duration": 216,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dance With Me",
+        "spotify": "5wVoJHjSqMgLxsHQHCxS5N",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Black Honey",
+        "spotify": "6cWUxUIwg3y4ifFrxAfIQi",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Butterfly",
+        "spotify": "2OlymSwzYXt9LtwkKhfgdW",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Broken Mirror",
+        "spotify": "58g2rkthQkuXsq2tKruR0O",
+        "duration": 265,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Rain Detox",
+        "spotify": "6uXRGqsRci1UbV1VG8czl5",
+        "duration": 222,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Floating Free",
+        "spotify": "0czA4R3DAIbuYB6E6a5D55",
+        "duration": 157,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dream Frequency",
+        "spotify": "3a69hfwrAdwYbR4LCQrGbU",
+        "duration": 232,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Love Yourself",
+        "spotify": "36rzIVfktEQIBRb8PphSIm",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Moonwalker",
+        "spotify": "2XrqhM0YDCLnhiOWd5po4L",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sacred Touch",
+        "spotify": "62TqzfV8t48jiMBUOGTHQt",
+        "duration": 233,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Am Everything",
+        "spotify": "5jJ6A1OGWxmX96jz8ysSSe",
+        "duration": 233,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Thank You",
+        "spotify": "6n1ZETz8Pywtoaz0qPSTcD",
+        "duration": 244,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "queens-of-the-night-neo-soul-mix",
+    "title": "Queens of the Night (Neo-Soul Mix)",
+    "artist": "west-coast-mess",
+    "type": "Single",
+    "date": "2025-03-03",
+    "cover": "assets/covers/6OK1zEQD1Imvqib5AXWyH4.jpg",
+    "spotify": "6OK1zEQD1Imvqib5AXWyH4",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Queens of the Night - Neo-Soul Mix",
+        "spotify": "5uSxybjb8RKfaWII7GP7sP",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "i-like-em-big-deep-house-mix",
+    "title": "I Like ‘Em Big (Deep House Mix)",
+    "artist": "west-coast-mess",
+    "type": "Single",
+    "date": "2025-03-02",
+    "cover": "assets/covers/3fzpg7sLm4oJolzgKHwABw.jpg",
+    "spotify": "3fzpg7sLm4oJolzgKHwABw",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "I Like ‘Em Big - Deep House Mix",
+        "spotify": "4mDNW2uWntlwOQJLrzOffg",
+        "duration": 190,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "road-to-light",
+    "title": "Road to Light",
+    "artist": "taylor-milles",
+    "type": "Album",
+    "date": "2025-03-02",
+    "cover": "assets/covers/6VXP1ZUcTwUkcNCf8GpuHi.jpg",
+    "spotify": "6VXP1ZUcTwUkcNCf8GpuHi",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Revelation",
+        "spotify": "3qDQVlbqzAlfSnskcLfJJu",
+        "duration": 201,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Stranger in the Mirror",
+        "spotify": "58PQ0spx0UweYmxZRYbgwl",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Between the Sound",
+        "spotify": "58kXD57JFXGKqWyE65nEBn",
+        "duration": 220,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Road to No One",
+        "spotify": "5B2rhFXCGYiP0KzErs5Fpk",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The River Sleeps",
+        "spotify": "4MlmGIgYPZOLBgTCvdWyM9",
+        "duration": 201,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Land for My Soul",
+        "spotify": "3DtD5z76UD2iJsaxZzlT4J",
+        "duration": 212,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Buried Sins",
+        "spotify": "6LFjvEknTtVDTge5y3zCdB",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Road We Walk the Same",
+        "spotify": "4PZtVOzkfDSRofgtzMBzFC",
+        "duration": 153,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Voices in the Dust",
+        "spotify": "4rpQj54gB36DoQ6e0Wg2a0",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Shadows and Light",
+        "spotify": "1uq0JH7s3gMIMEuAAe3HwG",
+        "duration": 192,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hollow Man",
+        "spotify": "1x1r2ucgW68L2A29VFqrCN",
+        "duration": 207,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The One",
+        "spotify": "5Tw9pS6AGQQtJ6ED8ztr93",
+        "duration": 239,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "A Prayer in the Wind",
+        "spotify": "3ASAsaEANwLjK1An1cbwQM",
+        "duration": 193,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Rise Up",
+        "spotify": "6ZkzFBupCjGYhZRrZjIjqZ",
+        "duration": 194,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Revelation (Epilogue)",
+        "spotify": "0p2xxGoi93EGS3qG29VGkZ",
+        "duration": 72,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Waves (Bonus Track)",
+        "spotify": "0etAsoXyCELY1j3mmHVYzT",
+        "duration": 235,
+        "feat": [
+          "Claire D."
+        ],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "finest-on-pine",
+    "title": "Finest on Pine",
+    "artist": "west-coast-mess",
+    "type": "Single",
+    "date": "2025-03-01",
+    "cover": "assets/covers/1GL6NRdxbe8G5JenMH2Fey.jpg",
+    "spotify": "1GL6NRdxbe8G5JenMH2Fey",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Finest on Pine - Extended",
+        "spotify": "3Dn3y9d6knk31H8vYX71a0",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Finest on Pine - Man’s View",
+        "spotify": "35s4VBRlTcrgiScDD60QAo",
+        "duration": 198,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "grandpa-s-songs-for-kids",
+    "title": "Grandpa's Songs for Kids",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-02-24",
+    "cover": "assets/covers/3q6t0LikAQ6wGb7amn6IMb.jpg",
+    "spotify": "3q6t0LikAQ6wGb7amn6IMb",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Little Singing Sprite",
+        "spotify": "6xqxdbMpStZVHdzIEsSPBO",
+        "duration": 159,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mom Cooks",
+        "spotify": "4EM2rE4q4PP42SKxGlLQ57",
+        "duration": 88,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sick Elephant",
+        "spotify": "2mBSYwXK7R3g8YlNrBEiD8",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Wet Sparrow",
+        "spotify": "4SJmZmuoe67GjSQRuCqn8f",
+        "duration": 104,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Careless Snake",
+        "spotify": "2dSuxHoC3RyhXr01QdBBd8",
+        "duration": 109,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Beetle's House",
+        "spotify": "1ER97UUOflzGhF8t384WoK",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Harry Whistles",
+        "spotify": "0LY3O8OBNuyUcrdu5yyfjR",
+        "duration": 140,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Happy Fox",
+        "spotify": "2kMTRMPcvZVzraOhJjya8j",
+        "duration": 149,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mud and Puddles",
+        "spotify": "3fDLDU2J0hhiw5zXCA5en2",
+        "duration": 130,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Big Tractor",
+        "spotify": "60KY581Onh73Hpez09Cxmq",
+        "duration": 118,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "My Centipede",
+        "spotify": "4yWfPsZvC4lTnk623hJCNd",
+        "duration": 157,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Cradle of Dreams",
+        "spotify": "5Z2ojvXZYq4dXAefWbhQwq",
+        "duration": 196,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Just Say Fly",
+        "spotify": "2yGSabdXIRnP1yKSfymyAe",
+        "duration": 208,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "My Little Puppy",
+        "spotify": "6izeFnj2G9whtQqrW9fE6Q",
+        "duration": 90,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Angry Fish Bonus Track",
+        "spotify": "1InHVeht9KZei2NVkxYtVz",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "love-right-now",
+    "title": "Love, Right Now!",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2025-02-21",
+    "cover": "assets/covers/5B2QNKCtTYvwFIVjCeHMwM.jpg",
+    "spotify": "5B2QNKCtTYvwFIVjCeHMwM",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Getting Better",
+        "spotify": "5mbVa7aetxaJuppG00GW9Z",
+        "duration": 194,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Right Now",
+        "spotify": "1DE2AFyE2kwI4ICSPWwSkj",
+        "duration": 189,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Love So Magical",
+        "spotify": "3WXnffjpEeo5CbdqExkcXf",
+        "duration": 203,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Girls Up High",
+        "spotify": "2qZVOhnhBGgY3Toh54vReB",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "You're My Cure",
+        "spotify": "2wxVpcG8AVyseOTDSwPQg8",
+        "duration": 226,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "A Thousand Words",
+        "spotify": "0ZK8lBgAd6gWwCbyfbDzpq",
+        "duration": 194,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hundreds of Miles",
+        "spotify": "5XPTeJQSIc9xfs27gfCxsQ",
+        "duration": 197,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Before the Gates",
+        "spotify": "5lLhEdyztZBDF2COQ78y3b",
+        "duration": 234,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Birds (From the Musical Queen Ruth)",
+        "spotify": "7qVD7F89X7bRb4v62uq8F9",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Falling Like Rain",
+        "spotify": "2wrTx1CDoFS0GLX3Xq3F6L",
+        "duration": 226,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Temple of Love",
+        "spotify": "4vDHc6sFxv0QIX6BU7pq7q",
+        "duration": 214,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Should've Known",
+        "spotify": "3t20z1hmmRc9xTMtfYNZ7Q",
+        "duration": 163,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "world-lullabies",
+    "title": "World Lullabies",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-02-20",
+    "cover": "assets/covers/5PgjhwBQBy7qMqIbE4bN7H.jpg",
+    "spotify": "5PgjhwBQBy7qMqIbE4bN7H",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "My Little Monkey (China)",
+        "spotify": "4LBCj9GFUXdCKoMnV8OuEO",
+        "duration": 134,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Northern Lights (Sweden)",
+        "spotify": "0PcIK0IXf9O7RuuMtQx5Ri",
+        "duration": 149,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Song of the Ocean (Brazil)",
+        "spotify": "7eC3aZrM2kgeL7yfAfjsFL",
+        "duration": 222,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Magic Forest (Brazil NATIVE)",
+        "spotify": "2fCl3pZvOfFc7bmiK7zVKp",
+        "duration": 201,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mountain Lullaby (Japan)",
+        "spotify": "3s3NF9xFzrKgJ0RaGm91Gt",
+        "duration": 267,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "African Night Spirit (South Africa)",
+        "spotify": "3vJiZpWhbrEGcA5PEjv9ad",
+        "duration": 232,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Duerme, Duerme (Mexico NATIVE)",
+        "spotify": "6WiWcf5nq2Mv5pFre7HQrw",
+        "duration": 193,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Rain's Lullaby (Brazil NATIVE)",
+        "spotify": "6ThNtc3rwgT8LHBwa4VOEr",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Song of Sakura (Japan NATIVE)",
+        "spotify": "0vFzGusTkqh9TjjKmfLfEM",
+        "duration": 232,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Little Elephant (India)",
+        "spotify": "4ev8F01JR6gVduW3ixjdDe",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Moonlit Song (USA)",
+        "spotify": "3zrn8gdQ5PydlZpX5BfBlk",
+        "duration": 201,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sleep, My Love (Czech NATIVE)",
+        "spotify": "0rDnwKA8JaI79UywTpsxGR",
+        "duration": 164,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Angels of Mexico (Mexico)",
+        "spotify": "158Jz5GDAnE7mcxdlw07OU",
+        "duration": 239,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "13-deadly-sins",
+    "title": "13 Deadly Sins",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2025-02-19",
+    "cover": "assets/covers/0QoydaTU0iuIlyjdRHKy5q.jpg",
+    "spotify": "0QoydaTU0iuIlyjdRHKy5q",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Less is More (Greed)",
+        "spotify": "5dFkfblUzzwYBxs4IGRM5F",
+        "duration": 234,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Wake Up! (Stagnation)",
+        "spotify": "6F21ceF1JQXN6Bu7jOOjFS",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Gold Kingdom (Vanity)",
+        "spotify": "4clodCAF5QovrTO824ehSE",
+        "duration": 233,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Burn Inside (Wrath)",
+        "spotify": "31WLLySKhkykUt26rMON9G",
+        "duration": 180,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Mirror Lies (Hypocrisy)",
+        "spotify": "7Gh8SohEvMcY79HqYqRvKs",
+        "duration": 217,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Filter Freaks (Superficiality)",
+        "spotify": "62kcLXHxzDiz1RKfDLmX62",
+        "duration": 143,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "All for Me (Selfishness)",
+        "spotify": "0bzQ0oQY04D3Q7fRDIyq8I",
+        "duration": 196,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Out of Time (Disconnection)",
+        "spotify": "2AintYjHSG1Q7aGMNx25L7",
+        "duration": 189,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Green Eyes (Envy)",
+        "spotify": "7rjCJF6JdxDVE2dqTndLBl",
+        "duration": 229,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Empty Touch (Excess)",
+        "spotify": "1Jn2NSJp4JLFEb5lMovakx",
+        "duration": 226,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Don't Puff, Daddy (Pride)",
+        "spotify": "02NhqEJQXv5cUrCqczL1Pa",
+        "duration": 247,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Cold World (Apathy)",
+        "spotify": "20PZiNSfaNzXysBrk4WeG1",
+        "duration": 227,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "No Diddy (Toxicity)",
+        "spotify": "6eKUuRoqSvLfilpyRsfu1v",
+        "duration": 192,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "the-power-within",
+    "title": "The Power Within",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-02-19",
+    "cover": "assets/covers/2auS8JdlbbjXuw98mWlPgv.jpg",
+    "spotify": "2auS8JdlbbjXuw98mWlPgv",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Power of Will",
+        "spotify": "7o7iEU68cVdRnZ24AymOli",
+        "duration": 1419,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Power of Love",
+        "spotify": "6QueZE3ATQoeHztUU75hRW",
+        "duration": 886,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Power of Faith",
+        "spotify": "4iDibaNZawj80K2owXBFZq",
+        "duration": 559,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Power of Salvation",
+        "spotify": "7kSm4iNNUBwXFRnTZzQrja",
+        "duration": 707,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "love-your-chakras",
+    "title": "Love Your Chakras",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2025-02-10",
+    "cover": "assets/covers/3U9j2Ot8SjbVr76k42ojnq.jpg",
+    "spotify": "3U9j2Ot8SjbVr76k42ojnq",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Muladhara",
+        "spotify": "3bjR5CVoy3CB7K5AoH64Tz",
+        "duration": 648,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Svadhisthana",
+        "spotify": "3srBIb7Gu0MspjE5N7K4El",
+        "duration": 628,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Manipura",
+        "spotify": "2c13cmZNSnOeiGaiGbfnbL",
+        "duration": 594,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Anahata",
+        "spotify": "2vK0C7rEmFSF5lNTefgkmk",
+        "duration": 592,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Vishuddha",
+        "spotify": "5msuI8PA17wX1XAttRgLJq",
+        "duration": 577,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Ajna",
+        "spotify": "2cXSQudQIuMG0nC16UrLpq",
+        "duration": 577,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sahasrara",
+        "spotify": "13QD8fji2vPdHi4x3Pfqcr",
+        "duration": 669,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "dont-puff-daddy-radio-edit",
+    "title": "Don't Puff, Daddy (Radio Edit)",
+    "artist": "west-coast-mess",
+    "type": "Single",
+    "date": "2025-02-04",
+    "cover": "assets/covers/6ALQnKHzgvVkbbnEY4Pf2e.jpg",
+    "spotify": "6ALQnKHzgvVkbbnEY4Pf2e",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Don't Puff, Daddy - Radio Edit",
+        "spotify": "30j1tP5VawBnRTJ1O48VaB",
+        "duration": 247,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "take-half-twice-a-day",
+    "title": "Take Half Twice a Day!",
+    "artist": "west-coast-mess",
+    "type": "EP",
+    "date": "2025-01-30",
+    "cover": "assets/covers/3dGSZ4Scq6rvMwKminEWNF.jpg",
+    "spotify": "3dGSZ4Scq6rvMwKminEWNF",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Take Half Twice a Day! - Explicit Remix",
+        "spotify": "2r9fJnHl1FEK2BXZmkoOjS",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Take Half Twice a Day! - Dark Remix",
+        "spotify": "1nMaD8AnnLej41vCdzPNdx",
+        "duration": 187,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Take Half Twice a Day! - Ambient Remix",
+        "spotify": "430GeHG7GwHL7CsdJY75tb",
+        "duration": 222,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Everything’s spinning - Trip-Hop Mix",
+        "spotify": "3FgJE7cUrnXd7YMvh12aKH",
+        "duration": 137,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Everything’s spinning - House Mix",
+        "spotify": "1DhDOlI2xlutNlKPVED11u",
+        "duration": 223,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "eternal-love",
+    "title": "Eternal Love",
+    "artist": "ludwig-smith",
+    "type": "Album",
+    "date": "2025-01-27",
+    "cover": "assets/covers/7slWyyMvJX8e3a9z4TpI9V.jpg",
+    "spotify": "7slWyyMvJX8e3a9z4TpI9V",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Strange Little Bugs",
+        "spotify": "0G6Me9DKUHsiAK0JwYDMXs",
+        "duration": 242,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "My Darling's Angry",
+        "spotify": "0tvRAlL4QH5Tza0b1cvmvZ",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "In Your Absence",
+        "spotify": "4UbGkqQBUhX76pLYNFCpWp",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Eternal Love",
+        "spotify": "68UOTrtQL7PHRatMRvUneu",
+        "duration": 230,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "When You Smile",
+        "spotify": "44Mm2hcC7Yq2pmq2Gmuakj",
+        "duration": 175,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Foolish Love",
+        "spotify": "0qbvGD22Fmyo7vTXYPapfO",
+        "duration": 190,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lost in the Crowd",
+        "spotify": "1XBErWhfPxYtZ4WSbVNKjC",
+        "duration": 216,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dancing Alone",
+        "spotify": "39gRH8TGwulE27fxPAl7LL",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Let's Break the Hell",
+        "spotify": "06CLyqFPIulvMYtuHNOdYW",
+        "duration": 173,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "You're My Home",
+        "spotify": "2HtweBA0ed7Y17PhZUMRgh",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Last Goodbye",
+        "spotify": "32j1ZUw85TAt9QiiTKqXbO",
+        "duration": 188,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Seasons of Us",
+        "spotify": "3MDMsy2Xod2WX6nQF6dnFs",
+        "duration": 286,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "rough-songs-from-the-heartland",
+    "title": "Rough Songs from the Heartland",
+    "artist": "taylor-milles",
+    "type": "Album",
+    "date": "2025-01-25",
+    "cover": "assets/covers/5WcvOTqn9NVDamm2Q2nV6j.jpg",
+    "spotify": "5WcvOTqn9NVDamm2Q2nV6j",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Lost Girl",
+        "spotify": "1hQECvNpMhUTasb1WnJB5g",
+        "duration": 224,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hey-Hey Nights",
+        "spotify": "3ziIFU46KB1wlSwcXidcGC",
+        "duration": 184,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Land We Stand For",
+        "spotify": "6FFXqt4g5miUKJYgSJozyK",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Highway Heartbeat",
+        "spotify": "3B0YN5jXRxHoLVvgDnkil2",
+        "duration": 225,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Hands of Steel",
+        "spotify": "2wvtPUjvuasgi2cdCoqUJi",
+        "duration": 219,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Lantern Light",
+        "spotify": "4CjZrtzYgHNYzyRRamwFbh",
+        "duration": 212,
+        "feat": [
+          "Buck Sawyer"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Where the Mountains Meet the Sky",
+        "spotify": "6BzjWyM9NdBE2R1SV51Zax",
+        "duration": 214,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Last Letter",
+        "spotify": "3sTq0DOYVDmCkB093fx81Q",
+        "duration": 195,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Keep the Wheels Rollin",
+        "spotify": "2YkkuqXEGTiHe5RsHKMsRo",
+        "duration": 170,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Whispers in the Light",
+        "spotify": "4mt2PNP7UicUvo4lxDWVt6",
+        "duration": 209,
+        "feat": [
+          "Daisy Lynne"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Shadows of Yesterday",
+        "spotify": "2boobhpmr6VqDiW2CYdjHy",
+        "duration": 242,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Coming Back to You",
+        "spotify": "1RxZuBwgbN6NJEJD913kVB",
+        "duration": 203,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "This Is Home",
+        "spotify": "5KnI8Ubr0XvQ3DSTo3Bqh8",
+        "duration": 212,
+        "feat": [
+          "Maggie Rae"
+        ],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "when-the-gold-boys-play-vertigo-blues",
+    "title": "When the Gold Boys Play Vertigo Blues",
+    "artist": "west-coast-mess",
+    "type": "Album",
+    "date": "2025-01-22",
+    "cover": "assets/covers/5HEecg8ovilD1gikV1tIer.jpg",
+    "spotify": "5HEecg8ovilD1gikV1tIer",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Heaven Ain’t for Quitters",
+        "spotify": "1BFUCL9MHtVcEt4ncbkdw4",
+        "duration": 214,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "John’s Still Loungin’",
+        "spotify": "0YxUhVagHZ65YpMSYbZEl2",
+        "duration": 207,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "King of the Bar",
+        "spotify": "1STjG2aYXyryfBYhx4AS78",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Today’s a Great Day!",
+        "spotify": "6jhfuUUrY3xRHnp2DhDZf0",
+        "duration": 156,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sorry, Babe, I Don’t Even Know Your Name",
+        "spotify": "1kW6UZ9TzYB4g19N2grUs9",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The Long Beach Loop",
+        "spotify": "5H7d5YTgBpcuxPuvUdwtrk",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Finest on Pine",
+        "spotify": "6H3MvSOKdzXpElxakAfChZ",
+        "duration": 113,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Cheap Sunglasses",
+        "spotify": "6Zp8ME1EbtNutGGY6AAZAc",
+        "duration": 169,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Beer with the Moon",
+        "spotify": "059ZyPxXMIWt2ZKq6C8idD",
+        "duration": 240,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Take Half Twice a Day!",
+        "spotify": "16u2E2z60QEt4OcEDzIsPR",
+        "duration": 182,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Couch Surfin’ Dreams",
+        "spotify": "3vjn6f81socZqb6bSB7bHD",
+        "duration": 169,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "The One Who Stayed",
+        "spotify": "29btczVLp6rqBAkftQmlBP",
+        "duration": 182,
+        "feat": [
+          "Maisha Ray"
+        ],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Parking Lot Kings",
+        "spotify": "328hBtxX7g8yeRLqw8G46p",
+        "duration": 174,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "One Beat Away (Bonus Track)",
+        "spotify": "5WoAA0WRdRKODbgclvRNlh",
+        "duration": 190,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "slug": "soften-the-world",
+    "title": "Soften the World",
+    "artist": "maisha-ray",
+    "type": "Album",
+    "date": "2025-01-20",
+    "cover": "assets/covers/0euC9VYRFo2CWuBWP5LFvN.jpg",
+    "spotify": "0euC9VYRFo2CWuBWP5LFvN",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "",
+    "tracks": [
+      {
+        "title": "Love on the street",
+        "spotify": "4ihOBa1cAq8OAEx2XS1Wpp",
+        "duration": 187,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Eyes Wide Open",
+        "spotify": "1ZlIatr7eIHHqlwdubehjd",
+        "duration": 166,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "My heart beats loud",
+        "spotify": "1P13mVlwNzwwn4UOdjDpZ7",
+        "duration": 149,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Summer Never Stops",
+        "spotify": "2LLyvfTbNZEXMeWKRGpJHq",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I hate the cruel world",
+        "spotify": "2u1jsKjWp888plsXDDhxdV",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Life's a Cabaret",
+        "spotify": "2VvWh43tL0qyeR6nQ1nFG5",
+        "duration": 164,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I’m floating",
+        "spotify": "5kELXYciOYrjncxuexAniT",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Can’t Lose love",
+        "spotify": "0YXEq0lNfwSNFNkmsuaEdi",
+        "duration": 144,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Love is the Drug",
+        "spotify": "75tllpbgdy4ZDZnVoICV49",
+        "duration": 228,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Under the Covers",
+        "spotify": "7o8OoUss4H5a0TOgIB9TUB",
+        "duration": 185,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "You Are My Everything",
+        "spotify": "5YIw9twrrUamKBu2ktYi1P",
+        "duration": 204,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Sleeping in Your Shirt",
+        "spotify": "46Om0nXIm9PYDm2o8Qd7Hb",
+        "duration": 179,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  }
+];
+
+window.NEWS = [
+  {
+    "slug": "dont-puff-daddy-out-now",
+    "date": "2025-02-06",
+    "title": "“Don't Puff, Daddy” – Out Now!",
+    "release": "dont-puff-daddy-radio-edit",
+    "image": "",
+    "text": [
+      "West Coast Mess drop a new single aimed straight at abusive power games — loud, funny and dead serious at the same time.",
+      "Stream it now on Spotify and all major platforms."
+    ]
+  },
+  {
+    "slug": "take-half-twice-a-day",
+    "date": "2025-02-06",
+    "title": "Take Half Twice a Day!",
+    "release": "take-half-twice-a-day",
+    "image": "",
+    "text": [
+      "The new West Coast Mess EP is here — the original single plus trip-hop and house remixes.",
+      "Out now on all streaming platforms."
+    ]
+  },
+  {
+    "slug": "out-now-ludwig-smith-eternal-love",
+    "date": "2025-02-06",
+    "title": "Out Now: Ludwig Smith – “Eternal Love”",
+    "release": "eternal-love",
+    "image": "",
+    "text": [
+      "Ludwig Smith's album Eternal Love explores romance, hope and introspection through melodic ballads and gentle grooves.",
+      "Available on Spotify, Apple Music and other major platforms."
+    ]
+  },
+  {
+    "slug": "out-now-taylor-milles-rough-songs-from-the-heartland",
+    "date": "2025-02-06",
+    "title": "Out Now: Taylor Milles – “Rough Songs from the Heartland”",
+    "release": "rough-songs-from-the-heartland",
+    "image": "",
+    "text": [
+      "An album full of stories and melodies — Taylor Milles' heartfelt country-rock and folk about love, loss and resilience.",
+      "Available on Spotify, Apple Music and other major platforms."
+    ]
+  }
+];
+
+window.PRODUCTS = [
+  {
+    "slug": "unisex-hoodie",
+    "title": "Unisex Hoodie",
+    "price": 865.5,
+    "image": "",
+    "sizes": [],
+    "soldOut": false,
+    "url": "https://redbox2323.wixsite.com/home/product-page/unisex-hoodie",
+    "description": "Unisex hoodie."
+  },
+  {
+    "slug": "unisex-sports-jersey",
+    "title": "Unisex Sports Jersey",
+    "price": 393,
+    "image": "assets/merch/jersey.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "soldOut": false,
+    "url": "https://redbox2323.wixsite.com/home/product-page/unisex-sports-jersey",
+    "description": "Made with 100% breathable polyester mesh."
+  },
+  {
+    "slug": "trucker-cap",
+    "title": "Trucker Cap",
+    "price": 500,
+    "image": "assets/merch/cap.jpg",
+    "sizes": [],
+    "soldOut": false,
+    "url": "https://redbox2323.wixsite.com/home/product-page/trucker-cap",
+    "description": "Classic trucker cap style with a cool fabric blend."
+  },
+  {
+    "slug": "mens-premium-cotton-t-shirt",
+    "title": "Men's Premium Cotton T-Shirt",
+    "price": 706,
+    "image": "assets/merch/tshirt.jpg",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL"
+    ],
+    "soldOut": true,
+    "url": "https://redbox2323.wixsite.com/home/product-page/men-s-premium-cotton-t-shirt",
+    "description": "Premium 100% cotton tee, regular fit, crew neck."
+  }
+];
+

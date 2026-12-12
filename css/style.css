@@ -1,0 +1,281 @@
+/* RED BOX music — styly */
+:root{
+  --ink:#0e0c0c;
+  --ink-2:#171414;
+  --ink-3:#221e1e;
+  --line:#2f2a2a;
+  --paper:#f3eee6;
+  --mute:#a39b92;
+  --red:#e3241b;
+  --red-d:#b5170f;
+  --display:"Anton","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --pad:clamp(18px,4vw,56px);
+  --max:1440px;
+  --player-h:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:var(--player-h)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+
+/* ---------- typografie ---------- */
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em;margin:0}
+.h1{font-size:clamp(56px,10vw,168px)}
+.h2{font-size:clamp(40px,6vw,88px)}
+.h3{font-size:clamp(26px,3vw,40px)}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.kicker.red{color:var(--red)}
+.mono{font-family:var(--mono)}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:62ch}
+.muted{color:var(--mute)}
+p{margin:0 0 1em}
+
+/* ---------- hlavička ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--pad);background:rgba(14,12,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.brand-box{width:18px;height:18px;background:var(--red);align-self:center}
+.brand-name{font:400 26px/1 var(--display);letter-spacing:.02em}
+.brand-sub{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
+.nav{display:flex;gap:clamp(14px,2vw,30px)}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.nav a:hover{color:var(--red)}
+.nav a.on{border-color:var(--red)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;position:relative;cursor:pointer}
+.burger span{position:absolute;left:8px;right:8px;height:2px;background:var(--paper);transition:transform .25s}
+.burger span:first-child{top:15px}.burger span:last-child{top:23px}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{position:fixed;inset:69px 0 0 0;flex-direction:column;gap:0;padding:24px var(--pad);background:var(--ink);transform:translateX(100%);transition:transform .3s;overflow:auto}
+  .nav.open{transform:none}
+  .nav a{font:400 44px/1.15 var(--display);text-transform:uppercase;border:0;padding:6px 0}
+}
+
+/* ---------- rozvržení ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(56px,8vw,120px) 0}
+.section + .section{border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(24px,3vw,44px);flex-wrap:wrap}
+.sec-head .more{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px}
+.sec-head .more:hover{color:var(--red);border-color:var(--red)}
+.page-head{padding:clamp(48px,7vw,110px) 0 clamp(28px,4vw,56px)}
+.page-head .kicker{margin-bottom:18px;display:block}
+main{min-height:70vh;outline:none}
+main.enter{animation:enter .45s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main.enter{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- tlačítka ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid var(--paper);background:transparent;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.small{padding:9px 14px;font-size:12px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn .tri{width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);background:none;cursor:pointer;text-decoration:none;color:var(--paper);transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--paper)}
+.chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:6px 8px;display:inline-block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(60px) saturate(1.2);opacity:.35;transform:scale(1.1)}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(48px,6vw,104px)}
+.hero-cover{position:relative;isolation:isolate;display:block;aspect-ratio:1;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.hero-cover img{width:100%;height:100%;object-fit:cover}
+.hero-cover::after{content:"";position:absolute;right:-14px;bottom:-14px;width:28%;height:28%;background:var(--red);z-index:-1}
+.hero .meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:22px 0 30px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-artist{font:700 clamp(18px,2vw,26px)/1.2 var(--body);text-decoration:none;display:inline-block;margin-top:14px}
+.hero-artist:hover{color:var(--red)}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr}.hero-cover{max-width:440px}}
+
+/* ---------- mřížka vydání ---------- */
+.grid{display:grid;gap:clamp(16px,2vw,28px)}
+.grid.rel{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.grid.rel.row{grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.grid.rel.row > *{scroll-snap-align:start}
+.card{text-decoration:none;display:block;position:relative}
+.card .art{position:relative;aspect-ratio:1;overflow:hidden;background:var(--ink-3)}
+.card .art img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .art img{transform:scale(1.04)}
+.card .play{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--red);border:0;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.card .play::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.card:hover .play,.card .play:focus-visible{opacity:1;transform:none}
+@media (hover:none){.card .play{opacity:1;transform:none}}
+.card .t{font-weight:700;font-size:17px;line-height:1.25;margin-top:12px}
+.card .s{font-size:14px;color:var(--mute);margin-top:2px;display:flex;gap:8px;align-items:center}
+.card .s .dot{width:3px;height:3px;background:var(--mute);border-radius:50%}
+.badge-new{position:absolute;left:0;top:0;background:var(--red);color:#fff;font:500 11px/1 var(--mono);letter-spacing:.1em;padding:7px 9px;text-transform:uppercase}
+
+/* ---------- umělci ---------- */
+.grid.artists{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.acard{position:relative;display:block;text-decoration:none;aspect-ratio:4/5;overflow:hidden;background:var(--ink-3)}
+.acard img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .4s,transform .6s}
+.acard:hover img{filter:none;transform:scale(1.03)}
+.acard .lbl{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.acard .lbl .display{font-size:clamp(34px,3.4vw,52px)}
+.acard .lbl .g{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d8d0c6;margin-top:8px}
+.acard::before{content:"";position:absolute;left:0;top:0;width:0;height:6px;background:var(--red);z-index:2;transition:width .35s}
+.acard:hover::before{width:100%}
+
+/* ---------- stránka umělce ---------- */
+.ahero{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.ahero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.ahero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,12,.15) 0%,rgba(14,12,12,.3) 45%,var(--ink) 100%)}
+.ahero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(28px,4vw,56px)}
+.ahero .h1{font-size:clamp(64px,12vw,200px)}
+.ahero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,90px)}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.bio p{font-size:18px;line-height:1.65;max-width:66ch}
+.bio p:first-child{font-size:clamp(20px,1.8vw,24px);line-height:1.5}
+.facts{border-top:1px solid var(--line)}
+.facts dl{margin:0}
+.facts .f{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:500 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:0}
+.facts dd a{text-decoration:none;border-bottom:1px solid var(--line)}
+.facts dd a:hover{color:var(--red);border-color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+
+/* ---------- seznam skladeb ---------- */
+.tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);transition:background .15s}
+.tr:hover{background:var(--ink-2)}
+.tr .n{font:500 13px/1 var(--mono);color:var(--mute);text-align:right;position:relative;height:32px;display:grid;place-items:center end}
+.tr .pbtn{position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;border:0;background:var(--red);cursor:pointer;opacity:0;display:grid;place-items:center}
+.tr .pbtn::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.tr:hover .pbtn,.tr .pbtn:focus-visible{opacity:1}
+.tr:hover .n span{opacity:0}
+@media (hover:none){.tr .pbtn{opacity:1}.tr .n span{opacity:0}}
+.tr.playing{background:var(--ink-2)}
+.tr.playing .tt{color:var(--red)}
+.tr .tt{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tr .tt small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.tr .lyr{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);border:1px solid var(--line);padding:6px 8px}
+.tr .lyr:hover{color:var(--paper);border-color:var(--paper)}
+.tr .d{font:400 13px/1 var(--mono);color:var(--mute);min-width:44px;text-align:right}
+
+/* ---------- detail vydání ---------- */
+.rel-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);padding:clamp(40px,6vw,90px) 0}
+@media (max-width:860px){.rel-top{grid-template-columns:1fr}}
+.rel-top .cover{position:relative;isolation:isolate;align-self:start}
+.rel-top .cover img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
+.rel-top .cover::after{content:"";position:absolute;left:-14px;top:-14px;width:22%;height:22%;background:var(--red);z-index:-1}
+.listen{margin-top:30px}
+.listen .kicker{display:block;margin-bottom:12px}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .2s,background .2s}
+.svc a:hover{border-color:var(--paper);background:var(--ink-2)}
+.svc a i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.buybox{margin-top:30px;padding:22px;border:1px solid var(--line);background:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.buybox .price{font:400 40px/1 var(--display)}
+
+/* ---------- novinky ---------- */
+.news-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.nitem{display:grid;grid-template-columns:140px 120px minmax(0,1fr) auto;gap:clamp(14px,2.5vw,36px);align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
+.nitem:hover{padding-left:14px;background:var(--ink-2)}
+.nitem img{width:120px;height:120px;object-fit:cover}
+.nitem .date{font:500 13px/1.4 var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.nitem .ttl{font:400 clamp(24px,2.6vw,38px)/1 var(--display);text-transform:uppercase}
+.nitem .ex{color:var(--mute);margin-top:8px;font-size:15px}
+.nitem .arrow{font-size:28px;color:var(--mute);padding-right:12px}
+.nitem:hover .arrow{color:var(--red)}
+@media (max-width:760px){.nitem{grid-template-columns:84px minmax(0,1fr)}.nitem img{width:84px;height:84px;grid-row:span 2}.nitem .date{grid-column:2}.nitem .arrow{display:none}}
+.post{max-width:780px}
+.post p{font-size:19px;line-height:1.7}
+
+/* ---------- texty ---------- */
+.lyr-idx{columns:3 280px;column-gap:48px}
+.lyr-block{break-inside:avoid;margin-bottom:36px}
+.lyr-block h3{font:700 16px/1.3 var(--body);margin:0 0 4px}
+.lyr-block .kicker{display:block;margin-bottom:10px}
+.lyr-block ol{margin:0;padding:0 0 0 22px;color:var(--mute);font-size:15px}
+.lyr-block li{padding:3px 0}
+.lyr-block li a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line)}
+.lyr-block li a:hover{color:var(--red);border-color:var(--red)}
+.lyrics-text{font-size:20px;line-height:1.8;white-space:pre-line;max-width:60ch}
+.note{border-left:4px solid var(--red);padding:14px 18px;background:var(--ink-2);margin-bottom:36px;max-width:720px}
+
+/* ---------- merch ---------- */
+.grid.shop{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.prod{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line)}
+.prod .pimg{aspect-ratio:1;background:#e9e4dc;position:relative;overflow:hidden;display:grid;place-items:center}
+.prod .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod:hover .pimg img{transform:scale(1.04)}
+.prod .pimg .ph{font:400 64px/0.9 var(--display);color:var(--ink);text-align:center;text-transform:uppercase}
+.prod .pimg .ph span{display:block;width:40px;height:40px;background:var(--red);margin:0 auto 14px}
+.prod .so{position:absolute;left:0;top:0;background:var(--ink);color:var(--paper);font:500 11px/1 var(--mono);letter-spacing:.1em;padding:8px 10px;text-transform:uppercase}
+.prod .pb{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.prod .pt{font-weight:700;font-size:18px}
+.prod .pp{font:400 30px/1 var(--display)}
+.prod .pd{color:var(--mute);font-size:14px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes button{font:500 12px/1 var(--mono);padding:8px 10px;border:1px solid var(--line);background:none;cursor:pointer;min-width:40px}
+.sizes button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.prod .pb .btn{margin-top:auto;justify-content:center}
+.merch-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.merch-band img{width:100%;aspect-ratio:1;object-fit:cover}
+@media (max-width:820px){.merch-band{grid-template-columns:1fr}}
+
+/* ---------- odkazy ---------- */
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.lcard{border:1px solid var(--line);padding:22px;background:var(--ink-2)}
+.lcard .hd{display:flex;align-items:center;gap:14px;margin-bottom:16px;text-decoration:none}
+.lcard .hd img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.lcard .hd .display{font-size:30px}
+.lcard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lcard li a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:border-color .2s,background .2s}
+.lcard li a:hover{border-color:var(--red);background:var(--ink-3)}
+.lcard li a span{font:500 12px/1 var(--mono);color:var(--mute)}
+
+/* ---------- kontakt ---------- */
+.form{display:grid;gap:18px;max-width:640px}
+.form label{display:grid;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.form input,.form textarea,.form select{font:400 17px/1.4 var(--body);color:var(--paper);background:var(--ink-2);border:1px solid var(--line);padding:14px;border-radius:0;width:100%}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--paper);outline:none}
+.form textarea{min-height:160px;resize:vertical}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:600px){.form .row2{grid-template-columns:1fr}}
+.big-mail{font:700 clamp(22px,2.4vw,34px)/1.2 var(--body);text-decoration:none;overflow-wrap:anywhere;display:inline-block;border-bottom:4px solid var(--red);padding-bottom:6px}
+.big-mail:hover{color:var(--red)}
+.ok{border:1px solid var(--line);padding:18px;background:var(--ink-2)}
+
+/* ---------- patička ---------- */
+.foot{border-top:1px solid var(--line);padding:clamp(48px,6vw,90px) 0 40px;margin-top:0}
+.foot .big{font:400 clamp(72px,15vw,260px)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase;display:flex;align-items:flex-start;gap:.08em}
+.foot .big i{display:inline-block;width:.18em;height:.18em;background:var(--red);margin-top:.06em}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-top:48px}
+.foot h4{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--red)}
+.foot .legal{margin-top:48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px/1.4 var(--mono);color:var(--mute)}
+@media (max-width:820px){.foot .cols{grid-template-columns:1fr 1fr}}
+
+/* ---------- přehrávač ---------- */
+.player[hidden]{display:none}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) 44px;gap:16px;align-items:center;padding:10px var(--pad);background:rgba(23,20,20,.96);backdrop-filter:blur(12px);border-top:2px solid var(--red)}
+.player-meta{display:flex;gap:12px;align-items:center;min-width:0}
+.player-cover{width:52px;height:52px;object-fit:cover;flex:none}
+.player-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-sub{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+.player-embed audio{width:100%}
+.player-close{background:none;border:1px solid var(--line);width:40px;height:40px;cursor:pointer}
+.player-close:hover{border-color:var(--paper)}
+@media (max-width:700px){.player{grid-template-columns:minmax(0,1fr) 40px}.player-meta{display:none}}
+
+.empty{padding:40px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

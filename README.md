@@ -1,0 +1,86 @@
+# RED BOX music – nový web
+
+Samostatný statický web (HTML + CSS + JS). Nepotřebuje server, databázi ani Wix.
+**Spuštění:** dvojklik na `index.html` – otevře se v prohlížeči, funguje i lokálně z disku.
+(Přehrávání a fonty potřebují internet, obrázky jsou uložené lokálně ve složce `assets/`.)
+
+## Struktura
+
+```
+index.html        kostra stránky
+css/style.css     vzhled (barvy nahoře v :root)
+js/data.js        ← VEŠKERÝ OBSAH – edituje se jen tady
+js/app.js         logika (stránky, přehrávač, filtry)
+assets/           obaly desek, fotky umělců, merch
+```
+
+## Stránky
+
+| Adresa | Co tam je |
+|---|---|
+| `#/` | hero s nejnovější deskou, nová vydání, umělci, novinky, merch |
+| `#/releases` | celá diskografie, filtr podle umělce a typu (alba / singly & EP) |
+| `#/release/<slug>` | detail desky: tracklist s přehráváním, odkazy na služby, nákup downloadu |
+| `#/artists`, `#/artist/<slug>` | profil: bio, populární skladby, diskografie, „Appears on“ (featy) |
+| `#/news` | novinky – ruční posty + **automaticky každé nové vydání** („Out now…“) |
+| `#/lyrics` | texty písní, filtr podle umělce; z profilu umělce vede odkaz |
+| `#/shop` | merch s výběrem velikosti a tlačítkem Koupit |
+| `#/links` | rozcestník na sociální sítě labelu i umělců |
+| `#/contact` | formulář + e-mail |
+
+## Jak přidat novou desku
+
+Do `RELEASES` v `js/data.js` přidej položku (stačí zkopírovat existující):
+
+- `slug` – adresa (`moje-deska`), `title`, `artist` (slug umělce), `type` (`Album` / `EP` / `Single`), `date` (`2026-12-24`)
+- `cover` – cesta k obalu (`assets/covers/...jpg`)
+- `spotify` – ID alba ze Spotify (část URL za `/album/`)
+- `tracks` – skladby: `title`, `spotify` (ID skladby), `duration` (sekundy), `feat`, `lyrics`, `preview`
+- `links` – přímé odkazy na Apple Music, Amazon, YouTube, Bandcamp, Tidal, Deezer. **Když je pole prázdné**, tlačítko vede na vyhledávání dané služby, takže nic není rozbité. Tlačítko „All platforms“ (album.link) najde desku všude automaticky.
+- `buy` – `price` a `url` pro prodej downloadu (když `url` chybí, box se nezobrazí)
+- `about` – volitelný text o desce
+
+Deska se sama objeví v Releases, na profilu umělce, na úvodu (pokud je nejnovější) i v News.
+
+## Texty písní
+Do `tracks[].lyrics` vlož text (nové řádky přes `\n`). Skladba pak bude v Lyrics klikací a v tracklistu dostane tlačítko „Lyrics“.
+
+## Přehrávání – co je nejlepší
+
+**Doporučení: Spotify embed (nastaveno).** `SITE.player = "spotify"`.
+- Spodní přehrávač hraje dál i při přecházení mezi stránkami.
+- Přihlášený posluchač slyší celé skladby, nepřihlášený 30s ukázku. Poslech se započítává do Spotify statistik (streamy = peníze + algoritmus).
+- Nulová údržba – stačí ID ze Spotify.
+
+**Alternativa: vlastní ukázky (MP3).** Nastav `SITE.player = "audio"` a skladbám vyplň `preview` (např. `assets/audio/skladba.mp3`). Skladby s ukázkou se pak hrají z vlastního souboru, ostatní dál přes Spotify. Hodí se, pokud chceš ukázky pro prodej downloadu.
+
+**Prodej downloadů:** nejjednodušší je **Bandcamp** (hosting, platby, download v MP3/FLAC, fanoušci platí i víc než minimum). Odkaz dej do `links.bandcamp` a `buy.url` + `buy.price`.
+
+Apple Music / Amazon / YouTube: stačí odkazy, vlastní přehrávač pro ně není potřeba.
+
+## Merch shop – napojení
+
+Teď: každý produkt má `url` na stávající Wix produkt → nákup proběhne ve Wix košíku (funguje hned, nic se nerozbije).
+Možnosti do budoucna:
+
+1. **Stripe Payment Links** – nejjednodušší pro statický web: v Stripe vytvoříš odkaz na produkt (i s výběrem velikosti) a vložíš ho do `url`. Bez měsíčního poplatku.
+2. **Shopify Buy Button** – plnohodnotný košík a sklad, vkládá se do stránky; placené.
+3. **Bandcamp merch** – merch u hudby, jednoduché pro fanoušky.
+4. **Printful / Printify + Stripe/Shopify** – tisk na objednávku, žádný sklad.
+
+Pole produktu: `title`, `price`, `image`, `sizes`, `soldOut`, `url`, `description`.
+
+## Kontaktní formulář
+Bez nastavení otevře formulář e-mailového klienta s předvyplněnou zprávou.
+Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho URL vlož do `SITE.contactFormEndpoint`.
+
+## K doplnění / zkontrolovat
+- **E-mail:** na Wixu se zobrazuje `redbox2323@gmail.com`, ale odkaz vedl na `redbox.sounds@gmail.com`. Teď je všude ten první – oprav v `SITE.email`, pokud je správný druhý.
+- **Sociální sítě:** na Wixu vedly ikony Facebook/Twitter/YouTube všechny na Instagram. Teď se zobrazují jen vyplněné odkazy – doplň skutečné do `SITE.socials` a `socials` u umělců.
+- **Ludwig Smith** nemá Instagram ani místo původu.
+- **Mikina:** chybí fotka a velikosti (Wix stránku produktu nevrátil).
+- Texty umělců jsou převzaté ze Spotify profilů; novinky „Out now“ k novým deskám se generují automaticky – ruční text dej do `NEWS`.
+- Obrázky jsou stažené z Wixu a Spotify do `assets/`.
+
+## Publikování (až budeš chtít)
+Celou složku stačí nahrát na libovolný hosting (Netlify, Vercel, GitHub Pages, Wedos…). V `index.html` pak smaž řádek `<meta name="robots" content="noindex">`.
