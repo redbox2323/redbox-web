@@ -1,4 +1,4 @@
-/* RED BOX music — styly */
+/* Red Box Records — styly (pravidla značky: brand manuál 2.0) */
 :root{
   --ink:#0e0c0c;
   --ink-2:#171414;
@@ -6,8 +6,8 @@
   --line:#2f2a2a;
   --paper:#f3eee6;
   --mute:#a39b92;
-  --red:#e3241b;
-  --red-d:#b5170f;
+  --red:#d71920;
+  --red-d:#a8121a;
   --display:"Anton","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
   --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -39,8 +39,10 @@ p{margin:0 0 1em}
 
 /* ---------- hlavička ---------- */
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--pad);background:rgba(14,12,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
-.brand-box{width:18px;height:18px;background:var(--red);align-self:center}
+.brand{display:flex;align-items:baseline;gap:5px;text-decoration:none}
+/* Logo: čtverec = výška verzálek Antonu (1cap), stojí na účaří, mezera 1/4 čtverce */
+.brand-box{font:400 26px/1 var(--display);width:1cap;height:1cap;background:var(--red);flex:none}
+@supports not (height:1cap){.brand-box{width:19px;height:19px}}
 .brand-name{font:400 26px/1 var(--display);letter-spacing:.02em}
 .brand-sub{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
 .nav{display:flex;gap:clamp(14px,2vw,30px)}
@@ -260,8 +262,10 @@ main.enter{animation:enter .45s ease both}
 
 /* ---------- patička ---------- */
 .foot{border-top:1px solid var(--line);padding:clamp(48px,6vw,90px) 0 40px;margin-top:0}
-.foot .big{font:400 clamp(72px,15vw,260px)/.8 var(--display);letter-spacing:-.01em;text-transform:uppercase;display:flex;align-items:flex-start;gap:.08em}
-.foot .big i{display:inline-block;width:.18em;height:.18em;background:var(--red);margin-top:.06em}
+.foot .big{font:400 clamp(64px,13vw,220px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .18em}
+.foot .big i{display:inline-block;width:1cap;height:1cap;background:var(--red);flex:none}
+@supports not (height:1cap){.foot .big i{width:.73em;height:.73em}}
+.foot .big small{font:500 .2em/1 var(--mono);text-transform:none;letter-spacing:.06em;color:var(--mute)}
 .foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-top:48px}
 .foot h4{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
