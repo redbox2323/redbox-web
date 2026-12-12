@@ -257,7 +257,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mgQu78ZuEit-M5_rsLNBE-XuSW20NOzbg",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -378,7 +378,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nfMH6QeEhh80QkR5zzJ5ynie2wnGbCN4s",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -506,7 +506,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nL0BY7EzR9dU8569ePtFUx8aH1wDOjaBI",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -666,7 +666,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lXMxCwrJo_pPyWpRaCxM3Ki3UN47MEjNg",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -794,7 +794,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kP9FYq1DWCql6b-l1SCgLPoD_yzMYS_to",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -947,7 +947,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mNnLa5YNFIDrXJeOTydP524DVqIKBeMbA",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1067,7 +1067,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lei8mBB_tLQjqGQVj63sYUEB9Z0bMgyeE",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1211,7 +1211,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nXFZQ2TRnEkNracWlsFXOd-2U0ZZsWJQo",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1331,7 +1331,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nkFrMV4TUMgm23y1TLtxGlQX74rpY4Yqg",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1459,7 +1459,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kCoGn8bo5syO7XVtfOdMhEB90cVY1M5JI",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1579,7 +1579,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/watch?v=t2PZKWV9wzs",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1611,7 +1611,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nASbVfYdopeimGWTcG6Tp_MFgW-Mt2SO0",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1747,7 +1747,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nBHZfUN73E9IvqetMNyfuX6MADOom0fGw",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1867,7 +1867,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_m5LiwydJ0UccE9RL-DzSGZLo9UpzLqdnk",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -1989,7 +1989,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mu4nf1UCXFVo6hCGgTc47CaAhuOb6g-bY",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2111,7 +2111,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mAlMr6zWloSEMSW4atUYhzOuNiBpf-gow",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2243,7 +2243,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mrfum8iboWUJ-vYP-LkcYUs5nA86CPnHU",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2363,7 +2363,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l5YKZasvuAaKULA84VehgYlY18l13i9vI",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2491,7 +2491,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mZYk2m5-U0kq4KpqktBPBUJA4UzeTvL-s",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2651,7 +2651,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mfPi5PZ8M_bLurlDBqe-K3jfBGh5CgmI4",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2795,7 +2795,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kdquRphAfaOmi-2XcXF48jOkJnpzYPeCU",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -2933,7 +2933,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lOEBGxSBK-PbGwrRWdhQr5CKoZx_pXK3g",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3069,7 +3069,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_khrfhYGWXxZxWTZpGnl6LM_z9XIqifBp4",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3189,7 +3189,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l5eJqnrNYhLu0EnwTlBjZFcoEKlHTx4FM",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3349,7 +3349,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_le78Ze_sCbISjz6kFsDWPCHCrWNl-oJD4",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3485,7 +3485,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l4wupSxWzWQpvI_Nd8uShBvjMFaC4OtUk",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3621,7 +3621,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nLinpa7i1-C3LJNdPqLnmPODnSmyf1r5A",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3757,7 +3757,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_k9ilIKmsLea2ohwnv-1dLJt5FGpGTf95s",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -3901,7 +3901,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_ktzRFAKQkDoJmH74mxhZSSHl6-KREkNvA",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4037,7 +4037,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_k9ONl5F1FgQdeTT0r1CJ0VFAQsdDamIRc",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4069,7 +4069,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mGjn0-d2FmGYOFMKde0eazK4slCdQcbh4",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4101,7 +4101,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mzrjx0yazlWEaMIOPUrjdDU-5N4Ld-0Ss",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4255,7 +4255,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mEOuIKbMRkeYAsypDtBW4oDM7YLm7O8fI",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4295,7 +4295,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mpuEZ1eFqNXYcP0-di8DAXF7pjKofDU2A",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4439,7 +4439,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lPb87dTXivZqbHfOiL5OH1WcuNn7gxdVU",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4559,7 +4559,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lW2ikK2U6i9fFg5JNQp6-8ZaB0G015YOY",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4687,7 +4687,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lGdLXinUoaoZaukYuAV20NID77Kp6ys-4",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4816,7 +4816,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kWPjPDWSEO9Lo5TC6exJknjf4wMxG1KrM",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4873,7 +4873,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lTU3xoxJSoYKKx6u4Gx8kBjZ-igEMb0B4",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4953,7 +4953,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_ltkR6BB23Zad-NTSIsiN1NwiafZG-IohM",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -4985,7 +4985,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mhcxTx5UyhxlPqbPXWlhJRr95hhhAv3Gc",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -5049,7 +5049,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_n18jtMf8n1jQQwapFTRv0l8aHw04hUeNg",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -5169,7 +5169,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nQuqrP6GBqPxY8XPdZkiQLd1te_UauHiI",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -5303,7 +5303,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l-1KwM5Aa-8Ak-iT5MQ8bpbic3yOPTGe8",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""
@@ -5441,7 +5441,7 @@ window.RELEASES = [
     "links": {
       "apple": "",
       "amazon": "",
-      "youtube": "",
+      "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mou1-JjQ5tnDOBflFdcE3NkfecpG42gSc",
       "bandcamp": "",
       "tidal": "",
       "deezer": ""

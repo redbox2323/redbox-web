@@ -25,7 +25,7 @@
   const SERVICES = [
     ["spotify", "Spotify", "#1ed760", (r) => "https://open.spotify.com/album/" + r.spotify],
     ["apple", "Apple Music", "#fa2d48", (r, a) => "https://music.apple.com/search?term=" + q(a.name + " " + r.title)],
-    ["youtube", "YouTube Music", "#ff0000", (r, a) => ytList(r) ? "https://music.youtube.com/playlist?list=" + ytList(r) : "https://music.youtube.com/search?q=" + q(a.name + " " + r.title)],
+    ["youtube", "YouTube Music", "#ff0000", (r, a) => r.links && r.links.youtube ? r.links.youtube : "https://music.youtube.com/search?q=" + q(a.name + " " + r.title)],
     ["amazon", "Amazon Music", "#25d1da", (r, a) => "https://music.amazon.com/search/" + q(a.name + " " + r.title)],
     ["deezer", "Deezer", "#a238ff", (r, a) => "https://www.deezer.com/search/" + q(a.name + " " + r.title)],
     ["tidal", "Tidal", "#ffffff", (r, a) => "https://tidal.com/search?q=" + q(a.name + " " + r.title)],
@@ -42,6 +42,11 @@
     const m = String((r.links && r.links.youtube) || "").match(/[?&]list=([\w-]+)/);
     return m ? m[1] : "";
   }
+  // singl bez playlistu: odkaz music.youtube.com/watch?v=…
+  function ytVideo(r) {
+    const m = String((r.links && r.links.youtube) || "").match(/[?&]v=([\w-]{11})/);
+    return m ? m[1] : "";
+  }
   // celé skladby: YouTube (hraje všem), jinak Spotify embed (bez přihlášení jen ukázky)
   function play(kind, id, title, sub, cover, sp) {
     nowPlaying = id;
@@ -53,8 +58,8 @@
     if (kind === "audio") {
       box.innerHTML = '<audio controls autoplay src="' + esc(id) + '"></audio>';
     } else if (kind === "yt") {
-      box.innerHTML = '<iframe title="YouTube player" src="https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(sp.list) +
-        (sp.index ? "&index=" + sp.index : "") + '&autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      const src = sp.video ? "embed/" + sp.video + "?" : "embed/videoseries?list=" + encodeURIComponent(sp.list) + (sp.index ? "&index=" + sp.index : "") + "&";
+      box.innerHTML = '<iframe title="YouTube player" src="https://www.youtube-nocookie.com/' + src + 'autoplay=1&playsinline=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else {
       box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/' + kind + "/" + id +
         '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
@@ -74,15 +79,15 @@
   }
   function playRelease(slug) {
     const r = release(slug); if (!r) return;
-    const sub = artist(r.artist).name + " · " + r.type, list = ytList(r);
-    if (list) play("yt", r.spotify, r.title, sub, r.cover, { list, kind: "album", id: r.spotify });
+    const sub = artist(r.artist).name + " · " + r.type, list = ytList(r), video = ytVideo(r);
+    if (list || video) play("yt", r.spotify, r.title, sub, r.cover, { list, video, kind: "album", id: r.spotify });
     else play("album", r.spotify, r.title, sub, r.cover);
   }
   function playTrack(id) {
     const f = findTrack(id); if (!f) return;
-    const a = artist(f.r.artist), list = ytList(f.r), sub = a.name + " — " + f.r.title;
+    const a = artist(f.r.artist), list = ytList(f.r), video = f.r.tracks.length === 1 && ytVideo(f.r), sub = a.name + " — " + f.r.title;
     if (S.player === "audio" && f.t.preview) play("audio", f.t.preview, f.t.title, a.name, f.r.cover);
-    else if (list) play("yt", id, f.t.title, sub, f.r.cover, { list, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
+    else if (list || video) play("yt", id, f.t.title, sub, f.r.cover, { list, video, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
     else play("track", id, f.t.title, sub, f.r.cover);
     nowPlaying = id; markPlaying();
   }
