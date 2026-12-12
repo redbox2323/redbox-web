@@ -397,7 +397,7 @@
     const pop = a.popular.map(findTrack).filter(Boolean);
     const popRel = { title: "Popular", artist: a.slug, tracks: pop.map((f) => f.t) };
     const socials = socialLinks(a.socials);
-    return '<section class="ahero"><img src="' + a.header + '" alt=""><div class="wrap"><span class="kicker red">' + esc(a.origin || "RED BOX artist") + "</span>" +
+    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt=""><div class="wrap"><span class="kicker red">' + esc(a.origin || "RED BOX artist") + "</span>" +
       '<h1 class="display h1" style="margin-top:14px">' + esc(a.name) + "</h1>" +
       '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
       '<a class="btn" href="' + esc(a.socials.spotify) + '" target="_blank" rel="noopener">Follow on Spotify</a></div></div></section>' +

@@ -88,3 +88,7 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .hx-slide .hx-in{padding-bottom:clamp(110px,11vw,150px)}
 .hx{grid-template-rows:1fr auto}
 @media (max-width:860px){.hx-slide .hx-in{padding-bottom:110px}}
+/* fotka za deskou: skoro bez zvětšení, aby zůstala ostrá; světlejší stín */
+.hx-photo{transform:none;background-position:center}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hx-shade{background:linear-gradient(90deg,rgba(10,8,8,.7) 0%,rgba(10,8,8,.3) 45%,rgba(10,8,8,0) 75%),linear-gradient(0deg,rgba(10,8,8,.85) 0%,transparent 35%),linear-gradient(180deg,rgba(10,8,8,.45) 0%,transparent 20%)}
