@@ -58,7 +58,7 @@
     if (kind === "audio") {
       box.innerHTML = '<audio controls autoplay src="' + esc(id) + '"></audio>';
     } else if (kind === "yt") {
-      const src = sp.video ? "embed/" + sp.video + "?" : "embed/videoseries?list=" + encodeURIComponent(sp.list) + (sp.index ? "&index=" + sp.index : "") + "&";
+      const src = sp.video ? "embed/" + sp.video + "?" : "embed?listType=playlist&list=" + encodeURIComponent(sp.list) + (sp.index ? "&index=" + sp.index : "") + "&"; // index = pořadí skladby od 1
       box.innerHTML = '<iframe title="YouTube player" src="https://www.youtube-nocookie.com/' + src + 'autoplay=1&playsinline=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else {
       box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/' + kind + "/" + id +
