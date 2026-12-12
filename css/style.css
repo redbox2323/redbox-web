@@ -124,7 +124,7 @@ main.enter{animation:enter .45s ease both}
 /* ---------- umělci ---------- */
 .grid.artists{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .acard{position:relative;display:block;text-decoration:none;aspect-ratio:4/5;overflow:hidden;background:var(--ink-3)}
-.acard img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .4s,transform .6s}
+.acard img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .4s,transform .6s}
 .acard:hover img{filter:none;transform:scale(1.03)}
 .acard .lbl{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .acard .lbl .display{font-size:clamp(34px,3.4vw,52px)}
