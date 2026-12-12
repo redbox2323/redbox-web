@@ -269,23 +269,42 @@ main.enter{animation:enter .45s ease both}
 
 /* ---------- přehrávač ---------- */
 .player[hidden]{display:none}
-.player{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) auto 44px;gap:16px;align-items:center;padding:10px var(--pad);background:rgba(23,20,20,.96);backdrop-filter:blur(12px);border-top:2px solid var(--red)}
+/* úzký vlastní přehrávač: obal + název | ovládání + čas | Spotify, YouTube | zavřít */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr) 40px;gap:16px;align-items:center;padding:8px var(--pad);background:rgba(23,20,20,.97);backdrop-filter:blur(12px);border-top:2px solid var(--red)}
 .player-meta{display:flex;gap:12px;align-items:center;min-width:0}
-.player-cover{width:52px;height:52px;object-fit:cover;flex:none}
+.player-meta>div{min-width:0}
+.player-cover{width:44px;height:44px;object-fit:cover;flex:none}
 .player-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player-sub{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
-.player-embed audio{width:100%}
-/* YouTube potřebuje přehrávač aspoň 200 px vysoký */
-.player.yt .player-embed iframe{width:356px;height:200px;border-radius:8px;margin-left:auto}
-@media (max-width:700px){.player.yt .player-embed iframe{width:100%;height:auto;aspect-ratio:16/9;max-height:42vh}}
-.player-close{background:none;border:1px solid var(--line);width:40px;height:40px;cursor:pointer}
+.pl-main{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.pl-ctl{display:flex;align-items:center;gap:14px}
+.pl-ctl button{display:grid;place-items:center;background:none;border:0;color:var(--paper);cursor:pointer;padding:4px}
+.pl-ctl svg{width:18px;height:18px;fill:currentColor}
+.pl-ctl button:disabled{opacity:.3;cursor:default}
+.pl-ctl .pl-play{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff}
+.pl-ctl .pl-play:hover{background:var(--red-d)}
+.pl-play .i-pause,.player.on .pl-play .i-play{display:none}
+.player.on .pl-play .i-pause{display:block}
+.pl-bar{display:flex;align-items:center;gap:10px;width:100%;font:500 11px/1 var(--mono);color:var(--mute)}
+.pl-bar span{min-width:34px;text-align:center}
+.pl-seek{--p:0%;flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),var(--line) var(--p));cursor:pointer;margin:0}
+.pl-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--paper);border:0}
+.pl-seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--paper);border:0}
+.pl-links{display:flex;gap:8px;justify-content:flex-end}
+.pl-links a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--paper);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pl-links svg{width:16px;height:16px;flex:none}
+.pl-sp svg{fill:#1ed760}.pl-yt svg{fill:#ff0000}
+.pl-links a:hover{border-color:var(--paper)}
+.player-close{background:none;border:1px solid var(--line);color:var(--paper);width:36px;height:36px;cursor:pointer}
 .player-close:hover{border-color:var(--paper)}
-.player-open{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#1db954;color:#000;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-.player-open[hidden]{display:none}
-.player-open:hover{background:#1ed760}
-.sp-dot{width:10px;height:10px;border-radius:50%;background:#000}
-@media (max-width:700px){.player{grid-template-columns:minmax(0,1fr) 40px;row-gap:8px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.player-meta{display:none}.player-open{grid-column:1/-1;grid-row:2;justify-content:center;padding:8px 14px}}
+/* záloha bez MP3 (embed) */
+.player-embed{display:none}
+.player.emb .pl-main{display:none}
+.player.emb .player-embed{display:block;min-width:0}
+.player-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+.player.yt .player-embed iframe{width:356px;height:200px;border-radius:8px;margin-left:auto}
+@media (max-width:900px){.player{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto 36px}.pl-links span{display:none}.pl-links a{padding:8px}}
+@media (max-width:700px){.player{grid-template-columns:minmax(0,1fr) auto 36px;row-gap:4px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.player-cover{width:36px;height:36px}.pl-main{grid-column:1/-1;grid-row:2}.player.yt .player-embed iframe{width:100%;height:auto;aspect-ratio:16/9;max-height:42vh}.player.emb .player-embed{grid-column:1/-1;grid-row:2}}
 
 .empty{padding:40px;border:1px dashed var(--line);color:var(--mute);text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

@@ -47,54 +47,116 @@
     const m = String((r.links && r.links.youtube) || "").match(/[?&]v=([\w-]{11})/);
     return m ? m[1] : "";
   }
-  // celé skladby: YouTube (hraje všem), jinak Spotify embed (bez přihlášení jen ukázky)
-  function play(kind, id, title, sub, cover, sp) {
-    nowPlaying = id;
+  // ---------- vlastní přehrávač: celé skladby z R2 (js/audio.js) ----------
+  // Fronta = celá deska; Spotify a YouTube Music jsou tlačítka vedle. Deska bez MP3 → starý embed (YouTube / Spotify).
+  const AU = window.AUDIO || {}, AU_BASE = window.AUDIO_BASE || "";
+  const audio = $(".pl-audio", player), seek = $(".pl-seek", player), btnPlay = $(".pl-play", player);
+  let queue = [], qi = 0;
+  // fronta desky: skladby z data.js v pořadí + bonusy, které jsou jen na webu (např. 09b)
+  function audioQueue(r) {
+    const m = AU[r.slug]; if (!m) return null;
+    const a = artist(r.artist); let ti = 0;
+    return m.f.map((file) => {
+      const bonus = m.bonus && m.bonus[file], t = bonus ? null : r.tracks[ti++];
+      return { src: AU_BASE + m.a + "/" + r.slug + "/" + file, id: t ? t.spotify : file, title: bonus || (t && t.title) || file,
+        sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t ? "https://open.spotify.com/track/" + t.spotify : "https://open.spotify.com/album/" + r.spotify };
+    });
+  }
+  const ytUrl = (r, a, title) => (r.links && r.links.youtube) || "https://music.youtube.com/search?q=" + q(a.name + " " + (title || r.title));
+  function showPlayer() {
+    player.hidden = false;
+    document.body.style.setProperty("--player-h", player.offsetHeight + "px");
+  }
+  function setMeta(title, sub, cover) {
     $(".player-cover", player).src = cover || "";
     $(".player-title", player).textContent = title;
     $(".player-sub", player).textContent = sub;
+  }
+  function loadItem(i, autoplay = true) {
+    const it = queue[i]; if (!it) return;
+    qi = i; nowPlaying = it.id;
+    player.classList.add("own"); player.classList.remove("yt", "emb");
+    $(".player-embed", player).innerHTML = "";
+    setMeta(it.title, it.sub, it.cover);
+    $(".pl-sp", player).href = it.spotify;
+    $(".pl-yt", player).href = ytUrl(it.r, it.a, it.title);
+    $(".pl-prev", player).disabled = i === 0;
+    $(".pl-next", player).disabled = i === queue.length - 1;
+    audio.src = it.src;
+    seek.value = 0; $(".pl-t", player).textContent = "0:00"; $(".pl-d", player).textContent = "";
+    if (autoplay) audio.play().catch(() => {});
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: it.title, artist: it.a.name, album: it.r.title,
+        artwork: it.cover ? [{ src: new URL(it.cover, location.href).href }] : [] });
+    }
+    showPlayer(); markPlaying();
+  }
+  function playQueue(r, start) {
+    const qu = audioQueue(r); if (!qu) return false;
+    queue = qu; loadItem(Math.max(0, start)); return true;
+  }
+  const clock = (s) => (isFinite(s) ? dur(Math.floor(s)) || "0:00" : "");
+  audio.addEventListener("timeupdate", () => {
+    if (!seek.matches(":active")) seek.value = audio.duration ? (audio.currentTime / audio.duration) * 1000 : 0;
+    $(".pl-t", player).textContent = clock(audio.currentTime);
+    seek.style.setProperty("--p", seek.value / 10 + "%");
+  });
+  audio.addEventListener("loadedmetadata", () => { $(".pl-d", player).textContent = clock(audio.duration); });
+  audio.addEventListener("play", () => player.classList.add("on"));
+  audio.addEventListener("pause", () => player.classList.remove("on"));
+  audio.addEventListener("error", () => player.classList.remove("on"));
+  audio.addEventListener("ended", () => { if (qi < queue.length - 1) loadItem(qi + 1); });
+  seek.addEventListener("input", () => { if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration; seek.style.setProperty("--p", seek.value / 10 + "%"); });
+  btnPlay.addEventListener("click", () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
+  $(".pl-prev", player).addEventListener("click", () => (audio.currentTime > 3 ? (audio.currentTime = 0) : loadItem(qi - 1)));
+  $(".pl-next", player).addEventListener("click", () => loadItem(qi + 1));
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.setActionHandler("previoustrack", () => loadItem(qi - 1));
+    navigator.mediaSession.setActionHandler("nexttrack", () => loadItem(qi + 1));
+  }
+
+  // záloha bez MP3: YouTube (hraje všem), jinak Spotify embed (bez přihlášení jen ukázky)
+  function play(kind, id, title, sub, cover, sp) {
+    audio.pause(); audio.removeAttribute("src"); queue = [];
+    nowPlaying = id;
+    setMeta(title, sub, cover);
     const box = $(".player-embed", player);
+    player.classList.remove("own"); player.classList.add("emb");
     player.classList.toggle("yt", kind === "yt");
-    if (kind === "audio") {
-      box.innerHTML = '<audio controls autoplay src="' + esc(id) + '"></audio>';
-    } else if (kind === "yt") {
+    if (kind === "yt") {
       const src = sp.video ? "embed/" + sp.video + "?" : "embed?listType=playlist&list=" + encodeURIComponent(sp.list) + (sp.index ? "&index=" + sp.index : "") + "&"; // index = pořadí skladby od 1
       box.innerHTML = '<iframe title="YouTube player" src="https://www.youtube-nocookie.com/' + src + 'autoplay=1&playsinline=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else {
       box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/' + kind + "/" + id +
         '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
     }
-    let open = $(".player-open", player);
-    if (!open) {
-      open = document.createElement("a"); open.className = "player-open"; open.target = "_blank"; open.rel = "noopener";
-      player.insertBefore(open, $(".player-close", player));
-    }
     const spK = kind === "yt" ? sp.kind : kind, spId = kind === "yt" ? sp.id : id;
-    open.hidden = kind === "audio" || !spId;
-    open.href = "https://open.spotify.com/" + spK + "/" + spId;
-    open.innerHTML = '<span class="sp-dot"></span>Open in Spotify';
-    player.hidden = false;
-    document.body.style.setProperty("--player-h", player.offsetHeight + "px");
-    markPlaying();
+    $(".pl-sp", player).href = "https://open.spotify.com/" + spK + "/" + spId;
+    showPlayer(); markPlaying();
   }
   function playRelease(slug) {
     const r = release(slug); if (!r) return;
+    if (playQueue(r, 0)) return;
     const sub = artist(r.artist).name + " · " + r.type, list = ytList(r), video = ytVideo(r);
+    $(".pl-yt", player).href = ytUrl(r, artist(r.artist));
     if (list || video) play("yt", r.spotify, r.title, sub, r.cover, { list, video, kind: "album", id: r.spotify });
     else play("album", r.spotify, r.title, sub, r.cover);
   }
   function playTrack(id) {
     const f = findTrack(id); if (!f) return;
+    if (nowPlaying === id && queue.length) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+    const qu = audioQueue(f.r);
+    if (qu) { queue = qu; loadItem(Math.max(0, qu.findIndex((x) => x.id === id))); return; }
     const a = artist(f.r.artist), list = ytList(f.r), video = f.r.tracks.length === 1 && ytVideo(f.r), sub = a.name + " — " + f.r.title;
-    if (S.player === "audio" && f.t.preview) play("audio", f.t.preview, f.t.title, a.name, f.r.cover);
-    else if (list || video) play("yt", id, f.t.title, sub, f.r.cover, { list, video, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
+    $(".pl-yt", player).href = ytUrl(f.r, a, f.t.title);
+    if (list || video) play("yt", id, f.t.title, sub, f.r.cover, { list, video, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
     else play("track", id, f.t.title, sub, f.r.cover);
-    nowPlaying = id; markPlaying();
   }
   function markPlaying() {
     document.querySelectorAll(".tr").forEach((el) => el.classList.toggle("playing", el.dataset.id === nowPlaying));
   }
   $(".player-close", player).addEventListener("click", () => {
+    audio.pause(); audio.removeAttribute("src"); queue = [];
     player.hidden = true; $(".player-embed", player).innerHTML = ""; nowPlaying = null;
     document.body.style.setProperty("--player-h", "0px"); markPlaying();
   });
