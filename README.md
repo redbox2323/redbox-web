@@ -87,7 +87,7 @@ Celou složku stačí nahrát na libovolný hosting (Netlify, Vercel, GitHub Pag
 
 ## Návrhy designu v2 (k výběru)
 
-Tři varianty vedle původního `index.html` (ten zůstává beze změny). Sdílí `js/data.js` a `assets/`.
+Hlavní `index.html` je od teď moderní varianta A (`js/app-v2.js`, `css/modern.css`). Původní verze běží přes `js/app.js`. Náhledy variant (noindex) zůstávají vedle. Sdílí `js/data.js` a `assets/`.
 
 | Soubor | Styl |
 |---|---|
@@ -98,7 +98,7 @@ Tři varianty vedle původního `index.html` (ten zůstává beze změny). Sdíl
 Všechny tři používají `js/app-v2.js`: menu Home / Releases / Artists / Lyrics / Merch / Contact,
 News jen na úvodní stránce (+ `#/news`), odkazy na sítě jsou pod Contact (`#/links` přesměruje).
 Hero bere desky z `SITE.featured` (prázdné = 5 nejnovějších) a barvu z obalu; bledý obal dostane červenou labelu.
-Po výběru stačí vybraný `design-*.html` přejmenovat na `index.html`.
+Moderní varianta už je nasazená jako `index.html`; při změnách v `design-modern.html` je potřeba změnu přenést i do `index.html`.
 
 ## Texty písní (v2)
 
