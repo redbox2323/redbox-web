@@ -188,6 +188,25 @@
     '<a class="acard" href="#/artist/' + a.slug + '"><img loading="lazy" src="' + a.photo + '" alt="' + esc(a.name) + '">' +
     '<div class="lbl"><h3 class="display">' + esc(a.name) + '</h3><div class="g">' + a.genres.slice(0, 4).join(" · ") + "</div></div></a>";
 
+  // ---------- prodej: album (hlavní) + jednotlivé písně ----------
+  // Ceny a formát v SITE.shop; odkaz na pokladnu r.buy.url (album) a tracks[].buy (píseň). Bez odkazu a s demo:true = ukázka.
+  const SHOP = S.shop || {};
+  const buyLink = (url, label, cls, what) => url
+    ? '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + "</a>"
+    : SHOP.demo ? '<button class="' + cls + '" data-buy-demo="' + esc(what) + '">' + label + "</button>" : "";
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-buy-demo]"); if (!b) return;
+    e.preventDefault();
+    let d = $("#buyDemo");
+    if (!d) {
+      d = document.createElement("dialog"); d.id = "buyDemo"; d.className = "buy-demo";
+      d.innerHTML = '<p class="kicker red">Preview</p><h3 class="display"></h3><p class="muted">The checkout window opens here once the shop is connected: card or Apple / Google Pay, then the download link by e-mail.</p><button class="btn red">OK</button>';
+      $("button", d).addEventListener("click", () => d.close());
+      document.body.appendChild(d);
+    }
+    $("h3", d).textContent = b.dataset.buyDemo; d.showModal();
+  });
+
   const trackList = (r, opts = {}) =>
     '<ol class="tracks">' + r.tracks.map((t, i) => {
       const lyrR = R.find((x) => x.tracks.includes(t)) || (findTrack(t.spotify) || {}).r;
@@ -195,7 +214,7 @@
       const sub = opts.sub ? opts.sub(t) : (t.feat.length ? "feat. " + esc(t.feat.join(", ")) : "");
       return '<li class="tr" data-id="' + t.spotify + '"><div class="n"><span>' + (opts.num ? opts.num[i] : i + 1) +
         '</span><button class="pbtn" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '"></button></div>' +
-        '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + '<div class="d">' + dur(t.duration) + "</div></li>";
+        '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + (opts.buy ? buyLink(t.buy, price(SHOP.track), "tbuy", t.title + " · " + price(SHOP.track)) : "") + '<div class="d">' + dur(t.duration) + "</div></li>";
     }).join("") + "</ol>";
 
   const newsItems = () => {
@@ -461,8 +480,12 @@
     }).join("");
     const more = releases().filter((x) => x.artist === r.artist && x.slug !== r.slug).slice(0, 5);
     const feats = [...new Set(r.tracks.flatMap((t) => t.feat))];
-    const buy = r.buy && r.buy.url
-      ? '<div class="buybox"><div><span class="kicker">Download</span><div class="price" style="margin-top:8px">' + (r.buy.price ? price(r.buy.price) : "Buy") + '</div></div><a class="btn red" href="' + esc(r.buy.url) + '" target="_blank" rel="noopener">Buy download</a></div>' : "";
+    const canBuy = SHOP.album && ((r.buy && r.buy.url) || SHOP.demo);
+    const albumPrice = (r.buy && r.buy.price) || (r.tracks.length > 2 ? SHOP.album : SHOP.track * r.tracks.length);
+    const buy = canBuy
+      ? '<div class="buybox"><div><span class="kicker">Download · ' + esc(SHOP.format || "") + '</span><div class="price" style="margin-top:8px">' + price(albumPrice) + '</div>' +
+        '<div class="muted" style="font-size:13px;margin-top:6px">' + (r.tracks.length > 1 ? "Whole " + r.type.toLowerCase() + ", " + r.tracks.length + " tracks · or single songs from " + price(SHOP.track) + " below" : "Single track") + "</div></div>" +
+        buyLink(r.buy && r.buy.url, "Buy " + (r.tracks.length > 1 ? r.type.toLowerCase() : "download"), "btn red", r.title + " · " + price(albumPrice)) + "</div>" : "";
     return '<div class="wrap"><section class="rel-top"><div class="cover"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></div><div>' +
       '<span class="kicker red">' + r.type + " · " + fmtDate(r.date) + "</span>" +
       '<h1 class="display h2" style="margin:16px 0 10px">' + esc(r.title) + "</h1>" +
@@ -475,7 +498,7 @@
       '<div class="listen"><span class="kicker">Listen on</span><div class="svc">' + svc +
       '<a href="https://album.link/s/' + r.spotify + '" target="_blank" rel="noopener"><i style="background:var(--red)"></i>All platforms</a></div></div>' + buy +
       "</div></section>" +
-      '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + trackList(r) + "</section>" +
+      '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + trackList(r, { buy: canBuy && r.tracks.length > 1 }) + "</section>" +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div></section>" : "") +
       "</div>";
   };

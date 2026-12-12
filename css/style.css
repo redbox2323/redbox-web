@@ -156,6 +156,12 @@ main.enter{animation:enter .45s ease both}
 .tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);transition:background .15s}
 .tr:hover{background:var(--ink-2)}
+.tracks:has(.tbuy) .tr{grid-template-columns:44px minmax(0,1fr) auto auto auto}
+.tbuy{font:500 12px/1 var(--mono);color:var(--paper);background:none;border:1px solid var(--line);padding:8px 10px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tbuy:hover{border-color:var(--red);background:var(--red);color:#fff}
+.buy-demo{max-width:420px;background:var(--ink-2);color:var(--paper);border:1px solid var(--line);border-top:3px solid var(--red);padding:28px}
+.buy-demo::backdrop{background:rgba(0,0,0,.6)}
+.buy-demo h3{font-size:28px;margin:10px 0}
 .tr .n{font:500 13px/1 var(--mono);color:var(--mute);text-align:right;position:relative;height:32px;display:grid;place-items:center end}
 .tr .pbtn{position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;border:0;background:var(--red);cursor:pointer;opacity:0;display:grid;place-items:center}
 .tr .pbtn::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
@@ -182,7 +188,7 @@ main.enter{animation:enter .45s ease both}
 .svc a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .2s,background .2s}
 .svc a:hover{border-color:var(--paper);background:var(--ink-2)}
 .svc a i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.buybox{margin-top:30px;padding:22px;border:1px solid var(--line);background:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.buybox{margin-top:30px;border-color:var(--red);padding:22px;border:1px solid var(--line);background:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .buybox .price{font:400 40px/1 var(--display)}
 
 /* ---------- novinky ---------- */
