@@ -191,6 +191,8 @@
   // ---------- prodej: album (hlavní) + jednotlivé písně ----------
   // Ceny a formát v SITE.shop; odkaz na pokladnu r.buy.url (album) a tracks[].buy (píseň). Bez odkazu a s demo:true = ukázka.
   const SHOP = S.shop || {};
+  // prodej v dolarech (celý svět): $9, $0.99; bez currency v SITE.shop se použije měna webu
+  const sprice = (v) => SHOP.currency ? new Intl.NumberFormat("en-US", { style: "currency", currency: SHOP.currency, minimumFractionDigits: v % 1 ? 2 : 0 }).format(v) : price(v);
   const buyLink = (url, label, cls, what) => url
     ? '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + "</a>"
     : SHOP.demo ? '<button class="' + cls + '" data-buy-demo="' + esc(what) + '">' + label + "</button>" : "";
@@ -214,7 +216,7 @@
       const sub = opts.sub ? opts.sub(t) : (t.feat.length ? "feat. " + esc(t.feat.join(", ")) : "");
       return '<li class="tr" data-id="' + t.spotify + '"><div class="n"><span>' + (opts.num ? opts.num[i] : i + 1) +
         '</span><button class="pbtn" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '"></button></div>' +
-        '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + (opts.buy ? buyLink(t.buy, price(SHOP.track), "tbuy", t.title + " · " + price(SHOP.track)) : "") + '<div class="d">' + dur(t.duration) + "</div></li>";
+        '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + (opts.buy ? buyLink(t.buy, sprice(SHOP.track), "tbuy", t.title + " · " + sprice(SHOP.track)) : "") + '<div class="d">' + dur(t.duration) + "</div></li>";
     }).join("") + "</ol>";
 
   const newsItems = () => {
@@ -483,9 +485,9 @@
     const canBuy = SHOP.album && ((r.buy && r.buy.url) || SHOP.demo);
     const albumPrice = (r.buy && r.buy.price) || (r.tracks.length > 2 ? SHOP.album : SHOP.track * r.tracks.length);
     const buy = canBuy
-      ? '<div class="buybox"><div><span class="kicker">Download · ' + esc(SHOP.format || "") + '</span><div class="price" style="margin-top:8px">' + price(albumPrice) + '</div>' +
-        '<div class="muted" style="font-size:13px;margin-top:6px">' + (r.tracks.length > 1 ? "Whole " + r.type.toLowerCase() + ", " + r.tracks.length + " tracks · or single songs from " + price(SHOP.track) + " below" : "Single track") + "</div></div>" +
-        buyLink(r.buy && r.buy.url, "Buy " + (r.tracks.length > 1 ? r.type.toLowerCase() : "download"), "btn red", r.title + " · " + price(albumPrice)) + "</div>" : "";
+      ? '<div class="buybox"><div><span class="kicker">Download · ' + esc(SHOP.format || "") + '</span><div class="price" style="margin-top:8px">' + sprice(albumPrice) + '</div>' +
+        '<div class="muted" style="font-size:13px;margin-top:6px">' + (r.tracks.length > 1 ? "Whole " + r.type.toLowerCase() + ", " + r.tracks.length + " tracks · or single songs from " + sprice(SHOP.track) + " below" : "Single track") + "</div></div>" +
+        buyLink(r.buy && r.buy.url, "Buy " + (r.tracks.length > 1 ? r.type.toLowerCase() : "download"), "btn red", r.title + " · " + sprice(albumPrice)) + "</div>" : "";
     return '<div class="wrap"><section class="rel-top"><div class="cover"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></div><div>' +
       '<span class="kicker red">' + r.type + " · " + fmtDate(r.date) + "</span>" +
       '<h1 class="display h2" style="margin:16px 0 10px">' + esc(r.title) + "</h1>" +
