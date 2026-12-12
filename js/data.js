@@ -24,8 +24,9 @@ window.SITE = {
   "heroPoster": ""
 };
 // featured   – slugy desek pro hero na úvodní stránce, např. ["connections", "jak-se-mi-to-mohlo-stat"].
-//              Prázdné = 5 nejnovějších. Barva pozadí se bere z obalu; u bledého obalu je červená
-//              labelu. Vlastní barvu lze dát desce polem "color": "#1d3c8f".
+//              Prázdné = nejnovější deska od každého umělce. Za deskou je velká fotka umělce
+//              (ARTISTS[].header); desce lze dát vlastní obrázek polem "heroImage": "assets/...jpg".
+//              Barva se bere z obalu (u bledého obalu červená labelu), vlastní: "color": "#1d3c8f".
 // heroVideo  – (jen interaktivní verze) cesta k videu na pozadí, např. "assets/hero.mp4".
 //              Prázdné = prolínají se fotky umělců. heroPoster = obrázek, než se video načte.
 

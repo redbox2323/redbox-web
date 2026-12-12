@@ -126,11 +126,14 @@
   const pages = {};
 
   // ---------- hero: výběr desek a barva z obalu ----------
-  // Hero ukazuje desky z SITE.featured (pole slugů). Když je prázdné, vezme 5 nejnovějších.
+  // Hero ukazuje desky z SITE.featured (pole slugů). Když je prázdné, vezme nejnovější desku od každého umělce.
   // Barva pozadí: release.color z data.js > barva vytažená z obalu > červená labelu (u bledých obalů).
   const featured = () => {
     const f = (S.featured || []).map(release).filter(Boolean);
-    return f.length ? f : releases().slice(0, 5);
+    if (f.length) return f;
+    // výchozí: nejnovější deska od každého umělce (pestřejší než 5 desek jednoho umělce)
+    const seen = new Set();
+    return releases().filter((r) => !seen.has(r.artist) && seen.add(r.artist)).slice(0, 5);
   };
   const ACCENT = "#e3241b";
   const colorCache = {};
@@ -196,6 +199,7 @@
       f.map((r, i) => {
         const a = artist(r.artist);
         return '<article class="hx-slide' + (i ? "" : " on") + '" data-i="' + i + '" data-cover="' + r.cover + '"' + (r.color ? ' data-color="' + esc(r.color) + '"' : "") + ">" +
+          '<div class="hx-photo" style="background-image:url(\'' + (r.heroImage || a.header) + '\')"></div><div class="hx-shade"></div>' +
           '<div class="wrap hx-in"><div class="hx-txt"><span class="kicker">' + (isNew(r) ? "New " : "") + r.type + " · " + fmtDate(r.date) + "</span>" +
           '<h1 class="display hx-title">' + esc(r.title) + "</h1>" +
           '<a class="hx-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
