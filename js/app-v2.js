@@ -46,8 +46,17 @@
       box.innerHTML = '<audio controls autoplay src="' + esc(id) + '"></audio>';
     } else {
       box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/' + kind + "/" + id +
-        '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+        '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
     }
+    // celé skladby hraje jen Spotify s přihlášením; na mobilu proto odkaz do aplikace Spotify
+    let open = $(".player-open", player);
+    if (!open) {
+      open = document.createElement("a"); open.className = "player-open"; open.target = "_blank"; open.rel = "noopener";
+      player.insertBefore(open, $(".player-close", player));
+    }
+    open.hidden = kind === "audio";
+    open.href = "https://open.spotify.com/" + kind + "/" + id;
+    open.innerHTML = '<span class="sp-dot"></span>Open in Spotify';
     player.hidden = false;
     document.body.style.setProperty("--player-h", player.offsetHeight + "px");
     markPlaying();
