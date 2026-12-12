@@ -1,0 +1,85 @@
+/* RED BOX — stránky s texty (hledání, menu interpret > album, album na jedné stránce) */
+.lyr-head{padding-bottom:clamp(24px,3vw,40px)}
+.lyr-search{margin-top:clamp(20px,3vw,36px);max-width:860px}
+.lyr-search input{width:100%;font:500 clamp(17px,1.6vw,21px)/1.3 var(--body);color:var(--paper);background:var(--ink-2);border:2px solid var(--line);padding:18px 20px 18px 52px;border-radius:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23a39b92' stroke-width='2.2'%3E%3Ccircle cx='9.5' cy='9.5' r='7'/%3E%3Cpath d='m15 15 5.5 5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:18px center}
+.lyr-search input:focus{outline:none;border-color:var(--red)}
+.lyr-res{max-width:860px}
+.lyr-count{margin:16px 0 8px;font-size:14px}
+.lyr-results{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lyr-results a{display:flex;gap:14px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);text-decoration:none}
+.lyr-results a:hover{background:var(--ink-2)}
+.lyr-results img{width:48px;height:48px;object-fit:cover;flex:none}
+.lyr-results span{display:grid;gap:2px;min-width:0}
+.lyr-results i{font-style:normal;font-size:13px;color:var(--mute)}
+.lyr-results em{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+mark{background:var(--red);color:#fff;padding:0 2px}
+
+.lyr-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.lyr-side{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;border-top:2px solid var(--paper);padding-top:12px;scrollbar-width:thin}
+.lyr-side>summary{display:none}
+.lyr-side nav{display:grid;gap:2px}
+.ls-a>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:10px 0;border-bottom:1px solid var(--line)}
+.ls-a>summary::-webkit-details-marker{display:none}
+.ls-a>summary::after{content:"+";color:var(--mute);margin-left:8px}
+.ls-a[open]>summary::after{content:"–"}
+.ls-a small,.lyr-side li small{font:500 11px/1 var(--mono);color:var(--mute);margin-left:auto;padding-left:8px}
+.ls-a ul{list-style:none;margin:6px 0 10px;padding:0}
+.ls-a ul>li>a{display:flex;padding:6px 0 6px 12px;font-size:14px;text-decoration:none;color:var(--mute);border-left:2px solid var(--line)}
+.ls-a ul>li>a:hover{color:var(--paper)}
+.ls-a ul>li>a.on{color:var(--paper);border-color:var(--red);font-weight:700}
+.ls-t{margin:2px 0 8px 14px;padding:0 0 0 18px;font-size:13px;color:var(--mute)}
+.ls-t a{display:block;padding:3px 0;text-decoration:none;color:var(--mute)}
+.ls-t a:hover,.ls-t a.cur{color:var(--paper)}
+.ls-t a.cur{font-weight:700}
+.ls-t a.no,.lyr-tnav a.no{opacity:.45}
+
+.lyr-top{margin-bottom:clamp(40px,5vw,64px)}
+.lyr-top ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px;border-top:1px solid var(--line)}
+.lyr-top a{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.lyr-top a:hover b{color:var(--red)}
+.lyr-top .n{font:400 30px/1 var(--display);width:34px;color:var(--red)}
+.lyr-top img{width:46px;height:46px;object-fit:cover}
+.lyr-top span:last-child{display:grid;min-width:0}
+.lyr-top i{font-style:normal;font-size:13px;color:var(--mute)}
+.lyr-albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px}
+.lyr-albums a{text-decoration:none;display:grid;gap:4px}
+.lyr-albums img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:6px;transition:transform .3s}
+.lyr-albums a:hover img{transform:translateY(-3px)}
+.lyr-albums i{font-style:normal;font-size:13px;color:var(--mute)}
+
+/* album na jedné stránce */
+.lyr-album-head{display:grid;grid-template-columns:160px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end;padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px)}
+.lah-cover img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.lyr-album-head .kicker a{text-decoration:none}
+.lyr-album-head h1{margin:12px 0 8px}
+.lyr-album-head .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lyr-tnav{display:none}
+.song{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.song header{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.song .sn{font:400 28px/1 var(--display);color:var(--red);min-width:36px}
+.song h2{margin:0;font:700 clamp(22px,2.2vw,30px)/1.15 var(--body)}
+.song .sa{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ib{font:500 12px/1 var(--mono);letter-spacing:.04em;padding:9px 11px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--paper)}
+.ib:hover{border-color:var(--paper)}
+.ib.play{background:var(--red);border-color:var(--red);color:#fff}
+.song .lyrics-text{font-size:clamp(18px,1.5vw,21px);line-height:1.75;white-space:pre-line;max-width:58ch;padding-left:52px}
+.song .soon{color:var(--mute);padding-left:52px;margin:0}
+
+@media (max-width:900px){
+  .lyr-layout{grid-template-columns:1fr}
+  .lyr-side{position:static;max-height:none;border-top:0;padding:0}
+  .lyr-side>summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none;padding:14px 16px;border:1px solid var(--line);font-weight:700}
+  .lyr-side>summary::after{content:"+"}
+  .lyr-side[open]>summary::after{content:"–"}
+  .lyr-side nav{padding:8px 16px;border:1px solid var(--line);border-top:0}
+  .ls-t{display:none}
+  .lyr-tnav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:68px;z-index:5;background:var(--ink);padding:10px 0;margin:0 calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}
+  .lyr-tnav a{flex:none;font-size:13px;padding:8px 12px;border:1px solid var(--line);text-decoration:none;white-space:nowrap}
+  .lyr-tnav a.cur{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .song{scroll-margin-top:130px}
+  .song header{flex-wrap:wrap}
+  .song .sa{margin-left:52px;justify-content:flex-start;width:100%}
+  .lyr-album-head{grid-template-columns:96px minmax(0,1fr)}
+  .song .lyrics-text,.song .soon{padding-left:0}
+}

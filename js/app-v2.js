@@ -96,7 +96,8 @@
 
   const trackList = (r, opts = {}) =>
     '<ol class="tracks">' + r.tracks.map((t, i) => {
-      const lyr = t.lyrics ? '<a class="lyr" href="#/lyrics/' + t.spotify + '">Lyrics</a>' : "<span></span>";
+      const lyrR = R.find((x) => x.tracks.includes(t)) || (findTrack(t.spotify) || {}).r;
+      const lyr = t.lyrics && lyrR ? '<a class="lyr" href="#/lyrics/album/' + lyrR.slug + "?t=" + t.spotify + '">Lyrics</a>' : "<span></span>";
       const sub = opts.sub ? opts.sub(t) : (t.feat.length ? "feat. " + esc(t.feat.join(", ")) : "");
       return '<li class="tr" data-id="' + t.spotify + '"><div class="n"><span>' + (opts.num ? opts.num[i] : i + 1) +
         '</span><button class="pbtn" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '"></button></div>' +
@@ -374,7 +375,8 @@
       '<a class="hero-artist" style="margin:0" href="#/artist/' + a.slug + '">' + esc(a.name) + "</a>" +
       (feats.length ? '<div class="muted" style="margin-top:6px">feat. ' + feats.map((f) => { const fa = A.find((x) => x.name === f); return fa ? '<a href="#/artist/' + fa.slug + '">' + esc(f) + "</a>" : esc(f); }).join(", ") + "</div>" : "") +
       '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks") + '</span><span class="tag">' + totalMin(r) + ' min</span></div>' +
-      '<button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>Play ' + r.type.toLowerCase() + "</button>" +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>Play ' + r.type.toLowerCase() + "</button>" +
+      (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">Lyrics</a>' : "") + "</div>" +
       (r.about ? '<p class="lead" style="margin-top:28px">' + esc(r.about) + "</p>" : "") +
       '<div class="listen"><span class="kicker">Listen on</span><div class="svc">' + svc +
       '<a href="https://album.link/s/' + r.spotify + '" target="_blank" rel="noopener"><i style="background:var(--red)"></i>All platforms</a></div></div>' + buy +
@@ -408,7 +410,7 @@
       (a.origin ? '<div class="f"><dt>From</dt><dd>' + esc(a.origin) + "</dd></div>" : "") +
       '<div class="f"><dt>Releases</dt><dd>' + own.length + " (" + own.filter((r) => r.type === "Album").length + " albums)</dd></div>" +
       '<div class="f"><dt>Follow</dt><dd>' + socials.join(" · ") + "</dd></div>" +
-      '<div class="f"><dt>Lyrics</dt><dd><a href="#/lyrics?artist=' + a.slug + '">Song lyrics →</a></dd></div>' +
+      (lyrAlbums().some((r) => r.artist === a.slug) ? '<div class="f"><dt>Lyrics</dt><dd><a href="#/lyrics?artist=' + a.slug + '">Song lyrics →</a></dd></div>' : "") +
       "</dl></aside></div></section>" +
 
       (pop.length ? '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Popular</h2></div>' +
@@ -435,25 +437,137 @@
       (r ? "<div>" + card(r) + "</div>" : (n.image ? '<img src="' + n.image + '" alt="">' : "")) + "</div></div>";
   };
 
-  pages.lyrics = (id, params) => {
-    if (id) {
-      const f = findTrack(id); if (!f) return pages.notfound();
-      const a = artist(f.r.artist);
-      return '<div class="wrap"><header class="page-head"><span class="kicker red"><a href="#/artist/' + a.slug + '" style="text-decoration:none">' + esc(a.name) + "</a> · " + esc(f.r.title) + "</span>" +
-        '<h1 class="display h2">' + esc(f.t.title) + '</h1><div style="margin-top:24px"><button class="btn red small" data-play-track="' + f.t.spotify + '"><span class="tri"></span>Play song</button></div></header>' +
-        '<div class="lyrics-text" style="padding-bottom:100px">' + (f.t.lyrics ? esc(f.t.lyrics) : '<span class="muted">Lyrics for this song are coming soon.</span>') + "</div></div>";
-    }
-    const fa = params.get("artist") || "all";
-    const list = releases().filter((r) => fa === "all" || r.artist === fa).filter((r) => r.type === "Album" || r.type === "EP");
-    const count = R.reduce((n, r) => n + r.tracks.filter((t) => t.lyrics).length, 0);
-    return '<div class="wrap"><header class="page-head"><span class="kicker red">Words</span><h1 class="display h1">Lyrics</h1></header>' +
-      (count ? "" : '<div class="note">Lyrics are being added. Songs with lyrics will appear as links.</div>') +
-      '<div class="chips" style="margin-bottom:40px"><a class="chip' + (fa === "all" ? " on" : "") + '" href="#/lyrics">All</a>' +
-      A.map((a) => '<a class="chip' + (fa === a.slug ? " on" : "") + '" href="#/lyrics?artist=' + a.slug + '">' + esc(a.name) + "</a>").join("") + "</div>" +
-      '<div class="lyr-idx" style="padding-bottom:100px">' + list.map((r) =>
-        '<div class="lyr-block"><span class="kicker">' + esc(artist(r.artist).name) + " · " + year(r.date) + '</span><h3><a href="#/release/' + r.slug + '" style="text-decoration:none">' + esc(r.title) + "</a></h3><ol>" +
-        r.tracks.map((t) => "<li>" + (t.lyrics ? '<a href="#/lyrics/' + t.spotify + '">' + esc(t.title) + "</a>" : esc(t.title)) + "</li>").join("") + "</ol></div>").join("") + "</div></div>";
+  // ---------- texty písní ----------
+  // Texty jsou v tracks[].lyrics (data.js) nebo v js/lyrics.js (window.LYRICS = { "<spotify id skladby>": "text" }).
+  // Žebříček „Most popular“: SITE.topLyrics (pole spotify id), jinak populární skladby umělců.
+  if (window.LYRICS) R.forEach((r) => r.tracks.forEach((t) => { if (!t.lyrics && window.LYRICS[t.spotify]) t.lyrics = window.LYRICS[t.spotify]; }));
+  const fold = (s) => { let o = ""; for (const ch of String(s)) { const n = ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); o += n.length === 1 ? n : ch.toLowerCase().slice(0, 1) || " "; } return o; };
+  const lyrAlbums = () => releases().filter((r) => r.tracks.some((t) => t.lyrics));
+  const lyrCount = (r) => r.tracks.filter((t) => t.lyrics).length;
+  let lyrIndex = null;
+  const buildLyrIndex = () => (lyrIndex = lyrIndex || R.flatMap((r) => r.tracks.filter((t) => t.lyrics).map((t) => ({ r, t, ft: fold(t.title), fl: fold(t.lyrics) }))));
+  const lyrUrl = (r, t) => "#/lyrics/album/" + r.slug + (t ? "?t=" + t.spotify : "");
+  const mark = (text, ftext, q) => {
+    const i = ftext.indexOf(q); if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
   };
+  const snippet = (t, fl, q) => {
+    const i = fl.indexOf(q); if (i < 0) return "";
+    const s = Math.max(0, t.lyrics.lastIndexOf("\n", Math.max(0, i - 1)) + 1), e0 = t.lyrics.indexOf("\n", i + q.length), e = e0 < 0 ? t.lyrics.length : e0;
+    const line = t.lyrics.slice(s, e);
+    return mark(line, fl.slice(s, e), q);
+  };
+  function lyrSearch(q) {
+    const fq = fold(q.trim());
+    if (fq.length < 2) return "";
+    const idx = buildLyrIndex();
+    const inTitle = idx.filter((x) => x.ft.includes(fq));
+    const inText = idx.filter((x) => !x.ft.includes(fq) && x.fl.includes(fq));
+    const all = [...inTitle, ...inText].slice(0, 60);
+    if (!all.length) return '<div class="empty">Nothing found for “' + esc(q) + '”.</div>';
+    return '<p class="muted lyr-count">' + (inTitle.length + inText.length) + " songs</p><ol class=\"lyr-results\">" + all.map((x) => {
+      const a = artist(x.r.artist);
+      return '<li><a href="' + lyrUrl(x.r, x.t) + '"><img src="' + x.r.cover + '" alt=""><span><b>' + mark(x.t.title, x.ft, fq) + "</b><i>" + esc(a.name) + " · " + esc(x.r.title) + "</i>" +
+        (x.fl.includes(fq) ? "<em>" + snippet(x.t, x.fl, fq) + "</em>" : "") + "</span></a></li>";
+    }).join("") + "</ol>";
+  }
+  const lyrTop = () => {
+    let ids = S.topLyrics && S.topLyrics.length ? S.topLyrics : [];
+    if (!ids.length) { const lists = A.map((a) => a.popular.slice()); for (let i = 0; i < 10 && ids.length < 30; i++) lists.forEach((l) => l[i] && ids.push(l[i])); }
+    return ids.map(findTrack).filter((f) => f && f.t.lyrics).slice(0, 10);
+  };
+  // levé menu: umělec > alba (> skladby u otevřeného alba)
+  const lyrSide = (cur) => '<details class="lyr-side" open><summary>Artists & albums</summary><nav>' + A.map((a) => {
+    const albums = lyrAlbums().filter((r) => r.artist === a.slug); if (!albums.length) return "";
+    const open = cur && cur.artist === a.slug;
+    return '<details class="ls-a"' + (open ? " open" : "") + "><summary>" + esc(a.name) + "<small>" + albums.length + "</small></summary><ul>" + albums.map((r) =>
+      '<li><a href="' + lyrUrl(r) + '"' + (cur && cur.slug === r.slug ? ' class="on"' : "") + ">" + esc(r.title) + "<small>" + year(r.date) + "</small></a>" +
+      (cur && cur.slug === r.slug ? '<ol class="ls-t">' + r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol>" : "") + "</li>").join("") + "</ul></details>";
+  }).join("") + "</nav></details>";
+
+  pages.lyrics = (id, params, sub) => {
+    if (id === "album") return pages.lyricsAlbum(sub, params);
+    if (id) { const f = findTrack(id); if (!f) return pages.notfound(); location.replace(lyrUrl(f.r, f.t)); return ""; }
+    const q = params.get("q") || "", fa = params.get("artist") || "";
+    const albums = lyrAlbums().filter((r) => !fa || r.artist === fa);
+    const total = buildLyrIndex().length, top = lyrTop();
+    return '<div class="wrap"><header class="page-head lyr-head"><span class="kicker red">Words</span><h1 class="display h1">Lyrics</h1>' +
+      '<div class="lyr-search"><input id="lyrQ" type="search" placeholder="Search ' + total + ' songs by title or a line from the lyrics…" value="' + esc(q) + '" autocomplete="off" aria-label="Search lyrics"></div>' +
+      '<div id="lyrRes" class="lyr-res">' + lyrSearch(q) + "</div></header>" +
+      '<div class="lyr-layout">' + lyrSide(null) + '<div class="lyr-main">' +
+      (top.length ? '<section class="lyr-top"><h2 class="display h3">Most popular</h2><ol>' + top.map((f, i) =>
+        '<li><a href="' + lyrUrl(f.r, f.t) + '"><span class="n">' + (i + 1) + '</span><img src="' + f.r.cover + '" alt=""><span><b>' + esc(f.t.title) + "</b><i>" + esc(artist(f.r.artist).name) + "</i></span></a></li>").join("") + "</ol></section>" : "") +
+      '<section><div class="sec-head"><h2 class="display h3">' + (fa ? esc(artist(fa).name) : "All albums") + '</h2>' +
+      '<div class="chips"><a class="chip' + (fa ? "" : " on") + '" href="#/lyrics">All</a>' + A.filter((a) => lyrAlbums().some((r) => r.artist === a.slug)).map((a) => '<a class="chip' + (fa === a.slug ? " on" : "") + '" href="#/lyrics?artist=' + a.slug + '">' + esc(a.name) + "</a>").join("") + "</div></div>" +
+      (albums.length ? '<div class="lyr-albums">' + albums.map((r) => '<a href="' + lyrUrl(r) + '"><img loading="lazy" src="' + r.cover + '" alt=""><b>' + esc(r.title) + "</b><i>" + esc(artist(r.artist).name) + " · " + lyrCount(r) + "/" + r.tracks.length + " lyrics</i></a>").join("") + "</div>"
+        : '<div class="empty">Lyrics are being added — check back soon.</div>') + "</section></div></div>" +
+      '<div style="height:100px"></div></div>';
+  };
+
+  pages.lyricsAlbum = (slug, params) => {
+    const r = release(slug); if (!r) return pages.notfound();
+    const a = artist(r.artist), feats = [...new Set(r.tracks.flatMap((t) => t.feat))];
+    return '<div class="wrap"><header class="lyr-album-head"><a href="#/release/' + r.slug + '" class="lah-cover"><img src="' + r.cover + '" alt=""></a><div>' +
+      '<span class="kicker red"><a href="#/lyrics">Lyrics</a> · <a href="#/lyrics?artist=' + a.slug + '">' + esc(a.name) + "</a></span>" +
+      '<h1 class="display h2">' + esc(r.title) + "</h1>" +
+      '<p class="muted">' + r.type + " · " + year(r.date) + " · " + lyrCount(r) + " of " + r.tracks.length + " lyrics" + (feats.length ? " · feat. " + esc(feats.join(", ")) : "") + "</p>" +
+      '<div class="row"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Play album</button><a class="btn small" href="#/release/' + r.slug + '">Release page</a></div></div></header>' +
+      '<div class="lyr-layout">' + lyrSide(r) + '<div class="lyr-main">' +
+      '<nav class="lyr-tnav" aria-label="Tracks">' + r.tracks.map((t, i) => '<a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + (i + 1) + ". " + esc(t.title) + "</a>").join("") + "</nav>" +
+      r.tracks.map((t, i) => '<article class="song" id="t-' + t.spotify + '"><header><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div><h2>" + esc(t.title) + "</h2>" +
+        (t.feat.length ? '<small class="muted">feat. ' + esc(t.feat.join(", ")) + "</small>" : "") + "</div>" +
+        '<div class="sa"><button class="ib play" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '">▶</button>' +
+        (t.lyrics ? '<button class="ib" data-copy="' + t.spotify + '">Copy text</button><button class="ib" data-link="' + t.spotify + '">Copy link</button>' : "") + "</div></header>" +
+        (t.lyrics ? '<div class="lyrics-text">' + esc(t.lyrics) + "</div>" : '<p class="soon">Lyrics coming soon.</p>') + "</article>").join("") +
+      "</div></div><div style=\"height:100px\"></div></div>";
+  };
+
+  // chování stránek s texty
+  function bindLyrics(params) {
+    const side = $(".lyr-side"); if (side && matchMedia("(max-width:900px)").matches) side.open = false;
+    const qi = $("#lyrQ");
+    if (qi) {
+      let tm;
+      qi.addEventListener("input", () => {
+        clearTimeout(tm);
+        tm = setTimeout(() => {
+          $("#lyrRes").innerHTML = lyrSearch(qi.value);
+          const base = location.hash.split("?")[0], p = new URLSearchParams(location.hash.split("?")[1] || "");
+          qi.value.trim() ? p.set("q", qi.value.trim()) : p.delete("q");
+          history.replaceState(null, "", base + (p.toString() ? "?" + p : ""));
+        }, 120);
+      });
+      if (!params.get("q") && matchMedia("(hover:hover)").matches) qi.focus({ preventScroll: true });
+    }
+    const songs = [...document.querySelectorAll(".song")];
+    if (!songs.length) return;
+    const jump = (id, smooth) => { const el = document.getElementById("t-" + id); if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); };
+    document.querySelectorAll("[data-jump]").forEach((l) => l.addEventListener("click", (e) => {
+      e.preventDefault(); jump(l.dataset.jump, true);
+      history.replaceState(null, "", location.hash.split("?")[0] + "?t=" + l.dataset.jump);
+    }));
+    const tid = params.get("t"); if (tid) setTimeout(() => jump(tid, false), 30);
+    const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTimeout(() => (b.textContent = o), 1400); };
+    document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+      const f = findTrack(b.dataset.copy);
+      try { await navigator.clipboard.writeText(f.t.title + "\n" + artist(f.r.artist).name + "\n\n" + f.t.lyrics); flash(b, "Copied ✓"); } catch (_) { flash(b, "Copy failed"); }
+    }));
+    document.querySelectorAll("[data-link]").forEach((b) => b.addEventListener("click", async () => {
+      const url = location.href.split("#")[0] + location.hash.split("?")[0] + "?t=" + b.dataset.link;
+      try { await navigator.clipboard.writeText(url); flash(b, "Link copied ✓"); } catch (_) { flash(b, "Copy failed"); }
+    }));
+    // zvýraznění aktuální skladby v menu
+    if ("IntersectionObserver" in window) {
+      const navs = [...document.querySelectorAll("[data-jump]")];
+      const spy = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const id = e.target.id.slice(2);
+        navs.forEach((n) => n.classList.toggle("cur", n.dataset.jump === id));
+        const c = document.querySelector(".lyr-tnav .cur"); if (c && c.parentElement.scrollWidth > c.parentElement.clientWidth) c.parentElement.scrollTo({ left: c.offsetLeft - 16, behavior: "smooth" });
+      }), { rootMargin: "-30% 0px -60% 0px" });
+      songs.forEach((s) => spy.observe(s));
+    }
+  }
 
   pages.shop = () =>
     '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Shop</h1><p class="lead muted" style="margin-top:20px">Official RED BOX merch. Pick a size and check out securely in our store.</p></header>' +
@@ -512,20 +626,22 @@
     const raw = location.hash.replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
     const params = new URLSearchParams(qs || "");
-    const [p, id] = path.split("/");
+    const [p, id, sub] = path.split("/");
     if (p === "links") { location.replace("#/contact"); return; }
     const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"] };
     const [name, arg] = map[p] || ["notfound"];
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
-    main.innerHTML = pages[name](arg, params);
+    main.innerHTML = pages[name](arg, params, sub);
+    if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact" }[name];
     document.title = (t ? t + " — " : "") + "RED BOX music";
-    if (!qs || name === "home") window.scrollTo(0, 0);
+    if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     closeNav(); markPlaying(); bind(); onScroll();
+    if (name === "lyrics") bindLyrics(params);
     if (name === "home" && AFTER[V]) AFTER[V]();
     if (revealObs) document.querySelectorAll("[data-reveal]").forEach((el) => revealObs.observe(el));
     else document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
