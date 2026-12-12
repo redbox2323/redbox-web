@@ -28,12 +28,11 @@ mark{background:var(--red);color:#fff;padding:0 2px}
 .ls-tog{display:flex;width:100%;text-align:left;align-items:baseline;gap:6px;padding:7px 0 7px 12px;font:500 14px/1.3 var(--body);background:none;border:0;border-left:2px solid var(--line);color:var(--mute);cursor:pointer}
 .ls-tog::before{content:"▸";font-size:10px;transition:transform .2s;display:inline-block}
 .ls-al.open>.ls-tog::before{transform:rotate(90deg)}
+.ls-tog{text-decoration:none}
 .ls-tog:hover{color:var(--paper)}
 .ls-al.on>.ls-tog{color:var(--paper);border-color:var(--red);font-weight:700}
 .ls-t{display:none;margin:2px 0 8px 14px;padding:0 0 0 18px;font-size:13px;color:var(--mute)}
 .ls-al.open>.ls-t{display:block}
-.ls-all{list-style:none;margin-left:-18px}
-.ls-all a{color:var(--red)!important;font-weight:600}
 .ls-t a{display:block;padding:3px 0;text-decoration:none;color:var(--mute)}
 .ls-t a:hover,.ls-t a.cur{color:var(--paper)}
 .ls-t a.cur{font-weight:700}
