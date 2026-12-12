@@ -84,3 +84,18 @@ Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho 
 
 ## Publikování (až budeš chtít)
 Celou složku stačí nahrát na libovolný hosting (Netlify, Vercel, GitHub Pages, Wedos…). V `index.html` pak smaž řádek `<meta name="robots" content="noindex">`.
+
+## Návrhy designu v2 (k výběru)
+
+Tři varianty vedle původního `index.html` (ten zůstává beze změny). Sdílí `js/data.js` a `assets/`.
+
+| Soubor | Styl |
+|---|---|
+| `design-modern.html` + `css/modern.css` | A – moderní: tmavá, slider vybraných desek v barvě obalu |
+| `design-clean.html` + `css/clean.css` | B – čistá: světlá, přehledná, obal na barevném poli |
+| `design-media.html` + `css/media.css` | C – interaktivní: celoplošné video/fotky, zeď obalů, rozbalovací umělci |
+
+Všechny tři používají `js/app-v2.js`: menu Home / Releases / Artists / Lyrics / Merch / Contact,
+News jen na úvodní stránce (+ `#/news`), odkazy na sítě jsou pod Contact (`#/links` přesměruje).
+Hero bere desky z `SITE.featured` (prázdné = 5 nejnovějších) a barvu z obalu; bledý obal dostane červenou labelu.
+Po výběru stačí vybraný `design-*.html` přejmenovat na `index.html`.

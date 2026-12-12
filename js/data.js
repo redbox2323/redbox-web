@@ -18,8 +18,16 @@ window.SITE = {
   },
   "currency": "Kč",
   "player": "spotify",
-  "contactFormEndpoint": ""
+  "contactFormEndpoint": "",
+  "featured": [],
+  "heroVideo": "",
+  "heroPoster": ""
 };
+// featured   – slugy desek pro hero na úvodní stránce, např. ["connections", "jak-se-mi-to-mohlo-stat"].
+//              Prázdné = 5 nejnovějších. Barva pozadí se bere z obalu; u bledého obalu je červená
+//              labelu. Vlastní barvu lze dát desce polem "color": "#1d3c8f".
+// heroVideo  – (jen interaktivní verze) cesta k videu na pozadí, např. "assets/hero.mp4".
+//              Prázdné = prolínají se fotky umělců. heroPoster = obrázek, než se video načte.
 
 window.ARTISTS = [
   {
