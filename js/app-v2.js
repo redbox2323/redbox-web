@@ -25,7 +25,7 @@
   const SERVICES = [
     ["spotify", "Spotify", "#1ed760", (r) => "https://open.spotify.com/album/" + r.spotify],
     ["apple", "Apple Music", "#fa2d48", (r, a) => "https://music.apple.com/search?term=" + q(a.name + " " + r.title)],
-    ["youtube", "YouTube Music", "#ff0000", (r, a) => "https://music.youtube.com/search?q=" + q(a.name + " " + r.title)],
+    ["youtube", "YouTube Music", "#ff0000", (r, a) => ytList(r) ? "https://music.youtube.com/playlist?list=" + ytList(r) : "https://music.youtube.com/search?q=" + q(a.name + " " + r.title)],
     ["amazon", "Amazon Music", "#25d1da", (r, a) => "https://music.amazon.com/search/" + q(a.name + " " + r.title)],
     ["deezer", "Deezer", "#a238ff", (r, a) => "https://www.deezer.com/search/" + q(a.name + " " + r.title)],
     ["tidal", "Tidal", "#ffffff", (r, a) => "https://tidal.com/search?q=" + q(a.name + " " + r.title)],
@@ -36,26 +36,37 @@
   // ---------- přehrávač ----------
   const player = $("#player");
   let nowPlaying = null;
-  function play(kind, id, title, sub, cover) {
+  // YouTube Music playlist alba: r.ytList nebo odkaz v r.links.youtube (…?list=OLAK5uy_…)
+  function ytList(r) {
+    if (r.ytList) return r.ytList;
+    const m = String((r.links && r.links.youtube) || "").match(/[?&]list=([\w-]+)/);
+    return m ? m[1] : "";
+  }
+  // celé skladby: YouTube (hraje všem), jinak Spotify embed (bez přihlášení jen ukázky)
+  function play(kind, id, title, sub, cover, sp) {
     nowPlaying = id;
     $(".player-cover", player).src = cover || "";
     $(".player-title", player).textContent = title;
     $(".player-sub", player).textContent = sub;
     const box = $(".player-embed", player);
+    player.classList.toggle("yt", kind === "yt");
     if (kind === "audio") {
       box.innerHTML = '<audio controls autoplay src="' + esc(id) + '"></audio>';
+    } else if (kind === "yt") {
+      box.innerHTML = '<iframe title="YouTube player" src="https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(sp.list) +
+        (sp.index ? "&index=" + sp.index : "") + '&autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     } else {
       box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/' + kind + "/" + id +
         '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
     }
-    // celé skladby hraje jen Spotify s přihlášením; na mobilu proto odkaz do aplikace Spotify
     let open = $(".player-open", player);
     if (!open) {
       open = document.createElement("a"); open.className = "player-open"; open.target = "_blank"; open.rel = "noopener";
       player.insertBefore(open, $(".player-close", player));
     }
-    open.hidden = kind === "audio";
-    open.href = "https://open.spotify.com/" + kind + "/" + id;
+    const spK = kind === "yt" ? sp.kind : kind, spId = kind === "yt" ? sp.id : id;
+    open.hidden = kind === "audio" || !spId;
+    open.href = "https://open.spotify.com/" + spK + "/" + spId;
     open.innerHTML = '<span class="sp-dot"></span>Open in Spotify';
     player.hidden = false;
     document.body.style.setProperty("--player-h", player.offsetHeight + "px");
@@ -63,13 +74,16 @@
   }
   function playRelease(slug) {
     const r = release(slug); if (!r) return;
-    play("album", r.spotify, r.title, artist(r.artist).name + " · " + r.type, r.cover);
+    const sub = artist(r.artist).name + " · " + r.type, list = ytList(r);
+    if (list) play("yt", r.spotify, r.title, sub, r.cover, { list, kind: "album", id: r.spotify });
+    else play("album", r.spotify, r.title, sub, r.cover);
   }
   function playTrack(id) {
     const f = findTrack(id); if (!f) return;
-    const a = artist(f.r.artist);
+    const a = artist(f.r.artist), list = ytList(f.r), sub = a.name + " — " + f.r.title;
     if (S.player === "audio" && f.t.preview) play("audio", f.t.preview, f.t.title, a.name, f.r.cover);
-    else play("track", id, f.t.title, a.name + " — " + f.r.title, f.r.cover);
+    else if (list) play("yt", id, f.t.title, sub, f.r.cover, { list, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
+    else play("track", id, f.t.title, sub, f.r.cover);
     nowPlaying = id; markPlaying();
   }
   function markPlaying() {
