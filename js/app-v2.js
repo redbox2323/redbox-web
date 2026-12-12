@@ -1,4 +1,4 @@
-/* RED BOX music — logika webu (v2: tři varianty designu, viz data-v na <html>) (obsah se needituje tady, ale v js/data.js) */
+/* Red Box Records — logika webu (v2: tři varianty designu, viz data-v na <html>) (obsah se needituje tady, ale v js/data.js) */
 (function () {
   "use strict";
   const S = window.SITE, A = window.ARTISTS, R = window.RELEASES, N = window.NEWS, P = window.PRODUCTS;
@@ -288,9 +288,10 @@
     '<div class="grid artists">' + A.map(acard).join("") + "</div></div></section>";
   const sectionNews = () => '<section class="section" id="news"><div class="wrap"><div class="sec-head"><h2 class="display h2">News</h2><a class="more" href="#/news">All news →</a></div>' +
     '<div class="news-list">' + newsItems().slice(0, 4).map(nitem).join("") + "</div></div></section>";
-  const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch shop</span><h2 class="display h2" style="margin:16px 0 20px">Wear the box.</h2>' +
-    '<p class="lead muted">Hoodies, jerseys, caps and tees from the RED BOX crew.</p><a class="btn red" href="#/shop">Shop merch</a></div>' +
-    '<img loading="lazy" src="assets/merch-banner.jpg" alt="RED BOX merch"></div></section>';
+  const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Coming soon.</h2>' +
+    '<p class="lead muted">We\'re preparing Red Box Records merch — tees, caps, hoodies and jerseys. Follow us on Instagram to be the first to know.</p>' +
+    '<div class="row">' + (S.socials.instagram ? '<a class="btn red" href="' + esc(S.socials.instagram) + '" target="_blank" rel="noopener">Follow on Instagram</a>' : "") + '<a class="btn" href="#/shop">Preview</a></div></div>' +
+    '<div class="merch-soon">' + P.filter((p) => p.image).slice(0, 3).map((p) => '<figure><img loading="lazy" src="' + p.image + '" alt="' + esc(p.title) + ' (preview)"><figcaption>Preview</figcaption></figure>').join("") + "</div></div></section>";
 
   const HOME = {};
 
@@ -501,7 +502,7 @@
     const pop = a.popular.map(findTrack).filter(Boolean);
     const popRel = { title: "Popular", artist: a.slug, tracks: pop.map((f) => f.t) };
     const socials = socialLinks(a.socials);
-    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt=""><div class="wrap"><span class="kicker red">' + esc(a.origin || "RED BOX artist") + "</span>" +
+    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt=""><div class="wrap"><span class="kicker red">' + esc(a.origin || "Artist project") + "</span>" +
       '<h1 class="display h1" style="margin-top:14px">' + esc(a.name) + "</h1>" +
       '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
       '<a class="btn" href="' + esc(a.socials.spotify) + '" target="_blank" rel="noopener">Follow on Spotify</a></div></div></section>' +
@@ -702,7 +703,7 @@
   }
 
   pages.shop = () =>
-    '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Shop</h1><p class="lead muted" style="margin-top:20px">Official RED BOX merch. Pick a size and check out securely in our store.</p></header>' +
+    '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Shop</h1><p class="lead muted" style="margin-top:20px">Official Red Box Records merch is coming soon. Here is a preview of what we are preparing.</p></header>' +
     '<div class="grid shop" style="padding-bottom:100px">' + P.map((p) =>
       '<article class="prod" data-prod="' + p.slug + '"><div class="pimg">' +
       (p.image ? '<img loading="lazy" src="' + p.image + '" alt="' + esc(p.title) + '">' : '<div class="ph"><span></span>RED<br>BOX</div>') +
@@ -721,31 +722,31 @@
         '<span class="display">' + esc(name) + "</span></a><ul>" +
         items.map(([k, v]) => '<li><a href="' + esc(v) + '" target="_blank" rel="noopener">' + (SOCIAL_NAMES[k] || k) + "<span>↗</span></a></li>").join("") + "</ul></div>";
     };
-    return lc("RED BOX", "", "#/", S.socials) + A.map((a) => lc(a.name, a.avatar, "#/artist/" + a.slug, a.socials)).join("");
+    return lc("Red Box Records", "", "#/", S.socials) + A.map((a) => lc(a.name, a.avatar, "#/artist/" + a.slug, a.socials)).join("");
   };
 
   pages.contact = () =>
     '<div class="wrap"><header class="page-head"><span class="kicker red">Get in touch</span><h1 class="display h1">Contact</h1></header>' +
     '<div class="two"><div><span class="kicker" style="display:block;margin-bottom:18px">Collaboration request</span>' +
     '<form class="form" id="cform"><div class="row2"><label>Name<input name="name" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>' +
-    '<label>Topic<select name="topic"><option>Collaboration</option><option>Booking</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
+    '<label>Topic<select name="topic"><option>Collaboration</option><option>Production &amp; songwriting</option><option>Remastering</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
     '<label>Link (demo, profile…)<input name="link" type="url" placeholder="https://"></label>' +
     '<label>Message<textarea name="message" required></textarea></label>' +
     '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg"></div></form></div>' +
     '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><a class="big-mail" href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>" +
-    '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>What we do</dt><dd>' + esc(S.tagline) + "</dd></div></dl></div></aside></div>" +
+    '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div></aside></div>" +
     '<section class="section" id="links" style="padding-bottom:100px"><div class="sec-head"><h2 class="display h2">Follow us</h2></div>' +
     '<div class="links-grid">' + linkCards() + "</div></section></div>";
 
   pages.notfound = () => '<div class="wrap"><header class="page-head"><span class="kicker red">404</span><h1 class="display h1">Lost in the mix</h1><p style="margin-top:24px"><a class="btn" href="#/">Back home</a></p></header></div>';
 
   // ---------- patička ----------
-  $("#foot").innerHTML = '<div class="wrap"><div class="big">RED BOX<i></i></div><div class="cols">' +
-    '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.claim) + "</p></div>" +
+  $("#foot").innerHTML = '<div class="wrap"><div class="big" aria-label="Red Box Records"><i></i>RED BOX<small>records</small></div><div class="cols">' +
+    '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + '</p><p class="muted">' + esc(S.claim) + "</p></div>" +
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
-    '<div class="legal"><span>© ' + new Date().getFullYear() + " RED BOX music</span><span>" + esc(S.email) + "</span></div></div>";
+    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + esc(S.email) + "</span></div></div>";
 
   // ---------- šipka nahoru ----------
   const toTop = document.createElement("button");
@@ -783,7 +784,7 @@
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact" }[name];
-    document.title = (t ? t + " — " : "") + "RED BOX music";
+    document.title = (t ? t + " — " : "") + "Red Box Records";
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);

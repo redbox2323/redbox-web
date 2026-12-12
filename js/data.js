@@ -5,9 +5,10 @@
 
 window.SITE = {
   "name": "RED BOX",
-  "sub": "music",
-  "tagline": "Artist representation, songwriting, music production.",
-  "claim": "Crafting beats, shaping stories, bringing sound to life.",
+  "sub": "records",
+  "tagline": "Independent record label & music production.",
+  "services": "Production, songwriting, lyrics, arrangement, dramaturgy, remastering.",
+  "claim": "Music without limits.",
   "email": "redbox2323@gmail.com",
   "socials": {
     "instagram": "https://www.instagram.com/redboxmusicpro/",
@@ -208,7 +209,7 @@ window.ARTISTS = [
   {
     "slug": "red-box-music",
     "name": "Red Box Music",
-    "tagline": "A creative hub for diverse musical projects. Music without limits.",
+    "tagline": "A creative music project: children's songs, meditation, electronic and world music.",
     "genres": [
       "Children's",
       "Meditation",
@@ -218,7 +219,7 @@ window.ARTISTS = [
     ],
     "origin": "",
     "bio": [
-      "Red Box Music is a creative hub for diverse musical projects, bringing together artists, producers, and visionary sounds across multiple genres. Music without limits."
+      "Red Box Music is a creative music project in the Red Box Records catalogue. It ranges from children's songs and lullabies to meditation, electronic and world music — open to any genre the song needs."
     ],
     "socials": {
       "instagram": "",
