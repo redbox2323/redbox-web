@@ -62,6 +62,7 @@
         sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t ? "https://open.spotify.com/track/" + t.spotify : "https://open.spotify.com/album/" + r.spotify };
     });
   }
+  const amUrl = (r, a) => (r.links && r.links.apple) || "https://music.apple.com/search?term=" + q(a.name + " " + r.title);
   const ytUrl = (r, a, title) => (r.links && r.links.youtube) || "https://music.youtube.com/search?q=" + q(a.name + " " + (title || r.title));
   function showPlayer() {
     player.hidden = false;
@@ -79,6 +80,7 @@
     $(".player-embed", player).innerHTML = "";
     setMeta(it.title, it.sub, it.cover);
     $(".pl-sp", player).href = it.spotify;
+    $(".pl-am", player).href = amUrl(it.r, it.a);
     $(".pl-yt", player).href = ytUrl(it.r, it.a, it.title);
     $(".pl-prev", player).disabled = i === 0;
     $(".pl-next", player).disabled = i === queue.length - 1;
@@ -139,6 +141,7 @@
     if (playQueue(r, 0)) return;
     const sub = artist(r.artist).name + " · " + r.type, list = ytList(r), video = ytVideo(r);
     $(".pl-yt", player).href = ytUrl(r, artist(r.artist));
+    $(".pl-am", player).href = amUrl(r, artist(r.artist));
     if (list || video) play("yt", r.spotify, r.title, sub, r.cover, { list, video, kind: "album", id: r.spotify });
     else play("album", r.spotify, r.title, sub, r.cover);
   }
@@ -149,6 +152,7 @@
     if (qu) { queue = qu; loadItem(Math.max(0, qu.findIndex((x) => x.id === id))); return; }
     const a = artist(f.r.artist), list = ytList(f.r), video = f.r.tracks.length === 1 && ytVideo(f.r), sub = a.name + " — " + f.r.title;
     $(".pl-yt", player).href = ytUrl(f.r, a, f.t.title);
+    $(".pl-am", player).href = amUrl(f.r, a);
     if (list || video) play("yt", id, f.t.title, sub, f.r.cover, { list, video, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
     else play("track", id, f.t.title, sub, f.r.cover);
   }

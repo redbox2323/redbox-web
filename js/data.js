@@ -255,7 +255,7 @@ window.RELEASES = [
     "cover": "assets/covers/6Df1ft6FIVFSl2yOWnTbrl.jpg",
     "spotify": "6Df1ft6FIVFSl2yOWnTbrl",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6843716248",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mgQu78ZuEit-M5_rsLNBE-XuSW20NOzbg",
       "bandcamp": "",
@@ -376,7 +376,7 @@ window.RELEASES = [
     "cover": "assets/covers/3sxDburh8KSwZkiWp1XiBM.jpg",
     "spotify": "3sxDburh8KSwZkiWp1XiBM",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6835485959",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nfMH6QeEhh80QkR5zzJ5ynie2wnGbCN4s",
       "bandcamp": "",
@@ -504,7 +504,7 @@ window.RELEASES = [
     "cover": "assets/covers/3eKKibeMCgW83SqXKKbrgS.jpg",
     "spotify": "3eKKibeMCgW83SqXKKbrgS",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6835313450",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nL0BY7EzR9dU8569ePtFUx8aH1wDOjaBI",
       "bandcamp": "",
@@ -664,7 +664,7 @@ window.RELEASES = [
     "cover": "assets/covers/5FIWuq1SedZ9O7XS5YmEPo.jpg",
     "spotify": "5FIWuq1SedZ9O7XS5YmEPo",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6830412764",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lXMxCwrJo_pPyWpRaCxM3Ki3UN47MEjNg",
       "bandcamp": "",
@@ -792,7 +792,7 @@ window.RELEASES = [
     "cover": "assets/covers/7gbS0CxZmrqRDWTokwJDRI.jpg",
     "spotify": "7gbS0CxZmrqRDWTokwJDRI",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6827528753",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kP9FYq1DWCql6b-l1SCgLPoD_yzMYS_to",
       "bandcamp": "",
@@ -945,7 +945,7 @@ window.RELEASES = [
     "cover": "assets/covers/58ccbOzEFzk7bK4eb9AODz.jpg",
     "spotify": "58ccbOzEFzk7bK4eb9AODz",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6821008997",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mNnLa5YNFIDrXJeOTydP524DVqIKBeMbA",
       "bandcamp": "",
@@ -1065,7 +1065,7 @@ window.RELEASES = [
     "cover": "assets/covers/4RBIUsCfqgvp01M4rrNr1I.jpg",
     "spotify": "4RBIUsCfqgvp01M4rrNr1I",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6792739307",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lei8mBB_tLQjqGQVj63sYUEB9Z0bMgyeE",
       "bandcamp": "",
@@ -1209,7 +1209,7 @@ window.RELEASES = [
     "cover": "assets/covers/21325wEggfDNl0aLIizqNt.jpg",
     "spotify": "21325wEggfDNl0aLIizqNt",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6786287134",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nXFZQ2TRnEkNracWlsFXOd-2U0ZZsWJQo",
       "bandcamp": "",
@@ -1329,7 +1329,7 @@ window.RELEASES = [
     "cover": "assets/covers/52x9YXg7rgFzimiafE9U40.jpg",
     "spotify": "52x9YXg7rgFzimiafE9U40",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6775955279",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nkFrMV4TUMgm23y1TLtxGlQX74rpY4Yqg",
       "bandcamp": "",
@@ -1457,7 +1457,7 @@ window.RELEASES = [
     "cover": "assets/covers/0vf39gL6oLGjqSms5Es1SO.jpg",
     "spotify": "0vf39gL6oLGjqSms5Es1SO",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/6770070095",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kCoGn8bo5syO7XVtfOdMhEB90cVY1M5JI",
       "bandcamp": "",
@@ -1577,7 +1577,7 @@ window.RELEASES = [
     "cover": "assets/covers/0ImO6FmDWlVZEMGV3aR0Ob.jpg",
     "spotify": "0ImO6FmDWlVZEMGV3aR0Ob",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1895290062",
       "amazon": "",
       "youtube": "https://music.youtube.com/watch?v=t2PZKWV9wzs",
       "bandcamp": "",
@@ -1609,7 +1609,7 @@ window.RELEASES = [
     "cover": "assets/covers/7rJfBBHY30AaTwwep26hrw.jpg",
     "spotify": "7rJfBBHY30AaTwwep26hrw",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1888816752",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nASbVfYdopeimGWTcG6Tp_MFgW-Mt2SO0",
       "bandcamp": "",
@@ -1745,7 +1745,7 @@ window.RELEASES = [
     "cover": "assets/covers/4iLG3LN2eCclVPA3txOmh5.jpg",
     "spotify": "4iLG3LN2eCclVPA3txOmh5",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1874292762",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nBHZfUN73E9IvqetMNyfuX6MADOom0fGw",
       "bandcamp": "",
@@ -1865,7 +1865,7 @@ window.RELEASES = [
     "cover": "assets/covers/3Mpm1vdEBpGJXq2VS1p92u.jpg",
     "spotify": "3Mpm1vdEBpGJXq2VS1p92u",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1872576761",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_m5LiwydJ0UccE9RL-DzSGZLo9UpzLqdnk",
       "bandcamp": "",
@@ -1987,7 +1987,7 @@ window.RELEASES = [
     "cover": "assets/covers/7uDhKJ160Bwvro8Er7PAdy.jpg",
     "spotify": "7uDhKJ160Bwvro8Er7PAdy",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1868645361",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mu4nf1UCXFVo6hCGgTc47CaAhuOb6g-bY",
       "bandcamp": "",
@@ -2109,7 +2109,7 @@ window.RELEASES = [
     "cover": "assets/covers/5oVtlGmhtyxY95b3tWPiE3.jpg",
     "spotify": "5oVtlGmhtyxY95b3tWPiE3",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1866174585",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mAlMr6zWloSEMSW4atUYhzOuNiBpf-gow",
       "bandcamp": "",
@@ -2241,7 +2241,7 @@ window.RELEASES = [
     "cover": "assets/covers/3IwiwD5ECuGuGLrbmutyeD.jpg",
     "spotify": "3IwiwD5ECuGuGLrbmutyeD",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1861281652",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mrfum8iboWUJ-vYP-LkcYUs5nA86CPnHU",
       "bandcamp": "",
@@ -2361,7 +2361,7 @@ window.RELEASES = [
     "cover": "assets/covers/456BNT3lUG48wpCb5JIKMK.jpg",
     "spotify": "456BNT3lUG48wpCb5JIKMK",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1858235044",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l5YKZasvuAaKULA84VehgYlY18l13i9vI",
       "bandcamp": "",
@@ -2489,7 +2489,7 @@ window.RELEASES = [
     "cover": "assets/covers/7kyeFQoWu7tQC2Z9rUCXI2.jpg",
     "spotify": "7kyeFQoWu7tQC2Z9rUCXI2",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1856513192",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mZYk2m5-U0kq4KpqktBPBUJA4UzeTvL-s",
       "bandcamp": "",
@@ -2649,7 +2649,7 @@ window.RELEASES = [
     "cover": "assets/covers/4ATrlZR0ahWAU50X1MQvjq.jpg",
     "spotify": "4ATrlZR0ahWAU50X1MQvjq",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1853997873",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mfPi5PZ8M_bLurlDBqe-K3jfBGh5CgmI4",
       "bandcamp": "",
@@ -2793,7 +2793,7 @@ window.RELEASES = [
     "cover": "assets/covers/11D4iQFpXphiYzeY7MzEe5.jpg",
     "spotify": "11D4iQFpXphiYzeY7MzEe5",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1844932656",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kdquRphAfaOmi-2XcXF48jOkJnpzYPeCU",
       "bandcamp": "",
@@ -2931,7 +2931,7 @@ window.RELEASES = [
     "cover": "assets/covers/0uJ7QQAy6TVFGPwqg1QPFA.jpg",
     "spotify": "0uJ7QQAy6TVFGPwqg1QPFA",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1840437730",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lOEBGxSBK-PbGwrRWdhQr5CKoZx_pXK3g",
       "bandcamp": "",
@@ -3067,7 +3067,7 @@ window.RELEASES = [
     "cover": "assets/covers/6kFdmH1Rj8bycbBZxi8o4w.jpg",
     "spotify": "6kFdmH1Rj8bycbBZxi8o4w",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1837448670",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_khrfhYGWXxZxWTZpGnl6LM_z9XIqifBp4",
       "bandcamp": "",
@@ -3187,7 +3187,7 @@ window.RELEASES = [
     "cover": "assets/covers/2gifSq7uSvCUoB58Nh9t8g.jpg",
     "spotify": "2gifSq7uSvCUoB58Nh9t8g",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1833275368",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l5eJqnrNYhLu0EnwTlBjZFcoEKlHTx4FM",
       "bandcamp": "",
@@ -3347,7 +3347,7 @@ window.RELEASES = [
     "cover": "assets/covers/0bCNu3IcK3BWWfmIzOfCIV.jpg",
     "spotify": "0bCNu3IcK3BWWfmIzOfCIV",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1827368403",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_le78Ze_sCbISjz6kFsDWPCHCrWNl-oJD4",
       "bandcamp": "",
@@ -3483,7 +3483,7 @@ window.RELEASES = [
     "cover": "assets/covers/74e9hDroRMn3HCGY3YB5IM.jpg",
     "spotify": "74e9hDroRMn3HCGY3YB5IM",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1822240323",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l4wupSxWzWQpvI_Nd8uShBvjMFaC4OtUk",
       "bandcamp": "",
@@ -3619,7 +3619,7 @@ window.RELEASES = [
     "cover": "assets/covers/3oS0xaWR3RzNHf1LZoeeoL.jpg",
     "spotify": "3oS0xaWR3RzNHf1LZoeeoL",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1819237329",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nLinpa7i1-C3LJNdPqLnmPODnSmyf1r5A",
       "bandcamp": "",
@@ -3755,7 +3755,7 @@ window.RELEASES = [
     "cover": "assets/covers/1CwXsT3oMLONyrLlIwSKUm.jpg",
     "spotify": "1CwXsT3oMLONyrLlIwSKUm",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1816847623",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_k9ilIKmsLea2ohwnv-1dLJt5FGpGTf95s",
       "bandcamp": "",
@@ -3899,7 +3899,7 @@ window.RELEASES = [
     "cover": "assets/covers/0J3YnP4t1cwXNzWMS3osyj.jpg",
     "spotify": "0J3YnP4t1cwXNzWMS3osyj",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1799582944",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_ktzRFAKQkDoJmH74mxhZSSHl6-KREkNvA",
       "bandcamp": "",
@@ -4035,7 +4035,7 @@ window.RELEASES = [
     "cover": "assets/covers/6OK1zEQD1Imvqib5AXWyH4.jpg",
     "spotify": "6OK1zEQD1Imvqib5AXWyH4",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1799906569",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_k9ONl5F1FgQdeTT0r1CJ0VFAQsdDamIRc",
       "bandcamp": "",
@@ -4067,7 +4067,7 @@ window.RELEASES = [
     "cover": "assets/covers/3fzpg7sLm4oJolzgKHwABw.jpg",
     "spotify": "3fzpg7sLm4oJolzgKHwABw",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1799890553",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mGjn0-d2FmGYOFMKde0eazK4slCdQcbh4",
       "bandcamp": "",
@@ -4099,7 +4099,7 @@ window.RELEASES = [
     "cover": "assets/covers/6VXP1ZUcTwUkcNCf8GpuHi.jpg",
     "spotify": "6VXP1ZUcTwUkcNCf8GpuHi",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1798771739",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mzrjx0yazlWEaMIOPUrjdDU-5N4Ld-0Ss",
       "bandcamp": "",
@@ -4253,7 +4253,7 @@ window.RELEASES = [
     "cover": "assets/covers/1GL6NRdxbe8G5JenMH2Fey.jpg",
     "spotify": "1GL6NRdxbe8G5JenMH2Fey",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1799555987",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mEOuIKbMRkeYAsypDtBW4oDM7YLm7O8fI",
       "bandcamp": "",
@@ -4293,7 +4293,7 @@ window.RELEASES = [
     "cover": "assets/covers/3q6t0LikAQ6wGb7amn6IMb.jpg",
     "spotify": "3q6t0LikAQ6wGb7amn6IMb",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1797476927",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mpuEZ1eFqNXYcP0-di8DAXF7pjKofDU2A",
       "bandcamp": "",
@@ -4437,7 +4437,7 @@ window.RELEASES = [
     "cover": "assets/covers/5B2QNKCtTYvwFIVjCeHMwM.jpg",
     "spotify": "5B2QNKCtTYvwFIVjCeHMwM",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1796993745",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lPb87dTXivZqbHfOiL5OH1WcuNn7gxdVU",
       "bandcamp": "",
@@ -4557,7 +4557,7 @@ window.RELEASES = [
     "cover": "assets/covers/5PgjhwBQBy7qMqIbE4bN7H.jpg",
     "spotify": "5PgjhwBQBy7qMqIbE4bN7H",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1796904434",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lW2ikK2U6i9fFg5JNQp6-8ZaB0G015YOY",
       "bandcamp": "",
@@ -4685,7 +4685,7 @@ window.RELEASES = [
     "cover": "assets/covers/0QoydaTU0iuIlyjdRHKy5q.jpg",
     "spotify": "0QoydaTU0iuIlyjdRHKy5q",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1796733567",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lGdLXinUoaoZaukYuAV20NID77Kp6ys-4",
       "bandcamp": "",
@@ -4814,7 +4814,7 @@ window.RELEASES = [
     "cover": "assets/covers/2auS8JdlbbjXuw98mWlPgv.jpg",
     "spotify": "2auS8JdlbbjXuw98mWlPgv",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1796665453",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_kWPjPDWSEO9Lo5TC6exJknjf4wMxG1KrM",
       "bandcamp": "",
@@ -4871,7 +4871,7 @@ window.RELEASES = [
     "cover": "assets/covers/3U9j2Ot8SjbVr76k42ojnq.jpg",
     "spotify": "3U9j2Ot8SjbVr76k42ojnq",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1796273848",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_lTU3xoxJSoYKKx6u4Gx8kBjZ-igEMb0B4",
       "bandcamp": "",
@@ -4951,7 +4951,7 @@ window.RELEASES = [
     "cover": "assets/covers/6ALQnKHzgvVkbbnEY4Pf2e.jpg",
     "spotify": "6ALQnKHzgvVkbbnEY4Pf2e",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1795345457",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_ltkR6BB23Zad-NTSIsiN1NwiafZG-IohM",
       "bandcamp": "",
@@ -4983,7 +4983,7 @@ window.RELEASES = [
     "cover": "assets/covers/3dGSZ4Scq6rvMwKminEWNF.jpg",
     "spotify": "3dGSZ4Scq6rvMwKminEWNF",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1794020787",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mhcxTx5UyhxlPqbPXWlhJRr95hhhAv3Gc",
       "bandcamp": "",
@@ -5047,7 +5047,7 @@ window.RELEASES = [
     "cover": "assets/covers/7slWyyMvJX8e3a9z4TpI9V.jpg",
     "spotify": "7slWyyMvJX8e3a9z4TpI9V",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1793484718",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_n18jtMf8n1jQQwapFTRv0l8aHw04hUeNg",
       "bandcamp": "",
@@ -5167,7 +5167,7 @@ window.RELEASES = [
     "cover": "assets/covers/5WcvOTqn9NVDamm2Q2nV6j.jpg",
     "spotify": "5WcvOTqn9NVDamm2Q2nV6j",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1792338802",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_nQuqrP6GBqPxY8XPdZkiQLd1te_UauHiI",
       "bandcamp": "",
@@ -5301,7 +5301,7 @@ window.RELEASES = [
     "cover": "assets/covers/5HEecg8ovilD1gikV1tIer.jpg",
     "spotify": "5HEecg8ovilD1gikV1tIer",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1791306246",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_l-1KwM5Aa-8Ak-iT5MQ8bpbic3yOPTGe8",
       "bandcamp": "",
@@ -5439,7 +5439,7 @@ window.RELEASES = [
     "cover": "assets/covers/0euC9VYRFo2CWuBWP5LFvN.jpg",
     "spotify": "0euC9VYRFo2CWuBWP5LFvN",
     "links": {
-      "apple": "",
+      "apple": "https://music.apple.com/album/1789935170",
       "amazon": "",
       "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_mou1-JjQ5tnDOBflFdcE3NkfecpG42gSc",
       "bandcamp": "",
