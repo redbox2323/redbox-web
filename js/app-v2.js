@@ -525,7 +525,7 @@
         (t.feat.length ? '<small class="muted">feat. ' + esc(t.feat.join(", ")) + "</small>" : "") + "</div>" +
         '<div class="sa"><button class="ib play" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '">▶</button>' +
         (t.lyrics ? '<button class="ib" data-copy="' + t.spotify + '">Copy text</button><button class="ib" data-link="' + t.spotify + '">Copy link</button>' : "") + "</div></header>" +
-        (t.lyrics ? '<div class="lyrics-text">' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") + "</div>" : '<p class="soon">' + (r.instrumental || /instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
+        (t.lyrics ? '<div class="lyrics-text">' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") + "</div>" : '<p class="soon">' + (r.instrumental || t.instrumental || /instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
       (() => { const list = lyrAlbums(), k = list.indexOf(r), p = list[k - 1], n = list[k + 1];
         return '<nav class="lyr-pn">' + (p ? '<a href="' + lyrUrl(p) + '"><small>← Previous album</small><b>' + esc(p.title) + "</b></a>" : "<span></span>") +
           (n ? '<a class="nx" href="' + lyrUrl(n) + '"><small>Next album →</small><b>' + esc(n.title) + "</b></a>" : "") + "</nav>"; })() +

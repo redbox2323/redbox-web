@@ -907,6 +907,7 @@ window.RELEASES = [
         "preview": ""
       },
       {
+        "instrumental": true,
         "title": "Mírová dohra",
         "spotify": "6PAzKIX8jjrLSaOxKx4vEh",
         "duration": 242,
@@ -4788,6 +4789,7 @@ window.RELEASES = [
     "slug": "the-power-within",
     "title": "The Power Within",
     "artist": "red-box-music",
+    "instrumental": true,
     "type": "Album",
     "date": "2025-02-19",
     "cover": "assets/covers/2auS8JdlbbjXuw98mWlPgv.jpg",
@@ -4844,6 +4846,7 @@ window.RELEASES = [
     "slug": "love-your-chakras",
     "title": "Love Your Chakras",
     "artist": "red-box-music",
+    "instrumental": true,
     "type": "Album",
     "date": "2025-02-10",
     "cover": "assets/covers/3U9j2Ot8SjbVr76k42ojnq.jpg",
