@@ -76,6 +76,7 @@ window.ARTISTS = [
     "spotify": "2sN07rDQ7nwypg5BFqNYg2",
     "photo": "assets/artists/maisha-ray-card.jpg",
     "header": "assets/artists/maisha-ray-header.jpg",
+    "hero": "assets/artists/maisha-ray-hero.jpg",
     "avatar": "assets/artists/maisha-ray-avatar.jpg",
     "popular": [
       "1yg1fVnM0Ld7lxClPjhJKh",
@@ -118,6 +119,7 @@ window.ARTISTS = [
     "spotify": "7sw7C6YjI8MXM2QzZWgn0y",
     "photo": "assets/artists/west-coast-mess-card.jpg",
     "header": "assets/artists/west-coast-mess-header.jpg",
+    "hero": "assets/artists/west-coast-mess-hero.jpg",
     "avatar": "assets/artists/west-coast-mess-avatar.jpg",
     "popular": [
       "1137xpbSyx6JjJqwpd3UFL",
@@ -155,6 +157,7 @@ window.ARTISTS = [
     "spotify": "6OXSKAP9W5H5B4pRuTdBLE",
     "photo": "assets/artists/taylor-milles-card.jpg",
     "header": "assets/artists/taylor-milles-header.jpg",
+    "hero": "assets/artists/taylor-milles-hero.jpg",
     "avatar": "assets/artists/taylor-milles-avatar.jpg",
     "popular": [
       "6BzjWyM9NdBE2R1SV51Zax",
@@ -192,6 +195,7 @@ window.ARTISTS = [
     "spotify": "1elmtdS6ujlS5ChfFG6z2w",
     "photo": "assets/artists/ludwig-smith-card.jpg",
     "header": "assets/artists/ludwig-smith-header.jpg",
+    "hero": "assets/artists/ludwig-smith-hero.jpg",
     "avatar": "assets/artists/ludwig-smith-avatar.jpg",
     "popular": [
       "6fG3qIm7rWtJWshKQ6AceJ",
