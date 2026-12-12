@@ -17,7 +17,6 @@ window.SITE = {
     "spotify": ""
   },
   "currency": "Kč",
-  "shop": { "album": 9, "track": 1, "currency": "USD", "format": "WAV + MP3", "demo": true },
   "player": "spotify",
   "contactFormEndpoint": "",
   "featured": [],
