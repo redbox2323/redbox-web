@@ -99,3 +99,10 @@ Všechny tři používají `js/app-v2.js`: menu Home / Releases / Artists / Lyri
 News jen na úvodní stránce (+ `#/news`), odkazy na sítě jsou pod Contact (`#/links` přesměruje).
 Hero bere desky z `SITE.featured` (prázdné = 5 nejnovějších) a barvu z obalu; bledý obal dostane červenou labelu.
 Po výběru stačí vybraný `design-*.html` přejmenovat na `index.html`.
+
+## Texty písní (v2)
+
+`js/lyrics.js` – `window.LYRICS = { "<spotify id skladby>": "text" }`. Vygenerováno z dokumentu „texty sborník“
+(karta = album; u anglických písní jen anglický text, bez českého překladu). Text se dá opravit přímo v souboru.
+Stránky: `#/lyrics` (hledání v názvech i textech, nejoblíbenější, alba), `#/lyrics/album/<slug>` (celé album na jedné stránce,
+odkaz na konkrétní píseň `?t=<spotify id>`). Žebříček lze nastavit v `SITE.topLyrics` (pole spotify id).

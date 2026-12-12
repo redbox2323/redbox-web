@@ -518,7 +518,7 @@
         (t.feat.length ? '<small class="muted">feat. ' + esc(t.feat.join(", ")) + "</small>" : "") + "</div>" +
         '<div class="sa"><button class="ib play" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '">▶</button>' +
         (t.lyrics ? '<button class="ib" data-copy="' + t.spotify + '">Copy text</button><button class="ib" data-link="' + t.spotify + '">Copy link</button>' : "") + "</div></header>" +
-        (t.lyrics ? '<div class="lyrics-text">' + esc(t.lyrics) + "</div>" : '<p class="soon">Lyrics coming soon.</p>') + "</article>").join("") +
+        (t.lyrics ? '<div class="lyrics-text">' + esc(t.lyrics) + "</div>" : '<p class="soon">' + (/instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
       "</div></div><div style=\"height:100px\"></div></div>";
   };
 
