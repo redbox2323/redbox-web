@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-v="media">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RED BOX music</title>
+<!-- Návrh designu: Interaktivní verze (media) -->
+<meta name="description" content="RED BOX music — artist representation, songwriting, music production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lyrics.css">
+<link rel="stylesheet" href="css/media.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3241b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#/" aria-label="RED BOX music — home">
+    <span class="brand-box" aria-hidden="true"></span>
+    <span class="brand-name">RED BOX</span><span class="brand-sub">music</span>
+  </a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <nav id="nav" class="nav">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/releases" data-nav="releases">Releases</a>
+    <a href="#/artists" data-nav="artists">Artists</a>
+    <a href="#/lyrics" data-nav="lyrics">Lyrics</a>
+    <a href="#/shop" data-nav="shop">Merch</a>
+    <a href="#/contact" data-nav="contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot" id="foot"></footer>
+
+<!-- Přehrávač drží hudbu i při přecházení mezi stránkami -->
+<div class="player" id="player" hidden>
+  <div class="player-meta">
+    <img class="player-cover" alt="">
+    <div><div class="player-title"></div><div class="player-sub"></div></div>
+  </div>
+  <div class="player-embed"></div>
+  <button class="player-close" aria-label="Close player">✕</button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/lyrics.js"></script>
+<script src="js/app-v2.js"></script>
+</body>
+</html>

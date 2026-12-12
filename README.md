@@ -84,3 +84,25 @@ Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho 
 
 ## Publikování (až budeš chtít)
 Celou složku stačí nahrát na libovolný hosting (Netlify, Vercel, GitHub Pages, Wedos…). V `index.html` pak smaž řádek `<meta name="robots" content="noindex">`.
+
+## Návrhy designu v2 (k výběru)
+
+Hlavní `index.html` je od teď moderní varianta A (`js/app-v2.js`, `css/modern.css`). Původní verze běží přes `js/app.js`. Náhledy variant (noindex) zůstávají vedle. Sdílí `js/data.js` a `assets/`.
+
+| Soubor | Styl |
+|---|---|
+| `design-modern.html` + `css/modern.css` | A – moderní: tmavá, slider vybraných desek v barvě obalu |
+| `design-clean.html` + `css/clean.css` | B – čistá: světlá, přehledná, obal na barevném poli |
+| `design-media.html` + `css/media.css` | C – interaktivní: celoplošné video/fotky, zeď obalů, rozbalovací umělci |
+
+Všechny tři používají `js/app-v2.js`: menu Home / Releases / Artists / Lyrics / Merch / Contact,
+News jen na úvodní stránce (+ `#/news`), odkazy na sítě jsou pod Contact (`#/links` přesměruje).
+Hero bere desky z `SITE.featured` (prázdné = 5 nejnovějších) a barvu z obalu; bledý obal dostane červenou labelu.
+Moderní varianta už je nasazená jako `index.html`; při změnách v `design-modern.html` je potřeba změnu přenést i do `index.html`.
+
+## Texty písní (v2)
+
+`js/lyrics.js` – `window.LYRICS = { "<spotify id skladby>": "text" }`. Vygenerováno z dokumentu „texty sborník“
+(karta = album; u anglických písní jen anglický text, bez českého překladu). Text se dá opravit přímo v souboru.
+Stránky: `#/lyrics` (hledání v názvech i textech, nejoblíbenější, alba), `#/lyrics/album/<slug>` (celé album na jedné stránce,
+odkaz na konkrétní píseň `?t=<spotify id>`). Žebříček lze nastavit v `SITE.topLyrics` (pole spotify id).

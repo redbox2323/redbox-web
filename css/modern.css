@@ -1,0 +1,94 @@
+/* ---- společné pro návrhy v2: šířka obsahu, menu, drobnosti ---- */
+/* Pozadí a hero jdou přes celou šířku okna, obsah drží max. šířku (--max), aby řádky nebyly nečitelně dlouhé. */
+:root{--max:1360px}
+body{overflow-x:clip}
+.btn.white{background:#fff;color:#111;border-color:#fff}
+.btn.white:hover{background:transparent;color:#fff}
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+.links-grid{margin-top:8px}
+
+/* =========================================================
+   A — MODERNÍ: tmavá, velká typografie, slider s barvou obalu
+   ========================================================= */
+body.is-home .top{position:fixed;left:0;right:0;background:transparent;border-color:transparent;backdrop-filter:none;transition:background .3s,border-color .3s}
+body.is-home .top.solid{background:rgba(14,12,12,.86);border-color:var(--line);backdrop-filter:blur(12px)}
+body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
+
+.hx{--hc:#2a1515;position:relative;display:grid;grid-template-rows:1fr auto;min-height:min(100svh,980px);background:var(--hc);transition:background-color 1.1s ease;overflow:hidden;color:#fff}
+.hx-bg{position:absolute;inset:0;background:radial-gradient(90% 80% at 78% 45%,rgba(255,255,255,.16),transparent 60%),linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(0,0,0,.45))}
+.hx-grain{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.025) 22px 23px)}
+.hx-slide{grid-area:1/1;position:relative;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.hx-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.hx-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,90px);align-items:center;padding-top:clamp(110px,13vw,170px);padding-bottom:clamp(36px,5vw,64px);height:100%}
+.hx .kicker{color:rgba(255,255,255,.78)}
+.hx-title{font-size:clamp(56px,8.6vw,148px);margin:18px 0 6px;overflow-wrap:anywhere}
+.hx-artist{display:inline-block;font:700 clamp(18px,1.8vw,26px)/1.2 var(--body);text-decoration:none;color:#fff;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:4px}
+.hx-artist:hover{border-color:#fff}
+.hx-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hx-actions .btn:not(.white){border-color:rgba(255,255,255,.6);color:#fff}
+.hx-actions .btn:not(.white):hover{background:#fff;color:#111}
+.hx-cover{display:block;position:relative;justify-self:end;width:min(100%,560px);aspect-ratio:1;transform:rotate(2.5deg);box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.hx-cover img{width:100%;height:100%;object-fit:cover}
+.hx-cover::after{content:"";position:absolute;left:-18px;bottom:-18px;width:26%;height:26%;background:#fff;z-index:-1}
+.hx-slide.on .hx-txt>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hx-slide.on .hx-txt>*:nth-child(2){animation-delay:.06s}.hx-slide.on .hx-txt>*:nth-child(3){animation-delay:.12s}.hx-slide.on .hx-txt>*:nth-child(4){animation-delay:.18s}
+.hx-slide.on .hx-cover{animation:pop 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:rotate(8deg) scale(.9)}to{opacity:1;transform:rotate(2.5deg)}}
+.hx-dots{grid-area:2/1;position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;padding-bottom:clamp(22px,3vw,40px);width:100%}
+.hx-dots button{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(0,0,0,.18);border:0;padding:10px;cursor:pointer;color:#fff;position:relative;transition:background .2s;min-width:0}
+.hx-dots button:hover{background:rgba(0,0,0,.32)}
+.hx-dots button.on{background:rgba(0,0,0,.4)}
+.hx-dots img{width:46px;height:46px;object-fit:cover;flex:none}
+.hx-dots span{display:grid;min-width:0}
+.hx-dots b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-dots i{font-style:normal;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-dots em{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}
+.hx-dots button.on em{width:100%}
+.hx.run .hx-dots button.on em{animation:prog 7s linear both}
+.hx.paused .hx-dots button.on em{animation-play-state:paused}
+@keyframes prog{from{width:0}to{width:100%}}
+@media (max-width:860px){
+  .hx-in{grid-template-columns:1fr;padding-top:96px;gap:28px}
+  .hx-cover{order:-1;justify-self:start;width:min(72vw,360px)}
+  .hx-dots{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .hx-dots span{display:none}
+  .hx-dots img{width:100%;height:auto;aspect-ratio:1}
+}
+@media (prefers-reduced-motion:reduce){.hx-slide.on .hx-txt>*,.hx-slide.on .hx-cover{animation:none}}
+
+/* sekce pod hero — ostřejší, větší */
+.section .sec-head h2{position:relative;padding-left:28px}
+.section .sec-head h2::before{content:"";position:absolute;left:0;top:.12em;width:14px;height:14px;background:var(--red)}
+.card .art{box-shadow:0 20px 40px -25px rgba(0,0,0,.9)}
+.card:hover .t{color:var(--red)}
+.merch-sec{background:var(--red);border-top:0!important}
+.merch-sec .kicker.red{color:#fff}
+.merch-sec .lead.muted{color:rgba(255,255,255,.85)}
+.merch-sec .btn.red{background:#fff;color:#111;border-color:#fff}
+@media (min-width:1100px){.grid.artists{grid-template-columns:repeat(5,minmax(0,1fr))}.grid.artists .acard .lbl .display{font-size:clamp(28px,2.4vw,40px)}}
+@media (max-width:860px){.hx-cover::after{display:none}}
+
+/* --- kombinace s verzí C: za každou deskou velká fotka umělce přes celou šířku --- */
+.hx{background:#0e0c0c}
+.hx-slide{overflow:hidden}
+.hx-photo{position:absolute;inset:0;background-size:cover;background-position:center 30%;transform:scale(1.04)}
+.hx-slide.on .hx-photo{animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.hx-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,8,.82) 0%,rgba(10,8,8,.45) 45%,rgba(10,8,8,.15) 75%),linear-gradient(0deg,rgba(10,8,8,.9) 0%,transparent 40%),linear-gradient(180deg,rgba(10,8,8,.55) 0%,transparent 22%)}
+.hx-bg,.hx-grain{display:none}
+.hx-slide .hx-in{position:relative}
+.hx-cover::after{background:var(--hc,var(--red))}
+.hx-dots{z-index:2}
+@media (max-width:860px){.hx-shade{background:linear-gradient(0deg,rgba(10,8,8,.92) 0%,rgba(10,8,8,.55) 55%,rgba(10,8,8,.35) 100%)}}
+@media (prefers-reduced-motion:reduce){.hx-slide.on .hx-photo{animation:none}}
+.hx-slide{grid-area:1/1/3/2}
+.hx-slide .hx-in{padding-bottom:clamp(110px,11vw,150px)}
+.hx{grid-template-rows:1fr auto}
+@media (max-width:860px){.hx-slide .hx-in{padding-bottom:110px}}
+/* fotka za deskou: skoro bez zvětšení, aby zůstala ostrá; světlejší stín */
+.hx-photo{transform:none;background-position:center}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hx-shade{background:linear-gradient(90deg,rgba(10,8,8,.7) 0%,rgba(10,8,8,.3) 45%,rgba(10,8,8,0) 75%),linear-gradient(0deg,rgba(10,8,8,.85) 0%,transparent 35%),linear-gradient(180deg,rgba(10,8,8,.45) 0%,transparent 20%)}

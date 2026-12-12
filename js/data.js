@@ -18,8 +18,32 @@ window.SITE = {
   },
   "currency": "Kč",
   "player": "spotify",
-  "contactFormEndpoint": ""
+  "contactFormEndpoint": "",
+  "featured": [],
+  "heroVideo": "",
+  "heroPoster": "",
+  "topLyrics": [
+    "1MtznEC728thv1wtO0UNHO",
+    "5TGOFtDJNk5NShoixHMDt3",
+    "3Y2C3VaGYRuztGyPuF7qYa",
+    "6BzjWyM9NdBE2R1SV51Zax",
+    "1ykoRPNF0wUPc1NRxDHOok",
+    "1137xpbSyx6JjJqwpd3UFL",
+    "07GsjiZnPDJ8p4NH0UzR37",
+    "6fG3qIm7rWtJWshKQ6AceJ",
+    "4LTMYO3jzyjKuJGmHTV0ei",
+    "1yg1fVnM0Ld7lxClPjhJKh"
+  ]
 };
+// topLyrics – žebříček „Most popular“ na stránce Lyrics (Spotify ID skladeb, v tomto pořadí).
+//   Ta jarní obloha, Balóny, Zjevení, Where the Mountains Meet the Sky, No Parade for This,
+//   City Is Burnin', Don't Tell Me To Calm Down, Easy, Above, I Don't Know Why
+// featured   – slugy desek pro hero na úvodní stránce, např. ["connections", "jak-se-mi-to-mohlo-stat"].
+//              Prázdné = nejnovější deska od každého umělce. Za deskou je velká fotka umělce
+//              (ARTISTS[].hero, jinak .header); desce lze dát vlastní obrázek polem "heroImage": "assets/...jpg".
+//              Barva se bere z obalu (u bledého obalu červená labelu), vlastní: "color": "#1d3c8f".
+// heroVideo  – (jen interaktivní verze) cesta k videu na pozadí, např. "assets/hero.mp4".
+//              Prázdné = prolínají se fotky umělců. heroPoster = obrázek, než se video načte.
 
 window.ARTISTS = [
   {
@@ -52,6 +76,7 @@ window.ARTISTS = [
     "spotify": "2sN07rDQ7nwypg5BFqNYg2",
     "photo": "assets/artists/maisha-ray-card.jpg",
     "header": "assets/artists/maisha-ray-header.jpg",
+    "hero": "assets/artists/maisha-ray-hero.jpg",
     "avatar": "assets/artists/maisha-ray-avatar.jpg",
     "popular": [
       "1yg1fVnM0Ld7lxClPjhJKh",
@@ -94,6 +119,7 @@ window.ARTISTS = [
     "spotify": "7sw7C6YjI8MXM2QzZWgn0y",
     "photo": "assets/artists/west-coast-mess-card.jpg",
     "header": "assets/artists/west-coast-mess-header.jpg",
+    "hero": "assets/artists/west-coast-mess-hero.jpg",
     "avatar": "assets/artists/west-coast-mess-avatar.jpg",
     "popular": [
       "1137xpbSyx6JjJqwpd3UFL",
@@ -131,6 +157,7 @@ window.ARTISTS = [
     "spotify": "6OXSKAP9W5H5B4pRuTdBLE",
     "photo": "assets/artists/taylor-milles-card.jpg",
     "header": "assets/artists/taylor-milles-header.jpg",
+    "hero": "assets/artists/taylor-milles-hero.jpg",
     "avatar": "assets/artists/taylor-milles-avatar.jpg",
     "popular": [
       "6BzjWyM9NdBE2R1SV51Zax",
@@ -168,6 +195,7 @@ window.ARTISTS = [
     "spotify": "1elmtdS6ujlS5ChfFG6z2w",
     "photo": "assets/artists/ludwig-smith-card.jpg",
     "header": "assets/artists/ludwig-smith-header.jpg",
+    "hero": "assets/artists/ludwig-smith-hero.jpg",
     "avatar": "assets/artists/ludwig-smith-avatar.jpg",
     "popular": [
       "6fG3qIm7rWtJWshKQ6AceJ",
@@ -205,6 +233,7 @@ window.ARTISTS = [
     "spotify": "3MdnwwIZ0cVPZhM33rJdZl",
     "photo": "assets/artists/red-box-music-card.jpg",
     "header": "assets/artists/red-box-music-header.jpg",
+    "hero": "assets/artists/red-box-music-hero.jpg",
     "avatar": "assets/artists/red-box-music-avatar.jpg",
     "popular": [
       "79el19GwpQz8ZNm3D0yUJO",
@@ -341,6 +370,7 @@ window.RELEASES = [
     "slug": "sex-with-the-machine",
     "title": "Sex with the Machine",
     "artist": "red-box-music",
+    "instrumental": true,
     "type": "Album",
     "date": "2026-11-17",
     "cover": "assets/covers/3sxDburh8KSwZkiWp1XiBM.jpg",
@@ -896,6 +926,7 @@ window.RELEASES = [
         "preview": ""
       },
       {
+        "instrumental": true,
         "title": "Mírová dohra",
         "spotify": "6PAzKIX8jjrLSaOxKx4vEh",
         "duration": 242,
@@ -4777,6 +4808,7 @@ window.RELEASES = [
     "slug": "the-power-within",
     "title": "The Power Within",
     "artist": "red-box-music",
+    "instrumental": true,
     "type": "Album",
     "date": "2025-02-19",
     "cover": "assets/covers/2auS8JdlbbjXuw98mWlPgv.jpg",
@@ -4833,6 +4865,7 @@ window.RELEASES = [
     "slug": "love-your-chakras",
     "title": "Love Your Chakras",
     "artist": "red-box-music",
+    "instrumental": true,
     "type": "Album",
     "date": "2025-02-10",
     "cover": "assets/covers/3U9j2Ot8SjbVr76k42ojnq.jpg",
