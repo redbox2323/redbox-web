@@ -476,13 +476,16 @@
     if (!ids.length) { const lists = A.map((a) => a.popular.slice()); for (let i = 0; i < 10 && ids.length < 30; i++) lists.forEach((l) => l[i] && ids.push(l[i])); }
     return ids.map(findTrack).filter((f) => f && f.t.lyrics).slice(0, 10);
   };
-  // levé menu: umělec > alba (> skladby u otevřeného alba)
+  // levé menu: umělec > alba > skladby; klik na album seznam rozbalí / sbalí
   const lyrSide = (cur) => '<details class="lyr-side" open><summary>Artists & albums</summary><nav>' + A.map((a) => {
     const albums = lyrAlbums().filter((r) => r.artist === a.slug); if (!albums.length) return "";
     const open = cur && cur.artist === a.slug;
-    return '<details class="ls-a"' + (open ? " open" : "") + "><summary>" + esc(a.name) + "<small>" + albums.length + "</small></summary><ul>" + albums.map((r) =>
-      '<li><a href="' + lyrUrl(r) + '"' + (cur && cur.slug === r.slug ? ' class="on"' : "") + ">" + esc(r.title) + "<small>" + year(r.date) + "</small></a>" +
-      (cur && cur.slug === r.slug ? '<ol class="ls-t">' + r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol>" : "") + "</li>").join("") + "</ul></details>";
+    return '<details class="ls-a"' + (open ? " open" : "") + "><summary>" + esc(a.name) + "<small>" + albums.length + "</small></summary><ul>" + albums.map((r) => {
+      const on = cur && cur.slug === r.slug;
+      return '<li class="ls-al' + (on ? " open on" : "") + '"><button type="button" class="ls-tog" aria-expanded="' + !!on + '">' + esc(r.title) + "<small>" + year(r.date) + "</small></button>" +
+        '<ol class="ls-t">' + (on ? "" : '<li class="ls-all"><a href="' + lyrUrl(r) + '">Open whole album →</a></li>') +
+        r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '"' + (on ? ' data-jump="' + t.spotify + '"' : "") + (t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol></li>";
+    }).join("") + "</ul></details>";
   }).join("") + "</nav></details>";
 
   pages.lyrics = (id, params, sub) => {
@@ -492,7 +495,7 @@
     const albums = lyrAlbums().filter((r) => !fa || r.artist === fa);
     const total = buildLyrIndex().length, top = lyrTop();
     return '<div class="wrap"><header class="page-head lyr-head"><span class="kicker red">Words</span><h1 class="display h1">Lyrics</h1>' +
-      '<div class="lyr-search"><input id="lyrQ" type="search" placeholder="Search ' + total + ' songs by title or a line from the lyrics…" value="' + esc(q) + '" autocomplete="off" aria-label="Search lyrics"></div>' +
+      '<div class="lyr-search"><input id="lyrQ" type="search" placeholder="Search ' + total + ' songs by title or a line from the lyrics…   ( / )" value="' + esc(q) + '" autocomplete="off" aria-label="Search lyrics"></div>' +
       '<div id="lyrRes" class="lyr-res">' + lyrSearch(q) + "</div></header>" +
       '<div class="lyr-layout">' + lyrSide(null) + '<div class="lyr-main">' +
       (top.length ? '<section class="lyr-top"><h2 class="display h3">Most popular</h2><ol>' + top.map((f, i) =>
@@ -514,11 +517,18 @@
       '<div class="row"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Play album</button><a class="btn small" href="#/release/' + r.slug + '">Release page</a></div></div></header>' +
       '<div class="lyr-layout">' + lyrSide(r) + '<div class="lyr-main">' +
       '<nav class="lyr-tnav" aria-label="Tracks">' + r.tracks.map((t, i) => '<a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + (i + 1) + ". " + esc(t.title) + "</a>").join("") + "</nav>" +
+      '<div class="nowbar" id="nowbar" aria-hidden="true"><div class="wrap nb-in"><img src="' + r.cover + '" alt=""><span class="nb-t"><b id="nbTitle"></b><i>' + esc(r.title) + " · " + esc(a.name) + "</i></span>" +
+        '<label class="nb-sel"><span class="sr">Jump to song</span><select id="nbSel">' + r.tracks.map((t, i) => '<option value="' + t.spotify + '">' + (i + 1) + ". " + esc(t.title) + "</option>").join("") + "</select></label>" +
+        '<button class="ib" id="nbPrev" aria-label="Previous song">↑</button><button class="ib" id="nbNext" aria-label="Next song">↓</button>' +
+        '<button class="ib" id="fsDown" aria-label="Smaller text">A−</button><button class="ib" id="fsUp" aria-label="Larger text">A+</button></div></div>' +
       r.tracks.map((t, i) => '<article class="song" id="t-' + t.spotify + '"><header><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div><h2>" + esc(t.title) + "</h2>" +
         (t.feat.length ? '<small class="muted">feat. ' + esc(t.feat.join(", ")) + "</small>" : "") + "</div>" +
         '<div class="sa"><button class="ib play" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '">▶</button>' +
         (t.lyrics ? '<button class="ib" data-copy="' + t.spotify + '">Copy text</button><button class="ib" data-link="' + t.spotify + '">Copy link</button>' : "") + "</div></header>" +
-        (t.lyrics ? '<div class="lyrics-text">' + esc(t.lyrics) + "</div>" : '<p class="soon">' + (/instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
+        (t.lyrics ? '<div class="lyrics-text">' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") + "</div>" : '<p class="soon">' + (r.instrumental || /instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
+      (() => { const list = lyrAlbums(), k = list.indexOf(r), p = list[k - 1], n = list[k + 1];
+        return '<nav class="lyr-pn">' + (p ? '<a href="' + lyrUrl(p) + '"><small>← Previous album</small><b>' + esc(p.title) + "</b></a>" : "<span></span>") +
+          (n ? '<a class="nx" href="' + lyrUrl(n) + '"><small>Next album →</small><b>' + esc(n.title) + "</b></a>" : "") + "</nav>"; })() +
       "</div></div><div style=\"height:100px\"></div></div>";
   };
 
@@ -539,8 +549,31 @@
       });
       if (!params.get("q") && matchMedia("(hover:hover)").matches) qi.focus({ preventScroll: true });
     }
+    document.querySelectorAll(".ls-tog").forEach((b) => b.addEventListener("click", () => {
+      const li = b.parentElement, o = li.classList.toggle("open"); b.setAttribute("aria-expanded", o);
+    }));
     const songs = [...document.querySelectorAll(".song")];
     if (!songs.length) return;
+    // velikost písma textu (pamatuje si prohlížeč)
+    let fs = 1; try { fs = +localStorage.getItem("rb-lyr-size") || 1; } catch (_) {}
+    const setFs = (v) => { fs = Math.min(1.5, Math.max(0.8, v)); main.style.setProperty("--lyr-scale", fs); try { localStorage.setItem("rb-lyr-size", fs); } catch (_) {} };
+    setFs(fs);
+    $("#fsUp").addEventListener("click", () => setFs(fs + 0.1));
+    $("#fsDown").addEventListener("click", () => setFs(fs - 0.1));
+    // plovoucí lišta s názvem aktuální písně
+    const bar = $("#nowbar"), head = $(".lyr-album-head"), sel = $("#nbSel");
+    let curI = 0;
+    const setCur = (i) => {
+      curI = i; const s = songs[i]; if (!s) return;
+      $("#nbTitle").textContent = String(i + 1).padStart(2, "0") + "  " + s.querySelector("h2").textContent;
+      sel.value = s.id.slice(2);
+    };
+    const go = (i) => { if (songs[i]) { songs[i].scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", location.hash.split("?")[0] + "?t=" + songs[i].id.slice(2)); } };
+    $("#nbPrev").addEventListener("click", () => go(curI - 1));
+    $("#nbNext").addEventListener("click", () => go(curI + 1));
+    sel.addEventListener("change", () => go(songs.findIndex((s) => s.id === "t-" + sel.value)));
+    const onBar = () => { const show = head.getBoundingClientRect().bottom < 70; bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); };
+    window.addEventListener("scroll", onBar, { passive: true }); onBar(); setCur(0);
     const jump = (id, smooth) => { const el = document.getElementById("t-" + id); if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); };
     document.querySelectorAll("[data-jump]").forEach((l) => l.addEventListener("click", (e) => {
       e.preventDefault(); jump(l.dataset.jump, true);
@@ -563,6 +596,7 @@
         if (!e.isIntersecting) return;
         const id = e.target.id.slice(2);
         navs.forEach((n) => n.classList.toggle("cur", n.dataset.jump === id));
+        setCur(songs.indexOf(e.target));
         const c = document.querySelector(".lyr-tnav .cur"); if (c && c.parentElement.scrollWidth > c.parentElement.clientWidth) c.parentElement.scrollTo({ left: c.offsetLeft - 16, behavior: "smooth" });
       }), { rootMargin: "-30% 0px -60% 0px" });
       songs.forEach((s) => spy.observe(s));
@@ -614,6 +648,19 @@
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " RED BOX music</span><span>" + esc(S.email) + "</span></div></div>";
+
+  // ---------- šipka nahoru ----------
+  const toTop = document.createElement("button");
+  toTop.className = "to-top"; toTop.type = "button"; toTop.setAttribute("aria-label", "Back to top"); toTop.textContent = "↑";
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(toTop);
+  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 900), { passive: true });
+  // „/“ skočí do hledání textů, Esc ho vymaže
+  document.addEventListener("keydown", (e) => {
+    const qi = $("#lyrQ"); if (!qi) return;
+    if (e.key === "/" && document.activeElement !== qi && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); qi.focus(); }
+    if (e.key === "Escape" && document.activeElement === qi) { qi.value = ""; qi.dispatchEvent(new Event("input")); }
+  });
 
   // ---------- odhalení při scrollu, hlavička přes hero ----------
   const revealObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { threshold: 0.15 }) : null;

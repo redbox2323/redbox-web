@@ -25,10 +25,15 @@ mark{background:var(--red);color:#fff;padding:0 2px}
 .ls-a[open]>summary::after{content:"–"}
 .ls-a small,.lyr-side li small{font:500 11px/1 var(--mono);color:var(--mute);margin-left:auto;padding-left:8px}
 .ls-a ul{list-style:none;margin:6px 0 10px;padding:0}
-.ls-a ul>li>a{display:flex;padding:6px 0 6px 12px;font-size:14px;text-decoration:none;color:var(--mute);border-left:2px solid var(--line)}
-.ls-a ul>li>a:hover{color:var(--paper)}
-.ls-a ul>li>a.on{color:var(--paper);border-color:var(--red);font-weight:700}
-.ls-t{margin:2px 0 8px 14px;padding:0 0 0 18px;font-size:13px;color:var(--mute)}
+.ls-tog{display:flex;width:100%;text-align:left;align-items:baseline;gap:6px;padding:7px 0 7px 12px;font:500 14px/1.3 var(--body);background:none;border:0;border-left:2px solid var(--line);color:var(--mute);cursor:pointer}
+.ls-tog::before{content:"▸";font-size:10px;transition:transform .2s;display:inline-block}
+.ls-al.open>.ls-tog::before{transform:rotate(90deg)}
+.ls-tog:hover{color:var(--paper)}
+.ls-al.on>.ls-tog{color:var(--paper);border-color:var(--red);font-weight:700}
+.ls-t{display:none;margin:2px 0 8px 14px;padding:0 0 0 18px;font-size:13px;color:var(--mute)}
+.ls-al.open>.ls-t{display:block}
+.ls-all{list-style:none;margin-left:-18px}
+.ls-all a{color:var(--red)!important;font-weight:600}
 .ls-t a{display:block;padding:3px 0;text-decoration:none;color:var(--mute)}
 .ls-t a:hover,.ls-t a.cur{color:var(--paper)}
 .ls-t a.cur{font-weight:700}
@@ -63,7 +68,9 @@ mark{background:var(--red);color:#fff;padding:0 2px}
 .ib{font:500 12px/1 var(--mono);letter-spacing:.04em;padding:9px 11px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--paper)}
 .ib:hover{border-color:var(--paper)}
 .ib.play{background:var(--red);border-color:var(--red);color:#fff}
-.song .lyrics-text{font-size:clamp(18px,1.5vw,21px);line-height:1.75;white-space:pre-line;max-width:58ch;padding-left:52px}
+.song .lyrics-text{font-size:calc(clamp(18px,1.5vw,21px) * var(--lyr-scale,1));line-height:1.7;white-space:pre-line;max-width:58ch;padding-left:52px}
+.song .lyrics-text p{margin:0 0 1.4em}
+.song .lyrics-text p:last-child{margin-bottom:0}
 .song .soon{color:var(--mute);padding-left:52px;margin:0}
 
 @media (max-width:900px){
@@ -73,7 +80,6 @@ mark{background:var(--red);color:#fff;padding:0 2px}
   .lyr-side>summary::after{content:"+"}
   .lyr-side[open]>summary::after{content:"–"}
   .lyr-side nav{padding:8px 16px;border:1px solid var(--line);border-top:0}
-  .ls-t{display:none}
   .lyr-tnav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:68px;z-index:5;background:var(--ink);padding:10px 0;margin:0 calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}
   .lyr-tnav a{flex:none;font-size:13px;padding:8px 12px;border:1px solid var(--line);text-decoration:none;white-space:nowrap}
   .lyr-tnav a.cur{background:var(--paper);color:var(--ink);border-color:var(--paper)}
@@ -83,3 +89,34 @@ mark{background:var(--red);color:#fff;padding:0 2px}
   .lyr-album-head{grid-template-columns:96px minmax(0,1fr)}
   .song .lyrics-text,.song .soon{padding-left:0}
 }
+
+/* plovoucí lišta s aktuální písní */
+.nowbar{position:fixed;left:0;right:0;top:69px;z-index:30;background:rgba(14,12,12,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-120%);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+.nowbar.show{transform:none;opacity:1;pointer-events:auto}
+.nb-in{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.nb-in img{width:36px;height:36px;object-fit:cover;flex:none}
+.nb-t{display:grid;min-width:0;flex:1}
+.nb-t b{font-weight:700;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.nb-t i{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-sel select{font:500 14px/1 var(--body);color:var(--paper);background:var(--ink-2);border:1px solid var(--line);padding:9px 8px;max-width:220px}
+.song{scroll-margin-top:150px}
+.lyr-side{top:140px;max-height:calc(100vh - 160px)}
+/* další / předchozí album */
+.lyr-pn{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:28px;border-top:2px solid var(--paper)}
+.lyr-pn a{display:grid;gap:4px;text-decoration:none;max-width:48%}
+.lyr-pn a.nx{text-align:right;margin-left:auto}
+.lyr-pn small{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.06em}
+.lyr-pn b{font:400 clamp(22px,2.4vw,34px)/1 var(--display);text-transform:uppercase}
+.lyr-pn a:hover b{color:var(--red)}
+/* šipka nahoru */
+.to-top{position:fixed;right:20px;bottom:calc(var(--player-h,0px) + 20px);z-index:45;width:50px;height:50px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--red-d)}
+@media (max-width:900px){
+  .lyr-tnav{display:none}
+  .nowbar{top:68px}
+  .nb-t,.nb-in img,#fsDown,#fsUp{display:none}
+  .nb-sel{flex:1}.nb-sel select{max-width:none;width:100%;font-size:16px}
+  .song{scroll-margin-top:130px}
+}
+main.enter{animation-fill-mode:backwards} /* po animaci žádný transform – jinak by nefungovala plovoucí lišta */

@@ -351,6 +351,7 @@ window.RELEASES = [
     "slug": "sex-with-the-machine",
     "title": "Sex with the Machine",
     "artist": "red-box-music",
+    "instrumental": true,
     "type": "Album",
     "date": "2026-11-17",
     "cover": "assets/covers/3sxDburh8KSwZkiWp1XiBM.jpg",
