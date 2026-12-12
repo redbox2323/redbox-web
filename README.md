@@ -106,3 +106,5 @@ Moderní varianta už je nasazená jako `index.html`; při změnách v `design-m
 (karta = album; u anglických písní jen anglický text, bez českého překladu). Text se dá opravit přímo v souboru.
 Stránky: `#/lyrics` (hledání v názvech i textech, nejoblíbenější, alba), `#/lyrics/album/<slug>` (celé album na jedné stránce,
 odkaz na konkrétní píseň `?t=<spotify id>`). Žebříček lze nastavit v `SITE.topLyrics` (pole spotify id).
+
+**Cache:** v `index.html` mají CSS a JS soubory `?v=5` a fotky interpretů v `js/data.js` taky. Po změně CSS, JS nebo fotky se stejným názvem zvyš číslo, jinak prohlížeče ukážou starou verzi.

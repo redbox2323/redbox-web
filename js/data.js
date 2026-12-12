@@ -74,7 +74,7 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "2sN07rDQ7nwypg5BFqNYg2",
-    "photo": "assets/artists/maisha-ray-card.jpg",
+    "photo": "assets/artists/maisha-ray-card.jpg?v=5",
     "header": "assets/artists/maisha-ray-header.jpg",
     "hero": "assets/artists/maisha-ray-hero.jpg",
     "avatar": "assets/artists/maisha-ray-avatar.jpg",
@@ -117,7 +117,7 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "7sw7C6YjI8MXM2QzZWgn0y",
-    "photo": "assets/artists/west-coast-mess-card.jpg",
+    "photo": "assets/artists/west-coast-mess-card.jpg?v=5",
     "header": "assets/artists/west-coast-mess-header.jpg",
     "hero": "assets/artists/west-coast-mess-hero.jpg",
     "avatar": "assets/artists/west-coast-mess-avatar.jpg",
@@ -155,7 +155,7 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "6OXSKAP9W5H5B4pRuTdBLE",
-    "photo": "assets/artists/taylor-milles-card.jpg",
+    "photo": "assets/artists/taylor-milles-card.jpg?v=5",
     "header": "assets/artists/taylor-milles-header.jpg",
     "hero": "assets/artists/taylor-milles-hero.jpg",
     "avatar": "assets/artists/taylor-milles-avatar.jpg",
@@ -193,7 +193,7 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "1elmtdS6ujlS5ChfFG6z2w",
-    "photo": "assets/artists/ludwig-smith-card.jpg",
+    "photo": "assets/artists/ludwig-smith-card.jpg?v=5",
     "header": "assets/artists/ludwig-smith-header.jpg",
     "hero": "assets/artists/ludwig-smith-hero.jpg",
     "avatar": "assets/artists/ludwig-smith-avatar.jpg",
@@ -231,7 +231,7 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "3MdnwwIZ0cVPZhM33rJdZl",
-    "photo": "assets/artists/red-box-music-card.jpg",
+    "photo": "assets/artists/red-box-music-card.jpg?v=5",
     "header": "assets/artists/red-box-music-header.jpg",
     "hero": "assets/artists/red-box-music-hero.jpg",
     "avatar": "assets/artists/red-box-music-avatar.jpg",
