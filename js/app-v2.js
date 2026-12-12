@@ -578,15 +578,14 @@
     if (!ids.length) { const lists = A.map((a) => a.popular.slice()); for (let i = 0; i < 10 && ids.length < 30; i++) lists.forEach((l) => l[i] && ids.push(l[i])); }
     return ids.map(findTrack).filter((f) => f && f.t.lyrics).slice(0, 10);
   };
-  // levé menu: umělec > alba > skladby; klik na album seznam rozbalí / sbalí
+  // levé menu: umělec > alba > skladby; klik na album rovnou otevře jeho texty, u otevřeného alba je seznam skladeb
   const lyrSide = (cur) => '<details class="lyr-side" open><summary>Artists & albums</summary><nav>' + A.map((a) => {
     const albums = lyrAlbums().filter((r) => r.artist === a.slug); if (!albums.length) return "";
     const open = cur && cur.artist === a.slug;
     return '<details class="ls-a"' + (open ? " open" : "") + "><summary>" + esc(a.name) + "<small>" + albums.length + "</small></summary><ul>" + albums.map((r) => {
       const on = cur && cur.slug === r.slug;
-      return '<li class="ls-al' + (on ? " open on" : "") + '"><button type="button" class="ls-tog" aria-expanded="' + !!on + '">' + esc(r.title) + "<small>" + year(r.date) + "</small></button>" +
-        '<ol class="ls-t">' + (on ? "" : '<li class="ls-all"><a href="' + lyrUrl(r) + '">Open whole album →</a></li>') +
-        r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '"' + (on ? ' data-jump="' + t.spotify + '"' : "") + (t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol></li>";
+      return '<li class="ls-al' + (on ? " open on" : "") + '"><a class="ls-tog" href="' + lyrUrl(r) + '"' + (on ? ' aria-current="page"' : "") + ">" + esc(r.title) + "<small>" + year(r.date) + "</small></a>" +
+        (on ? '<ol class="ls-t">' + r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '"' + (on ? ' data-jump="' + t.spotify + '"' : "") + (t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol>" : "") + "</li>";
     }).join("") + "</ul></details>";
   }).join("") + "</nav></details>";
 
@@ -651,9 +650,6 @@
       });
       if (!params.get("q") && matchMedia("(hover:hover)").matches) qi.focus({ preventScroll: true });
     }
-    document.querySelectorAll(".ls-tog").forEach((b) => b.addEventListener("click", () => {
-      const li = b.parentElement, o = li.classList.toggle("open"); b.setAttribute("aria-expanded", o);
-    }));
     const songs = [...document.querySelectorAll(".song")];
     if (!songs.length) return;
     // velikost písma textu (pamatuje si prohlížeč)
