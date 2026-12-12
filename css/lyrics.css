@@ -120,3 +120,7 @@ mark{background:var(--red);color:#fff;padding:0 2px}
   .song{scroll-margin-top:130px}
 }
 main.enter{animation-fill-mode:backwards} /* po animaci žádný transform – jinak by nefungovala plovoucí lišta */
+
+/* žebříček: dva sloupce, čte se shora dolů */
+.lyr-top ol{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column}
+@media (max-width:640px){.lyr-top ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}

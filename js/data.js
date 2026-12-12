@@ -21,8 +21,23 @@ window.SITE = {
   "contactFormEndpoint": "",
   "featured": [],
   "heroVideo": "",
-  "heroPoster": ""
+  "heroPoster": "",
+  "topLyrics": [
+    "1MtznEC728thv1wtO0UNHO",
+    "5TGOFtDJNk5NShoixHMDt3",
+    "3Y2C3VaGYRuztGyPuF7qYa",
+    "6BzjWyM9NdBE2R1SV51Zax",
+    "1ykoRPNF0wUPc1NRxDHOok",
+    "1137xpbSyx6JjJqwpd3UFL",
+    "07GsjiZnPDJ8p4NH0UzR37",
+    "6fG3qIm7rWtJWshKQ6AceJ",
+    "4LTMYO3jzyjKuJGmHTV0ei",
+    "1yg1fVnM0Ld7lxClPjhJKh"
+  ]
 };
+// topLyrics – žebříček „Most popular“ na stránce Lyrics (Spotify ID skladeb, v tomto pořadí).
+//   Ta jarní obloha, Balóny, Zjevení, Where the Mountains Meet the Sky, No Parade for This,
+//   City Is Burnin', Don't Tell Me To Calm Down, Easy, Above, I Don't Know Why
 // featured   – slugy desek pro hero na úvodní stránce, např. ["connections", "jak-se-mi-to-mohlo-stat"].
 //              Prázdné = nejnovější deska od každého umělce. Za deskou je velká fotka umělce
 //              (ARTISTS[].hero, jinak .header); desce lze dát vlastní obrázek polem "heroImage": "assets/...jpg".
