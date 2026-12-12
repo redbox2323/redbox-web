@@ -108,3 +108,9 @@ Stránky: `#/lyrics` (hledání v názvech i textech, nejoblíbenější, alba),
 odkaz na konkrétní píseň `?t=<spotify id>`). Žebříček lze nastavit v `SITE.topLyrics` (pole spotify id).
 
 **Cache:** v `index.html` mají CSS a JS soubory `?v=5` a fotky interpretů v `js/data.js` taky. Po změně CSS, JS nebo fotky se stejným názvem zvyš číslo, jinak prohlížeče ukážou starou verzi.
+
+## Prodej (poznámka na později)
+
+Teď: tlačítka „Buy on Amazon“ (album i písně) vedou na MP3 v Amazon Digital Music (DistroKid).
+Přímý odkaz alba patří do `links.amazon`, písně do `tracks[].amazon`; bez něj tlačítko vede na vyhledávání na Amazonu.
+Do budoucna vybrán **Gumroad** (prodej v USD do celého světa, daně řeší Gumroad): album ~$9, píseň ~$1, WAV + MP3.
