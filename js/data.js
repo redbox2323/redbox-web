@@ -25,7 +25,7 @@ window.SITE = {
 };
 // featured   – slugy desek pro hero na úvodní stránce, např. ["connections", "jak-se-mi-to-mohlo-stat"].
 //              Prázdné = nejnovější deska od každého umělce. Za deskou je velká fotka umělce
-//              (ARTISTS[].header); desce lze dát vlastní obrázek polem "heroImage": "assets/...jpg".
+//              (ARTISTS[].hero, jinak .header); desce lze dát vlastní obrázek polem "heroImage": "assets/...jpg".
 //              Barva se bere z obalu (u bledého obalu červená labelu), vlastní: "color": "#1d3c8f".
 // heroVideo  – (jen interaktivní verze) cesta k videu na pozadí, např. "assets/hero.mp4".
 //              Prázdné = prolínají se fotky umělců. heroPoster = obrázek, než se video načte.
@@ -214,6 +214,7 @@ window.ARTISTS = [
     "spotify": "3MdnwwIZ0cVPZhM33rJdZl",
     "photo": "assets/artists/red-box-music-card.jpg",
     "header": "assets/artists/red-box-music-header.jpg",
+    "hero": "assets/artists/red-box-music-hero.jpg",
     "avatar": "assets/artists/red-box-music-avatar.jpg",
     "popular": [
       "79el19GwpQz8ZNm3D0yUJO",

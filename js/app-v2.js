@@ -199,7 +199,7 @@
       f.map((r, i) => {
         const a = artist(r.artist);
         return '<article class="hx-slide' + (i ? "" : " on") + '" data-i="' + i + '" data-cover="' + r.cover + '"' + (r.color ? ' data-color="' + esc(r.color) + '"' : "") + ">" +
-          '<div class="hx-photo" style="background-image:url(\'' + (r.heroImage || a.header) + '\')"></div><div class="hx-shade"></div>' +
+          '<div class="hx-photo" style="background-image:url(\'' + (r.heroImage || a.hero || a.header) + '\')"></div><div class="hx-shade"></div>' +
           '<div class="wrap hx-in"><div class="hx-txt"><span class="kicker">' + (isNew(r) ? "New " : "") + r.type + " · " + fmtDate(r.date) + "</span>" +
           '<h1 class="display hx-title">' + esc(r.title) + "</h1>" +
           '<a class="hx-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
