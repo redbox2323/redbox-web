@@ -20,6 +20,8 @@
   const price = (v) => (typeof v === "number" ? v.toLocaleString("cs-CZ", { minimumFractionDigits: v % 1 ? 2 : 0 }) : esc(v)) + " " + S.currency;
   const findTrack = (id) => { for (const r of R) { const t = r.tracks.find((t) => t.spotify === id); if (t) return { r, t }; } return null; };
   const q = (s) => encodeURIComponent(s);
+  // hosté: na webu jen umělci labelu (odkaz na profil); ostatní jména byla nutná jen pro Apple Music
+  const feats = (t) => t.feat.filter((f) => A.some((a) => a.name === f));
 
   // Streamovací služby: přímý odkaz z data.js, jinak hledání na dané službě
   const SERVICES = [
@@ -67,7 +69,7 @@
   function webTracks(r) {
     const m = AU[r.slug]; if (!m || !m.bonus) return null;
     let ti = 0; const num = [], tracks = m.f.map((file) => {
-      const b = m.bonus[file]; num.push(b ? file.split("-")[0].replace(/^0/, "") : String(++ti));
+      const b = m.bonus[file]; num.push(b ? ti + ",5" : String(++ti));
       return b ? { title: b.t || b, spotify: file, duration: b.d || 0, feat: [], lyrics: "", bonus: true } : r.tracks[ti - 1];
     });
     return { tracks, num };
@@ -217,7 +219,7 @@
     '<ol class="tracks">' + r.tracks.map((t, i) => {
       const lyrR = R.find((x) => x.tracks.includes(t)) || (findTrack(t.spotify) || {}).r;
       const lyr = t.lyrics && lyrR ? '<a class="lyr" href="#/lyrics/album/' + lyrR.slug + "?t=" + t.spotify + '">Lyrics</a>' : "<span></span>";
-      const sub = opts.sub ? opts.sub(t) : t.bonus ? "Bonus · only here" : (t.feat.length ? "feat. " + esc(t.feat.join(", ")) : "");
+      const sub = opts.sub ? opts.sub(t) : t.bonus ? "Bonus · only here" : (feats(t).length ? "feat. " + esc(feats(t).join(", ")) : "");
       return '<li class="tr" data-id="' + t.spotify + '"><div class="n"><span>' + (opts.num ? opts.num[i] : i + 1) +
         '</span><button class="pbtn" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '"></button></div>' +
         '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + (opts.buy ? (t.bonus ? "<span></span>" : amzBtn(amzTrack(t, r, artist(r.artist)), "Buy", "tbuy")) : "") + '<div class="d">' + dur(t.duration) + "</div></li>";
@@ -486,7 +488,7 @@
       return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener"><i style="background:' + col + '"></i>' + label + "</a>" : "";
     }).join("");
     const more = releases().filter((x) => x.artist === r.artist && x.slug !== r.slug).slice(0, 5);
-    const feats = [...new Set(r.tracks.flatMap((t) => t.feat))];
+    const fts = [...new Set(r.tracks.flatMap(feats))];
     const buy = '<div class="buybox"><div><span class="kicker">Download MP3</span><div class="price" style="margin-top:8px">Amazon</div>' +
       '<div class="muted" style="font-size:13px;margin-top:6px">' + (r.tracks.length > 1 ? "Whole " + r.type.toLowerCase() + " or single songs (Buy next to each track)" : "Single track") + "</div></div>" +
       amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn red") + "</div>";
@@ -494,7 +496,7 @@
       '<span class="kicker red">' + r.type + " · " + fmtDate(r.date) + "</span>" +
       '<h1 class="display h2" style="margin:16px 0 10px">' + esc(r.title) + "</h1>" +
       '<a class="hero-artist" style="margin:0" href="#/artist/' + a.slug + '">' + esc(a.name) + "</a>" +
-      (feats.length ? '<div class="muted" style="margin-top:6px">feat. ' + feats.map((f) => { const fa = A.find((x) => x.name === f); return fa ? '<a href="#/artist/' + fa.slug + '">' + esc(f) + "</a>" : esc(f); }).join(", ") + "</div>" : "") +
+      (fts.length ? '<div class="muted" style="margin-top:6px">feat. ' + fts.map((f) => { const fa = A.find((x) => x.name === f); return fa ? '<a href="#/artist/' + fa.slug + '">' + esc(f) + "</a>" : esc(f); }).join(", ") + "</div>" : "") +
       '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks") + '</span><span class="tag">' + totalMin(r) + ' min</span></div>' +
       '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>Play ' + r.type.toLowerCase() + "</button>" +
       (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">Lyrics</a>' : "") + "</div>" +
@@ -629,11 +631,11 @@
 
   pages.lyricsAlbum = (slug, params) => {
     const r = release(slug); if (!r) return pages.notfound();
-    const a = artist(r.artist), feats = [...new Set(r.tracks.flatMap((t) => t.feat))];
+    const a = artist(r.artist), fts = [...new Set(r.tracks.flatMap(feats))];
     return '<div class="wrap"><header class="lyr-album-head"><a href="#/release/' + r.slug + '" class="lah-cover"><img src="' + r.cover + '" alt=""></a><div>' +
       '<span class="kicker red"><a href="#/lyrics">Lyrics</a> · <a href="#/lyrics?artist=' + a.slug + '">' + esc(a.name) + "</a></span>" +
       '<h1 class="display h2">' + esc(r.title) + "</h1>" +
-      '<p class="muted">' + r.type + " · " + year(r.date) + " · " + lyrCount(r) + " of " + r.tracks.length + " lyrics" + (feats.length ? " · feat. " + esc(feats.join(", ")) : "") + "</p>" +
+      '<p class="muted">' + r.type + " · " + year(r.date) + " · " + lyrCount(r) + " of " + r.tracks.length + " lyrics" + (fts.length ? " · feat. " + esc(fts.join(", ")) : "") + "</p>" +
       '<div class="row"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Play album</button><a class="btn small" href="#/release/' + r.slug + '">Release page</a></div></div></header>' +
       '<div class="lyr-layout">' + lyrSide(r) + '<div class="lyr-main">' +
       '<nav class="lyr-tnav" aria-label="Tracks">' + r.tracks.map((t, i) => '<a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + (i + 1) + ". " + esc(t.title) + "</a>").join("") + "</nav>" +
@@ -642,7 +644,7 @@
         '<button class="ib" id="nbPrev" aria-label="Previous song">↑</button><button class="ib" id="nbNext" aria-label="Next song">↓</button>' +
         '<button class="ib" id="fsDown" aria-label="Smaller text">A−</button><button class="ib" id="fsUp" aria-label="Larger text">A+</button></div></div>' +
       r.tracks.map((t, i) => '<article class="song" id="t-' + t.spotify + '"><header><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div><h2>" + esc(t.title) + "</h2>" +
-        (t.feat.length ? '<small class="muted">feat. ' + esc(t.feat.join(", ")) + "</small>" : "") + "</div>" +
+        (feats(t).length ? '<small class="muted">feat. ' + esc(feats(t).join(", ")) + "</small>" : "") + "</div>" +
         '<div class="sa"><button class="ib play" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '">▶</button>' +
         (t.lyrics ? '<button class="ib" data-copy="' + t.spotify + '">Copy text</button><button class="ib" data-link="' + t.spotify + '">Copy link</button>' : "") + "</div></header>" +
         (t.lyrics ? '<div class="lyrics-text">' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") + "</div>" : '<p class="soon">' + (r.instrumental || t.instrumental || /instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
