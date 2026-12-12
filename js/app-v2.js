@@ -58,27 +58,42 @@
     const a = artist(r.artist); let ti = 0;
     return m.f.map((file) => {
       const bonus = m.bonus && m.bonus[file], t = bonus ? null : r.tracks[ti++];
-      return { src: AU_BASE + m.a + "/" + r.slug + "/" + file, id: t ? t.spotify : file, title: bonus || (t && t.title) || file,
+      return { src: AU_BASE + m.a + "/" + r.slug + "/" + file, id: t ? t.spotify : file, title: bonus ? bonus.t || bonus : (t && t.title) || file,
         sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t ? "https://open.spotify.com/track/" + t.spotify : "https://open.spotify.com/album/" + r.spotify };
     });
   }
   const amUrl = (r, a) => (r.links && r.links.apple) || "https://music.apple.com/search?term=" + q(a.name + " " + r.title);
+  // tracklist desky včetně bonusů jen na webu (z js/audio.js), čísla podle souborů (např. 9b)
+  function webTracks(r) {
+    const m = AU[r.slug]; if (!m || !m.bonus) return null;
+    let ti = 0; const num = [], tracks = m.f.map((file) => {
+      const b = m.bonus[file]; num.push(b ? file.split("-")[0].replace(/^0/, "") : String(++ti));
+      return b ? { title: b.t || b, spotify: file, duration: b.d || 0, feat: [], lyrics: "", bonus: true } : r.tracks[ti - 1];
+    });
+    return { tracks, num };
+  }
   const ytUrl = (r, a, title) => (r.links && r.links.youtube) || "https://music.youtube.com/search?q=" + q(a.name + " " + (title || r.title));
   function showPlayer() {
     player.hidden = false;
     document.body.style.setProperty("--player-h", player.offsetHeight + "px");
   }
-  function setMeta(title, sub, cover) {
+  // obal → album, název → skladba v tracklistu alba, interpret → profil, album → album
+  function setMeta(title, sub, cover, r, id) {
     $(".player-cover", player).src = cover || "";
-    $(".player-title", player).textContent = title;
-    $(".player-sub", player).textContent = sub;
+    const ttl = $(".player-title", player), subEl = $(".player-sub", player), rel = $(".pl-rel", player);
+    ttl.textContent = title;
+    if (r) {
+      const a = artist(r.artist), relUrl = "#/release/" + r.slug;
+      rel.href = relUrl; ttl.href = relUrl + (id ? "?t=" + encodeURIComponent(id) : "");
+      subEl.innerHTML = '<a href="#/artist/' + a.slug + '">' + esc(a.name) + '</a> — <a href="' + relUrl + '">' + esc(r.title) + "</a>";
+    } else { rel.removeAttribute("href"); ttl.removeAttribute("href"); subEl.textContent = sub; }
   }
   function loadItem(i, autoplay = true) {
     const it = queue[i]; if (!it) return;
     qi = i; nowPlaying = it.id;
     player.classList.add("own"); player.classList.remove("yt", "emb");
     $(".player-embed", player).innerHTML = "";
-    setMeta(it.title, it.sub, it.cover);
+    setMeta(it.title, it.sub, it.cover, it.r, it.id);
     $(".pl-sp", player).href = it.spotify;
     $(".pl-am", player).href = amUrl(it.r, it.a);
     $(".pl-yt", player).href = ytUrl(it.r, it.a, it.title);
@@ -146,6 +161,9 @@
     else play("album", r.spotify, r.title, sub, r.cover);
   }
   function playTrack(id) {
+    if (nowPlaying === id && queue.length) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+    const bonusRel = !findTrack(id) && R.find((r) => AU[r.slug] && AU[r.slug].bonus && AU[r.slug].bonus[id]);
+    if (bonusRel) { queue = audioQueue(bonusRel); loadItem(Math.max(0, queue.findIndex((x) => x.id === id))); return; }
     const f = findTrack(id); if (!f) return;
     if (nowPlaying === id && queue.length) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
     const qu = audioQueue(f.r);
@@ -199,10 +217,10 @@
     '<ol class="tracks">' + r.tracks.map((t, i) => {
       const lyrR = R.find((x) => x.tracks.includes(t)) || (findTrack(t.spotify) || {}).r;
       const lyr = t.lyrics && lyrR ? '<a class="lyr" href="#/lyrics/album/' + lyrR.slug + "?t=" + t.spotify + '">Lyrics</a>' : "<span></span>";
-      const sub = opts.sub ? opts.sub(t) : (t.feat.length ? "feat. " + esc(t.feat.join(", ")) : "");
+      const sub = opts.sub ? opts.sub(t) : t.bonus ? "Bonus · only here" : (t.feat.length ? "feat. " + esc(t.feat.join(", ")) : "");
       return '<li class="tr" data-id="' + t.spotify + '"><div class="n"><span>' + (opts.num ? opts.num[i] : i + 1) +
         '</span><button class="pbtn" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '"></button></div>' +
-        '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + (opts.buy ? amzBtn(amzTrack(t, r, artist(r.artist)), "Buy", "tbuy") : "") + '<div class="d">' + dur(t.duration) + "</div></li>";
+        '<div class="tt">' + esc(t.title) + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + lyr + (opts.buy ? (t.bonus ? "<span></span>" : amzBtn(amzTrack(t, r, artist(r.artist)), "Buy", "tbuy")) : "") + '<div class="d">' + dur(t.duration) + "</div></li>";
     }).join("") + "</ol>";
 
   const newsItems = () => {
@@ -484,7 +502,7 @@
       '<div class="listen"><span class="kicker">Listen on</span><div class="svc">' + svc +
       '<a href="https://album.link/s/' + r.spotify + '" target="_blank" rel="noopener"><i style="background:var(--red)"></i>All platforms</a></div></div>' + buy +
       "</div></section>" +
-      '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + trackList(r, { buy: r.tracks.length > 1 }) + "</section>" +
+      '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { buy: true, num: w.num }) : trackList(r, { buy: r.tracks.length > 1 }); })() + "</section>" +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div></section>" : "") +
       "</div>";
   };
@@ -788,6 +806,10 @@
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);
+    if (name === "release" && params.get("t")) {
+      const row = document.querySelector('.tr[data-id="' + CSS.escape(params.get("t")) + '"]');
+      if (row) { row.scrollIntoView({ block: "center" }); row.classList.add("flash"); }
+    }
     if (name === "home" && AFTER[V]) AFTER[V]();
     if (revealObs) document.querySelectorAll("[data-reveal]").forEach((el) => revealObs.observe(el));
     else document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));

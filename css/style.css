@@ -168,6 +168,13 @@ main.enter{animation:enter .45s ease both}
 .tr:hover .n span{opacity:0}
 @media (hover:none){.tr .pbtn{opacity:1}.tr .n span{opacity:0}}
 .tr.playing{background:var(--ink-2)}
+.tr.flash{animation:trflash 1.6s ease-out}
+@keyframes trflash{from{background:rgba(227,36,27,.35)}to{background:var(--ink-2)}}
+@media (prefers-reduced-motion:reduce){.tr.flash{animation:none}}
+.pl-rel{flex:none;display:block}
+a.player-title{display:block;color:inherit;text-decoration:none}
+a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
+.player-sub a{color:inherit;text-decoration:none}
 .tr.playing .tt{color:var(--red)}
 .tr .tt{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .tr .tt small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
