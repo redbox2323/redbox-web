@@ -630,12 +630,17 @@
       "</div></section>" +
       '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { num: w.num }) : trackList(r); })() + "</section>" +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div></section>" : "") +
+      '<a class="rel-sign" href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "") + "</a>" +
       "</div>";
   };
+
+  // Logo interpreta: bílé SVG v assets/artists/logos/<slug>.svg. Jen 3 místa: hlavička profilu, podpis pod detailem alba, řada na stránce Artists.
+  const alogo = (a, cls) => '<img class="' + cls + '" src="assets/artists/logos/' + a.slug + '.svg" alt="' + esc(a.name) + '" loading="lazy">';
 
   pages.artists = () =>
     '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">' + esc(S.tagline) + " " + esc(S.claim) + "</p></header>" +
     '<div class="grid artists">' + A.map(acard).join("") + "</div>" +
+    '<div class="logo-row" aria-label="Artist logos">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "") + "</a>").join("") + "</div>" +
     '<a class="ab-invite" href="#/about"><span class="kicker red">The people behind Red Box</span><b class="display">Good music starts with good chemistry.</b><span class="ab-link">Meet the team <span aria-hidden="true">→</span></span></a></div>';
 
   pages.artist = (slug, params) => {
@@ -647,7 +652,7 @@
     const pop = a.popular.map(findTrack).filter(Boolean);
     const popRel = { title: "Popular", artist: a.slug, tracks: pop.map((f) => f.t) };
     const socials = socialLinks(a.socials);
-    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt=""><div class="wrap"><span class="kicker red">' + esc(a.origin || "Artist project") + "</span>" +
+    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt="">' + alogo(a, "ahero-logo").replace('alt="' + esc(a.name) + '"', 'alt="" aria-hidden="true"') + '<div class="wrap"><span class="kicker red">' + esc(a.origin || "Artist project") + "</span>" +
       '<h1 class="display h1" style="margin-top:14px">' + esc(a.name) + "</h1>" +
       '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
       '<a class="btn" href="' + esc(a.socials.spotify) + '" target="_blank" rel="noopener">Follow on Spotify</a></div></div></section>' +
