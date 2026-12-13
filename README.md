@@ -78,8 +78,8 @@ Pole produktu: `title`, `price`, `image`, `sizes`, `soldOut`, `url`, `descriptio
 
 Zapnutí:
 1. Printful: Stores → Add store → **Manual order platform / API**; přidat produkty; Settings → API → vytvořit token pro tento store.
-2. Do `worker/catalog.js` doplnit `sync variant id` každé velikosti.
-3. Cloudflare → Workers → redbox-web → Settings → Variables: secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PRINTFUL_API_TOKEN`, `PRINTFUL_STORE_ID`.
+2. Do `worker/catalog.js` doplnit `sync variant id` každé velikosti (seznam vypíše `https://redboxrecords.com/api/printful-products`, až je nastavený token).
+3. Cloudflare → Workers → redbox-web → Settings → Variables: secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PRINTFUL_API_TOKEN` (+ `PRINTFUL_STORE_ID`, jen když je token na celý účet).
 4. Stripe → Webhooks → endpoint `https://redboxrecords.com/api/stripe-webhook`, událost `checkout.session.completed`.
 5. V `js/data.js` nastavit `SITE.checkout = true`.
 

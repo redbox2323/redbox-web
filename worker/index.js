@@ -12,6 +12,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/checkout" && request.method === "POST") return checkout(request, env, url);
     if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return webhook(request, env);
+    if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
   },
@@ -86,7 +87,7 @@ async function webhook(request, env) {
     method: "POST",
     headers: {
       Authorization: "Bearer " + env.PRINTFUL_API_TOKEN,
-      "X-PF-Store-Id": String(env.PRINTFUL_STORE_ID || ""),
+      ...pfStore(env),
       "content-type": "application/json",
     },
     body: JSON.stringify(order),
@@ -96,6 +97,28 @@ async function webhook(request, env) {
   if (r.status === 400 && /external.?id/i.test(err) && /exist|unique|already/i.test(err)) return json({ ok: true, duplicate: true });
   console.log("printful error", r.status, err);
   return json({ error: "printful error" }, 500); // Stripe to zkusí znovu
+}
+
+const pfStore = (env) => (env.PRINTFUL_STORE_ID ? { "X-PF-Store-Id": String(env.PRINTFUL_STORE_ID) } : {});
+
+// Pomocník pro nastavení: vypíše produkty a varianty z Printful API store (veřejné info o merchi, nic tajného).
+async function pfProducts(env) {
+  if (!env.PRINTFUL_API_TOKEN) return json({ error: "PRINTFUL_API_TOKEN not set" }, 503);
+  const h = { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env) };
+  const r = await fetch("https://api.printful.com/store/products?limit=100", { headers: h });
+  const list = await r.json();
+  if (!r.ok) return json({ error: "printful", status: r.status, detail: list.error || list.result }, 502);
+  const out = [];
+  for (const p of list.result || []) {
+    const d = await (await fetch("https://api.printful.com/store/products/" + p.id, { headers: h })).json();
+    out.push({
+      id: p.id, name: p.name,
+      variants: ((d.result && d.result.sync_variants) || []).map((v) => ({
+        sync_variant_id: v.id, name: v.name, size: v.size, color: v.color, retail_price: v.retail_price, currency: v.currency,
+      })),
+    });
+  }
+  return json(out);
 }
 
 async function verifyStripe(payload, header, secret) {
