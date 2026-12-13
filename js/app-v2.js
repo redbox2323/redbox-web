@@ -324,7 +324,7 @@
         return '<article class="hx-slide' + (i ? "" : " on") + '" data-i="' + i + '" data-cover="' + r.cover + '"' + (r.color ? ' data-color="' + esc(r.color) + '"' : "") + ">" +
           '<div class="hx-photo" style="background-image:url(\'' + (r.heroImage || a.hero || a.header) + '\')"></div><div class="hx-shade"></div>' +
           '<div class="wrap hx-in"><div class="hx-txt"><span class="kicker">' + (isNew(r) ? "New " : "") + r.type + " · " + fmtDate(r.date) + "</span>" +
-          '<h1 class="display hx-title">' + esc(r.title) + "</h1>" +
+          '<h1 class="display hx-title" style="--w:' + Math.max(...r.title.split(/\s+/).map((w) => w.length)) + '">' + esc(r.title) + "</h1>" +
           '<a class="hx-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
           '<div class="hx-actions"><button class="btn white" data-play-release="' + r.slug + '"><span class="tri"></span>Play now</button><a class="btn" href="#/release/' + r.slug + '">Tracklist & links</a></div></div>' +
           '<a class="hx-cover" href="#/release/' + r.slug + '"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></a></div></article>';

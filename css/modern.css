@@ -23,7 +23,9 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .hx-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
 .hx-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,90px);align-items:center;padding-top:clamp(110px,13vw,170px);padding-bottom:clamp(36px,5vw,64px);height:100%}
 .hx .kicker{color:rgba(255,255,255,.78)}
-.hx-title{font-size:clamp(56px,8.6vw,148px);margin:18px 0 6px;overflow-wrap:anywhere}
+/* Titulek se zmenší tak, aby se nejdelší slovo (--w znaků, nastavuje JS) vešlo do sloupce; slova se nedělí */
+.hx-txt{container-type:inline-size}
+.hx-title{font-size:clamp(40px,8.6vw,148px);font-size:min(clamp(40px,8.6vw,148px),calc(100cqi / (var(--w,8) * .54)));margin:18px 0 6px;overflow-wrap:break-word;hyphens:none}
 .hx-artist{display:inline-block;font:700 clamp(18px,1.8vw,26px)/1.2 var(--body);text-decoration:none;color:#fff;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:4px}
 .hx-artist:hover{border-color:#fff}
 .hx-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
