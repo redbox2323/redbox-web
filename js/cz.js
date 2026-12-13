@@ -70,7 +70,6 @@ window.CZ = {
     ["6fG3qIm7rWtJWshKQ6AceJ", "Pop / folk"]
   ],
   "about": {
-    "image": "assets/cz/studio-tym.jpg",
     "title": "Kdo za tím stojí",
     "text": [
       "Jsme Red Box Records, nezávislý hudební label a tvůrčí tým.",

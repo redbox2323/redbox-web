@@ -108,6 +108,11 @@ body.is-cz .top.solid{background:rgba(14,12,12,.86);border-color:var(--line);bac
 .cz-all{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(36px,4vw,56px)}
 
 /* kdo za tím stojí */
+.cz-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.cz-wall::after{content:"";position:absolute;right:-16px;top:-16px;width:18%;aspect-ratio:1;background:var(--red);z-index:-1}
+.cz-wall a{display:block;aspect-ratio:1;overflow:hidden}
+.cz-wall img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cz-wall a:hover img{transform:scale(1.06)}
 .cz-about-img{margin:0;position:relative}
 .cz-about-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .cz-about-img::after{content:"";position:absolute;right:-16px;top:-16px;width:18%;aspect-ratio:1;background:var(--red);z-index:-1}

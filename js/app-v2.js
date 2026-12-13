@@ -494,6 +494,13 @@
       (tr.length > SHOW ? '<details class="cz-more"><summary>Další skladby (' + (tr.length - SHOW) + ')</summary><ol class="tracks cz-tracks" start="' + (SHOW + 1) + '">' +
         tr.slice(SHOW).map((t, k) => czTrack(r, t, SHOW + k + 1)).join("") + "</ol></details>" : "") + "</div></article>";
   };
+  // zeď obalů napříč umělci a jazyky (střídavě po umělcích, nejnovější první)
+  const czWall = (n = 9) => {
+    const by = {}; releases().filter((r) => r.type === "Album").forEach((r) => (by[r.artist] = by[r.artist] || []).push(r));
+    const out = [], lists = Object.values(by);
+    for (let i = 0; out.length < n && lists.some((l) => l[i]); i++) lists.forEach((l) => { if (l[i] && out.length < n) out.push(l[i]); });
+    return out;
+  };
   pages.cz = () => {
     const h = CZ.hero || {}, list = releases().filter(isCz), c = CZ.contact || {};
     const picks = (CZ.picks || []).map(([id, g]) => Object.assign({ g }, findTrack(id))).filter((x) => x.t);
@@ -526,7 +533,7 @@
           '<div><b>' + esc(t.title) + '</b><i>' + esc(artist(r.artist).name) + "</i><small>" + esc(g) + "</small></div></li>").join("") + "</ol></div>" : "") +
       '<div class="cz-all"><a class="btn" href="#/lyrics?artist=red-box-music">Všechny české texty →</a><a class="btn" href="#/releases">Celý katalog Red Box Records →</a></div></div></section>' +
       // kdo za tím stojí
-      '<section class="section cz-about"><div class="wrap cz-two"><figure class="cz-about-img" data-reveal><img loading="lazy" src="' + esc(CZ.about.image) + '" alt="Red Box Records ve studiu"></figure><div data-reveal>' +
+      '<section class="section cz-about"><div class="wrap cz-two"><div class="cz-wall" data-reveal>' + czWall().map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(artist(r.artist).name + " — " + r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + '</div><div data-reveal>' +
       '<h2 class="display h2">' + esc(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
       '<div class="cz-roster">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + (a.origin ? " · " + esc(a.origin) : "") + '"><img loading="lazy" src="' + a.avatar + '" alt=""><span>' + esc(a.name) + "</span></a>").join("") + "</div>" +
       '<a class="btn" href="#/artists">Poznejte nás →</a></div></div></section>' +
