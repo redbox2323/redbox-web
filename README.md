@@ -27,7 +27,7 @@ assets/           obaly desek, fotky umělců, merch
 | `#/shop` | merch s výběrem velikosti a tlačítkem Koupit |
 | `#/links` | rozcestník na sociální sítě labelu i umělců |
 | `#/contact` | formulář + e-mail |
-| `#/cz` (i `redboxrecords.com/cz`) | česká obchodní stránka: nabídka, mezinárodní tým, česká alba s přehráváním a texty, formulář s přílohou. Texty se edituji v `js/cz.js`, alba = desky s `"lang": "cs"` v `data.js` |
+| `#/cz` (i `redboxrecords.com/cz`) | česká obchodní stránka: nabídka, mezinárodní tým, česká alba s přehráváním a texty, formulář s přílohou. Texty se editují v `js/cz.js`, alba = desky s `"lang": "cs"` v `data.js` |
 
 ## Jak přidat novou desku
 
