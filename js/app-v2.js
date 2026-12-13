@@ -622,7 +622,8 @@
 
   pages.artists = () =>
     '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">' + esc(S.tagline) + " " + esc(S.claim) + "</p></header>" +
-    '<div class="grid artists" style="padding-bottom:100px">' + A.map(acard).join("") + "</div></div>";
+    '<div class="grid artists">' + A.map(acard).join("") + "</div>" +
+    '<a class="ab-invite" href="#/about"><span class="kicker red">The people behind Red Box</span><b class="display">Good music starts with good chemistry.</b><span class="ab-link">Meet the team <span aria-hidden="true">→</span></span></a></div>';
 
   pages.artist = (slug, params) => {
     const a = artist(slug); if (!a) return pages.notfound();
@@ -865,9 +866,38 @@
     '<label>Message<textarea name="message" required></textarea></label>' +
     '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg"></div></form></div>' +
     '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span>' + mailLink("big-mail") +
-    '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div></aside></div>" +
+    '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div>" +
+    '<a class="ab-link ab-meet" href="#/about">Meet the people behind Red Box <span aria-hidden="true">→</span></a></aside></div>' +
     '<section class="section" id="links" style="padding-bottom:100px"><div class="sec-head"><h2 class="display h2">Follow us</h2></div>' +
     '<div class="links-grid">' + linkCards() + "</div></section></div>";
+
+  // ---------- About Us (obsah v js/about.js) ----------
+  pages.about = () => {
+    const B = window.ABOUT; if (!B) return pages.notfound();
+    const arrow = (l, cls) => '<a class="ab-link' + (cls ? " " + cls : "") + '" href="' + l.href + '">' + esc(l.label) + " <span aria-hidden=\"true\">→</span></a>";
+    const paras = (arr, cls) => arr.map((t) => "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(t) + "</p>").join("");
+    const rbm = releases().filter((r) => r.artist === "red-box-music").slice(0, 8);
+    const people = B.people.map((m, i) =>
+      '<article class="ab-person" data-reveal><figure class="ab-photo"><img loading="lazy" src="' + m.photo + '" alt="' + esc(m.name) + ' in the studio"><span class="ab-num">0' + (i + 1) + "</span></figure>" +
+      '<div class="ab-bio"><h3 class="display">' + esc(m.name) + '</h3><p class="ab-role">' + esc(m.role) + "</p>" + paras(m.text) +
+      '<p class="ab-kick">' + esc(m.kicker) + "</p>" + arrow(m.link) + "</div></article>").join("");
+    return '<div class="ab">' +
+      '<section class="ab-hero"><div class="ab-hero-img" style="background-image:url(\'' + esc(B.studio) + '\')"></div><div class="ab-hero-shade"></div>' +
+      '<div class="wrap ab-hero-in"><span class="kicker">' + esc(B.hero.kicker) + '</span><h1 class="display ab-h1">' + B.hero.lines.map((t, i, a) => "<span" + (i === a.length - 1 ? ' class="ab-red"' : "") + ">" + esc(t) + "</span>").join(" ") + "</h1>" +
+      paras(B.hero.lead, "lead") + "</div></section>" +
+      '<section class="ab-start"><div class="wrap" data-reveal>' + B.start.map((t) => '<p class="ab-big">' + esc(t) + "</p>").join("") + '<p class="ab-big ab-red">' + esc(B.startEnd) + "</p></div></section>" +
+      '<section class="section ab-team"><div class="wrap"><div class="ab-head" data-reveal><span class="kicker red">The people behind the music</span><h2 class="display h2">Four people.<br>One studio.</h2></div>' +
+      '<div class="ab-grid">' + people + "</div></div></section>" +
+      '<section class="section ab-sounds"><div class="wrap ab-two"><div data-reveal><span class="kicker red">' + esc(B.sounds.kicker) + '</span><h2 class="display ab-h2">' + esc(B.sounds.title) + '</h2><p class="ab-punch">' + esc(B.sounds.punch) + "</p>" + paras(B.sounds.text) + "</div>" +
+      '<div data-reveal><div class="ab-covers">' + rbm.map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + "</div>" +
+      '<div class="ab-rbm"><p><b>Red Box Music</b> ' + esc(B.sounds.rbm.replace(/^Red Box Music /, "")) + "</p>" + arrow(B.sounds.link) + "</div></div></div></section>" +
+      '<section class="ab-old"><div class="wrap" data-reveal><span class="kicker">' + esc(B.oldSchool.kicker) + '</span><div class="ab-lines">' + B.oldSchool.lines.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div>" +
+      '<div class="ab-two ab-old-txt"><div>' + paras(B.oldSchool.text, "lead") + '</div><div class="ab-q">' + B.oldSchool.questions.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div></div></div></section>" +
+      '<figure class="ab-photo-wide"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' +
+      '<section class="section ab-outro"><div class="wrap" data-reveal><h2 class="display h2">' + esc(B.outro.title) + '</h2><p class="lead">' + esc(B.outro.text) + '</p><p class="ab-big">' + esc(B.outro.punch) + '</p><p class="ab-sign"><i></i>' + esc(B.outro.sign) + "</p>" +
+      '<a class="btn red" href="' + B.outro.link.href + '">' + esc(B.outro.link.label) + " →</a>" +
+      (B.note ? '<p class="ab-note">' + esc(B.note) + "</p>" : "") + "</div></section></div>";
+  };
 
   pages.notfound = () => '<div class="wrap"><header class="page-head"><span class="kicker red">404</span><h1 class="display h1">Lost in the mix</h1><p style="margin-top:24px"><a class="btn" href="#/">Back home</a></p></header></div>';
 
@@ -876,7 +906,8 @@
     '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + "</p></div>" +
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li><li><a href="#/cz" lang="cs">CZ · Česky</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
-    '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
+    '<div><h4>Label</h4><ul><li><a href="#/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
+    '<nav class="foot-links" aria-label="Footer"><a href="#/about">About Us</a><a href="#/contact">Contact</a>' + socialLinks({ spotify: S.socials.spotify, youtube: S.socials.youtube, instagram: S.socials.instagram }).join("") + (S.privacy ? '<a href="' + esc(S.privacy) + '">Privacy</a>' : "") + "</nav>" +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + mailLink() + "</span></div></div>";
 
   // ---------- šipka nahoru ----------
@@ -895,7 +926,7 @@
   // ---------- odhalení při scrollu, hlavička přes hero ----------
   const revealObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { threshold: 0.15 }) : null;
   const top = $("#top");
-  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40 || !document.body.matches(".is-home,.is-cz"));
+  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40 || !document.body.matches(".is-home,.is-cz,.is-about"));
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- router ----------
@@ -905,17 +936,18 @@
     const params = new URLSearchParams(qs || "");
     const [p, id, sub] = path.split("/");
     if (p === "links") { location.replace("#/contact"); return; }
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"], about: ["about"], team: ["about"] };
     const [name, arg] = map[p] || ["notfound"];
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
     document.body.classList.toggle("is-cz", name === "cz");
+    document.body.classList.toggle("is-about", name === "about");
     main.innerHTML = pages[name](arg, params, sub);
     if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
-    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
+    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", about: "About Us", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     closeNav(); markPlaying(); bind(); onScroll();

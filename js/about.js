@@ -1,0 +1,107 @@
+/* ==========================================================
+   RED BOX — STRÁNKA ABOUT US (#/about)
+   Texty a fotky stránky. Vykresluje je js/app-v2.js (pages.about).
+   ========================================================== */
+
+window.ABOUT = {
+  title: "About Us",
+  // společná fotka ze studia (stejná jako na české stránce)
+  studio: "assets/cz/studio-hero.jpg",
+
+  hero: {
+    kicker: "About Red Box Records",
+    lines: ["Good music", "starts with", "good chemistry."],
+    lead: [
+      "We’re Red Box Records. An independent record label and a small creative team with a rather large appetite for music.",
+      "We write songs, produce records and develop artists and musical projects across genres, languages and occasionally good judgement."
+    ]
+  },
+
+  // krátký typografický blok hned pod úvodem
+  start: ["Some of us start with a melody.", "Others with a beat, a story or a perfectly unreasonable idea."],
+  startEnd: "Somehow, it works.",
+
+  people: [
+    {
+      name: "Ludwig Smith",
+      role: "Songwriter · Composer · Producer",
+      photo: "assets/about/ludwig-smith.jpg",
+      text: [
+        "Ludwig has a soft spot for big emotions hiding in small moments. A conversation that ended too soon. A light left on in an empty apartment. The things we almost said.",
+        "His music moves between intimate folk, electronic textures and contemporary pop. He writes, composes and helps shape the creative direction of Red Box."
+      ],
+      kicker: "He also has a habit of taking things out of a song until only the important bits remain.",
+      link: { label: "Explore Ludwig Smith", href: "#/artist/ludwig-smith" }
+    },
+    {
+      name: "Maisha Ray",
+      role: "Vocalist · Songwriter · Creative Collaborator",
+      photo: "assets/about/maisha-ray.jpg",
+      text: [
+        "Maisha can change the meaning of a line simply by changing the way she sings it.",
+        "Rooted in soul and R&B, with a natural affinity for electronic music and trip-hop, she brings warmth, instinct and a beautifully unpredictable sense of phrasing to the studio.",
+        "Alongside her own music, she contributes vocals, melodies and creative ideas to other Red Box projects, including West Coast Mess."
+      ],
+      kicker: "She knows exactly when a song needs a little more soul. And when it needs a little less of everything else.",
+      link: { label: "Explore Maisha Ray", href: "#/artist/maisha-ray" }
+    },
+    {
+      name: "Malik",
+      role: "MC · DJ · Producer · Vocalist",
+      photo: "assets/about/malik.jpg",
+      text: [
+        "Malik thinks in rhythm.",
+        "A loose drum pattern, an unexpected sample, a bassline that sits just behind the beat. He builds tracks from the ground up and has a particularly good ear for the moment when something starts to move.",
+        "Behind the decks or in front of the microphone, he moves effortlessly between rap, spoken word and melodic vocals.",
+        "The driving force behind West Coast Mess, Malik brings hip-hop, underground electronic music and a healthy disregard for genre boundaries into the Red Box studio."
+      ],
+      kicker: "He’s usually the first to turn the volume up.",
+      link: { label: "Explore West Coast Mess", href: "#/artist/west-coast-mess" }
+    },
+    {
+      name: "Taylor Milles",
+      role: "Singer · Songwriter · Guitarist",
+      photo: "assets/about/taylor-milles.jpg",
+      text: [
+        "Taylor likes his guitars a little worn, his stories a little complicated and his songs honest.",
+        "With roots in Americana, country, folk and rock, he brings an instinctive understanding of live instruments, storytelling and the quiet power of a well-placed guitar part.",
+        "Beyond his own records, Taylor contributes to songwriting, guitar arrangements and acoustic production across the label."
+      ],
+      kicker: "He firmly believes that most problems can be solved with the right guitar. He may be right.",
+      link: { label: "Explore Taylor Milles", href: "#/artist/taylor-milles" }
+    }
+  ],
+
+  sounds: {
+    kicker: "Many sounds. One Red Box.",
+    title: "We’ve never been particularly good at sticking to one genre.",
+    punch: "In fact, we’ve stopped trying.",
+    text: [
+      "Our catalogue ranges from alternative rock and intimate songwriting to soul, hip-hop, electronic music, children’s songs and contemporary meditation music.",
+      "Some projects grow around a distinctive artistic personality. Others begin with a concept, a story or a simple question: what would that sound like?"
+    ],
+    rbm: "Red Box Music is our collective creative project. It gives us the freedom to explore musical ideas beyond our individual artist identities, from playful songs for children to experimental albums and music in different languages. It’s where some of our most unexpected ideas find a home.",
+    link: { label: "Discover Red Box Music", href: "#/artist/red-box-music" }
+  },
+
+  oldSchool: {
+    kicker: "A little old school. A little curious.",
+    lines: ["Real instruments.", "Imperfect timing.", "Unexpected harmonies.", "People playing together."],
+    text: [
+      "We also love discovering what technology makes possible. Our creative process brings together songwriting, traditional musicianship, digital production and AI-assisted tools. We experiment freely, question everything and spend an unreasonable amount of time getting the little things right.",
+      "The most important decisions are always creative ones."
+    ],
+    questions: ["Does it feel right?", "Would we play it again?"]
+  },
+
+  outro: {
+    title: "This is where it all comes together.",
+    text: "Different backgrounds. Different tastes. Occasionally very different opinions about the snare drum.",
+    punch: "One shared love of making music.",
+    sign: "Red Box Records.",
+    link: { label: "Get in touch", href: "#/contact" }
+  },
+
+  // poctivá poznámka o uměleckých identitách (lze smazat nebo upravit)
+  note: "Ludwig Smith, Maisha Ray, Malik and Taylor Milles are artistic identities developed by the Red Box creative team. The portraits and studio photographs are a visual interpretation of the Red Box world."
+};
