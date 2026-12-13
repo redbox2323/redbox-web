@@ -117,3 +117,6 @@ body.is-about .top.solid{background:rgba(14,12,12,.86);border-color:var(--line);
 /* patička: About Us · Contact · sítě */
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .foot-links+.legal{margin-top:22px}
+.ab-bio h3:has(+.ab-place){margin-bottom:12px}
+.ab-bio p.ab-place{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 26px}
+.ab-bio p.ab-place::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin-right:9px;vertical-align:1px}

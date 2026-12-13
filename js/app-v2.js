@@ -881,7 +881,7 @@
       '<a class="ab-hub-i" href="#/about" data-jump="ab-p' + i + '"><img src="' + m.photo + '" alt=""><span><b>' + esc(m.name) + "</b><i>" + esc(m.role) + "</i></span></a>").join("");
     const people = B.people.map((m, i) =>
       '<article class="ab-person" id="ab-p' + i + '" data-reveal><figure class="ab-photo"><img loading="lazy" src="' + m.photo + '" alt="' + esc(m.name) + ' in the studio"></figure>' +
-      '<div class="ab-bio"><p class="ab-role">' + esc(m.role) + '</p><h3 class="display">' + esc(m.name) + "</h3>" + paras(m.text) +
+      '<div class="ab-bio"><p class="ab-role">' + esc(m.role) + '</p><h3 class="display">' + esc(m.name) + "</h3>" + (m.place ? '<p class="ab-place">' + esc(m.place) + "</p>" : "") + paras(m.text) +
       '<p class="ab-kick">' + esc(m.kicker) + "</p>" + arrow(m.link) + "</div></article>").join("");
     const L = B.limits;
     return '<div class="ab">' +

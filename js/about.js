@@ -12,7 +12,7 @@ window.ABOUT = {
     kicker: "About Red Box Records",
     lines: ["Good music", "starts with", "good chemistry."],
     lead: [
-      "We’re Red Box Records. An independent record label and a small creative team with a rather large appetite for music.",
+      "We’re Red Box Records. An independent record label and a small creative team of songwriters, musicians and producers across Europe and the United States, with a rather large appetite for music.",
       "We write songs, produce records and develop artists and musical projects across genres, languages and occasionally good judgement."
     ]
   },
@@ -30,30 +30,33 @@ window.ABOUT = {
   people: [
     {
       name: "Ludwig Smith",
-      role: "Songwriter · Composer · Producer",
+      role: "Creative Lead · Songwriter · Producer",
+      place: "Berlin, Germany",
       photo: "assets/about/ludwig-smith.jpg",
       text: [
         "Ludwig has a soft spot for big emotions hiding in small moments. A conversation that ended too soon. A light left on in an empty apartment. The things we almost said.",
-        "His music moves between intimate folk, electronic textures and contemporary pop. He writes, composes and helps shape the creative direction of Red Box."
+        "As the creative lead of Red Box, he develops original concepts, writes songs and lyrics, and shapes the artistic direction of projects across the label. His own music moves between intimate folk, electronic textures and contemporary pop."
       ],
       kicker: "He also has a habit of taking things out of a song until only the important bits remain.",
       link: { label: "Explore Ludwig Smith solo projects", href: "#/artist/ludwig-smith" }
     },
     {
       name: "Maisha Ray",
-      role: "Vocalist · Songwriter · Creative Collaborator",
+      role: "Vocalist · Songwriter · Vocal Arranger",
+      place: "Paris, France",
       photo: "assets/about/maisha-ray.jpg",
       text: [
         "Maisha can change the meaning of a line simply by changing the way she sings it.",
-        "Rooted in soul and R&B, with a natural affinity for electronic music and trip-hop, she brings warmth, instinct and a beautifully unpredictable sense of phrasing to the studio.",
+        "Originally from Los Angeles and rooted in gospel, soul, R&B and jazz, with a natural affinity for electronic music and trip-hop, she brings warmth, instinct and a beautifully unpredictable sense of phrasing to the studio.",
         "Alongside her own music, she contributes vocals, melodies and creative ideas to other Red Box projects, including West Coast Mess."
       ],
       kicker: "She knows exactly when a song needs a little more soul. And when it needs a little less of everything else.",
       link: { label: "Explore Maisha Ray solo projects", href: "#/artist/maisha-ray" }
     },
     {
-      name: "Malik",
+      name: "Malik Reed",
       role: "MC · DJ · Producer · Vocalist",
+      place: "Los Angeles, USA",
       photo: "assets/about/malik.jpg",
       text: [
         "Malik thinks in rhythm.",
@@ -67,9 +70,10 @@ window.ABOUT = {
     {
       name: "Taylor Milles",
       role: "Singer · Songwriter · Guitarist",
+      place: "Seattle, USA",
       photo: "assets/about/taylor-milles.jpg",
       text: [
-        "Taylor likes his guitars a little worn, his stories a little complicated and his songs honest.",
+        "Taylor likes his guitars well played, his stories a little complicated and his songs honest.",
         "With roots in Americana, country, folk and rock, he brings an instinctive understanding of live instruments, storytelling and the quiet power of a well-placed guitar part.",
         "Beyond his own records, Taylor contributes to songwriting, guitar arrangements and acoustic production across the label."
       ],
@@ -113,6 +117,6 @@ window.ABOUT = {
 
   // poctivá poznámka o uměleckých identitách (lze smazat nebo upravit)
   // prázdné = nezobrazí se. Původní text:
-  // "Ludwig Smith, Maisha Ray, Malik and Taylor Milles are artistic identities developed by the Red Box creative team. The portraits and studio photographs are a visual interpretation of the Red Box world."
+  // "Ludwig Smith, Maisha Ray, Malik Reed and Taylor Milles are artistic identities developed by the Red Box creative team. The portraits and studio photographs are a visual interpretation of the Red Box world."
   note: ""
 };
