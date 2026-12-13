@@ -13,6 +13,7 @@ export default {
     if (url.pathname === "/api/checkout" && request.method === "POST") return checkout(request, env, url);
     if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return webhook(request, env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
+    if (url.pathname === "/api/printful-costs" && request.method === "GET") return pfCosts(env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
   },
@@ -117,6 +118,26 @@ async function pfProducts(env) {
         sync_variant_id: v.id, name: v.name, size: v.size, color: v.color, retail_price: v.retail_price, currency: v.currency,
       })),
     });
+  }
+  return json(out);
+}
+
+// Pomocník pro ceny: odhad nákladů Printfulu (výroba + doprava + DPH) pro každou variantu z katalogu.
+async function pfCosts(env, url) {
+  if (!env.PRINTFUL_API_TOKEN) return json({ error: "PRINTFUL_API_TOKEN not set" }, 503);
+  const country = (url.searchParams.get("country") || "CZ").toUpperCase().slice(0, 2);
+  const h = { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env), "content-type": "application/json" };
+  const out = [];
+  for (const [slug, p] of Object.entries(CATALOG)) {
+    for (const [size, id] of Object.entries(p.variants)) {
+      if (!id) continue;
+      const r = await fetch("https://api.printful.com/orders/estimate-costs", {
+        method: "POST", headers: h,
+        body: JSON.stringify({ recipient: { country_code: country, zip: "11000", city: "Praha", address1: "Test 1" }, items: [{ sync_variant_id: id, quantity: 1 }] }),
+      });
+      const d = await r.json();
+      out.push({ slug, size, status: r.status, costs: d.result && d.result.costs, error: d.error });
+    }
   }
   return json(out);
 }
