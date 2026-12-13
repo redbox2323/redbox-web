@@ -77,10 +77,10 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "2sN07rDQ7nwypg5BFqNYg2",
-    "photo": "assets/artists/maisha-ray-card.jpg?v=5",
+    "photo": "assets/artists/maisha-ray-card.jpg?v=7",
     "header": "assets/artists/maisha-ray-header.jpg",
     "hero": "assets/artists/maisha-ray-hero.jpg",
-    "avatar": "assets/artists/maisha-ray-avatar.jpg",
+    "avatar": "assets/artists/maisha-ray-avatar.jpg?v=7",
     "popular": [
       "1yg1fVnM0Ld7lxClPjhJKh",
       "262Zku6yWxOL3lp1vwFJXv",
@@ -120,10 +120,10 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "7sw7C6YjI8MXM2QzZWgn0y",
-    "photo": "assets/artists/west-coast-mess-card.jpg?v=5",
+    "photo": "assets/artists/west-coast-mess-card.jpg?v=7",
     "header": "assets/artists/west-coast-mess-header.jpg",
     "hero": "assets/artists/west-coast-mess-hero.jpg?v=6",
-    "avatar": "assets/artists/west-coast-mess-avatar.jpg",
+    "avatar": "assets/artists/west-coast-mess-avatar.jpg?v=7",
     "popular": [
       "1137xpbSyx6JjJqwpd3UFL",
       "07GsjiZnPDJ8p4NH0UzR37",
@@ -158,10 +158,10 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "6OXSKAP9W5H5B4pRuTdBLE",
-    "photo": "assets/artists/taylor-milles-card.jpg?v=5",
+    "photo": "assets/artists/taylor-milles-card.jpg?v=7",
     "header": "assets/artists/taylor-milles-header.jpg",
     "hero": "assets/artists/taylor-milles-hero.jpg",
-    "avatar": "assets/artists/taylor-milles-avatar.jpg",
+    "avatar": "assets/artists/taylor-milles-avatar.jpg?v=7",
     "popular": [
       "6BzjWyM9NdBE2R1SV51Zax",
       "1ykoRPNF0wUPc1NRxDHOok",
@@ -196,10 +196,10 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "1elmtdS6ujlS5ChfFG6z2w",
-    "photo": "assets/artists/ludwig-smith-card.jpg?v=5",
+    "photo": "assets/artists/ludwig-smith-card.jpg?v=7",
     "header": "assets/artists/ludwig-smith-header.jpg",
     "hero": "assets/artists/ludwig-smith-hero.jpg?v=6",
-    "avatar": "assets/artists/ludwig-smith-avatar.jpg",
+    "avatar": "assets/artists/ludwig-smith-avatar.jpg?v=7",
     "popular": [
       "6fG3qIm7rWtJWshKQ6AceJ",
       "4LTMYO3jzyjKuJGmHTV0ei",
@@ -234,10 +234,10 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "3MdnwwIZ0cVPZhM33rJdZl",
-    "photo": "assets/artists/red-box-music-card.jpg?v=6",
+    "photo": "assets/artists/red-box-music-card.jpg?v=7",
     "header": "assets/artists/red-box-music-header.jpg",
     "hero": "assets/artists/red-box-music-hero.jpg?v=6",
-    "avatar": "assets/artists/red-box-music-avatar.jpg",
+    "avatar": "assets/artists/red-box-music-avatar.jpg?v=7",
     "popular": [
       "79el19GwpQz8ZNm3D0yUJO",
       "4M4eJlvCK1ge1M71gUDCQO",
