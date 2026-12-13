@@ -122,7 +122,7 @@ window.ARTISTS = [
     "spotify": "7sw7C6YjI8MXM2QzZWgn0y",
     "photo": "assets/artists/west-coast-mess-card.jpg?v=5",
     "header": "assets/artists/west-coast-mess-header.jpg",
-    "hero": "assets/artists/west-coast-mess-hero.jpg",
+    "hero": "assets/artists/west-coast-mess-hero.jpg?v=6",
     "avatar": "assets/artists/west-coast-mess-avatar.jpg",
     "popular": [
       "1137xpbSyx6JjJqwpd3UFL",
@@ -198,7 +198,7 @@ window.ARTISTS = [
     "spotify": "1elmtdS6ujlS5ChfFG6z2w",
     "photo": "assets/artists/ludwig-smith-card.jpg?v=5",
     "header": "assets/artists/ludwig-smith-header.jpg",
-    "hero": "assets/artists/ludwig-smith-hero.jpg",
+    "hero": "assets/artists/ludwig-smith-hero.jpg?v=6",
     "avatar": "assets/artists/ludwig-smith-avatar.jpg",
     "popular": [
       "6fG3qIm7rWtJWshKQ6AceJ",
@@ -234,9 +234,9 @@ window.ARTISTS = [
       "tiktok": ""
     },
     "spotify": "3MdnwwIZ0cVPZhM33rJdZl",
-    "photo": "assets/artists/red-box-music-card.jpg?v=5",
+    "photo": "assets/artists/red-box-music-card.jpg?v=6",
     "header": "assets/artists/red-box-music-header.jpg",
-    "hero": "assets/artists/red-box-music-hero.jpg",
+    "hero": "assets/artists/red-box-music-hero.jpg?v=6",
     "avatar": "assets/artists/red-box-music-avatar.jpg",
     "popular": [
       "79el19GwpQz8ZNm3D0yUJO",
