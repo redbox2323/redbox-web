@@ -536,7 +536,7 @@
       '<section class="section cz-about"><div class="wrap cz-two"><div class="cz-wall" data-reveal>' + czWall().map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(artist(r.artist).name + " — " + r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + '</div><div data-reveal>' +
       '<h2 class="display h2">' + esc(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
       '<div class="cz-roster">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + (a.origin ? " · " + esc(a.origin) : "") + '"><img loading="lazy" src="' + a.avatar + '" alt=""><span>' + esc(a.name) + "</span></a>").join("") + "</div>" +
-      '<a class="btn" href="#/artists">Poznejte nás →</a></div></div></section>' +
+      '<a class="btn" href="' + (pages.about ? "#/about" : "#/artists") + '">Poznejte nás →</a></div></div></section>' +
       // kontakt
       '<section class="section cz-contact" id="cz-kontakt"><div class="wrap cz-two"><div data-reveal><h2 class="display h2">' + esc(c.title) + "</h2>" + c.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") +
       '<p class="cz-punch">' + esc(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na ' + mailLink() + "</p></div>" +
