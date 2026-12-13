@@ -190,10 +190,12 @@ a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
 .rel-top .cover::after{content:"";position:absolute;left:-14px;top:-14px;width:22%;height:22%;background:var(--red);z-index:-1}
 .listen{margin-top:30px}
 .listen .kicker{display:block;margin-bottom:12px}
-.svc{display:flex;flex-wrap:wrap;gap:8px}
-.svc a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .2s,background .2s}
-.svc a:hover{border-color:var(--paper);background:var(--ink-2)}
-.svc a i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* Platformy: jen řada malých jednobarevných ikon, nenápadně */
+.listen{margin-top:34px}
+.svc{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.svc a{display:inline-grid;place-items:center;width:40px;height:40px;color:var(--paper);opacity:.55;transition:opacity .2s}
+.svc a:hover,.svc a:focus-visible{opacity:1}
+.svc svg{width:22px;height:22px;display:block}
 .buybox{margin-top:30px;border-color:var(--red);padding:22px;border:1px solid var(--line);background:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .buybox .price{font:400 40px/1 var(--display)}
 

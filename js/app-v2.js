@@ -31,6 +31,16 @@
   const feats = (t) => t.feat.filter((f) => A.some((a) => a.name === f));
 
   // Streamovací služby: přímý odkaz z data.js, jinak hledání na dané službě
+  // Jednobarevné ikony platforem (vlastní zjednodušené tvary, barvu bere z currentColor)
+  const SVC_ICON = {
+    spotify: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 9.2c3.8-1.1 8.2-.7 11.2 1.1M7.2 12.4c3.1-.9 6.6-.5 9.2 1M7.9 15.4c2.4-.6 4.9-.3 6.9.8" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    apple: '<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M15.8 5.5 9.6 6.8v7.6a2.2 2.2 0 1 0 1.3 2V9.9l4.9-1v4.2a2.2 2.2 0 1 0 1.3 2V5.5z" fill="var(--ink)"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.7v6.6l5.6-3.3z" fill="var(--ink)"/></svg>',
+    amazon: '<svg viewBox="0 0 24 24"><path d="M3 14.5c5 3.4 12.5 3.6 18 .3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17.6 13.4l3.6 1.1-1 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="12.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="currentColor">a</text></svg>',
+    deezer: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="16" width="4.5" height="3"/><rect x="6.8" y="16" width="4.5" height="3"/><rect x="6.8" y="12" width="4.5" height="3"/><rect x="12.6" y="16" width="4.5" height="3"/><rect x="12.6" y="12" width="4.5" height="3"/><rect x="12.6" y="8" width="4.5" height="3"/><rect x="18.4" y="16" width="4.5" height="3"/><rect x="18.4" y="12" width="4.5" height="3"/><rect x="18.4" y="8" width="4.5" height="3"/><rect x="18.4" y="4" width="4.5" height="3"/></svg>',
+    tidal: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8l4-4 4 4-4 4zM12 8l4-4 4 4-4 4zM8 12l4-4 4 4-4 4zM12 16l4-4 4 4-4 4z"/></svg>',
+    more: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  };
   const SERVICES = [
     ["spotify", "Spotify", "#1ed760", (r) => "https://open.spotify.com/album/" + r.spotify],
     ["apple", "Apple Music", "#fa2d48", (r, a) => "https://music.apple.com/search?term=" + q(a.name + " " + r.title)],
@@ -600,13 +610,10 @@
     const a = artist(r.artist);
     const svc = SERVICES.map(([k, label, col, fb]) => {
       const url = (r.links && r.links[k]) || (k === "spotify" ? fb(r, a) : null) || (fb ? fb(r, a) : null);
-      return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener"><i style="background:' + col + '"></i>' + label + "</a>" : "";
+      return url && SVC_ICON[k] ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" title="' + label + '" aria-label="' + label + '">' + SVC_ICON[k] + "</a>" : "";
     }).join("");
     const more = releases().filter((x) => x.artist === r.artist && x.slug !== r.slug).slice(0, 5);
     const fts = [...new Set(r.tracks.flatMap(feats))];
-    const buy = '<div class="buybox"><div><span class="kicker">Download MP3</span><div class="price" style="margin-top:8px">Amazon</div>' +
-      '<div class="muted" style="font-size:13px;margin-top:6px">' + (r.tracks.length > 1 ? "Whole " + r.type.toLowerCase() + " or single songs (Buy next to each track)" : "Single track") + "</div></div>" +
-      amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn red") + "</div>";
     return '<div class="wrap"><section class="rel-top"><div class="cover"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></div><div>' +
       '<span class="kicker red">' + r.type + " · " + relWhen(r) + "</span>" +
       '<h1 class="display h2" style="margin:16px 0 10px">' + esc(r.title) + "</h1>" +
@@ -614,10 +621,10 @@
       (fts.length ? '<div class="muted" style="margin-top:6px">feat. ' + fts.map((f) => { const fa = A.find((x) => x.name === f); return fa ? '<a href="#/artist/' + fa.slug + '">' + esc(f) + "</a>" : esc(f); }).join(", ") + "</div>" : "") +
       '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks") + '</span><span class="tag">' + totalMin(r) + ' min</span></div>' +
       '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>Play ' + r.type.toLowerCase() + "</button>" +
-      (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">Lyrics</a>' : "") + "</div>" +
+      (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">Lyrics</a>' : "") + amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn") + "</div>" +
       (r.about ? '<p class="lead" style="margin-top:28px">' + esc(r.about) + "</p>" : "") +
-      '<div class="listen"><span class="kicker">Listen on</span><div class="svc">' + svc +
-      '<a href="https://album.link/s/' + r.spotify + '" target="_blank" rel="noopener"><i style="background:var(--red)"></i>All platforms</a></div></div>' + buy +
+      '<div class="listen"><span class="kicker">Also streaming on</span><div class="svc">' + svc +
+      '<a href="https://album.link/s/' + r.spotify + '" target="_blank" rel="noopener" title="All platforms" aria-label="All platforms">' + SVC_ICON.more + "</a></div></div>" +
       "</div></section>" +
       '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { buy: true, num: w.num }) : trackList(r, { buy: r.tracks.length > 1 }); })() + "</section>" +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div></section>" : "") +

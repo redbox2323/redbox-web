@@ -85,7 +85,8 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .hx-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,8,.82) 0%,rgba(10,8,8,.45) 45%,rgba(10,8,8,.15) 75%),linear-gradient(0deg,rgba(10,8,8,.9) 0%,transparent 40%),linear-gradient(180deg,rgba(10,8,8,.55) 0%,transparent 22%)}
 .hx-bg,.hx-grain{display:none}
 .hx-slide .hx-in{position:relative}
-.hx-cover::after{background:var(--hc,var(--red))}
+/* Roh za obalem: vždy Red Box Red, jako pečeť labelu (ne barva z obalu) */
+.hx-cover::after{background:var(--red)}
 .hx-dots{z-index:2}
 @media (max-width:860px){.hx-shade{background:linear-gradient(0deg,rgba(10,8,8,.92) 0%,rgba(10,8,8,.55) 55%,rgba(10,8,8,.35) 100%)}}
 @media (prefers-reduced-motion:reduce){.hx-slide.on .hx-photo{animation:none}}
