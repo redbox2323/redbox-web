@@ -730,7 +730,7 @@
       (p.soldOut ? '<span class="so">Sold out</span>' : "") + "</div>" +
       '<div class="pb"><div class="pt">' + esc(p.title) + '</div><div class="pp">' + price(p.price) + '</div><div class="pd">' + esc(p.description) + "</div>" +
       (p.sizes.length ? '<div class="sizes" role="group" aria-label="Size">' + p.sizes.map((s) => '<button type="button"' + (p.soldOut ? " disabled" : "") + ">" + s + "</button>").join("") + "</div>" : "") +
-      (p.soldOut ? '<button class="btn" disabled>Sold out</button>' : '<a class="btn red buy" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buy</a>') +
+      (p.soldOut ? '<button class="btn" disabled>Sold out</button>' : S.checkout ? '<button type="button" class="btn red buy">Buy</button>' : '<a class="btn red buy" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buy</a>') +
       "</div></article>").join("") + "</div></div>";
 
   // Odkazy (dřív samostatná stránka Links) jsou teď součástí Contact
@@ -824,7 +824,27 @@
         buy.addEventListener("click", (e) => { if (!el.querySelector(".sizes .on")) { e.preventDefault(); el.querySelector(".sizes").animate([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], 240); } });
       }
       btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.classList.remove("on")); b.classList.add("on"); if (buy) buy.textContent = "Buy · " + b.textContent; }));
+      // Vlastní pokladna (Stripe Checkout přes /api/checkout, objednávka jde sama do Printfulu)
+      if (S.checkout && buy && buy.tagName === "BUTTON") buy.addEventListener("click", async () => {
+        const on = el.querySelector(".sizes .on");
+        if (btns.length && !on) return;
+        const label = buy.textContent;
+        buy.disabled = true; buy.textContent = "…";
+        try {
+          const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: el.dataset.prod, size: on ? on.textContent : "" }) });
+          const d = await r.json();
+          if (d.url) { location.href = d.url; return; }
+          throw new Error(d.error);
+        } catch (err) {
+          buy.textContent = "Not available yet"; setTimeout(() => { buy.textContent = label; buy.disabled = false; }, 2500);
+        }
+      });
     });
+    if (document.querySelector(".grid.shop") && /[?&]paid=1/.test(location.search)) {
+      const n = document.createElement("p"); n.className = "lead"; n.style.marginTop = "16px";
+      n.textContent = "Thank you for your order! A confirmation is on its way to your e-mail.";
+      document.querySelector(".page-head").appendChild(n);
+    }
     const f = $("#cform");
     if (f) f.addEventListener("submit", async (e) => {
       e.preventDefault();

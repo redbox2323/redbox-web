@@ -70,6 +70,21 @@ Možnosti do budoucna:
 
 Pole produktu: `title`, `price`, `image`, `sizes`, `soldOut`, `url`, `description`.
 
+## Merch – vlastní pokladna (Stripe → Printful)
+
+`wrangler.jsonc` + `worker/` = Cloudflare Worker, který servíruje web a navíc:
+- `POST /api/checkout` – založí Stripe Checkout (cena a doprava ze `worker/catalog.js`, ne z prohlížeče),
+- `POST /api/stripe-webhook` – po zaplacení pošle objednávku do Printfulu (API store).
+
+Zapnutí:
+1. Printful: Stores → Add store → **Manual order platform / API**; přidat produkty; Settings → API → vytvořit token pro tento store.
+2. Do `worker/catalog.js` doplnit `sync variant id` každé velikosti.
+3. Cloudflare → Workers → redbox-web → Settings → Variables: secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PRINTFUL_API_TOKEN`, `PRINTFUL_STORE_ID`.
+4. Stripe → Webhooks → endpoint `https://redboxrecords.com/api/stripe-webhook`, událost `checkout.session.completed`.
+5. V `js/data.js` nastavit `SITE.checkout = true`.
+
+`PRINTFUL_AUTO_CONFIRM = "false"` → objednávka v Printfulu čeká jako koncept na ruční potvrzení (bezpečné pro start). `"true"` → jde rovnou do výroby.
+
 ## Kontaktní formulář
 Bez nastavení otevře formulář e-mailového klienta s předvyplněnou zprávou.
 Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho URL vlož do `SITE.contactFormEndpoint`.

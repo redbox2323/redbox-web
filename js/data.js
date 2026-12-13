@@ -4,6 +4,8 @@
    ========================================================== */
 
 window.SITE = {
+  // true = tlačítko Buy jde přes vlastní pokladnu (Stripe -> Printful). false = odkazy "url" (Wix).
+  "checkout": false,
   "name": "RED BOX",
   "sub": "records",
   "tagline": "Independent record label & music production.",

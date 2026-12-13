@@ -1,0 +1,117 @@
+// Cloudflare Worker: statický web (ASSETS) + /api/checkout (Stripe) + /api/stripe-webhook (-> Printful).
+// Tajné proměnné (wrangler secret / dashboard > Settings > Variables):
+//   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
+// Běžné proměnné (wrangler.jsonc "vars"): SHIPPING_CZK, PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby)
+import { CATALOG, SHIP_COUNTRIES } from "./catalog.js";
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/checkout" && request.method === "POST") return checkout(request, env, url);
+    if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return webhook(request, env);
+    if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
+    return env.ASSETS.fetch(request);
+  },
+};
+
+// ---------- Stripe Checkout ----------
+async function checkout(request, env, url) {
+  if (!env.STRIPE_SECRET_KEY) return json({ error: "checkout not configured" }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "bad request" }, 400); }
+  const p = CATALOG[body.slug];
+  const size = body.size || "";
+  const variantId = p && p.variants[size];
+  if (!p || !variantId) return json({ error: "product not available" }, 400);
+
+  const origin = url.origin;
+  const f = new URLSearchParams();
+  f.set("mode", "payment");
+  f.set("locale", "auto");
+  f.set("success_url", origin + "/?paid=1#/shop");
+  f.set("cancel_url", origin + "/#/shop");
+  f.set("line_items[0][quantity]", "1");
+  f.set("line_items[0][price_data][currency]", "czk");
+  f.set("line_items[0][price_data][unit_amount]", String(Math.round(p.price * 100)));
+  f.set("line_items[0][price_data][product_data][name]", p.name + (size ? " – " + size : ""));
+  SHIP_COUNTRIES.forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
+  f.set("phone_number_collection[enabled]", "true");
+  f.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
+  f.set("shipping_options[0][shipping_rate_data][display_name]", "Shipping");
+  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(Number(env.SHIPPING_CZK || 150) * 100)));
+  f.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "czk");
+  f.set("metadata[slug]", body.slug);
+  f.set("metadata[size]", size);
+  f.set("metadata[sync_variant_id]", String(variantId));
+
+  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.STRIPE_SECRET_KEY, "content-type": "application/x-www-form-urlencoded" },
+    body: f,
+  });
+  const s = await r.json();
+  if (!r.ok) { console.log("stripe error", JSON.stringify(s.error)); return json({ error: "payment error" }, 502); }
+  return json({ url: s.url });
+}
+
+// ---------- Stripe webhook -> Printful order ----------
+async function webhook(request, env) {
+  const raw = await request.text();
+  if (!(await verifyStripe(raw, request.headers.get("stripe-signature"), env.STRIPE_WEBHOOK_SECRET)))
+    return json({ error: "bad signature" }, 400);
+  const event = JSON.parse(raw);
+  if (event.type !== "checkout.session.completed") return json({ ok: true, ignored: event.type });
+  const s = event.data.object;
+  if (s.payment_status !== "paid") return json({ ok: true, unpaid: true });
+
+  const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
+  const a = ship.address || {};
+  const cd = s.customer_details || {};
+  const order = {
+    external_id: s.id.slice(-32), // Printful povolí max. 32 znaků; zabrání duplicitám při opakování webhooku
+    shipping: "STANDARD",
+    recipient: {
+      name: ship.name || cd.name,
+      address1: a.line1, address2: a.line2 || undefined,
+      city: a.city, state_code: a.state || undefined, country_code: a.country, zip: a.postal_code,
+      email: cd.email, phone: cd.phone || undefined,
+    },
+    items: [{ sync_variant_id: Number(s.metadata.sync_variant_id), quantity: 1 }],
+  };
+  const confirm = env.PRINTFUL_AUTO_CONFIRM === "true" ? "true" : "false";
+  const r = await fetch("https://api.printful.com/orders?confirm=" + confirm, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + env.PRINTFUL_API_TOKEN,
+      "X-PF-Store-Id": String(env.PRINTFUL_STORE_ID || ""),
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(order),
+  });
+  if (r.ok) return json({ ok: true });
+  const err = await r.text();
+  if (r.status === 400 && /external.?id/i.test(err) && /exist|unique|already/i.test(err)) return json({ ok: true, duplicate: true });
+  console.log("printful error", r.status, err);
+  return json({ error: "printful error" }, 500); // Stripe to zkusí znovu
+}
+
+async function verifyStripe(payload, header, secret) {
+  if (!header || !secret) return false;
+  const items = header.split(",").map((x) => x.trim());
+  const t = (items.find((x) => x.startsWith("t=")) || "").slice(2);
+  const sigs = items.filter((x) => x.startsWith("v1=")).map((x) => x.slice(3));
+  if (!t || !sigs.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + payload));
+  const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return sigs.some((s) => timingSafeEqual(s, hex));
+}
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}

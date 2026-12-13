@@ -1,0 +1,14 @@
+{
+  "name": "redbox-web",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SHIPPING_CZK": "150",
+    "PRINTFUL_AUTO_CONFIRM": "false"
+  }
+}
