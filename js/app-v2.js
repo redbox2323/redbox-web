@@ -874,30 +874,36 @@
   // ---------- About Us (obsah v js/about.js) ----------
   pages.about = () => {
     const B = window.ABOUT; if (!B) return pages.notfound();
-    const arrow = (l, cls) => '<a class="ab-link' + (cls ? " " + cls : "") + '" href="' + l.href + '">' + esc(l.label) + " <span aria-hidden=\"true\">→</span></a>";
+    const arrow = (l) => '<a class="ab-link" href="' + l.href + '">' + esc(l.label) + ' <span aria-hidden="true">→</span></a>';
     const paras = (arr, cls) => arr.map((t) => "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(t) + "</p>").join("");
     const rbm = releases().filter((r) => r.artist === "red-box-music").slice(0, 8);
+    const hub = B.people.map((m, i) =>
+      '<a class="ab-hub-i" href="#/about" data-jump="ab-p' + i + '"><img src="' + m.photo + '" alt=""><span><b>' + esc(m.name) + "</b><i>" + esc(m.role) + "</i></span></a>").join("");
     const people = B.people.map((m, i) =>
-      '<article class="ab-person" data-reveal><figure class="ab-photo"><img loading="lazy" src="' + m.photo + '" alt="' + esc(m.name) + ' in the studio"><span class="ab-num">0' + (i + 1) + "</span></figure>" +
-      '<div class="ab-bio"><h3 class="display">' + esc(m.name) + '</h3><p class="ab-role">' + esc(m.role) + "</p>" + paras(m.text) +
+      '<article class="ab-person" id="ab-p' + i + '" data-reveal><figure class="ab-photo"><img loading="lazy" src="' + m.photo + '" alt="' + esc(m.name) + ' in the studio"></figure>' +
+      '<div class="ab-bio"><p class="ab-role">' + esc(m.role) + '</p><h3 class="display">' + esc(m.name) + "</h3>" + paras(m.text) +
       '<p class="ab-kick">' + esc(m.kicker) + "</p>" + arrow(m.link) + "</div></article>").join("");
+    const L = B.limits;
     return '<div class="ab">' +
       '<section class="ab-hero"><div class="ab-hero-img" style="background-image:url(\'' + esc(B.studio) + '\')"></div><div class="ab-hero-shade"></div>' +
       '<div class="wrap ab-hero-in"><span class="kicker">' + esc(B.hero.kicker) + '</span><h1 class="display ab-h1">' + B.hero.lines.map((t, i, a) => "<span" + (i === a.length - 1 ? ' class="ab-red"' : "") + ">" + esc(t) + "</span>").join(" ") + "</h1>" +
       paras(B.hero.lead, "lead") + "</div></section>" +
-      '<section class="ab-start"><div class="wrap" data-reveal>' + B.start.map((t) => '<p class="ab-big">' + esc(t) + "</p>").join("") + '<p class="ab-big ab-red">' + esc(B.startEnd) + "</p></div></section>" +
-      '<section class="section ab-team"><div class="wrap"><div class="ab-head" data-reveal><span class="kicker red">The people behind the music</span><h2 class="display h2">Four people.<br>One studio.</h2></div>' +
-      '<div class="ab-grid">' + people + "</div></div></section>" +
-      '<section class="section ab-sounds"><div class="wrap ab-two"><div data-reveal><span class="kicker red">' + esc(B.sounds.kicker) + '</span><h2 class="display ab-h2">' + esc(B.sounds.title) + '</h2><p class="ab-punch">' + esc(B.sounds.punch) + "</p>" + paras(B.sounds.text) + "</div>" +
+      '<nav class="ab-hub" aria-label="Our team"><div class="wrap ab-hub-in">' + hub + "</div></nav>" +
+      '<section class="ab-start"><div class="wrap" data-reveal>' + B.start.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + '<p class="display ab-red">' + esc(B.startEnd) + "</p></div></section>" +
+      '<section class="section ab-team"><div class="wrap"><div class="ab-head" data-reveal><span class="kicker red">' + esc(B.team.kicker) + '</span><h2 class="display h2">' + esc(B.team.title) + '</h2><p class="lead">' + esc(B.team.lead) + "</p></div>" +
+      '<div class="ab-people">' + people + "</div></div></section>" +
+      '<section class="section ab-sounds"><div class="wrap ab-two"><div data-reveal><span class="kicker red">' + esc(B.sounds.kicker) + '</span><h2 class="display ab-h2">' + esc(B.sounds.title) + '</h2><p class="ab-punch">' + esc(B.sounds.punch) + "</p>" + paras(B.sounds.text) + '<p class="ab-together">' + esc(B.sounds.together) + "</p></div>" +
       '<div data-reveal><div class="ab-covers">' + rbm.map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + "</div>" +
       '<div class="ab-rbm"><p><b>Red Box Music</b> ' + esc(B.sounds.rbm.replace(/^Red Box Music /, "")) + "</p>" + arrow(B.sounds.link) + "</div></div></div></section>" +
-      '<section class="ab-old"><div class="wrap" data-reveal><span class="kicker">' + esc(B.oldSchool.kicker) + '</span><div class="ab-lines">' + B.oldSchool.lines.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div>" +
-      '<div class="ab-two ab-old-txt"><div>' + paras(B.oldSchool.text, "lead") + '</div><div class="ab-q">' + B.oldSchool.questions.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div></div></div></section>" +
+      '<section class="ab-limits"><div class="wrap" data-reveal><span class="kicker">' + esc(L.kicker) + '</span><h2 class="display ab-lim-h">' + esc(L.title) + '</h2><div class="ab-lines">' + L.lines.map((t) => "<p>" + esc(t) + "</p>").join("") + "</div>" +
+      '<div class="ab-cols">' + L.cols.map((c) => "<div><h3>" + esc(c.h) + "</h3><p>" + esc(c.t) + "</p></div>").join("") + "</div>" +
+      '<div class="ab-q">' + L.questions.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div></div></section>" +
       '<figure class="ab-photo-wide"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' +
       '<section class="section ab-outro"><div class="wrap" data-reveal><h2 class="display h2">' + esc(B.outro.title) + '</h2><p class="lead">' + esc(B.outro.text) + '</p><p class="ab-big">' + esc(B.outro.punch) + '</p><p class="ab-sign"><i></i>' + esc(B.outro.sign) + "</p>" +
       '<a class="btn red" href="' + B.outro.link.href + '">' + esc(B.outro.link.label) + " →</a>" +
       (B.note ? '<p class="ab-note">' + esc(B.note) + "</p>" : "") + "</div></section></div>";
   };
+
 
   pages.notfound = () => '<div class="wrap"><header class="page-head"><span class="kicker red">404</span><h1 class="display h1">Lost in the mix</h1><p style="margin-top:24px"><a class="btn" href="#/">Back home</a></p></header></div>';
 
@@ -1013,6 +1019,13 @@
   const burger = $(".burger"), nav = $("#nav");
   const closeNav = () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
   burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+
+  // About Us: rozcestník s fotkami skočí na profil (hash zůstává #/about)
+  document.addEventListener("click", (e) => {
+    const j = e.target.closest && e.target.closest("[data-jump]"); if (!j) return;
+    const el = document.getElementById(j.dataset.jump); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   window.addEventListener("hashchange", route);
   route();
