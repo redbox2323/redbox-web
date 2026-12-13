@@ -112,7 +112,7 @@ async function pfProducts(env) {
   for (const p of list.result || []) {
     const d = await (await fetch("https://api.printful.com/store/products/" + p.id, { headers: h })).json();
     out.push({
-      id: p.id, name: p.name,
+      id: p.id, name: p.name, thumbnail: p.thumbnail_url,
       variants: ((d.result && d.result.sync_variants) || []).map((v) => ({
         sync_variant_id: v.id, name: v.name, size: v.size, color: v.color, retail_price: v.retail_price, currency: v.currency,
       })),

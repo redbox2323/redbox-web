@@ -730,7 +730,7 @@
       (p.soldOut ? '<span class="so">Sold out</span>' : "") + "</div>" +
       '<div class="pb"><div class="pt">' + esc(p.title) + '</div><div class="pp">' + price(p.price) + '</div><div class="pd">' + esc(p.description) + "</div>" +
       (p.sizes.length ? '<div class="sizes" role="group" aria-label="Size">' + p.sizes.map((s) => '<button type="button"' + (p.soldOut ? " disabled" : "") + ">" + s + "</button>").join("") + "</div>" : "") +
-      (p.soldOut ? '<button class="btn" disabled>Sold out</button>' : S.checkout ? '<button type="button" class="btn red buy">Buy</button>' : '<a class="btn red buy" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buy</a>') +
+      (p.soldOut ? '<button class="btn" disabled>Sold out</button>' : S.checkout && p.checkout ? '<button type="button" class="btn red buy">Buy</button>' : '<a class="btn red buy" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buy</a>') +
       "</div></article>").join("") + "</div></div>";
 
   // Odkazy (dřív samostatná stránka Links) jsou teď součástí Contact

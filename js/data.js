@@ -5,7 +5,7 @@
 
 window.SITE = {
   // true = tlačítko Buy jde přes vlastní pokladnu (Stripe -> Printful). false = odkazy "url" (Wix).
-  "checkout": false,
+  "checkout": true,
   "name": "RED BOX",
   "sub": "records",
   "tagline": "Independent record label & music production.",
@@ -5603,6 +5603,17 @@ window.NEWS = [
 ];
 
 window.PRODUCTS = [
+  {
+    "slug": "varsity-bomber-jacket",
+    "title": "Unisex Varsity Bomber Jacket",
+    "price": 1390,
+    "image": "",
+    "sizes": ["S", "M", "L", "XL", "2XL", "3XL"],
+    "soldOut": false,
+    "checkout": true,
+    "url": "",
+    "description": "Black varsity bomber jacket with the Red Box logo. Printed on demand, shipped from the EU."
+  },
   {
     "slug": "unisex-hoodie",
     "title": "Unisex Hoodie",

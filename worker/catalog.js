@@ -4,6 +4,10 @@
 // Produkt bez velikostí má jedinou položku pod klíčem "".
 // Produkt se dá koupit, jen když má vyplněné variant id (jinak API vrátí 400).
 export const CATALOG = {
+  "varsity-bomber-jacket": {
+    name: "Unisex Varsity Bomber Jacket", price: 1390,
+    variants: { S: 5713950012, M: 5713950013, L: 5713950014, XL: 5713950015, "2XL": 5713950016, "3XL": 5713950017 },
+  },
   "unisex-hoodie": { name: "Unisex Hoodie", price: 866, variants: { "": null } },
   "unisex-sports-jersey": {
     name: "Unisex Sports Jersey", price: 393,
