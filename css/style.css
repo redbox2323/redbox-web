@@ -324,3 +324,7 @@ a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
 
 .empty{padding:40px;border:1px dashed var(--line);color:var(--mute);text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* e-mail schovaný před roboty (zavináč doplní CSS) */
+.mx-at::before{content:"\40"}
+.mx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.legal .mx{text-decoration:none}

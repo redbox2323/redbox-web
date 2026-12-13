@@ -197,6 +197,11 @@
     }
   });
 
+  // e-mail schovaný před roboty: v HTML není adresa ani zavináč, mailto se složí až po kliknutí
+  const EMAIL = (() => { try { return atob(S.emailCode || "").split("").reverse().join(""); } catch (_) { return ""; } })();
+  const mailLink = (cls) => { const [u, d] = EMAIL.split("@"); return '<a class="mx' + (cls ? " " + cls : "") + '" href="#/contact" data-mx="1"><span>' + esc(u) + '</span><span class="mx-at" aria-hidden="true"></span><span class="sr"> (at) </span><span>' + esc(d) + "</span></a>"; };
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-mx]"); if (a) { e.preventDefault(); location.href = "mailto:" + EMAIL; } });
+
   // ---------- komponenty ----------
   const card = (r, showArtist = true) => {
     const a = artist(r.artist);
@@ -527,7 +532,7 @@
       '<a class="btn" href="#/artists">Poznejte nás →</a></div></div></section>' +
       // kontakt
       '<section class="section cz-contact" id="cz-kontakt"><div class="wrap cz-two"><div data-reveal><h2 class="display h2">' + esc(c.title) + "</h2>" + c.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") +
-      '<p class="cz-punch">' + esc(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></p></div>" +
+      '<p class="cz-punch">' + esc(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na ' + mailLink() + "</p></div>" +
       '<form class="form cz-form" id="czform" data-reveal><div class="row2"><label>Jméno<input name="name" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>' +
       '<label>S čím pomůžeme<select name="topic">' + (c.topics || []).map((t) => "<option>" + esc(t) + "</option>").join("") + "</select></label>" +
       '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
@@ -551,13 +556,13 @@
         const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Odesílám…";
         try {
           const res = await fetch(ep, { method: "POST", body: new FormData(f) });
-          msg.innerHTML = res.ok ? '<div class="ok">Díky! Ozveme se vám co nejdřív.</div>' : '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + esc(S.email) + ".</div>";
+          msg.innerHTML = res.ok ? '<div class="ok">Díky! Ozveme se vám co nejdřív.</div>' : '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + mailLink() + ".</div>";
           if (res.ok) f.reset();
-        } catch (_) { msg.innerHTML = '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + esc(S.email) + ".</div>"; }
+        } catch (_) { msg.innerHTML = '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + mailLink() + ".</div>"; }
         btn.disabled = false; btn.textContent = "Odeslat";
       } else {
         const body = "Jméno: " + d.name + "\nE-mail: " + d.email + "\nOdkaz: " + (d.link || "-") + (file ? "\nPříloha: " + file.name + " (přiložte prosím k e-mailu)" : "") + "\n\n" + d.message;
-        location.href = "mailto:" + S.email + "?subject=" + q("[" + d.topic + "] " + d.name) + "&body=" + q(body);
+        location.href = "mailto:" + EMAIL + "?subject=" + q("[" + d.topic + "] " + d.name) + "&body=" + q(body);
         msg.innerHTML = '<div class="ok">Otevře se vám e-mail s připravenou zprávou.' + (file ? " Soubor " + esc(file.name) + " k němu prosím přiložte." : "") + "</div>";
       }
     });
@@ -852,7 +857,7 @@
     '<label>Link (demo, profile…)<input name="link" type="url" placeholder="https://"></label>' +
     '<label>Message<textarea name="message" required></textarea></label>' +
     '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg"></div></form></div>' +
-    '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><a class="big-mail" href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>" +
+    '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span>' + mailLink("big-mail") +
     '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div></aside></div>" +
     '<section class="section" id="links" style="padding-bottom:100px"><div class="sec-head"><h2 class="display h2">Follow us</h2></div>' +
     '<div class="links-grid">' + linkCards() + "</div></section></div>";
@@ -865,7 +870,7 @@
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li><li><a href="#/cz" lang="cs">CZ · Česky</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
-    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + esc(S.email) + "</span></div></div>";
+    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + mailLink() + "</span></div></div>";
 
   // ---------- šipka nahoru ----------
   const toTop = document.createElement("button");
@@ -959,7 +964,7 @@
         } catch (_) { msg.innerHTML = '<div class="ok">Something went wrong — please e-mail us directly.</div>'; }
       } else {
         const body = "Name: " + d.name + "\nE-mail: " + d.email + "\nLink: " + (d.link || "-") + "\n\n" + d.message;
-        location.href = "mailto:" + S.email + "?subject=" + q("[" + d.topic + "] " + d.name) + "&body=" + q(body);
+        location.href = "mailto:" + EMAIL + "?subject=" + q("[" + d.topic + "] " + d.name) + "&body=" + q(body);
         msg.innerHTML = '<div class="ok">Your e-mail app should open with the message ready to send.</div>';
       }
     });

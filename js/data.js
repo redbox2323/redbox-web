@@ -11,7 +11,8 @@ window.SITE = {
   "tagline": "Independent record label & music production.",
   "services": "Production, songwriting, lyrics, arrangement, dramaturgy, remastering.",
   "claim": "Music without limits.",
-  "email": "redbox2323@gmail.com",
+  // e-mail je schovaný před roboty: base64 z adresy pozpátku. Nový kód: btoa("adresa".split("").reverse().join(""))
+  "emailCode": "bW9jLmxpYW1nQHNkbnVvcy54b2JkZXI=",
   "socials": {
     "instagram": "https://www.instagram.com/redboxmusicpro/",
     "facebook": "",

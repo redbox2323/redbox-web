@@ -91,7 +91,7 @@ Bez nastavení otevře formulář e-mailového klienta s předvyplněnou zprávo
 Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho URL vlož do `SITE.contactFormEndpoint`.
 
 ## K doplnění / zkontrolovat
-- **E-mail:** na Wixu se zobrazuje `redbox2323@gmail.com`, ale odkaz vedl na `redbox.sounds@gmail.com`. Teď je všude ten první – oprav v `SITE.email`, pokud je správný druhý.
+- **E-mail:** web používá `redbox.sounds@gmail.com`, schovaný před roboty v `SITE.emailCode` (base64 z adresy pozpátku). Změna: v konzoli prohlížeče `btoa("nova@adresa.cz".split("").reverse().join(""))` a výsledek vložit do `emailCode`.
 - **Sociální sítě:** na Wixu vedly ikony Facebook/Twitter/YouTube všechny na Instagram. Teď se zobrazují jen vyplněné odkazy – doplň skutečné do `SITE.socials` a `socials` u umělců.
 - **Ludwig Smith** nemá Instagram ani místo původu.
 - **Mikina:** chybí fotka a velikosti (Wix stránku produktu nevrátil).
