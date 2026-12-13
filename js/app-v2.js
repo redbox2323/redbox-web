@@ -19,13 +19,8 @@
   const year = (d) => d.slice(0, 4);
   // Roky alb: řazení vždy podle r.date (digitální vydání = releaseDate); historické roky jsou jen zobrazení
   const relYear = (r) => String(r.originalYear || year(r.date));
-  const relYears = (r) => {
-    const dy = year(r.date), oy = String(r.originalYear || dy);
-    if (r.edition === "Re-recorded") return "Originally written " + (r.writtenYear || oy) + " · Re-recorded " + (r.remasteredYear || dy);
-    if (oy === dy) return oy;
-    if (r.edition === "Remastered") return oy + " · Remastered " + (r.remasteredYear || dy);
-    return oy + " · Digital reissue " + dy;
-  };
+  // detail alba: rok prvního vydání; když sedí s rokem digitálního vydání, přesné datum
+  const relWhen = (r) => (relYear(r) === year(r.date) ? fmtDate(r.date) : relYear(r));
   const dur = (s) => (s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "");
   const totalMin = (r) => Math.round(r.tracks.reduce((t, x) => t + (x.duration || 0), 0) / 60);
   const isNew = (r) => (Date.now() - new Date(r.date)) / 864e5 < 60;
@@ -340,7 +335,7 @@
         const a = artist(r.artist);
         return '<article class="hx-slide' + (i ? "" : " on") + '" data-i="' + i + '" data-cover="' + r.cover + '"' + (r.color ? ' data-color="' + esc(r.color) + '"' : "") + ">" +
           '<div class="hx-photo" style="background-image:url(\'' + (r.heroImage || a.hero || a.header) + '\')"></div><div class="hx-shade"></div>' +
-          '<div class="wrap hx-in"><div class="hx-txt"><span class="kicker">' + (isNew(r) ? "New " : "") + r.type + " · " + fmtDate(r.date) + "</span>" +
+          '<div class="wrap hx-in"><div class="hx-txt"><span class="kicker">' + (isNew(r) ? "New " : "") + r.type + " · " + relWhen(r) + "</span>" +
           '<h1 class="display hx-title" style="--w:' + Math.max(...r.title.split(/\s+/).map((w) => w.length)) + '">' + esc(r.title) + "</h1>" +
           '<a class="hx-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
           '<div class="hx-actions"><button class="btn white" data-play-release="' + r.slug + '"><span class="tri"></span>Play now</button><a class="btn" href="#/release/' + r.slug + '">Tracklist & links</a></div></div>' +
@@ -361,7 +356,7 @@
         '<button data-pick="' + x.slug + '"' + (i ? "" : ' class="on"') + '><img src="' + x.cover + '" alt=""><span><b>' + esc(x.title) + "</b><i>" + esc(artist(x.artist).name) + "</i></span></button>").join("") + "</div></section>" +
       sectionReleases(homeRel()) + sectionArtists() + sectionNews() + sectionMerch();
   };
-  const cleanHeroText = (r, a) => '<span class="kicker red">' + (isNew(r) ? "New release" : "Featured") + " · " + fmtDate(r.date) + "</span>" +
+  const cleanHeroText = (r, a) => '<span class="kicker red">' + (isNew(r) ? "New release" : "Featured") + " · " + relWhen(r) + "</span>" +
     '<h1 class="display h1">' + esc(r.title) + "</h1>" +
     '<a class="hero-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
     '<p class="lead">' + esc(about(r)) + "</p>" +
@@ -392,7 +387,7 @@
       '<section class="feat-band" id="featBand">' + f.slice(0, 3).map((r) => {
         const a = artist(r.artist);
         return '<article class="fb" data-cover="' + r.cover + '"' + (r.color ? ' data-color="' + esc(r.color) + '"' : "") + '><div class="wrap fb-in" data-reveal><a class="fb-cover" href="#/release/' + r.slug + '"><img loading="lazy" src="' + r.cover + '" alt=""></a><div>' +
-          '<span class="kicker">' + r.type + " · " + fmtDate(r.date) + '</span><h2 class="display h2">' + esc(r.title) + '</h2><a class="hero-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
+          '<span class="kicker">' + r.type + " · " + relWhen(r) + '</span><h2 class="display h2">' + esc(r.title) + '</h2><a class="hero-artist" href="#/artist/' + a.slug + '">' + esc(a.name) + " →</a>" +
           '<p class="lead">' + esc(about(r)) + '</p><div class="actions"><button class="btn white" data-play-release="' + r.slug + '"><span class="tri"></span>Play</button><a class="btn" href="#/release/' + r.slug + '">Tracklist</a></div></div></div></article>';
       }).join("") + "</section>" +
 
@@ -495,7 +490,7 @@
     const d = (CZ.albums || {})[r.slug] || ["", ""], SHOW = 5, tr = r.tracks;
     return '<article class="cz-al" data-reveal><div class="cz-al-cover"><img loading="lazy" src="' + r.cover + '" alt="Obal alba ' + esc(r.title) + '">' +
       '<button class="play" data-play-release="' + r.slug + '" aria-label="Přehrát album ' + esc(r.title) + '"></button></div>' +
-      '<div class="cz-al-body"><span class="kicker red">' + esc(d[0] || r.type) + " · " + relYears(r) + "</span>" +
+      '<div class="cz-al-body"><span class="kicker red">' + esc(d[0] || r.type) + " · " + relYear(r) + "</span>" +
       '<h3 class="display">' + esc(r.title) + "</h3>" + (d[1] ? '<p class="cz-al-desc">' + esc(d[1]) + "</p>" : "") +
       '<div class="cz-al-act"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Přehrát album</button>' +
       (lyrCount(r) ? '<a class="btn small" href="#/lyrics/album/' + r.slug + '">Texty (' + lyrCount(r) + ")</a>" : "") + "</div>" +
@@ -613,11 +608,11 @@
       '<div class="muted" style="font-size:13px;margin-top:6px">' + (r.tracks.length > 1 ? "Whole " + r.type.toLowerCase() + " or single songs (Buy next to each track)" : "Single track") + "</div></div>" +
       amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn red") + "</div>";
     return '<div class="wrap"><section class="rel-top"><div class="cover"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></div><div>' +
-      '<span class="kicker red">' + r.type + " · " + relYears(r) + "</span>" +
+      '<span class="kicker red">' + r.type + " · " + relWhen(r) + "</span>" +
       '<h1 class="display h2" style="margin:16px 0 10px">' + esc(r.title) + "</h1>" +
       '<a class="hero-artist" style="margin:0" href="#/artist/' + a.slug + '">' + esc(a.name) + "</a>" +
       (fts.length ? '<div class="muted" style="margin-top:6px">feat. ' + fts.map((f) => { const fa = A.find((x) => x.name === f); return fa ? '<a href="#/artist/' + fa.slug + '">' + esc(f) + "</a>" : esc(f); }).join(", ") + "</div>" : "") +
-      '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + (relYears(r) === year(r.date) ? "Released " : "Digital release ") + fmtDate(r.date) + '</span><span class="tag">' + r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks") + '</span><span class="tag">' + totalMin(r) + ' min</span></div>' +
+      '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks") + '</span><span class="tag">' + totalMin(r) + ' min</span></div>' +
       '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>Play ' + r.type.toLowerCase() + "</button>" +
       (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">Lyrics</a>' : "") + "</div>" +
       (r.about ? '<p class="lead" style="margin-top:28px">' + esc(r.about) + "</p>" : "") +
@@ -756,7 +751,7 @@
     return '<div class="wrap"><header class="lyr-album-head"><a href="#/release/' + r.slug + '" class="lah-cover"><img src="' + r.cover + '" alt=""></a><div>' +
       '<span class="kicker red"><a href="#/lyrics">Lyrics</a> · <a href="#/lyrics?artist=' + a.slug + '">' + esc(a.name) + "</a></span>" +
       '<h1 class="display h2">' + esc(r.title) + "</h1>" +
-      '<p class="muted">' + r.type + " · " + relYears(r) + " · " + lyrCount(r) + " of " + r.tracks.length + " lyrics" + (fts.length ? " · feat. " + esc(fts.join(", ")) : "") + "</p>" +
+      '<p class="muted">' + r.type + " · " + relYear(r) + " · " + lyrCount(r) + " of " + r.tracks.length + " lyrics" + (fts.length ? " · feat. " + esc(fts.join(", ")) : "") + "</p>" +
       '<div class="row"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Play album</button><a class="btn small" href="#/release/' + r.slug + '">Release page</a></div></div></header>' +
       '<div class="lyr-layout">' + lyrSide(r) + '<div class="lyr-main">' +
       '<nav class="lyr-tnav" aria-label="Tracks">' + r.tracks.map((t, i) => '<a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + (i + 1) + ". " + esc(t.title) + "</a>").join("") + "</nav>" +

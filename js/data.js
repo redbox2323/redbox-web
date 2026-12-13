@@ -2319,7 +2319,7 @@ window.RELEASES = [
     "originalYear": 2021,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/3IwiwD5ECuGuGLrbmutyeD.jpg",
     "spotify": "3IwiwD5ECuGuGLrbmutyeD",
     "links": {
@@ -2443,7 +2443,7 @@ window.RELEASES = [
     "originalYear": 2020,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/456BNT3lUG48wpCb5JIKMK.jpg",
     "spotify": "456BNT3lUG48wpCb5JIKMK",
     "links": {
@@ -2740,7 +2740,7 @@ window.RELEASES = [
     "originalYear": 2023,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/4ATrlZR0ahWAU50X1MQvjq.jpg",
     "spotify": "4ATrlZR0ahWAU50X1MQvjq",
     "links": {
@@ -4440,7 +4440,7 @@ window.RELEASES = [
     "originalYear": 2024,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/3q6t0LikAQ6wGb7amn6IMb.jpg",
     "spotify": "3q6t0LikAQ6wGb7amn6IMb",
     "links": {
@@ -4712,7 +4712,7 @@ window.RELEASES = [
     "originalYear": 2019,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/5PgjhwBQBy7qMqIbE4bN7H.jpg",
     "spotify": "5PgjhwBQBy7qMqIbE4bN7H",
     "links": {
@@ -4977,7 +4977,7 @@ window.RELEASES = [
     "originalYear": 2018,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/2auS8JdlbbjXuw98mWlPgv.jpg",
     "spotify": "2auS8JdlbbjXuw98mWlPgv",
     "links": {
@@ -5038,7 +5038,7 @@ window.RELEASES = [
     "originalYear": 2016,
     "writtenYear": null,
     "remasteredYear": null,
-    "edition": "Reissue",
+    "edition": null,
     "cover": "assets/covers/3U9j2Ot8SjbVr76k42ojnq.jpg",
     "spotify": "3U9j2Ot8SjbVr76k42ojnq",
     "links": {
