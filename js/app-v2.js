@@ -54,6 +54,8 @@
 
   // ---------- přehrávač ----------
   const player = $("#player");
+  // přehrávač: stejné bílé ikony jako „Also streaming on“ u alba (bez barev a popisků)
+  [["pl-sp", "spotify"], ["pl-am", "apple"], ["pl-yt", "youtube"]].forEach(([c, k]) => { const el = player.querySelector("." + c); if (el) el.innerHTML = SVC_ICON[k]; });
   let nowPlaying = null;
   // YouTube Music playlist alba: r.ytList nebo odkaz v r.links.youtube (…?list=OLAK5uy_…)
   function ytList(r) {
