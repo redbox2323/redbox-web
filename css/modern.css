@@ -100,7 +100,12 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .hx-shade{background:linear-gradient(90deg,rgba(10,8,8,.7) 0%,rgba(10,8,8,.3) 45%,rgba(10,8,8,0) 75%),linear-gradient(0deg,rgba(10,8,8,.85) 0%,transparent 35%),linear-gradient(180deg,rgba(10,8,8,.45) 0%,transparent 20%)}
 
 /* Loga interpretů: střídmě, bíle, nikdy vedle červeného čtverce */
-.ahero .wrap > .ahero-logo{display:block;width:clamp(100px,12vw,200px);height:auto;max-height:72px;object-fit:contain;object-position:left bottom;margin:0 0 18px;opacity:.28;pointer-events:none}
+.ahero .wrap > .ahero-logo{display:block;width:auto;max-width:60vw;height:68px;object-fit:contain;object-position:left bottom;margin:0 0 18px;opacity:.28;pointer-events:none}
+.ahero .wrap > .lg-maisha-ray{height:72px}
+.ahero .wrap > .lg-west-coast-mess{height:52px}
+.ahero .wrap > .lg-taylor-milles{height:40px}
+.ahero .wrap > .lg-ludwig-smith{height:25px}
+.ahero .wrap > .lg-red-box-music{height:36px}
 @media (max-width:860px){.ahero .wrap > .ahero-logo{display:none}}
 .logo-row{align-items:center;margin-top:clamp(28px,3vw,40px)}
 .logo-row a{display:flex;justify-content:center;align-items:center;height:72px;opacity:.5;transition:opacity .2s}
