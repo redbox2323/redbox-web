@@ -761,8 +761,8 @@
   pages.notfound = () => '<div class="wrap"><header class="page-head"><span class="kicker red">404</span><h1 class="display h1">Lost in the mix</h1><p style="margin-top:24px"><a class="btn" href="#/">Back home</a></p></header></div>';
 
   // ---------- patička ----------
-  $("#foot").innerHTML = '<div class="wrap"><div class="big" aria-label="Red Box Records"><i></i>RED BOX<small>records</small></div><div class="cols">' +
-    '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + '</p><p class="muted">' + esc(S.claim) + "</p></div>" +
+  $("#foot").innerHTML = '<div class="wrap"><div class="big" aria-label="Red Box Records"><i></i>RED BOX<small>records</small></div><p class="claim">' + esc(S.claim.replace(/\.$/, "")) + '</p><div class="cols">' +
+    '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + "</p></div>" +
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +

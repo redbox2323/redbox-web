@@ -41,8 +41,8 @@ p{margin:0 0 1em}
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--pad);background:rgba(14,12,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:baseline;gap:5px;text-decoration:none}
 /* Logo: čtverec = výška verzálek Antonu (1cap), stojí na účaří, mezera 1/4 čtverce */
-.brand-box{font:400 26px/1 var(--display);width:1cap;height:1cap;background:var(--red);flex:none}
-@supports not (height:1cap){.brand-box{width:19px;height:19px}}
+.brand-box{font:400 26px/1 var(--display);width:.8cap;height:.8cap;background:var(--red);flex:none}
+@supports not (height:1cap){.brand-box{width:15px;height:15px}}
 .brand-name{font:400 26px/1 var(--display);letter-spacing:.02em}
 .brand-sub{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
 .nav{display:flex;gap:clamp(14px,2vw,30px)}
@@ -269,9 +269,11 @@ a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
 
 /* ---------- patička ---------- */
 .foot{border-top:1px solid var(--line);padding:clamp(48px,6vw,90px) 0 40px;margin-top:0}
-.foot .big{font:400 clamp(64px,13vw,220px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .18em}
-.foot .big i{display:inline-block;width:1cap;height:1cap;background:var(--red);flex:none}
-@supports not (height:1cap){.foot .big i{width:.73em;height:.73em}}
+.foot .big{font:400 clamp(30px,3.4vw,46px)/1 var(--display);letter-spacing:-.01em;text-transform:uppercase;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .18em}
+.foot .big i{display:inline-block;width:.8cap;height:.8cap;background:var(--red);flex:none}
+@supports not (height:1cap){.foot .big i{width:.58em;height:.58em}}
+.foot .claim{font:400 clamp(44px,7.5vw,120px)/.92 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:22px 0 0;color:var(--paper)}
+.foot .claim::after{content:"";display:inline-block;width:.16em;height:.16em;background:var(--red);margin-left:.06em}
 .foot .big small{font:500 .2em/1 var(--mono);text-transform:none;letter-spacing:.06em;color:var(--mute)}
 .foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-top:48px}
 .foot h4{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
