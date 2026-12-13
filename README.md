@@ -37,7 +37,7 @@ Do `RELEASES` v `js/data.js` přidej položku (stačí zkopírovat existující)
 - `cover` – cesta k obalu (`assets/covers/...jpg`)
 - `spotify` – ID alba ze Spotify (část URL za `/album/`)
 - `tracks` – skladby: `title`, `spotify` (ID skladby), `duration` (sekundy), `feat`, `lyrics`, `preview`
-- `links` – přímé odkazy na Apple Music, Amazon, YouTube, Bandcamp, Tidal, Deezer. **Když je pole prázdné**, tlačítko vede na vyhledávání dané služby, takže nic není rozbité. Tlačítko „All platforms“ (album.link) najde desku všude automaticky.
+- `links` – přímé odkazy na Apple Music, Amazon, YouTube, Bandcamp, Tidal, Deezer. **Když je pole prázdné**, tlačítko vede na vyhledávání dané služby, takže nic není rozbité. Ikona „+“ (všechny obchody) se zobrazí, jen když vyplníš `links.all` – odkaz z DistroKidu (HyperFollow) pro dané album.
 - `buy` – `price` a `url` pro prodej downloadu (když `url` chybí, box se nezobrazí)
 - `about` – volitelný text o desce
 
