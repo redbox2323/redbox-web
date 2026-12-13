@@ -827,7 +827,7 @@
       // Vlastní pokladna (Stripe Checkout přes /api/checkout, objednávka jde sama do Printfulu)
       if (S.checkout && buy && buy.tagName === "BUTTON") buy.addEventListener("click", async () => {
         const on = el.querySelector(".sizes .on");
-        if (btns.length && !on) return;
+        if (btns.length && !on) { buy.textContent = "Select a size first"; setTimeout(() => { if (!el.querySelector(".sizes .on")) buy.textContent = "Buy"; }, 1800); return; }
         const label = buy.textContent;
         buy.disabled = true; buy.textContent = "…";
         try {
