@@ -521,7 +521,7 @@
       // ukázky
       '<section class="section cz-samples" id="cz-ukazky"><div class="wrap"><div class="cz-two cz-samples-head"><h2 class="display h2">' + esc(CZ.samples.title) + '</h2><p class="lead">' + esc(CZ.samples.text) + "</p></div>" +
       '<div class="cz-albums">' + list.map(czAlbum).join("") + "</div>" +
-      (picks.length ? '<div class="cz-picks" data-reveal><div class="sec-head"><h3 class="display h3">Šest skladeb napříč žánry</h3><span class="kicker">Česky i anglicky, od dětské písničky po hip-hop</span></div><ol class="cz-pick-list">' +
+      (picks.length ? '<div class="cz-picks" data-reveal><div class="sec-head"><h3 class="display h3">Šest skladeb napříč žánry</h3><span class="kicker">Česky i anglicky, od dětské písničky po soul</span></div><ol class="cz-pick-list">' +
         picks.map(({ r, t, g }) => '<li class="tr" data-id="' + t.spotify + '"><button class="cz-pick" data-play-track="' + t.spotify + '" aria-label="Přehrát ' + esc(t.title) + '"><img loading="lazy" src="' + r.cover + '" alt=""><span class="pbtn" aria-hidden="true"></span></button>' +
           '<div><b>' + esc(t.title) + '</b><i>' + esc(artist(r.artist).name) + "</i><small>" + esc(g) + "</small></div></li>").join("") + "</ol></div>" : "") +
       '<div class="cz-all"><a class="btn" href="#/lyrics?artist=red-box-music">Všechny české texty →</a><a class="btn" href="#/releases">Celý katalog Red Box Records →</a></div></div></section>' +

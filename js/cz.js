@@ -27,7 +27,7 @@ window.CZ = {
     "kicker": "Mezinárodní tým",
     "title": "Česky. Anglicky. Po celém světě.",
     "text": [
-      "Jsme mezinárodní tým autorů, zpěváků, muzikantů a producentů z Evropy i z USA. Naši interpreti nahrávají soul v Los Angeles, americanu v Seattlu, hip-hop v Long Beach i české písničky pro děti a dospělé.",
+      "Jsme mezinárodní tým autorů, zpěváků, muzikantů a producentů z Evropy i z USA. Naši interpreti nahrávají soul a hip-hop v L.A., americanu v Seattlu i české písničky pro děti a dospělé.",
       "Vydáváme v češtině i v angličtině a naše nahrávky hrají streamovací služby po celém světě. Pomůžeme vám s písní pro domácí publikum i s cestou za hranice: s anglickým textem, zvukem, který obstojí v playlistech, i s vydáním."
     ],
     "who": [
@@ -62,11 +62,11 @@ window.CZ = {
   },
   // výběr šesti skladeb napříč žánry (Spotify ID skladby, žánr)
   "picks": [
-    ["3Y2C3VaGYRuztGyPuF7qYa", "Česká píseň"],
-    ["1MtznEC728thv1wtO0UNHO", "Pro děti"],
+    ["43VK0ddYOfQtAHwx2O32Vk", "Pro dospělé"],
+    ["5TGOFtDJNk5NShoixHMDt3", "Pro děti"],
+    ["4yfyusOPiZln9vmhf4pEAk", "Pro školáky"],
+    ["22ltGZGyW9ztKd4x91ksrM", "Hudba hraček"],
     ["1yg1fVnM0Ld7lxClPjhJKh", "Soul / R&B"],
-    ["6BzjWyM9NdBE2R1SV51Zax", "Americana"],
-    ["1137xpbSyx6JjJqwpd3UFL", "Hip-hop"],
     ["6fG3qIm7rWtJWshKQ6AceJ", "Pop / folk"]
   ],
   "about": {
