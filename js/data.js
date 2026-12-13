@@ -5607,7 +5607,7 @@ window.PRODUCTS = [
     "slug": "varsity-bomber-jacket",
     "title": "Unisex Varsity Bomber Jacket",
     "price": 1390,
-    "image": "",
+    "image": "https://files.cdn.printful.com/files/4d1/4d19089eac963b027c78a8992b2fdc23_preview.png",
     "sizes": ["S", "M", "L", "XL", "2XL", "3XL"],
     "soldOut": false,
     "checkout": true,
