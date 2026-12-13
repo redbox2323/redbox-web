@@ -628,7 +628,7 @@
       (r.links && r.links.all ? '<a href="' + esc(r.links.all) + '" target="_blank" rel="noopener" title="All platforms" aria-label="All platforms">' + SVC_ICON.more + "</a>" : "") + "</div></div>" +
       '<div style="margin-top:22px">' + amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn") + "</div>" +
       "</div></section>" +
-      '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { buy: true, num: w.num }) : trackList(r, { buy: r.tracks.length > 1 }); })() + "</section>" +
+      '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { num: w.num }) : trackList(r); })() + "</section>" +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div></section>" : "") +
       "</div>";
   };
