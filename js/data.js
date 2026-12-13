@@ -251,6 +251,7 @@ window.ARTISTS = [
 window.RELEASES = [
   {
     "slug": "jak-se-mi-to-mohlo-stat",
+    "lang": "cs",
     "title": "Jak se mi to mohlo stát?!",
     "artist": "red-box-music",
     "type": "Album",
@@ -500,6 +501,7 @@ window.RELEASES = [
   },
   {
     "slug": "ta-jarni-obloha",
+    "lang": "cs",
     "title": "Ta jarní obloha",
     "artist": "red-box-music",
     "type": "Album",
@@ -660,6 +662,7 @@ window.RELEASES = [
   },
   {
     "slug": "zatoulal-se-chlapecek",
+    "lang": "cs",
     "title": "Zatoulal se chlapeček",
     "artist": "red-box-music",
     "type": "Album",
@@ -788,6 +791,7 @@ window.RELEASES = [
   },
   {
     "slug": "hudba-hracek",
+    "lang": "cs",
     "title": "Hudba hraček",
     "artist": "red-box-music",
     "type": "Album",
@@ -1573,6 +1577,7 @@ window.RELEASES = [
   },
   {
     "slug": "v-kvetine",
+    "lang": "cs",
     "title": "V květině",
     "artist": "red-box-music",
     "type": "Single",
@@ -2485,6 +2490,7 @@ window.RELEASES = [
   },
   {
     "slug": "more-detskych-pisnicek",
+    "lang": "cs",
     "title": "Moře dětských písniček",
     "artist": "red-box-music",
     "type": "Album",

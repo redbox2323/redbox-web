@@ -12,6 +12,9 @@
   const release = (slug) => R.find((r) => r.slug === slug);
   const byDate = (a, b) => (a.date < b.date ? 1 : -1);
   const releases = () => [...R].sort(byDate);
+  // České desky (release.lang = "cs") nejsou na úvodní stránce, mají vlastní stránku #/cz
+  const isCz = (r) => r && r.lang === "cs";
+  const homeRel = () => releases().filter((r) => !isCz(r));
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const year = (d) => d.slice(0, 4);
   const dur = (s) => (s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "");
@@ -255,7 +258,7 @@
     if (f.length) return f;
     // výchozí: nejnovější deska od každého umělce (pestřejší než 5 desek jednoho umělce)
     const seen = new Set();
-    return releases().filter((r) => !seen.has(r.artist) && seen.add(r.artist)).slice(0, 5);
+    return homeRel().filter((r) => !seen.has(r.artist) && seen.add(r.artist)).slice(0, 5);
   };
   const ACCENT = "#e3241b";
   const colorCache = {};
@@ -307,7 +310,7 @@
   const sectionArtists = () => '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Artists</h2><a class="more" href="#/artists">Roster →</a></div>' +
     '<div class="grid artists">' + A.map(acard).join("") + "</div></div></section>";
   const sectionNews = () => '<section class="section" id="news"><div class="wrap"><div class="sec-head"><h2 class="display h2">News</h2><a class="more" href="#/news">All news →</a></div>' +
-    '<div class="news-list">' + newsItems().slice(0, 4).map(nitem).join("") + "</div></div></section>";
+    '<div class="news-list">' + newsItems().filter((n) => !isCz(n.release && release(n.release))).slice(0, 4).map(nitem).join("") + "</div></div></section>";
   const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Coming soon.</h2>' +
     '<p class="lead muted">We\'re preparing Red Box Records merch — tees, caps, hoodies and jerseys. Follow us on Instagram to be the first to know.</p>' +
     '<div class="row">' + (S.socials.instagram ? '<a class="btn red" href="' + esc(S.socials.instagram) + '" target="_blank" rel="noopener">Follow on Instagram</a>' : "") + '<a class="btn" href="#/shop">Preview</a></div></div>' +
@@ -332,7 +335,7 @@
       '<div class="wrap hx-dots" role="tablist" aria-label="Featured releases">' + f.map((r, i) =>
         '<button role="tab" data-go="' + i + '" aria-label="' + esc(r.title) + '"' + (i ? "" : ' class="on"') + '><img src="' + r.cover + '" alt=""><span><b>' + esc(r.title) + "</b><i>" + esc(artist(r.artist).name) + '</i></span><em></em></button>').join("") +
       "</div></section>" +
-      sectionReleases(releases()) + sectionArtists() + sectionNews() + sectionMerch();
+      sectionReleases(homeRel()) + sectionArtists() + sectionNews() + sectionMerch();
   };
 
   // B — ČISTÁ: světlá, přehledná; hero s barevným panelem, náhledy přepínají desku
@@ -342,7 +345,7 @@
       '<div class="ch-art" id="chArt"><a href="#/release/' + r.slug + '" class="ch-cover"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></a></div></div>' +
       '<div class="wrap ch-thumbs" aria-label="Featured releases">' + f.map((x, i) =>
         '<button data-pick="' + x.slug + '"' + (i ? "" : ' class="on"') + '><img src="' + x.cover + '" alt=""><span><b>' + esc(x.title) + "</b><i>" + esc(artist(x.artist).name) + "</i></span></button>").join("") + "</div></section>" +
-      sectionReleases(releases()) + sectionArtists() + sectionNews() + sectionMerch();
+      sectionReleases(homeRel()) + sectionArtists() + sectionNews() + sectionMerch();
   };
   const cleanHeroText = (r, a) => '<span class="kicker red">' + (isNew(r) ? "New release" : "Featured") + " · " + fmtDate(r.date) + "</span>" +
     '<h1 class="display h1">' + esc(r.title) + "</h1>" +
@@ -353,7 +356,7 @@
 
   // C — INTERAKTIVNÍ: celoplošné video / fotky umělců, zeď obalů, rozbalovací umělci
   HOME.media = () => {
-    const f = featured(), all = releases();
+    const f = featured(), all = homeRel();
     const slides = A.map((a) => ({ img: a.header, a }));
     const media = S.heroVideo
       ? '<video class="mh-video" autoplay muted loop playsinline' + (S.heroPoster ? ' poster="' + esc(S.heroPoster) + '"' : "") + ' src="' + esc(S.heroVideo) + '"></video>'
@@ -462,6 +465,16 @@
     document.querySelectorAll(".acc").forEach((el) => el.addEventListener("pointerenter", () => {
       document.querySelectorAll(".acc").forEach((x) => x.classList.toggle("on", x === el));
     }));
+  };
+
+  pages.cz = () => {
+    const list = releases().filter(isCz);
+    return '<div class="wrap" lang="cs"><header class="page-head"><span class="kicker red">Česky</span><h1 class="display h1">Česká alba</h1>' +
+      '<p class="lead muted" style="margin-top:20px">Písničky pro děti, příběhy a české texty z katalogu Red Box Records. Všechna alba si pustíte na Spotify, Apple Music i dalších službách.</p>' +
+      '<div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">' + (list[0] ? '<button class="btn red" data-play-release="' + list[0].slug + '"><span class="tri"></span>Pustit nejnovější</button>' : "") +
+      '<a class="btn" href="#/lyrics?artist=red-box-music">Texty písní</a></div></header>' +
+      (list.length ? '<div class="grid rel">' + list.map((r) => card(r)).join("") + "</div>" : '<div class="empty">Zatím tu nic není.</div>') +
+      '<p class="muted" style="margin:48px 0 100px">Celý katalog v angličtině najdete v sekci <a href="#/releases">Releases</a>.</p></div>';
   };
 
   pages.releases = (_, params) => {
@@ -763,7 +776,7 @@
   // ---------- patička ----------
   $("#foot").innerHTML = '<div class="wrap"><div class="big" aria-label="Red Box Records"><i></i>RED BOX<small>records</small></div><p class="claim">' + esc(S.claim.replace(/\.$/, "")) + '</p><div class="cols">' +
     '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + "</p></div>" +
-    '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
+    '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li><li><a href="#/cz">Česká alba</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + esc(S.email) + "</span></div></div>";
@@ -794,7 +807,7 @@
     const params = new URLSearchParams(qs || "");
     const [p, id, sub] = path.split("/");
     if (p === "links") { location.replace("#/contact"); return; }
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
@@ -803,7 +816,7 @@
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
-    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact" }[name];
+    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", cz: "Česká alba" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     closeNav(); markPlaying(); bind(); onScroll();
