@@ -10,5 +10,11 @@
   "vars": {
     "SHIPPING_CZK": "150",
     "PRINTFUL_AUTO_CONFIRM": "false"
+  },
+  "previews": {
+    "vars": {
+      "SHIPPING_CZK": "150",
+      "PRINTFUL_AUTO_CONFIRM": "false"
+    }
   }
 }
