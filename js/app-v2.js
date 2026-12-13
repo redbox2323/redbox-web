@@ -467,15 +467,101 @@
     }));
   };
 
-  pages.cz = () => {
-    const list = releases().filter(isCz);
-    return '<div class="wrap" lang="cs"><header class="page-head"><span class="kicker red">Česky</span><h1 class="display h1">Česká alba</h1>' +
-      '<p class="lead muted" style="margin-top:20px">Písničky pro děti, příběhy a české texty z katalogu Red Box Records. Všechna alba si pustíte na Spotify, Apple Music i dalších službách.</p>' +
-      '<div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">' + (list[0] ? '<button class="btn red" data-play-release="' + list[0].slug + '"><span class="tri"></span>Pustit nejnovější</button>' : "") +
-      '<a class="btn" href="#/lyrics?artist=red-box-music">Texty písní</a></div></header>' +
-      (list.length ? '<div class="grid rel">' + list.map((r) => card(r)).join("") + "</div>" : '<div class="empty">Zatím tu nic není.</div>') +
-      '<p class="muted" style="margin:48px 0 100px">Celý katalog v angličtině najdete v sekci <a href="#/releases">Releases</a>.</p></div>';
+  // ---------- česká obchodní stránka (#/cz), texty v js/cz.js ----------
+  const CZ = window.CZ || {};
+  const czTrack = (r, t, n) => {
+    const id = t.spotify;
+    return '<li class="tr czt" data-id="' + id + '"><div class="n"><span>' + n + '</span><button class="pbtn" data-play-track="' + id + '" aria-label="Přehrát ' + esc(t.title) + '"></button></div>' +
+      '<div class="tt">' + esc(t.title) + "</div>" +
+      (t.lyrics ? '<button class="cz-lyr" type="button" aria-expanded="false">Text</button>' : "<span></span>") + '<div class="d">' + dur(t.duration) + "</div>" +
+      (t.lyrics ? '<div class="cz-text" hidden>' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") +
+        '<a class="more" href="#/lyrics/album/' + r.slug + "?t=" + id + '">Celý zpěvník alba →</a></div>' : "") + "</li>";
   };
+  const czAlbum = (r, i) => {
+    const d = (CZ.albums || {})[r.slug] || ["", ""], SHOW = 5, tr = r.tracks;
+    return '<article class="cz-al" data-reveal><div class="cz-al-cover"><img loading="lazy" src="' + r.cover + '" alt="Obal alba ' + esc(r.title) + '">' +
+      '<button class="play" data-play-release="' + r.slug + '" aria-label="Přehrát album ' + esc(r.title) + '"></button></div>' +
+      '<div class="cz-al-body"><span class="kicker red">' + esc(d[0] || r.type) + " · " + year(r.date) + "</span>" +
+      '<h3 class="display">' + esc(r.title) + "</h3>" + (d[1] ? '<p class="cz-al-desc">' + esc(d[1]) + "</p>" : "") +
+      '<div class="cz-al-act"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Přehrát album</button>' +
+      (lyrCount(r) ? '<a class="btn small" href="#/lyrics/album/' + r.slug + '">Texty (' + lyrCount(r) + ")</a>" : "") + "</div>" +
+      '<ol class="tracks cz-tracks">' + tr.slice(0, SHOW).map((t, k) => czTrack(r, t, k + 1)).join("") + "</ol>" +
+      (tr.length > SHOW ? '<details class="cz-more"><summary>Další skladby (' + (tr.length - SHOW) + ')</summary><ol class="tracks cz-tracks" start="' + (SHOW + 1) + '">' +
+        tr.slice(SHOW).map((t, k) => czTrack(r, t, SHOW + k + 1)).join("") + "</ol></details>" : "") + "</div></article>";
+  };
+  pages.cz = () => {
+    const h = CZ.hero || {}, list = releases().filter(isCz), c = CZ.contact || {};
+    const picks = (CZ.picks || []).map(([id, g]) => Object.assign({ g }, findTrack(id))).filter((x) => x.t);
+    const ctas = '<div class="hx-actions"><button class="btn white" data-scroll="cz-ukazky"><span class="tri"></span>Poslechnout ukázky</button><button class="btn" data-scroll="cz-kontakt">Pojďme něco vymyslet →</button></div>';
+    return '<div lang="cs" class="cz">' +
+      // hero
+      '<section class="cz-hero"><div class="cz-hero-img" style="background-image:url(\'' + esc(h.image) + '\')"></div><div class="cz-hero-shade"></div>' +
+      '<div class="wrap cz-hero-in"><span class="kicker">' + esc(h.kicker) + "</span>" +
+      '<h1 class="display cz-h1">' + (h.headline || []).map((l, i) => "<span" + (i ? ' class="cz-red"' : "") + ">" + esc(l) + "</span>").join(" ") + "</h1>" +
+      '<p class="cz-sub">' + esc(h.sub) + '</p><p class="lead">' + esc(h.lead) + "</p>" + ctas + "</div></section>" +
+      // úvodní věta
+      '<section class="cz-state"><div class="wrap"><p class="display" data-reveal>' + (CZ.intro.statement || []).map(esc).join("<br>") + "</p></div></section>" +
+      // čeština
+      '<section class="section cz-cs"><div class="wrap cz-two"><h2 class="display h2" data-reveal>' + esc(CZ.czech.title) + '</h2><div data-reveal>' +
+      CZ.czech.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") + '<p class="cz-punch">' + esc(CZ.czech.punch) + "</p></div></div></section>" +
+      // služby
+      '<section class="section cz-svc"><div class="wrap"><div class="sec-head"><h2 class="display h2">' + esc(CZ.services.title) + '</h2></div><div class="cz-svc-grid">' +
+      CZ.services.items.map(([t, d], i) => '<div class="cz-svc-i" data-reveal><span class="cz-num">' + String(i + 1).padStart(2, "0") + '</span><h3 class="display h3">' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") +
+      '<div class="cz-svc-i cz-svc-cta" data-reveal><h3 class="display h3">Něco jiného?</h3><p>Aranž, dramaturgie, remastering, hudební dramaturgie celé desky. Zeptejte se.</p><button class="btn red small" data-scroll="cz-kontakt">Napište nám →</button></div></div></div></section>' +
+      // mezinárodní tým + pro koho
+      '<section class="section cz-world"><div class="wrap"><div class="cz-two"><div data-reveal><span class="kicker red">' + esc(CZ.world.kicker) + '</span><h2 class="display h2" style="margin-top:18px">' + esc(CZ.world.title) + "</h2></div><div data-reveal>" +
+      CZ.world.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") + "</div></div>" +
+      '<div class="cz-stats" data-reveal><div><b class="display">' + A.length + "</b><span>umělců a projektů</span></div><div><b class=\"display\">" + R.length + "</b><span>vydaných desek</span></div><div><b class=\"display\">" + R.reduce((s, r) => s + r.tracks.length, 0) + '</b><span>skladeb ve světě</span></div><div><b class="display">CZ · EN</b><span>texty ve dvou jazycích</span></div></div>' +
+      '<div class="cz-who">' + CZ.world.who.map(([t, d]) => '<div data-reveal><h3>' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") + "</div></div></section>" +
+      // ukázky
+      '<section class="section cz-samples" id="cz-ukazky"><div class="wrap"><div class="cz-two cz-samples-head"><h2 class="display h2">' + esc(CZ.samples.title) + '</h2><p class="lead">' + esc(CZ.samples.text) + "</p></div>" +
+      '<div class="cz-albums">' + list.map(czAlbum).join("") + "</div>" +
+      (picks.length ? '<div class="cz-picks" data-reveal><div class="sec-head"><h3 class="display h3">Šest skladeb napříč žánry</h3><span class="kicker">Česky i anglicky, od dětské písničky po hip-hop</span></div><ol class="cz-pick-list">' +
+        picks.map(({ r, t, g }) => '<li class="tr" data-id="' + t.spotify + '"><button class="cz-pick" data-play-track="' + t.spotify + '" aria-label="Přehrát ' + esc(t.title) + '"><img loading="lazy" src="' + r.cover + '" alt=""><span class="pbtn" aria-hidden="true"></span></button>' +
+          '<div><b>' + esc(t.title) + '</b><i>' + esc(artist(r.artist).name) + "</i><small>" + esc(g) + "</small></div></li>").join("") + "</ol></div>" : "") +
+      '<div class="cz-all"><a class="btn" href="#/lyrics?artist=red-box-music">Všechny české texty →</a><a class="btn" href="#/releases">Celý katalog Red Box Records →</a></div></div></section>' +
+      // kdo za tím stojí
+      '<section class="section cz-about"><div class="wrap cz-two"><figure class="cz-about-img" data-reveal><img loading="lazy" src="' + esc(CZ.about.image) + '" alt="Red Box Records ve studiu"></figure><div data-reveal>' +
+      '<h2 class="display h2">' + esc(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
+      '<div class="cz-roster">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + (a.origin ? " · " + esc(a.origin) : "") + '"><img loading="lazy" src="' + a.avatar + '" alt=""><span>' + esc(a.name) + "</span></a>").join("") + "</div>" +
+      '<a class="btn" href="#/artists">Poznejte nás →</a></div></div></section>' +
+      // kontakt
+      '<section class="section cz-contact" id="cz-kontakt"><div class="wrap cz-two"><div data-reveal><h2 class="display h2">' + esc(c.title) + "</h2>" + c.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") +
+      '<p class="cz-punch">' + esc(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></p></div>" +
+      '<form class="form cz-form" id="czform" data-reveal><div class="row2"><label>Jméno<input name="name" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>' +
+      '<label>S čím pomůžeme<select name="topic">' + (c.topics || []).map((t) => "<option>" + esc(t) + "</option>").join("") + "</select></label>" +
+      '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
+      '<div class="row2"><label>Demo nebo text <small>(MP3, WAV, PDF, DOC… do 20 MB)</small><input name="file" type="file" accept="audio/*,.pdf,.doc,.docx,.txt,.rtf,.odt"></label>' +
+      '<label>Nebo odkaz <small>(YouTube, Spotify, úložiště…)</small><input name="link" type="url" placeholder="https://"></label></div>' +
+      '<div><button class="btn red" type="submit">Odeslat</button></div><div id="czmsg"></div></form></div></section>' +
+      "</div>";
+  };
+  function bindCz() {
+    document.querySelectorAll("[data-scroll]").forEach((b) => b.addEventListener("click", () => { const el = document.getElementById(b.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); }));
+    document.querySelectorAll(".cz-lyr").forEach((b) => b.addEventListener("click", () => {
+      const box = b.parentElement.querySelector(".cz-text"), open = box.hidden;
+      box.hidden = !open; b.setAttribute("aria-expanded", open); b.textContent = open ? "Skrýt" : "Text";
+    }));
+    const f = $("#czform"); if (!f) return;
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)), msg = $("#czmsg"), file = f.file.files[0], ep = (CZ.contact || {}).endpoint;
+      if (file && file.size > 20 * 1024 * 1024) { msg.innerHTML = '<div class="ok">Soubor je větší než 20 MB. Pošlete prosím raději odkaz.</div>'; return; }
+      if (ep) {
+        const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Odesílám…";
+        try {
+          const res = await fetch(ep, { method: "POST", body: new FormData(f) });
+          msg.innerHTML = res.ok ? '<div class="ok">Díky! Ozveme se vám co nejdřív.</div>' : '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + esc(S.email) + ".</div>";
+          if (res.ok) f.reset();
+        } catch (_) { msg.innerHTML = '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + esc(S.email) + ".</div>"; }
+        btn.disabled = false; btn.textContent = "Odeslat";
+      } else {
+        const body = "Jméno: " + d.name + "\nE-mail: " + d.email + "\nOdkaz: " + (d.link || "-") + (file ? "\nPříloha: " + file.name + " (přiložte prosím k e-mailu)" : "") + "\n\n" + d.message;
+        location.href = "mailto:" + S.email + "?subject=" + q("[" + d.topic + "] " + d.name) + "&body=" + q(body);
+        msg.innerHTML = '<div class="ok">Otevře se vám e-mail s připravenou zprávou.' + (file ? " Soubor " + esc(file.name) + " k němu prosím přiložte." : "") + "</div>";
+      }
+    });
+  }
 
   pages.releases = (_, params) => {
     const fa = params.get("artist") || "all", ft = params.get("type") || "all";
@@ -776,7 +862,7 @@
   // ---------- patička ----------
   $("#foot").innerHTML = '<div class="wrap"><div class="big" aria-label="Red Box Records"><i></i>RED BOX<small>records</small></div><p class="claim">' + esc(S.claim.replace(/\.$/, "")) + '</p><div class="cols">' +
     '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + "</p></div>" +
-    '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li><li><a href="#/cz">Česká alba</a></li></ul></div>' +
+    '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li><li><a href="#/cz" lang="cs">CZ · Česky</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + esc(S.email) + "</span></div></div>";
@@ -797,7 +883,7 @@
   // ---------- odhalení při scrollu, hlavička přes hero ----------
   const revealObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { threshold: 0.15 }) : null;
   const top = $("#top");
-  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40 || !document.body.classList.contains("is-home"));
+  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40 || !document.body.matches(".is-home,.is-cz"));
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- router ----------
@@ -811,16 +897,18 @@
     const [name, arg] = map[p] || ["notfound"];
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
+    document.body.classList.toggle("is-cz", name === "cz");
     main.innerHTML = pages[name](arg, params, sub);
     if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
-    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", cz: "Česká alba" }[name];
+    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);
+    if (name === "cz") bindCz();
     if (name === "release" && params.get("t")) {
       const row = document.querySelector('.tr[data-id="' + CSS.escape(params.get("t")) + '"]');
       if (row) { row.scrollIntoView({ block: "center" }); row.classList.add("flash"); }
