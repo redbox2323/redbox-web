@@ -73,7 +73,7 @@ Pole produktu: `title`, `price`, `image`, `sizes`, `soldOut`, `url`, `descriptio
 ## Merch – vlastní pokladna (Stripe → Printful)
 
 `wrangler.jsonc` + `worker/` = Cloudflare Worker, který servíruje web a navíc:
-- `POST /api/checkout` – založí Stripe Checkout (cena a doprava ze `worker/catalog.js`, ne z prohlížeče),
+- `POST /api/checkout` – založí Stripe Checkout (ceny – i pro jednotlivé velikosti – a doprava ze `worker/catalog.js`, ne z prohlížeče),
 - `POST /api/stripe-webhook` – po zaplacení pošle objednávku do Printfulu (API store).
 
 Zapnutí:

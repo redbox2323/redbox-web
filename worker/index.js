@@ -37,13 +37,14 @@ async function checkout(request, env, url) {
   f.set("cancel_url", origin + "/#/shop");
   f.set("line_items[0][quantity]", "1");
   f.set("line_items[0][price_data][currency]", "czk");
-  f.set("line_items[0][price_data][unit_amount]", String(Math.round(p.price * 100)));
+  f.set("line_items[0][price_data][unit_amount]", String(Math.round(((p.prices && p.prices[size]) || p.price) * 100)));
   f.set("line_items[0][price_data][product_data][name]", p.name + (size ? " – " + size : ""));
   SHIP_COUNTRIES.forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
   f.set("phone_number_collection[enabled]", "true");
   f.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-  f.set("shipping_options[0][shipping_rate_data][display_name]", "Shipping");
-  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(Number(env.SHIPPING_CZK || 150) * 100)));
+  const ship = Number(env.SHIPPING_CZK || 0);
+  f.set("shipping_options[0][shipping_rate_data][display_name]", ship ? "Shipping" : "Free shipping");
+  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(ship * 100)));
   f.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "czk");
   f.set("metadata[slug]", body.slug);
   f.set("metadata[size]", size);

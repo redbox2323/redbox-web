@@ -728,7 +728,7 @@
       '<article class="prod" data-prod="' + p.slug + '"><div class="pimg">' +
       (p.image ? '<img loading="lazy" src="' + p.image + '" alt="' + esc(p.title) + '">' : '<div class="ph"><span></span>RED<br>BOX</div>') +
       (p.soldOut ? '<span class="so">Sold out</span>' : "") + "</div>" +
-      '<div class="pb"><div class="pt">' + esc(p.title) + '</div><div class="pp">' + price(p.price) + '</div><div class="pd">' + esc(p.description) + "</div>" +
+      '<div class="pb"><div class="pt">' + esc(p.title) + '</div><div class="pp">' + (p.prices ? "from " : "") + price(p.price) + '</div><div class="pd">' + esc(p.description) + "</div>" +
       (p.sizes.length ? '<div class="sizes" role="group" aria-label="Size">' + p.sizes.map((s) => '<button type="button"' + (p.soldOut ? " disabled" : "") + ">" + s + "</button>").join("") + "</div>" : "") +
       (p.soldOut ? '<button class="btn" disabled>Sold out</button>' : S.checkout && p.checkout ? '<button type="button" class="btn red buy">Buy</button>' : '<a class="btn red buy" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buy</a>') +
       "</div></article>").join("") + "</div></div>";
@@ -823,7 +823,7 @@
       if (buy && btns.length) {
         buy.addEventListener("click", (e) => { if (!el.querySelector(".sizes .on")) { e.preventDefault(); el.querySelector(".sizes").animate([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], 240); } });
       }
-      btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.classList.remove("on")); b.classList.add("on"); if (buy) buy.textContent = "Buy · " + b.textContent; }));
+      btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.classList.remove("on")); b.classList.add("on"); if (buy) buy.textContent = "Buy · " + b.textContent; const pr = P.find((x) => x.slug === el.dataset.prod); const pp = el.querySelector(".pp"); if (pr && pr.prices && pp) pp.textContent = price(pr.prices[b.textContent] || pr.price); }));
       // Vlastní pokladna (Stripe Checkout přes /api/checkout, objednávka jde sama do Printfulu)
       if (S.checkout && buy && buy.tagName === "BUTTON") buy.addEventListener("click", async () => {
         const on = el.querySelector(".sizes .on");
