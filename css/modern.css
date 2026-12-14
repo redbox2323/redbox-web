@@ -242,3 +242,6 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .ar-mood li a:hover::before{opacity:1}
 .ar-mood li a:hover::after{background:linear-gradient(90deg,rgba(14,12,12,.8) 0%,rgba(14,12,12,.3) 55%,rgba(14,12,12,.7) 100%)}
 .ar-mood li a::before{filter:none}
+
+/* přehrávač: Lyrics šedé, bez rámečku, hranaté */
+.pl-links a.pl-lyr{border-radius:0}
