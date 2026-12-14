@@ -669,7 +669,7 @@
     const picks = A.map((a) => a.line && findTrack(a.line.track) ? { a, f: findTrack(a.line.track) } : null).filter(Boolean);
     const sampler = { title: "One song from each", artist: "", tracks: picks.map((p) => p.f.t) };
     const lines = A.filter((a) => a.line);
-    return '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">Five artists, five very different voices. A soul singer between Paris and L.A., a West Coast collective with something to say, a storyteller from the Cascade Mountains, a songwriter of small moments and a studio that keeps trying something new.</p></header>' +
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">Every artist hears the world a little differently. And every once in a while, they make us hear it differently too.</p></header>' +
       '<div class="grid artists live">' + A.map(acardLive).join("") + "</div>" +
       (lines.length ? '<section class="ar-lines" aria-label="Lines from the songs"><span class="kicker">Lines from the songs</span><div class="arl-stage" style="--n:' + lines.length + '">' + lines.map((a, i) => {
         const f = findTrack(a.line.track), href = lyrLink(a.line.track);
