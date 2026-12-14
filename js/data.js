@@ -23,7 +23,14 @@ window.SITE = {
   "currency": "Kč",
   "player": "spotify",
   "contactFormEndpoint": "",
-  "featured": [],
+  // Ruční výběr desek do rolleru na úvodní stránce (pořadí = pořadí v rolleru). Ostatní řazení to neovlivní.
+  "featured": [
+    "the-light-of-christmas",
+    "connections",
+    "system-songs",
+    "power-of-gravity",
+    "friendly-fire"
+  ],
   "heroVideo": "",
   "heroPoster": "",
   "topLyrics": [
