@@ -674,31 +674,31 @@
     const hasLyr = lyrAlbums().some((r) => r.artist === a.slug);
     const bsVal = (b) => b.links ? b.links.map(([t, h]) => '<a href="' + esc(h) + '">' + esc(t) + "</a>").join("<br>") :
       b.play ? '<button class="bs-play" data-play-track="' + esc(b.play) + '"><span class="tri"></span>' + esc(b.v) + "</button>" : esc(b.v);
-    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt="">' + '<div class="wrap">' + alogo(a, "ahero-logo lg-" + a.slug).replace('alt="' + esc(a.name) + '"', 'alt="" aria-hidden="true"') +
+    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt="">' + '<div class="wrap">' + alogo(a, "ahero-logo lg-" + a.slug).replace("<img ", "<img height=\"68\" ").replace('alt="' + esc(a.name) + '"', 'alt="" aria-hidden="true"') +
       '<h1 class="display h1">' + esc(pname) + "</h1>" +
       (a.claim ? '<p class="ahero-claim">' + esc(a.claim) + "</p>" : "") +
       '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
-      (pop.length ? '<button class="btn" data-play-track="' + pop[0].t.spotify + '"><span class="tri"></span>Play most popular</button>' : "") +
       (hasLyr ? '<a class="btn" href="#/lyrics?artist=' + a.slug + '">Lyrics</a>' : "") + "</div></div></section>" +
 
-      '<section class="section"><div class="wrap two"><div class="bio"><span class="kicker" style="display:block;margin-bottom:18px">About</span>' +
-      (a.intro ? "<p>" + esc(a.intro) + '</p><p><a class="more-story" href="#/artist/' + a.slug + '" data-scroll="story">Read more <span aria-hidden="true">↓</span></a></p>' : (a.bio || []).map((p) => "<p>" + esc(p) + "</p>").join("")) + "</div>" +
-      '<aside class="facts backstage"><span class="kicker" style="display:block;margin-bottom:18px">Backstage</span><dl>' +
+      '<section class="a-sec a-top"><div class="wrap a-row a-row-top">' +
+      '<div class="a-col a-lead">' +
+      (pop.length ? '<div class="a-pop"><span class="kicker">Popular</span>' +
+        trackList(popRel, { sub: (t) => { const f = findTrack(t.spotify); return f ? esc(f.r.title) : ""; } }) + "</div>" : "") +
+      '<div class="a-teaser"><span class="kicker">About</span>' +
+      (a.intro ? "<p>" + esc(a.intro) + "</p>" + '<a class="more-story" href="#/artist/' + a.slug + '" data-scroll="story">Read the full story <span aria-hidden="true">↓</span></a>' : (a.bio || []).map((p) => "<p>" + esc(p) + "</p>").join("")) + "</div></div>" +
+      '<aside class="a-col facts backstage"><span class="kicker">Backstage</span><dl>' +
       (a.backstage || []).map((b) => '<div class="f"><dt>' + esc(b.k) + "</dt><dd>" + bsVal(b) + "</dd></div>").join("") +
       '<div class="f"><dt>Genres</dt><dd class="bs-tags">' + a.genres.map((g) => "<span>" + esc(g) + "</span>").join("") + "</dd></div>" +
       (socials.length ? '<div class="f"><dt>Listen on</dt><dd>' + socials.join(" · ") + "</dd></div>" : "") +
       "</dl></aside></div></section>" +
 
-      (pop.length ? '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Popular</h2></div>' +
-        trackList(popRel, { sub: (t) => { const f = findTrack(t.spotify); return f ? esc(f.r.title) : ""; } }) + "</div></section>" : "") +
+      '<section class="a-sec"><div class="wrap"><div class="a-head"><h2 class="display h2">Discography</h2><div class="tabs">' +
+      [["all", "All"], ["albums", "Albums"], ["singles", "Singles & EPs"]].concat(collab.length ? [["appears", "Appears on"]] : []).map(([k, l]) => '<a class="chip' + (tab === k ? " on" : "") + '" href="#/artist/' + a.slug + "?tab=" + k + '">' + l + "</a>").join("") + "</div></div>" +
+      (tab === "appears" ? '<div class="grid rel">' + collab.map((r) => card(r)).join("") + "</div>" :
+        shown.length ? '<div class="grid rel">' + shown.map((r) => card(r, false)).join("") + "</div>" : '<div class="empty">No releases in this category yet.</div>') +
+      "</div></section>" +
 
-      '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Discography</h2></div><div class="tabs">' +
-      [["all", "All"], ["albums", "Albums"], ["singles", "Singles & EPs"]].map(([k, l]) => '<a class="chip' + (tab === k ? " on" : "") + '" href="#/artist/' + a.slug + "?tab=" + k + '">' + l + "</a>").join("") + "</div>" +
-      (shown.length ? '<div class="grid rel">' + shown.map((r) => card(r, false)).join("") + "</div>" : '<div class="empty">No releases in this category yet.</div>') + "</div></section>" +
-
-      (collab.length ? '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Appears on</h2></div><div class="grid rel">' + collab.map((r) => card(r)).join("") + "</div></div></section>" : "") +
-
-      (a.story && a.story.length ? '<section class="section story" id="story"><div class="wrap"><span class="kicker red">The story</span>' +
+      (a.story && a.story.length ? '<section class="a-sec a-story" id="story"><div class="wrap"><span class="kicker red">The story</span>' +
         (a.claim ? '<blockquote class="display story-claim">' + esc(a.claim) + "</blockquote>" : "") +
         '<div class="story-text">' + a.story.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div></div></section>" : "");
   };
