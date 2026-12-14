@@ -249,11 +249,3 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .btn:not(.red):not(.white):hover,.hx-actions .btn:not(.white):hover{border-color:transparent;background:#575252;color:#fff}
 .btn.red:hover{box-shadow:none}
 .ahero .row .btn{padding:11px 22px;font-size:13px}
-
-/* tlačítka: hranatá jako na homepage, stejně i v přehrávači (Lyrics) */
-.btn{border-radius:0}
-.ahero .row .btn{padding:14px 22px;font-size:14px}
-.ahero .row .btn:not(.white){border-color:rgba(255,255,255,.6);background:transparent;color:#fff}
-.ahero .row .btn:not(.white):hover{background:#fff;color:#111;border-color:#fff}
-.pl-links a.pl-lyr{border-radius:0;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.pl-links a.pl-lyr:hover,.pl-links a.pl-lyr:focus-visible{background:#fff;color:#111;border-color:#fff}
