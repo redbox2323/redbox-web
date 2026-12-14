@@ -660,7 +660,7 @@
   const acardLive = (a) => {
     const sw = startWith(a), f = sw && findTrack(sw);
     return '<div class="acard-live"><a class="acard" href="#/artist/' + a.slug + '"><img loading="lazy" src="' + a.photo + '" alt="' + esc(a.name) + '">' +
-      '<div class="lbl"><h3 class="display">' + esc(a.profileName || a.name) + "</h3>" + (a.claim ? '<p class="cl">' + esc(a.claim) + "</p>" : "") + "</div></a>" +
+      '<div class="lbl"><h3 class="display">' + esc(a.profileName || a.name) + '</h3><div class="g">' + a.genres.slice(0, 4).join(" · ") + "</div></div></a>" +
       (f ? '<button class="ac-play" data-play-track="' + sw + '" aria-label="Play ' + esc(f.t.title) + " by " + esc(a.name) + '" title="Start with: ' + esc(f.t.title) + '"><span class="tri"></span></button>' : "") + "</div>";
   };
   const lyrLink = (id) => { const f = findTrack(id); return f && f.t.lyrics ? "#/lyrics/album/" + f.r.slug + "?t=" + id : ""; };
