@@ -22,7 +22,7 @@ window.SITE = {
   },
   "currency": "Kč",
   "player": "spotify",
-  "contactFormEndpoint": "",
+  "contactFormEndpoint": "/api/contact",
   // Ruční výběr desek do rolleru na úvodní stránce (pořadí = pořadí v rolleru). Ostatní řazení to neovlivní.
   "featured": [
     "the-light-of-christmas",

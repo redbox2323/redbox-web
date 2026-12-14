@@ -1,7 +1,8 @@
 // Cloudflare Worker: statický web (ASSETS) + /api/checkout (Stripe) + /api/stripe-webhook (-> Printful).
 // Tajné proměnné (wrangler secret / dashboard > Settings > Variables):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
-// Běžné proměnné (wrangler.jsonc "vars"): SHIPPING_CZK, PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby)
+// Běžné proměnné (wrangler.jsonc "vars"): SHIPPING_CZK, PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
+//   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
 import { CATALOG, SHIP_COUNTRIES } from "./catalog.js";
 
 const json = (data, status = 200) =>
@@ -14,10 +15,63 @@ export default {
     if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return webhook(request, env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
     if (url.pathname === "/api/printful-costs" && request.method === "GET") return pfCosts(env, url);
+    if (url.pathname === "/api/contact" && request.method === "POST") return contact(request, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
   },
 };
+
+// ---------- Kontaktní formulář -> e-mail (Cloudflare Email Routing, binding CONTACT_MAIL) ----------
+// Posílá na ověřenou adresu (destination_address ve wrangler.jsonc) z adresy CONTACT_FROM na doméně webu.
+// Odpověď v Gmailu jde rovnou odesílateli (Reply-To). Ochrana proti spamu: skryté pole "website" + časová past.
+const MAX_FILE = 15 * 1024 * 1024; // base64 příloha musí vejít do 25 MiB e-mailu
+const clip = (v, n) => String(v || "").replace(/\r/g, "").trim().slice(0, n);
+const oneLine = (v, n) => clip(v, n).replace(/\s+/g, " ");
+
+async function contact(request, env, url) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+  let form;
+  try { form = await request.formData(); } catch { return json({ error: "bad request" }, 400); }
+
+  // robot: vyplnil skryté pole nebo odeslal dřív než za 3 s -> tváříme se, že je hotovo, a nic neposíláme
+  const started = Number(form.get("ts")) || 0;
+  if (form.get("website") || (started && Date.now() - started < 3000)) return json({ ok: true });
+
+  const name = oneLine(form.get("name"), 120);
+  const email = oneLine(form.get("email"), 200);
+  const topic = oneLine(form.get("topic"), 120) || "Message";
+  const link = oneLine(form.get("link"), 500);
+  const message = clip(form.get("message"), 10000);
+  const lang = form.get("lang") === "cs" ? "cs" : "en";
+  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "missing fields" }, 400);
+  if (!env.CONTACT_MAIL) return json({ error: "mail not configured" }, 503);
+
+  const attachments = [];
+  const file = form.get("file");
+  if (file && typeof file === "object" && file.size) {
+    if (file.size > MAX_FILE) return json({ error: "file too large" }, 413);
+    attachments.push({ content: await file.arrayBuffer(), filename: oneLine(file.name, 150) || "attachment", type: file.type || "application/octet-stream", disposition: "attachment" });
+  }
+
+  const L = lang === "cs" ? ["Jméno", "E-mail", "Téma", "Odkaz", "Odesláno z"] : ["Name", "E-mail", "Topic", "Link", "Sent from"];
+  const text = [L[0] + ": " + name, L[1] + ": " + email, L[2] + ": " + topic, L[3] + ": " + (link || "-"), "", message, "", "--", L[4] + ": " + url.origin + (lang === "cs" ? "/#/cz" : "/#/contact")].join("\n");
+  const mail = {
+    from: { email: env.CONTACT_FROM || "web@redboxrecords.com", name: "Red Box web" },
+    to: env.CONTACT_TO,
+    replyTo: { email, name },
+    subject: (lang === "cs" ? "[Web CZ] " : "[Web] ") + topic + " – " + name,
+    text,
+  };
+  if (attachments.length) mail.attachments = attachments;
+  try {
+    await env.CONTACT_MAIL.send(mail);
+  } catch (e) {
+    console.log("contact mail error", e && e.code, e && e.message);
+    return json({ error: "send failed" }, 502);
+  }
+  return json({ ok: true });
+}
 
 // ---------- Stripe Checkout ----------
 async function checkout(request, env, url) {
