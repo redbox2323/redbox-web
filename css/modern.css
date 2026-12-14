@@ -242,3 +242,10 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .ar-mood li a:hover::before{opacity:1}
 .ar-mood li a:hover::after{background:linear-gradient(90deg,rgba(14,12,12,.8) 0%,rgba(14,12,12,.3) 55%,rgba(14,12,12,.7) 100%)}
 .ar-mood li a::before{filter:none}
+
+/* tlačítka sjednocená s pilulkou „Lyrics“ v přehrávači: zaoblená, bez ostrého obrysu, bez záře */
+.btn{border-radius:999px;font-weight:600;letter-spacing:.03em;box-shadow:none}
+.btn:not(.red):not(.white),.hx-actions .btn:not(.white){border-color:transparent;background:rgba(59,56,56,.85);color:#d9d4cc}
+.btn:not(.red):not(.white):hover,.hx-actions .btn:not(.white):hover{border-color:transparent;background:#575252;color:#fff}
+.btn.red:hover{box-shadow:none}
+.ahero .row .btn{padding:11px 22px;font-size:13px}
