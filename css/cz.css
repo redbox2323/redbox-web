@@ -2,7 +2,7 @@
 .nav a.nav-cz{font:500 13px/1 var(--mono);letter-spacing:.12em;padding:6px 8px;border:1px solid currentColor;border-bottom-width:1px;align-self:center;margin-left:clamp(0px,1vw,12px)}
 .nav a.nav-cz:hover{color:#fff;background:var(--red);border-color:var(--red)}
 .nav a.nav-cz.on{background:var(--red);border-color:var(--red);color:#fff}
-@media (max-width:900px){.nav a.nav-cz{font:400 44px/1.15 var(--display);border:0;padding:6px 0;margin:0}.nav a.nav-cz.on{background:none;color:var(--red)}}
+@media (max-width:900px){.nav a.nav-cz{font:400 44px/1.15 var(--display);border:0;padding:6px 0;margin:0;align-self:flex-start}.nav a.nav-cz.on{background:none;color:var(--red)}}
 
 /* ---------- česká stránka: hlavička přes hero ---------- */
 body.is-cz .top{position:fixed;left:0;right:0;background:transparent;border-color:transparent;backdrop-filter:none;transition:background .3s,border-color .3s}

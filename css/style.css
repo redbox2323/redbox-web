@@ -49,6 +49,13 @@ p{margin:0 0 1em}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
 .nav a:hover{color:var(--red)}
 .nav a.on{border-color:var(--red)}
+/* Contact > About Us (podmenu) */
+.nav-dd{position:relative;display:flex;align-items:center}
+.nav-dd>a::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.6}
+.nav-sub{position:absolute;top:100%;left:-16px;padding-top:10px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s}
+.nav-sub a{display:block;white-space:nowrap;padding:12px 16px;background:var(--ink);border:1px solid var(--line)}
+.nav-sub a.on{border-color:var(--line);color:var(--red)}
+.nav-dd:hover .nav-sub,.nav-dd:focus-within .nav-sub{opacity:1;visibility:visible;transform:none}
 .burger{display:none;background:none;border:0;width:40px;height:40px;position:relative;cursor:pointer}
 .burger span{position:absolute;left:8px;right:8px;height:2px;background:var(--paper);transition:transform .25s}
 .burger span:first-child{top:15px}.burger span:last-child{top:23px}
@@ -62,6 +69,12 @@ p{margin:0 0 1em}
   .top,body.is-home .top.solid{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html:not([data-v=clean]) body:not(.is-home) .top,html:not([data-v=clean]) body.is-home .top.solid{background:rgba(14,12,12,.97)}
   .nav a{font:400 44px/1.15 var(--display);text-transform:uppercase;border:0;padding:6px 0}
+  .nav-dd{display:block}
+  .nav-dd>a{display:block}
+  .nav-dd>a::after{display:none}
+  .nav-sub{position:static;opacity:1;visibility:visible;transform:none;padding:0 0 6px 22px}
+  .nav-sub a{font-size:30px;background:none;border:0;padding:4px 0;color:var(--mute)}
+  .nav-sub a.on{color:var(--red)}
 }
 
 /* ---------- rozvržení ---------- */
@@ -265,7 +278,13 @@ a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
 .form textarea{min-height:160px;resize:vertical}
 .form .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:600px){.form .row2{grid-template-columns:1fr}}
-.big-mail{font:700 clamp(22px,2.4vw,34px)/1.2 var(--body);text-decoration:none;overflow-wrap:anywhere;display:inline-block;border-bottom:4px solid var(--red);padding-bottom:6px}
+.big-mail{font:700 clamp(17px,1.55vw,22px)/1.2 var(--body);text-decoration:none;white-space:nowrap;display:inline-block;border-bottom:3px solid var(--red);padding-bottom:6px}
+.mail-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.copy-mail{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:none;border:1px solid var(--line);padding:8px 10px;cursor:pointer;transition:border-color .2s,color .2s}
+.copy-mail:hover{border-color:var(--paper)}
+.copy-mail.done{border-color:var(--red);color:var(--red)}
+.ok .copy-mail{margin-left:6px;vertical-align:middle}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
 .big-mail:hover{color:var(--red)}
 .ok{border:1px solid var(--line);padding:18px;background:var(--ink-2)}
 
@@ -330,3 +349,8 @@ a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
 .mx-at::before{content:"\40"}
 .mx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .legal .mx{text-decoration:none}
+
+/* artist hero: pojistka, kdyby se modern.css nenačetl (logo jinak naskočí v plné velikosti) */
+.ahero-logo{display:block;width:auto;max-width:60vw;height:68px;margin:0 0 18px;opacity:.28;pointer-events:none}
+.ahero-claim{margin:14px 0 0;font-size:clamp(16px,1.6vw,22px);line-height:1.4}
+@media (max-width:860px){.ahero-logo{display:none}}

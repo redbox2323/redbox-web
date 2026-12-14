@@ -212,6 +212,22 @@
   const EMAIL = (() => { try { return atob(S.emailCode || "").split("").reverse().join(""); } catch (_) { return ""; } })();
   const mailLink = (cls) => { const [u, d] = EMAIL.split("@"); return '<a class="mx' + (cls ? " " + cls : "") + '" href="#/contact" data-mx="1"><span>' + esc(u) + '</span><span class="mx-at" aria-hidden="true"></span><span class="sr"> (at) </span><span>' + esc(d) + "</span></a>"; };
   document.addEventListener("click", (e) => { const a = e.target.closest("[data-mx]"); if (a) { e.preventDefault(); location.href = "mailto:" + EMAIL; } });
+  // tlačítko Kopírovat: adresa se složí až v prohlížeči, v HTML pořád není
+  const copyBtn = (label) => '<button type="button" class="copy-mail" data-copy-mail aria-label="Copy e-mail address">' + (label || "Copy") + "</button>";
+  const copyText = async (t) => {
+    try { await navigator.clipboard.writeText(t); return true; } catch (_) {
+      const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); return ok;
+    }
+  };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy-mail]"); if (!b) return;
+    const cs = document.documentElement.lang === "cs" || !!b.closest("[lang=cs]"), label = b.textContent;
+    b.textContent = (await copyText(EMAIL)) ? (cs ? "Zkopírováno ✓" : "Copied ✓") : EMAIL;
+    b.classList.add("done"); clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = label; b.classList.remove("done"); }, 2200);
+  });
+  // ochrana formulářů proti robotům: skryté pole (člověk ho nevidí) + čas vykreslení
+  const trap = () => '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="ts" value="' + Date.now() + '">';
 
   // ---------- komponenty ----------
   const card = (r, showArtist = true) => {
@@ -554,9 +570,9 @@
       '<form class="form cz-form" id="czform" data-reveal><div class="row2"><label>Jméno<input name="name" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>' +
       '<label>S čím pomůžeme<select name="topic">' + (c.topics || []).map((t) => "<option>" + esc(t) + "</option>").join("") + "</select></label>" +
       '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
-      '<div class="row2"><label>Demo nebo text <small>(MP3, WAV, PDF, DOC… do 20 MB)</small><input name="file" type="file" accept="audio/*,.pdf,.doc,.docx,.txt,.rtf,.odt"></label>' +
+      '<div class="row2"><label>Demo nebo text <small>(MP3, WAV, PDF, DOC… do 15 MB)</small><input name="file" type="file" accept="audio/*,.pdf,.doc,.docx,.txt,.rtf,.odt"></label>' +
       '<label>Nebo odkaz <small>(YouTube, Spotify, úložiště…)</small><input name="link" type="url" placeholder="https://"></label></div>' +
-      '<div><button class="btn red" type="submit">Odeslat</button></div><div id="czmsg"></div></form></div></section>' +
+      trap() + '<input type="hidden" name="lang" value="cs"><div><button class="btn red" type="submit">Odeslat</button></div><div id="czmsg" role="status"></div></form></div></section>' +
       "</div>";
   };
   function bindCz() {
@@ -569,14 +585,15 @@
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f)), msg = $("#czmsg"), file = f.file.files[0], ep = (CZ.contact || {}).endpoint;
-      if (file && file.size > 20 * 1024 * 1024) { msg.innerHTML = '<div class="ok">Soubor je větší než 20 MB. Pošlete prosím raději odkaz.</div>'; return; }
+      if (file && file.size > 15 * 1024 * 1024) { msg.innerHTML = '<div class="ok">Soubor je větší než 15 MB. Pošlete prosím raději odkaz.</div>'; return; }
       if (ep) {
         const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Odesílám…";
         try {
           const res = await fetch(ep, { method: "POST", body: new FormData(f) });
-          msg.innerHTML = res.ok ? '<div class="ok">Díky! Ozveme se vám co nejdřív.</div>' : '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + mailLink() + ".</div>";
-          if (res.ok) f.reset();
-        } catch (_) { msg.innerHTML = '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + mailLink() + ".</div>"; }
+          const fail = '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + mailLink() + " " + copyBtn("Kopírovat") + "</div>";
+          msg.innerHTML = res.ok ? '<div class="ok"><b>Díky, zpráva je odeslaná.</b><br>Ozveme se vám co nejdřív.</div>' : fail;
+          if (res.ok) { f.reset(); f.ts.value = Date.now(); }
+        } catch (_) { msg.innerHTML = '<div class="ok">Něco se pokazilo. Napište nám prosím přímo na ' + mailLink() + " " + copyBtn("Kopírovat") + "</div>"; }
         btn.disabled = false; btn.textContent = "Odeslat";
       } else {
         const body = "Jméno: " + d.name + "\nE-mail: " + d.email + "\nOdkaz: " + (d.link || "-") + (file ? "\nPříloha: " + file.name + " (přiložte prosím k e-mailu)" : "") + "\n\n" + d.message;
@@ -893,8 +910,8 @@
     '<label>Topic<select name="topic"><option>Collaboration</option><option>Production &amp; songwriting</option><option>Remastering</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
     '<label>Link (demo, profile…)<input name="link" type="url" placeholder="https://"></label>' +
     '<label>Message<textarea name="message" required></textarea></label>' +
-    '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg"></div></form></div>' +
-    '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span>' + mailLink("big-mail") +
+    trap() + '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg" role="status"></div></form></div>' +
+    '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><div class="mail-row">' + mailLink("big-mail") + copyBtn() + "</div>" +
     '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div>" +
     '<a class="ab-link ab-meet" href="#/about">Meet the people behind Red Box <span aria-hidden="true">→</span></a></aside></div>' +
     '<section class="section" id="links" style="padding-bottom:100px"><div class="sec-head"><h2 class="display h2">Follow us</h2></div>' +
@@ -981,7 +998,7 @@
     if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey || (navKey === "about" && a.dataset.nav === "contact")));
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", about: "About Us", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
@@ -1030,12 +1047,16 @@
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
       const msg = $("#cmsg");
+      const btn = f.querySelector("button[type=submit]");
       if (S.contactFormEndpoint) {
+        btn.disabled = true; btn.textContent = "Sending…";
+        const fail = '<div class="ok">Something went wrong. Please write to us directly: ' + mailLink() + " " + copyBtn() + "</div>";
         try {
           const res = await fetch(S.contactFormEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) });
-          msg.innerHTML = res.ok ? '<div class="ok">Thanks! We\'ll get back to you soon.</div>' : '<div class="ok">Something went wrong — please e-mail us directly.</div>';
-          if (res.ok) f.reset();
-        } catch (_) { msg.innerHTML = '<div class="ok">Something went wrong — please e-mail us directly.</div>'; }
+          msg.innerHTML = res.ok ? '<div class="ok"><b>Thank you, your message has been sent.</b><br>We\'ll get back to you soon.</div>' : fail;
+          if (res.ok) { f.reset(); f.ts.value = Date.now(); }
+        } catch (_) { msg.innerHTML = fail; }
+        btn.disabled = false; btn.textContent = "Send";
       } else {
         const body = "Name: " + d.name + "\nE-mail: " + d.email + "\nLink: " + (d.link || "-") + "\n\n" + d.message;
         location.href = "mailto:" + EMAIL + "?subject=" + q("[" + d.topic + "] " + d.name) + "&body=" + q(body);

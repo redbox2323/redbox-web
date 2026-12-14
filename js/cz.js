@@ -85,7 +85,7 @@ window.CZ = {
     ],
     "punch": "Od toho jsme tu taky.",
     "topics": ["Text na míru", "Songwriting", "Hudební produkce", "Hudba pro značku", "Hudba pro děti", "Něco jiného"],
-    // kam formulář odesílá (s přílohou). Prázdné = otevře e-mail (příloha se pak přidá ručně).
-    "endpoint": ""
+    // kam formulář odesílá (s přílohou, do 15 MB). Prázdné = otevře e-mail (příloha se pak přidá ručně).
+    "endpoint": "/api/contact"
   }
 };

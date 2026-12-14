@@ -7,14 +7,25 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  // Kontaktní formulář: posílá přes Cloudflare Email Routing na ověřenou adresu (Email Routing > Destination addresses)
+  "send_email": [
+    { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
+  ],
   "vars": {
     "SHIPPING_CZK": "0",
-    "PRINTFUL_AUTO_CONFIRM": "false"
+    "PRINTFUL_AUTO_CONFIRM": "false",
+    "CONTACT_TO": "redbox.sounds@gmail.com",
+    "CONTACT_FROM": "web@redboxrecords.com"
   },
   "previews": {
+    "send_email": [
+      { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
+    ],
     "vars": {
       "SHIPPING_CZK": "0",
-      "PRINTFUL_AUTO_CONFIRM": "false"
+      "PRINTFUL_AUTO_CONFIRM": "false",
+      "CONTACT_TO": "redbox.sounds@gmail.com",
+      "CONTACT_FROM": "web@redboxrecords.com"
     }
   }
 }
