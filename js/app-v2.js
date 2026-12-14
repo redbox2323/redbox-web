@@ -660,16 +660,16 @@
       (pop.length ? '<button class="btn" data-play-track="' + pop[0].t.spotify + '"><span class="tri"></span>Play most popular</button>' : "") +
       (hasLyr ? '<a class="btn" href="#/lyrics?artist=' + a.slug + '">Lyrics</a>' : "") + "</div></div></section>" +
 
-      '<section class="section"><div class="wrap two"><div class="bio"><span class="kicker" style="display:block;margin-bottom:18px">About</span>' +
-      (a.intro ? "<p>" + esc(a.intro) + '</p><p><a class="more-story" href="#/artist/' + a.slug + '" data-scroll="story">Read more <span aria-hidden="true">↓</span></a></p>' : (a.bio || []).map((p) => "<p>" + esc(p) + "</p>").join("")) + "</div>" +
+      '<section class="section a-main"><div class="wrap two"><div class="bio">' +
+      (a.intro ? "<p>" + esc(a.intro) + '</p><p><a class="more-story" href="#/artist/' + a.slug + '" data-scroll="story">Read more <span aria-hidden="true">↓</span></a></p>' : (a.bio || []).map((p) => "<p>" + esc(p) + "</p>").join("")) +
+      (pop.length ? '<div class="a-pop"><span class="kicker" style="display:block;margin-bottom:14px">Popular</span>' +
+        trackList(popRel, { sub: (t) => { const f = findTrack(t.spotify); return f ? esc(f.r.title) : ""; } }) + "</div>" : "") + "</div>" +
       '<aside class="facts backstage"><span class="kicker" style="display:block;margin-bottom:18px">Backstage</span><dl>' +
       (a.backstage || []).map((b) => '<div class="f"><dt>' + esc(b.k) + "</dt><dd>" + bsVal(b) + "</dd></div>").join("") +
       '<div class="f"><dt>Genres</dt><dd class="bs-tags">' + a.genres.map((g) => "<span>" + esc(g) + "</span>").join("") + "</dd></div>" +
       (socials.length ? '<div class="f"><dt>Listen on</dt><dd>' + socials.join(" · ") + "</dd></div>" : "") +
       "</dl></aside></div></section>" +
 
-      (pop.length ? '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Popular</h2></div>' +
-        trackList(popRel, { sub: (t) => { const f = findTrack(t.spotify); return f ? esc(f.r.title) : ""; } }) + "</div></section>" : "") +
 
       '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Discography</h2></div><div class="tabs">' +
       [["all", "All"], ["albums", "Albums"], ["singles", "Singles & EPs"]].map(([k, l]) => '<a class="chip' + (tab === k ? " on" : "") + '" href="#/artist/' + a.slug + "?tab=" + k + '">' + l + "</a>").join("") + "</div>" +

@@ -72,12 +72,12 @@ window.ARTISTS = [
     ],
     "origin": "Los Angeles, CA",
     "claim": "Life. Light. Quiet strength.",
-    "intro": "There's something about the way Maisha Ray sings that makes a song feel like a conversation you weren't quite ready to have. Originally from Los Angeles and now living in Paris, she blends soul, R&B, jazz and electronic music into songs about desire, independence and the quiet strength of feeling deeply.",
+    "intro": "There's something about the way Maisha Ray sings that makes a song feel like a conversation you weren't quite ready to have. She blends soul, R&B, jazz and electronic music into songs about desire, independence and the quiet strength of feeling deeply.",
     "story": [
       "Her name is a small poem in itself. Maisha means “life” in Swahili, and a ray is a beam of light. Life and light run through everything she makes: hope, memory, inner energy, and sometimes just the way late-afternoon sun falls across a café table. Her voice is warm, velvety and slightly smoky, and it rarely needs to be loud. More often it sounds like she's singing to just one person. Usually you.",
       "Her roots are in soul, gospel, jazz and R&B, but she has never been afraid of machines. Deep basslines, hypnotic beats, warm synths and layered harmonies give her songs a space where a very human voice can glow against cooler electronic textures. It's music for dancing, for headphones on a night train, for staring out of a window and thinking about someone.",
       "She writes about what happens between people, often without words: attraction, touch, distance, trust and the courage to let someone go. And about the complicated business of being a woman on her own terms. Tender and strong, sensual and spiritual, close and independent, all at once. She doesn't try to resolve those contradictions. She sings them. Lately her songs have moved from big themes to tiny moments: a stranger on the last train home, a familiar perfume in an unfamiliar city, the strange intimacy of being alone among millions.",
-      "With West Coast Mess, Maisha reveals another side of herself. She arrived as a regular guest, helped shape the collective's sound and grew into its most distinctive voice next to Malik Reed. Fiercer, more outspoken, occasionally furious. Just as honest. Whatever the setting, she has a gift for making something deeply personal feel like it happened to you."
+      "With West Coast Mess, Maisha reveals another side of herself. She arrived as a regular guest, helped shape the collective's sound and grew into its most distinctive voice next to Malik Reed. Fiercer, more outspoken, occasionally furious. Just as honest. Whatever the setting, she has a gift for making something deeply personal feel like it happened to you. Originally from Los Angeles, Maisha now lives in Paris."
     ],
     "backstage": [
       {
@@ -100,6 +100,10 @@ window.ARTISTS = [
       {
         "k": "Two sides",
         "v": "Solo: looking inward. With WCM: looking out at the world."
+      },
+      {
+        "k": "Lives in",
+        "v": "Paris (originally from Los Angeles)"
       }
     ],
     "socials": {
@@ -273,7 +277,7 @@ window.ARTISTS = [
     ],
     "origin": "",
     "claim": "Write small. Mean big.",
-    "intro": "Ludwig Smith has always been fascinated by how much of a life can fit into a few lines of a song. Based in Berlin, he moves between folk, pop, dreamy ballads and hypnotic electronics, writing simple-looking songs that quietly open into big questions about love, loneliness and how far we'll go just to feel close to someone.",
+    "intro": "Ludwig Smith has always been fascinated by how much of a life can fit into a few lines of a song. He moves between folk, pop, dreamy ballads and hypnotic electronics, writing simple-looking songs that quietly open into big questions about love, loneliness and how far we'll go just to feel close to someone.",
     "story": [
       "A missed train. An empty chair. Two people standing a little too close. In Ludwig's hands, the smallest moments have a way of opening up into questions about love, time, belonging and what remains of us in the lives of others. His lyrics seem disarmingly simple: a few familiar words, a melody you can sing almost immediately. And then, somewhere around the third listen, a line you barely noticed begins to mean something entirely different.",
       "He never starts with a genre. He starts with a feeling, a story or a question, and then goes looking for the music it needs. So one album is tender and acoustic, another is dreamy alternative pop, another is soft, dreamy indie electronica that glows like the lights just came on, and another a trip through breakbeats into strange, unseen worlds. What holds it all together is a strong melody, an emotional voice and the sense that every song has something to say.",
@@ -322,6 +326,10 @@ window.ARTISTS = [
             "#/release/connections"
           ]
         ]
+      },
+      {
+        "k": "Lives in",
+        "v": "Berlin"
       }
     ],
     "socials": {
@@ -376,11 +384,6 @@ window.ARTISTS = [
         "k": "Start with",
         "v": "Sabbe Satta Sukhi Hontu",
         "play": "79el19GwpQz8ZNm3D0yUJO"
-      },
-      {
-        "k": "For the little ones",
-        "v": "Balóny",
-        "play": "5TGOFtDJNk5NShoixHMDt3"
       },
       {
         "k": "Best heard",
