@@ -206,14 +206,13 @@ window.ARTISTS = [
       "Rock"
     ],
     "origin": "Seattle, WA",
-    "profileName": "Taylor Milles & Friends",
     "claim": "American roots. Human stories.",
     "intro": "Taylor Milles grew up where the forests east of Seattle seem endless and the rain gives you plenty of time to think. His songs blend folk, country, blues and rock into honest stories about ordinary people carrying extraordinary things. Worn guitars, a weathered voice, and a romantic he'd never admit to being.",
     "story": [
       "Taylor Milles was born in the foothills of the Cascade Mountains, east of Seattle, Washington. You can still hear that country in his songs: rivers and back roads, North Bend and Roslyn, small towns and the long stretches of silence between them. Nature here is not a postcard. It's where you go to breathe, to think, and to find your way back to yourself.",
       "He writes about ordinary people carrying extraordinary things. Fathers who never quite learned how to say I love you. Women who held everything together. The weight of a promise, the price of pride, and the peculiar freedom of driving somewhere with half a tank, a full heart and Springsteen on the radio. Over the years his songs have travelled from the open road inward: to faith and doubt, to being a man without the poses, to family and home, and to the wounds that fathers pass on to their sons.",
       "His sound lives somewhere between American folk storytelling, the melancholy of country and the rougher edges of Seattle rock. Acoustic and electric guitars, banjo, harmonica, and a voice that's been through some stuff. Songs that respect tradition without asking its permission.",
-      "Taylor rarely plays alone. That's why it's Taylor Milles & Friends. Singers and pickers drop by, and every one of them leaves a mark on the record. On With My Family it was the Tumble Brothers, a crew of seasoned traditional Americana players who brought a warm acoustic sound and a handful of new ideas. There's a romantic in Taylor Milles, though he'd probably be the last to admit it. Give him a guitar and a little time. He'll tell you eventually."
+      "Taylor rarely plays alone. On stage and in the studio he performs with his band, Taylor Milles & Friends, and singers and pickers keep dropping by, each of them leaving a mark on the record. On With My Family it was the Tumble Brothers, a crew of seasoned traditional Americana players who brought a warm acoustic sound and a handful of new ideas. There's a romantic in Taylor Milles, though he'd probably be the last to admit it. Give him a guitar and a little time. He'll tell you eventually."
     ],
     "backstage": [
       {
