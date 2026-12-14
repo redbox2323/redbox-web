@@ -660,28 +660,27 @@
       (pop.length ? '<button class="btn" data-play-track="' + pop[0].t.spotify + '"><span class="tri"></span>Play most popular</button>' : "") +
       (hasLyr ? '<a class="btn" href="#/lyrics?artist=' + a.slug + '">Lyrics</a>' : "") + "</div></div></section>" +
 
-      '<section class="a-sec a-top"><div class="wrap a-row">' +
-      '<div class="a-col a-teaser"><span class="kicker">About</span>' +
-      (a.intro ? "<p>" + esc(a.intro) + "</p>" + (a.story && a.story[0] ? '<p class="a-teaser-more">' + esc(a.story[0]) + "</p>" : "") + '<a class="more-story" href="#/artist/' + a.slug + '" data-scroll="story">Read the full story <span aria-hidden="true">↓</span></a>' : (a.bio || []).map((p) => "<p>" + esc(p) + "</p>").join("")) + "</div>" +
-      (pop.length ? '<div class="a-col a-pop"><span class="kicker">Popular</span>' +
+      '<section class="a-sec a-top"><div class="wrap a-row a-row-top">' +
+      '<div class="a-col a-lead">' +
+      (pop.length ? '<div class="a-pop"><span class="kicker">Popular</span>' +
         trackList(popRel, { sub: (t) => { const f = findTrack(t.spotify); return f ? esc(f.r.title) : ""; } }) + "</div>" : "") +
-      "</div></section>" +
-
-      '<section class="a-sec"><div class="wrap"><div class="a-head"><h2 class="display h2">Discography</h2><div class="tabs">' +
-      [["all", "All"], ["albums", "Albums"], ["singles", "Singles & EPs"]].map(([k, l]) => '<a class="chip' + (tab === k ? " on" : "") + '" href="#/artist/' + a.slug + "?tab=" + k + '">' + l + "</a>").join("") + "</div></div>" +
-      (shown.length ? '<div class="grid rel">' + shown.map((r) => card(r, false)).join("") + "</div>" : '<div class="empty">No releases in this category yet.</div>') +
-      (collab.length ? '<div class="a-appears"><span class="kicker">Appears on</span><div class="grid rel">' + collab.map((r) => card(r)).join("") + "</div></div>" : "") +
-      "</div></section>" +
-
-      '<section class="a-sec a-story" id="story"><div class="wrap a-row">' +
-      '<div class="a-col"><span class="kicker red">The story</span>' +
-        (a.claim ? '<blockquote class="display story-claim">' + esc(a.claim) + "</blockquote>" : "") +
-        (a.story || []).slice(a.intro ? 1 : 0).map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
+      '<div class="a-teaser"><span class="kicker">About</span>' +
+      (a.intro ? "<p>" + esc(a.intro) + "</p>" + (a.story && a.story[0] ? '<p class="a-teaser-more">' + esc(a.story[0]) + "</p>" : "") + '<a class="more-story" href="#/artist/' + a.slug + '" data-scroll="story">Read the full story <span aria-hidden="true">↓</span></a>' : (a.bio || []).map((p) => "<p>" + esc(p) + "</p>").join("")) + "</div></div>" +
       '<aside class="a-col facts backstage"><span class="kicker">Backstage</span><dl>' +
       (a.backstage || []).map((b) => '<div class="f"><dt>' + esc(b.k) + "</dt><dd>" + bsVal(b) + "</dd></div>").join("") +
       '<div class="f"><dt>Genres</dt><dd class="bs-tags">' + a.genres.map((g) => "<span>" + esc(g) + "</span>").join("") + "</dd></div>" +
       (socials.length ? '<div class="f"><dt>Listen on</dt><dd>' + socials.join(" · ") + "</dd></div>" : "") +
-      "</dl></aside></div></section>";
+      "</dl></aside></div></section>" +
+
+      '<section class="a-sec"><div class="wrap"><div class="a-head"><h2 class="display h2">Discography</h2><div class="tabs">' +
+      [["all", "All"], ["albums", "Albums"], ["singles", "Singles & EPs"]].concat(collab.length ? [["appears", "Appears on"]] : []).map(([k, l]) => '<a class="chip' + (tab === k ? " on" : "") + '" href="#/artist/' + a.slug + "?tab=" + k + '">' + l + "</a>").join("") + "</div></div>" +
+      (tab === "appears" ? '<div class="grid rel">' + collab.map((r) => card(r)).join("") + "</div>" :
+        shown.length ? '<div class="grid rel">' + shown.map((r) => card(r, false)).join("") + "</div>" : '<div class="empty">No releases in this category yet.</div>') +
+      "</div></section>" +
+
+      (a.story && a.story.length ? '<section class="a-sec a-story" id="story"><div class="wrap"><span class="kicker red">The story</span>' +
+        (a.claim ? '<blockquote class="display story-claim">' + esc(a.claim) + "</blockquote>" : "") +
+        '<div class="story-text">' + a.story.slice(a.intro ? 1 : 0).map((p) => "<p>" + esc(p) + "</p>").join("") + "</div></div></section>" : "");
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-scroll]"); if (!b) return;

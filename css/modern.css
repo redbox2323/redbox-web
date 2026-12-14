@@ -181,3 +181,12 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .a-top .a-pop{margin-top:0}
 .a-teaser p{font-size:clamp(19px,1.5vw,21px)}
 .a-teaser .a-teaser-more{font-size:16px;line-height:1.65;color:var(--mute)}
+/* v6: Popular first, then About; Backstage right */
+.a-row-top{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr)}
+@media (max-width:900px){.a-row-top{grid-template-columns:1fr}}
+.a-lead .a-pop > .kicker,.a-lead .a-teaser > .kicker{display:block;margin-bottom:14px}
+.a-lead .a-teaser{margin-top:clamp(28px,3vw,40px);display:flex;flex-direction:column;flex:1}
+.a-lead .a-teaser .more-story{margin-top:auto}
+.a-lead .a-pop .tracks .tr:last-child{border-bottom:1px solid var(--line)}
+.a-story .story-text{columns:2 340px;column-gap:clamp(32px,5vw,80px)}
+.a-story .story-text p{font-size:18px;line-height:1.65;margin:0 0 1em;break-inside:avoid}
