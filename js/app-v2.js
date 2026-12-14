@@ -8,6 +8,10 @@
 
   // ---------- pomocné ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // česká typografie: jednopísmenná slova (v, k, s, z, o, u, i, a) nezůstanou na konci řádku
+  const nbsp = (h) => h.replace(/(?<=^|[\s>(]|&nbsp;)([aikosuvzAIKOSUVZ])\s+/g, "$1&nbsp;");
+  // nadpis: každá věta na nový řádek + nbsp
+  const hl = (s) => nbsp(esc(s).replace(/([.!?…])\s+(?=\S)/g, "$1<br>"));
   const artist = (slug) => A.find((a) => a.slug === slug);
   const release = (slug) => R.find((r) => r.slug === slug);
   const byDate = (a, b) => (a.date < b.date ? 1 : -1);
@@ -536,24 +540,24 @@
       // hero
       '<section class="cz-hero"><div class="cz-hero-img" style="background-image:url(\'' + esc(h.image) + '\')"></div><div class="cz-hero-shade"></div>' +
       '<div class="wrap cz-hero-in"><span class="kicker">' + esc(h.kicker) + "</span>" +
-      '<h1 class="display cz-h1">' + (h.headline || []).map((l, i) => "<span" + (i ? ' class="cz-red"' : "") + ">" + esc(l) + "</span>").join(" ") + "</h1>" +
-      '<p class="cz-sub">' + esc(h.sub) + '</p><p class="lead">' + esc(h.lead) + "</p>" + ctas + "</div></section>" +
+      '<h1 class="display cz-h1">' + (h.headline || []).map((l, i) => "<span" + (i ? ' class="cz-red"' : "") + ">" + nbsp(esc(l)) + "</span>").join(" ") + "</h1>" +
+      '<p class="cz-sub">' + nbsp(esc(h.sub)) + '</p><p class="lead">' + esc(h.lead) + "</p>" + ctas + "</div></section>" +
       // úvodní věta
-      '<section class="cz-state"><div class="wrap"><p class="display" data-reveal>' + (CZ.intro.statement || []).map(esc).join("<br>") + "</p></div></section>" +
+      '<section class="cz-state"><div class="wrap"><p class="display" data-reveal>' + (CZ.intro.statement || []).map((l) => nbsp(esc(l))).join("<br>") + "</p></div></section>" +
       // čeština
-      '<section class="section cz-cs"><div class="wrap cz-two"><h2 class="display h2" data-reveal>' + esc(CZ.czech.title) + '</h2><div data-reveal>' +
-      CZ.czech.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") + '<p class="cz-punch">' + esc(CZ.czech.punch) + "</p></div></div></section>" +
+      '<section class="section cz-cs"><div class="wrap cz-two"><h2 class="display h2" data-reveal>' + hl(CZ.czech.title) + '</h2><div data-reveal>' +
+      CZ.czech.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") + '<p class="cz-punch">' + hl(CZ.czech.punch) + "</p></div></div></section>" +
       // služby
-      '<section class="section cz-svc"><div class="wrap"><div class="sec-head"><h2 class="display h2">' + esc(CZ.services.title) + '</h2></div><div class="cz-svc-grid">' +
+      '<section class="section cz-svc"><div class="wrap"><div class="sec-head"><h2 class="display h2">' + hl(CZ.services.title) + '</h2></div><div class="cz-svc-grid">' +
       CZ.services.items.map(([t, d], i) => '<div class="cz-svc-i" data-reveal><span class="cz-num">' + String(i + 1).padStart(2, "0") + '</span><h3 class="display h3">' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") +
       '<div class="cz-svc-i cz-svc-cta" data-reveal><h3 class="display h3">Něco jiného?</h3><p>Aranž, dramaturgie, remastering, hudební dramaturgie celé desky. Zeptejte se.</p><button class="btn red small" data-scroll="cz-kontakt">Napište nám →</button></div></div></div></section>' +
       // mezinárodní tým + pro koho
-      '<section class="section cz-world"><div class="wrap"><div class="cz-two"><div data-reveal><span class="kicker red">' + esc(CZ.world.kicker) + '</span><h2 class="display h2" style="margin-top:18px">' + esc(CZ.world.title) + "</h2></div><div data-reveal>" +
+      '<section class="section cz-world"><div class="wrap"><div class="cz-two"><div data-reveal><span class="kicker red">' + esc(CZ.world.kicker) + '</span><h2 class="display h2" style="margin-top:18px">' + hl(CZ.world.title) + "</h2></div><div data-reveal>" +
       CZ.world.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") + "</div></div>" +
       '<div class="cz-stats" data-reveal><div><b class="display">' + A.length + "</b><span>umělců a projektů</span></div><div><b class=\"display\">" + R.length + "</b><span>vydaných desek</span></div><div><b class=\"display\">" + R.reduce((s, r) => s + r.tracks.length, 0) + '</b><span>skladeb ve světě</span></div><div><b class="display">CZ · EN</b><span>texty ve dvou jazycích</span></div></div>' +
       '<div class="cz-who">' + CZ.world.who.map(([t, d]) => '<div data-reveal><h3>' + esc(t) + "</h3><p>" + esc(d) + "</p></div>").join("") + "</div></div></section>" +
       // ukázky
-      '<section class="section cz-samples" id="cz-ukazky"><div class="wrap"><div class="cz-two cz-samples-head"><h2 class="display h2">' + esc(CZ.samples.title) + '</h2><p class="lead">' + esc(CZ.samples.text) + "</p></div>" +
+      '<section class="section cz-samples" id="cz-ukazky"><div class="wrap"><div class="cz-two cz-samples-head"><h2 class="display h2">' + hl(CZ.samples.title) + '</h2><p class="lead">' + esc(CZ.samples.text) + "</p></div>" +
       '<div class="cz-albums">' + list.map(czAlbum).join("") + "</div>" +
       (picks.length ? '<div class="cz-picks" data-reveal><div class="sec-head"><h3 class="display h3">Šest skladeb napříč žánry</h3><span class="kicker">Česky i anglicky, od dětské písničky po soul</span></div><ol class="cz-pick-list">' +
         picks.map(({ r, t, g }) => '<li class="tr" data-id="' + t.spotify + '"><button class="cz-pick" data-play-track="' + t.spotify + '" aria-label="Přehrát ' + esc(t.title) + '"><img loading="lazy" src="' + r.cover + '" alt=""><span class="pbtn" aria-hidden="true"></span></button>' +
@@ -561,12 +565,12 @@
       '<div class="cz-all"><a class="btn" href="#/lyrics?artist=red-box-music">Všechny české texty →</a><a class="btn" href="#/releases">Celý katalog Red Box Records →</a></div></div></section>' +
       // kdo za tím stojí
       '<section class="section cz-about"><div class="wrap cz-two"><div class="cz-wall" data-reveal>' + czWall().map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(artist(r.artist).name + " — " + r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + '</div><div data-reveal>' +
-      '<h2 class="display h2">' + esc(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
+      '<h2 class="display h2">' + hl(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
       '<div class="cz-roster">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + (a.origin ? " · " + esc(a.origin) : "") + '"><img loading="lazy" src="' + a.avatar + '" alt=""><span>' + esc(a.name) + "</span></a>").join("") + "</div>" +
       '<a class="btn" href="' + (pages.about ? "#/about" : "#/artists") + '">Poznejte nás →</a></div></div></section>' +
       // kontakt
-      '<section class="section cz-contact" id="cz-kontakt"><div class="wrap cz-two"><div data-reveal><h2 class="display h2">' + esc(c.title) + "</h2>" + c.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") +
-      '<p class="cz-punch">' + esc(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na ' + mailLink() + "</p></div>" +
+      '<section class="section cz-contact" id="cz-kontakt"><div class="wrap cz-two"><div data-reveal><h2 class="display h2">' + hl(c.title) + "</h2>" + c.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") +
+      '<p class="cz-punch">' + hl(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na ' + mailLink() + "</p></div>" +
       '<form class="form cz-form" id="czform" data-reveal><div class="row2"><label>Jméno<input name="name" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>' +
       '<label>S čím pomůžeme<select name="topic">' + (c.topics || []).map((t) => "<option>" + esc(t) + "</option>").join("") + "</select></label>" +
       '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
