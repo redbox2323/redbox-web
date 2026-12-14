@@ -210,7 +210,7 @@
       '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
       '<a class="btn" href="' + esc(a.socials.spotify) + '" target="_blank" rel="noopener">Follow on Spotify</a></div></div></section>' +
 
-      '<section class="section"><div class="wrap two"><div class="bio"><span class="kicker" style="display:block;margin-bottom:18px">About</span>' + a.bio.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
+      '<section class="section"><div class="wrap two"><div class="bio"><span class="kicker" style="display:block;margin-bottom:18px">About</span>' + (a.bio || [a.intro].concat(a.story || [])).map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
       '<aside class="facts"><dl>' +
       '<div class="f"><dt>Genres</dt><dd>' + a.genres.join(", ") + "</dd></div>" +
       (a.origin ? '<div class="f"><dt>From</dt><dd>' + esc(a.origin) + "</dd></div>" : "") +

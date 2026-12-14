@@ -64,9 +64,36 @@ window.ARTISTS = [
       "Jazz"
     ],
     "origin": "Los Angeles, CA",
-    "bio": [
-      "Maisha Ray weaves heartfelt stories and emotions into soulful blends of R&B, hip-hop, and jazz. Her music creates a calm, inspiring space that resonates deeply with listeners. She also collaborates with the rap collective West Coast Mess (WCM), bringing her distinctive voice to a raw, powerful hip-hop context. This fusion highlights her versatility and deep connection to contemporary urban music.",
-      "I'm Just A Tourist - Maisha’s most colorful album so far — born from travels, expressing the feelings, memories and atmosphere of places. Like a diary of a singer’s tour through European and US clubs — raw, imperfect, and real. The sound moves from soulful, vocal-driven electronica to mellow chill-out textures and playful French house grooves, then dives into darker trip-hop and heavier electro rhythms. The whole album is a story, a journey back home."
+    "claim": "Life. Light. Quiet strength.",
+    "intro": "There's something about the way Maisha Ray sings that makes a song feel like a conversation you weren't quite ready to have. Originally from Los Angeles and now living in Paris, she blends soul, R&B, jazz and electronic music into songs about desire, independence and the quiet strength of feeling deeply.",
+    "story": [
+      "Her name is a small poem in itself. Maisha means “life” in Swahili, and a ray is a beam of light. Life and light run through everything she makes: hope, memory, inner energy, and sometimes just the way late-afternoon sun falls across a café table. Her voice is warm, velvety and slightly smoky, and it rarely needs to be loud. More often it sounds like she's singing to just one person. Usually you.",
+      "Her roots are in soul, gospel, jazz and R&B, but she has never been afraid of machines. Deep basslines, hypnotic beats, warm synths and layered harmonies give her songs a space where a very human voice can glow against cooler electronic textures. It's music for dancing, for headphones on a night train, for staring out of a window and thinking about someone.",
+      "She writes about what happens between people, often without words: attraction, touch, distance, trust and the courage to let someone go. And about the complicated business of being a woman on her own terms. Tender and strong, sensual and spiritual, close and independent, all at once. She doesn't try to resolve those contradictions. She sings them. Lately her songs have moved from big themes to tiny moments: a stranger on the last train home, a familiar perfume in an unfamiliar city, the strange intimacy of being alone among millions.",
+      "With West Coast Mess, Maisha reveals another side of herself. She arrived as a regular guest, helped shape the collective's sound and grew into its most distinctive voice next to Malik Reed. Fiercer, more outspoken, occasionally furious. Just as honest. Whatever the setting, she has a gift for making something deeply personal feel like it happened to you."
+    ],
+    "backstage": [
+      {
+        "k": "Name means",
+        "v": "Life + a ray of light"
+      },
+      {
+        "k": "Start with",
+        "v": "I Don’t Know Why",
+        "play": "1yg1fVnM0Ld7lxClPjhJKh"
+      },
+      {
+        "k": "Best heard",
+        "v": "Headphones, last train home"
+      },
+      {
+        "k": "Signature line",
+        "v": "“My silence is not a question. My softness is not a sign.”"
+      },
+      {
+        "k": "Two sides",
+        "v": "Solo: looking inward. With WCM: looking out at the world."
+      }
     ],
     "socials": {
       "instagram": "https://www.instagram.com/maisharay.music/",
@@ -106,11 +133,36 @@ window.ARTISTS = [
       "Electronic"
     ],
     "origin": "Long Beach / L.A., CA",
-    "bio": [
-      "Straight out of L.A., West Coast Mess (WCM) is a genre-blending collective uniting musicians from hip-hop, rock, blues, reggae, and electronic scenes into a raw, uncompromising sound. Their music fuses rap, DJ-driven beats, distorted bass, live instruments, and intense stage energy — always grounded in reality, never in trends.",
-      "With their latest work, Don’t shoot the messenger, WCM delivers a message about the world we’re living in right now — about pressure, overload, anxiety, constant noise, broken attention, lost connection, and the quiet struggle to stay human in all of it. No slogans. No easy answers. Just feelings people actually carry every day.",
-      "Creative beats, heavy bass, and sharp lyrics move between pressure and calm, anger and empathy, critique and care. The sound is raw but controlled, dark but human. The lyrics are direct, current, and unapologetically honest, reflecting today’s reality without filters or shortcuts.",
-      "Don’t shoot the messenger. Hear the message."
+    "claim": "Beautiful melodies. Ugly sounds. Brutal truth.",
+    "intro": "West Coast Mess is exactly what happens when you put a roomful of musicians with very different record collections together and let them get on with it. Straight out of L.A., they mix hip-hop, blues, rock, reggae and electronics into loud, honest and often funny songs about staying human in a messy world.",
+    "story": [
+      "Born out of the musical and street-level melting pot of Los Angeles, WCM brings together rappers, singers, DJs, instrumentalists and producers from hip-hop, rock, blues, reggae, dub and electronic music. Rap sits at the heart of it, but as a way of talking, not a fence.",
+      "At the core are two voices. Malik Reed, MC, DJ and producer, with an instinct for rhythm and a sharp eye for what's going on around him. And Maisha Ray, who started out as a regular guest and grew into the collective's most distinctive voice. Her soulful vocals can bring tenderness, defiance or a little trouble to almost any beat. Around them, an ever-changing circle of musicians keeps things unpredictable. Hard rhythms meet beautiful melodies. Confrontation meets vulnerability.",
+      "It started with street stories, humour and a lot of blues. Then the collective turned to human weaknesses and everyday struggle, to war and power, to the anxiety and noise of life online, and finally to the systems quietly running all of us: algorithms, surveillance, manipulation, hypocrisy. The world around us, the world inside us, the world that controls us. Every album is its own statement, and the subject decides the sound.",
+      "There's anger in the music, but also humour, compassion and a stubborn affection for the imperfect humans caught up in it all. Heavy bass. Dirty guitars. Clever beats. A few inconvenient truths. And every now and then, a damn good reason to dance."
+    ],
+    "backstage": [
+      {
+        "k": "The core",
+        "v": "Malik Reed & Maisha Ray + an ever-changing crew"
+      },
+      {
+        "k": "Start with",
+        "v": "City Is Burnin’",
+        "play": "1137xpbSyx6JjJqwpd3UFL"
+      },
+      {
+        "k": "Best heard",
+        "v": "Loud. Car windows down."
+      },
+      {
+        "k": "House rule",
+        "v": "Don't shoot the messenger. Hear the message."
+      },
+      {
+        "k": "Three chapters",
+        "v": "The world around us → inside us → that controls us"
+      }
     ],
     "socials": {
       "instagram": "https://www.instagram.com/westcoast.mess/",
@@ -147,9 +199,37 @@ window.ARTISTS = [
       "Rock"
     ],
     "origin": "Seattle, WA",
-    "bio": [
-      "Taylor Milles is an Americana folk-rock artist whose music blends heartfelt storytelling, acoustic grit and emotional depth. His sound is a mix of folk, country and rock with no fancy tricks — just honest words, worn guitars and a voice that’s been through some stuff. It’s music for people who like things straight, simple and true.",
-      "Taylor Milles’ album With My Family is a heartfelt fusion of traditional Americana and the raw, atmospheric sound shaped on the Seattle coast. It’s about everything family means to us — wife, children, parents, friends, neighbors and even co-workers — seen from every angle. This time Taylor brought in the Americana group Tumble Brothers, and their voices and vibe fit right in. The album surprises with unusual combinations, striking solos and powerful performances, creating a rich soundscape that blends acoustic warmth with the edge of Western rock. What stays at the heart, however, are the songs themselves. Strong lyrics, heartfelt melodies and bold instrumental performances make it Taylor’s most complete record to date."
+    "profileName": "Taylor Milles & Friends",
+    "claim": "American roots. Human stories.",
+    "intro": "Taylor Milles grew up where the forests east of Seattle seem endless and the rain gives you plenty of time to think. His songs blend folk, country, blues and rock into honest stories about ordinary people carrying extraordinary things. Worn guitars, a weathered voice, and a romantic he'd never admit to being.",
+    "story": [
+      "Taylor Milles was born in the foothills of the Cascade Mountains, east of Seattle, Washington. You can still hear that country in his songs: rivers and back roads, North Bend and Roslyn, small towns and the long stretches of silence between them. Nature here is not a postcard. It's where you go to breathe, to think, and to find your way back to yourself.",
+      "He writes about ordinary people carrying extraordinary things. Fathers who never quite learned how to say I love you. Women who held everything together. The weight of a promise, the price of pride, and the peculiar freedom of driving somewhere with half a tank, a full heart and Springsteen on the radio. Over the years his songs have travelled from the open road inward: to faith and doubt, to being a man without the poses, to family and home, and to the wounds that fathers pass on to their sons.",
+      "His sound lives somewhere between American folk storytelling, the melancholy of country and the rougher edges of Seattle rock. Acoustic and electric guitars, banjo, harmonica, and a voice that's been through some stuff. Songs that respect tradition without asking its permission.",
+      "Taylor rarely plays alone. That's why it's Taylor Milles & Friends. Singers and pickers drop by, and every one of them leaves a mark on the record. On With My Family it was the Tumble Brothers, a crew of seasoned traditional Americana players who brought a warm acoustic sound and a handful of new ideas. There's a romantic in Taylor Milles, though he'd probably be the last to admit it. Give him a guitar and a little time. He'll tell you eventually."
+    ],
+    "backstage": [
+      {
+        "k": "Home turf",
+        "v": "The Cascade Mountains, Washington"
+      },
+      {
+        "k": "Start with",
+        "v": "Where the Mountains Meet the Sky",
+        "play": "6BzjWyM9NdBE2R1SV51Zax"
+      },
+      {
+        "k": "Best heard",
+        "v": "Half a tank, long road, no hurry"
+      },
+      {
+        "k": "On the car radio",
+        "v": "Springsteen"
+      },
+      {
+        "k": "Friends on the records",
+        "v": "Tumble Brothers, Buck Sawyer, Daisy Lynne, Maggie Rae, Roy Bennett, Claire D."
+      }
     ],
     "socials": {
       "instagram": "https://www.instagram.com/taylormilles.music/",
@@ -186,10 +266,57 @@ window.ARTISTS = [
       "Ballads"
     ],
     "origin": "",
-    "bio": [
-      "Ludwig Smith is a songwriter and storyteller, known for his expressive lyrics and versatile style. He creates music that blends folk, pop, electro, and intimate ballads with emotional depth. Beyond his own records, Ludwig also writes for other artists across genres — from folk and indie to electronic and hip-hop.",
-      "Unseen Worlds, the latest album by Ludwig Smith, blends breakbeat rhythms and psychedelic electronic textures with retro energy and modern production. More dynamic and rhythm-focused than previous releases, it still carries Ludwig Smith’s signature — strong lyrics, deep themes, and perfectly crafted songs with melodic, singable choruses. Electronic in sound, songwriter-driven at heart.",
-      "Turn the Lights On is an album about the light we search for — in ourselves and in others. Ludwig Smith touches the edge between light and darkness, doing so with disarming tenderness. His voice feels like a story from within — unpretentious, yet magnetically true. Love here isn’t sentiment, but a gravitational force shaping everything that remains. The whole album feels like an acceptance of the end — more spiritual than sad. A quiet reconciliation with impermanence, and a faith that everything eventually returns to the sky and to the light."
+    "claim": "Write small. Mean big.",
+    "intro": "Ludwig Smith has always been fascinated by how much of a life can fit into a few lines of a song. Based in Berlin, he moves between folk, pop, dreamy ballads and hypnotic electronics, writing simple-looking songs that quietly open into big questions about love, loneliness and how far we'll go just to feel close to someone.",
+    "story": [
+      "A missed train. An empty chair. Two people standing a little too close. In Ludwig's hands, the smallest moments have a way of opening up into questions about love, time, belonging and what remains of us in the lives of others. His lyrics seem disarmingly simple: a few familiar words, a melody you can sing almost immediately. And then, somewhere around the third listen, a line you barely noticed begins to mean something entirely different.",
+      "He never starts with a genre. He starts with a feeling, a story or a question, and then goes looking for the music it needs. So one album is tender and acoustic, another is dreamy alternative pop, another is soft, dreamy indie electronica that glows like the lights just came on, and another a trip through breakbeats into strange, unseen worlds. What holds it all together is a strong melody, an emotional voice and the sense that every song has something to say.",
+      "If there is one thread running through all of it, it is connection. The wish to love and be loved, to understand and be understood, to stop feeling separate from the world. His songs have travelled from big romantic vows through joy, consciousness and loneliness to quieter, more grown-up encounters between people, lately with fewer instruments and more room for the song itself. And for all the melancholy, there's plenty of play, irony and the simple pleasure of moving to a beat.",
+      "At heart, he's an incurable romantic with a healthy interest in the mysteries of being human. Living among Berlin's community of musicians, he also writes and produces for other artists across a remarkably wide range of genres. He likes to leave a little room in every song for the listener's own story."
+    ],
+    "backstage": [
+      {
+        "k": "Motto",
+        "v": "Write small. Mean big."
+      },
+      {
+        "k": "Start with",
+        "v": "Easy",
+        "play": "6fG3qIm7rWtJWshKQ6AceJ"
+      },
+      {
+        "k": "Best heard",
+        "v": "On the third listen. That's when it gets you."
+      },
+      {
+        "k": "The big theme",
+        "v": "Connection"
+      },
+      {
+        "k": "Pick your mood",
+        "links": [
+          [
+            "Feel → Eternal Love",
+            "#/release/eternal-love"
+          ],
+          [
+            "Dream → Turn the Lights On",
+            "#/release/turn-the-lights-on"
+          ],
+          [
+            "Explore → Into Unseen Worlds",
+            "#/release/into-unseen-worlds"
+          ],
+          [
+            "Reflect → Afterglow Is Gone",
+            "#/release/afterglow-is-gone"
+          ],
+          [
+            "Connect → Connections",
+            "#/release/connections"
+          ]
+        ]
+      }
     ],
     "socials": {
       "spotify": "https://open.spotify.com/artist/1elmtdS6ujlS5ChfFG6z2w",
@@ -226,8 +353,41 @@ window.ARTISTS = [
       "Christmas"
     ],
     "origin": "",
-    "bio": [
-      "Red Box Music is a creative music project in the Red Box Records catalogue. It ranges from children's songs and lullabies to meditation, electronic and world music — open to any genre the song needs."
+    "claim": "What if we tried something completely different?",
+    "intro": "Red Box Music is what we call it when we make music together. And together can mean quite a few people: friends, guest singers, composers and young talents. From lullabies and children's songs to meditation, world music and electronica, every record starts with the same wonderfully dangerous question: what if we tried something completely different?",
+    "story": [
+      "Red Box Music is the name we use at Red Box Records when we make music together. Alongside our regular team, that means friends, independent musicians, guest vocalists, composers, producers and artistic collectives. It also means young performers and newcomers, who get the space to join in, try things out and discover what they're capable of.",
+      "An album can start almost anywhere. A collection of ancient poems. A childhood memory. A forgotten toy in the corner of a bedroom. A melody that has been waiting patiently in a drawer for ten years. Some projects take shape in a matter of weeks. Others have been growing for more than a decade, gathering new voices and unexpected ideas along the way.",
+      "So the music goes wherever the song needs to go: Czech children's songs and lullabies from around the world, Christmas music and contemporary sacred songs, meditation and mantras, songs of ancient China, witty Czech songs full of irony and absurdity, alternative songwriting and electronic dance music.",
+      "What ties it all together is curiosity and a genuine pleasure in making music with other people. Every so often, someone in the studio asks a wonderfully dangerous question. What if we tried something completely different? That's usually how the next record begins."
+    ],
+    "backstage": [
+      {
+        "k": "Who's in",
+        "v": "The Red Box team, friends and new talents"
+      },
+      {
+        "k": "Start with",
+        "v": "Sabbe Satta Sukhi Hontu",
+        "play": "79el19GwpQz8ZNm3D0yUJO"
+      },
+      {
+        "k": "For the little ones",
+        "v": "Balóny",
+        "play": "5TGOFtDJNk5NShoixHMDt3"
+      },
+      {
+        "k": "Best heard",
+        "v": "Anywhere between bedtime and a dance floor"
+      },
+      {
+        "k": "Longest wait",
+        "v": "A melody that sat in a drawer for ten years"
+      },
+      {
+        "k": "Sung in",
+        "v": "Czech, English and a few ancient languages"
+      }
     ],
     "socials": {
       "instagram": "",
