@@ -670,7 +670,7 @@
     const hasLyr = lyrAlbums().some((r) => r.artist === a.slug);
     const bsVal = (b) => b.links ? b.links.map(([t, h]) => '<a href="' + esc(h) + '">' + esc(t) + "</a>").join("<br>") :
       b.play ? '<button class="bs-play" data-play-track="' + esc(b.play) + '"><span class="tri"></span>' + esc(b.v) + "</button>" : esc(b.v);
-    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt="">' + '<div class="wrap">' + alogo(a, "ahero-logo lg-" + a.slug).replace('alt="' + esc(a.name) + '"', 'alt="" aria-hidden="true"') +
+    return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt="">' + '<div class="wrap">' + alogo(a, "ahero-logo lg-" + a.slug).replace("<img ", "<img height=\"68\" ").replace('alt="' + esc(a.name) + '"', 'alt="" aria-hidden="true"') +
       '<h1 class="display h1">' + esc(pname) + "</h1>" +
       (a.claim ? '<p class="ahero-claim">' + esc(a.claim) + "</p>" : "") +
       '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
