@@ -680,7 +680,7 @@
         '<div class="ars-list">' + trackList(sampler, { sub: (t) => { const p = picks.find((x) => x.f.t === t); return p ? esc(p.a.name) + " · " + esc(p.f.r.title) : ""; } }) + "</div></section>" : "") +
       (() => { const m = A.map((a) => ({ a, v: ((a.backstage || []).find((b) => b.k === "Best heard") || {}).v })).filter((x) => x.v);
         return m.length ? '<section class="ar-mood"><span class="kicker red">Not sure where to start?</span><h2 class="display">Pick the moment. We’ll pick the artist.</h2><ul>' +
-          m.map((x) => '<li><a href="#/artist/' + x.a.slug + '"><span class="mo">' + esc(x.v) + '</span><span class="ar">' + esc(x.a.name) + ' <i aria-hidden="true">→</i></span></a></li>').join("") + "</ul></section>" : ""; })() +
+          m.map((x) => '<li><a href="#/artist/' + x.a.slug + '" style="--mood:url(/assets/artists/moods/' + x.a.slug + '.jpg)"><span class="mo">' + esc(x.v) + '</span><span class="ar">' + esc(x.a.name) + ' <i aria-hidden="true">→</i></span></a></li>').join("") + "</ul></section>" : ""; })() +
       '<div class="grid artists logo-row" aria-label="Artist logos">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "lg-" + a.slug) + "</a>").join("") + "</div></div>";
   };
 

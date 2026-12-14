@@ -230,3 +230,14 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 @media (max-width:600px){.ar-mood li a{flex-direction:column;gap:6px}}
 .acard-live .ac-play{top:12px;right:12px;bottom:auto;width:40px;height:40px;opacity:.92}
 .acard-live:hover .ac-play{opacity:1}
+.ar-mood ul{border-top:0;display:grid;gap:8px}
+.ar-mood li a{position:relative;overflow:hidden;isolation:isolate;padding:26px 24px;border:1px solid var(--line);background:var(--ink)}
+.ar-mood li a::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--mood) center/cover no-repeat;filter:saturate(.75);opacity:.55;transform:scale(1.02);transition:opacity .4s,transform .8s}
+.ar-mood li a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,12,.92) 0%,rgba(14,12,12,.6) 55%,rgba(14,12,12,.85) 100%)}
+.ar-mood li a:hover{padding-left:24px;border-color:rgba(243,238,230,.28)}
+.ar-mood li a:hover::before{opacity:.85;transform:scale(1.06)}
+.ar-mood .mo{text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.ar-mood li a::before{opacity:.9;filter:saturate(.85)}
+.ar-mood li a::after{background:linear-gradient(90deg,rgba(14,12,12,.88) 0%,rgba(14,12,12,.45) 55%,rgba(14,12,12,.8) 100%)}
+.ar-mood li a:hover::before{opacity:1}
+.ar-mood li a:hover::after{background:linear-gradient(90deg,rgba(14,12,12,.8) 0%,rgba(14,12,12,.3) 55%,rgba(14,12,12,.7) 100%)}
