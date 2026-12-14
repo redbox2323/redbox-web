@@ -700,7 +700,7 @@
     return '<section class="ahero"><img src="' + (a.hero || a.header) + '" alt="">' + '<div class="wrap">' + alogo(a, "ahero-logo lg-" + a.slug).replace("<img ", "<img height=\"68\" ").replace('alt="' + esc(a.name) + '"', 'alt="" aria-hidden="true"') +
       '<h1 class="display h1">' + esc(pname) + "</h1>" +
       (a.claim ? '<p class="ahero-claim">' + esc(a.claim) + "</p>" : "") +
-      '<div class="row"><button class="btn red" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
+      '<div class="row"><button class="btn white" data-play-release="' + own[0].slug + '"><span class="tri"></span>Play latest</button>' +
       (hasLyr ? '<a class="btn" href="#/lyrics?artist=' + a.slug + '">Lyrics</a>' : "") + "</div></div></section>" +
 
       '<section class="a-sec a-top"><div class="wrap a-row a-row-top">' +
