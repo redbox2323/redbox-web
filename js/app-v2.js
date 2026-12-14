@@ -54,8 +54,13 @@
 
   // ---------- přehrávač ----------
   const player = $("#player");
-  // přehrávač: stejné bílé ikony jako „Also streaming on“ u alba (bez barev a popisků)
-  [["pl-sp", "spotify"], ["pl-am", "apple"], ["pl-yt", "youtube"]].forEach(([c, k]) => { const el = player.querySelector("." + c); if (el) el.innerHTML = SVC_ICON[k]; });
+  // přehrávač: šedé tlačítko Lyrics → text právě hrající písně (u celého alba texty alba), bez textu se skryje
+  function setLyr(id) {
+    const el = $(".pl-lyr", player); if (!el) return;
+    const f = id && findTrack(id), r = !f && id && R.find((x) => x.spotify === id);
+    const url = f && f.t.lyrics ? "#/lyrics/album/" + f.r.slug + "?t=" + encodeURIComponent(id) : r && r.tracks.some((t) => t.lyrics) ? "#/lyrics/album/" + r.slug : "";
+    if (url) { el.href = url; el.hidden = false; } else { el.removeAttribute("href"); el.hidden = true; }
+  }
   let nowPlaying = null;
   // YouTube Music playlist alba: r.ytList nebo odkaz v r.links.youtube (…?list=OLAK5uy_…)
   function ytList(r) {
@@ -83,7 +88,6 @@
         sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t ? "https://open.spotify.com/track/" + t.spotify : "https://open.spotify.com/album/" + r.spotify };
     });
   }
-  const amUrl = (r, a) => (r.links && r.links.apple) || "https://music.apple.com/search?term=" + q(a.name + " " + r.title);
   // tracklist desky včetně bonusů jen na webu (z js/audio.js), čísla podle souborů (např. 9b)
   function webTracks(r) {
     const m = AU[r.slug]; if (!m || !m.bonus) return null;
@@ -93,7 +97,6 @@
     });
     return { tracks, num };
   }
-  const ytUrl = (r, a, title) => (r.links && r.links.youtube) || "https://music.youtube.com/search?q=" + q(a.name + " " + (title || r.title));
   function showPlayer() {
     player.hidden = false;
     document.body.style.setProperty("--player-h", player.offsetHeight + "px");
@@ -103,6 +106,7 @@
     $(".player-cover", player).src = cover || "";
     const ttl = $(".player-title", player), subEl = $(".player-sub", player), rel = $(".pl-rel", player);
     ttl.textContent = title;
+    setLyr(id);
     if (r) {
       const a = artist(r.artist), relUrl = "#/release/" + r.slug;
       rel.href = relUrl; ttl.href = relUrl + (id ? "?t=" + encodeURIComponent(id) : "");
@@ -115,9 +119,6 @@
     player.classList.add("own"); player.classList.remove("yt", "emb");
     $(".player-embed", player).innerHTML = "";
     setMeta(it.title, it.sub, it.cover, it.r, it.id);
-    $(".pl-sp", player).href = it.spotify;
-    $(".pl-am", player).href = amUrl(it.r, it.a);
-    $(".pl-yt", player).href = ytUrl(it.r, it.a, it.title);
     $(".pl-prev", player).disabled = i === 0;
     $(".pl-next", player).disabled = i === queue.length - 1;
     audio.src = it.src;
@@ -157,7 +158,7 @@
   function play(kind, id, title, sub, cover, sp) {
     audio.pause(); audio.removeAttribute("src"); queue = [];
     nowPlaying = id;
-    setMeta(title, sub, cover);
+    setMeta(title, sub, cover, null, id);
     const box = $(".player-embed", player);
     player.classList.remove("own"); player.classList.add("emb");
     player.classList.toggle("yt", kind === "yt");
@@ -168,16 +169,12 @@
       box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/' + kind + "/" + id +
         '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
     }
-    const spK = kind === "yt" ? sp.kind : kind, spId = kind === "yt" ? sp.id : id;
-    $(".pl-sp", player).href = "https://open.spotify.com/" + spK + "/" + spId;
     showPlayer(); markPlaying();
   }
   function playRelease(slug) {
     const r = release(slug); if (!r) return;
     if (playQueue(r, 0)) return;
     const sub = artist(r.artist).name + " · " + r.type, list = ytList(r), video = ytVideo(r);
-    $(".pl-yt", player).href = ytUrl(r, artist(r.artist));
-    $(".pl-am", player).href = amUrl(r, artist(r.artist));
     if (list || video) play("yt", r.spotify, r.title, sub, r.cover, { list, video, kind: "album", id: r.spotify });
     else play("album", r.spotify, r.title, sub, r.cover);
   }
@@ -190,8 +187,6 @@
     const qu = audioQueue(f.r);
     if (qu) { queue = qu; loadItem(Math.max(0, qu.findIndex((x) => x.id === id))); return; }
     const a = artist(f.r.artist), list = ytList(f.r), video = f.r.tracks.length === 1 && ytVideo(f.r), sub = a.name + " — " + f.r.title;
-    $(".pl-yt", player).href = ytUrl(f.r, a, f.t.title);
-    $(".pl-am", player).href = amUrl(f.r, a);
     if (list || video) play("yt", id, f.t.title, sub, f.r.cover, { list, video, index: f.r.tracks.indexOf(f.t) + 1, kind: "track", id });
     else play("track", id, f.t.title, sub, f.r.cover);
   }

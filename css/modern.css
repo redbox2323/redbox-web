@@ -120,9 +120,8 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .rel-sign:hover,.rel-sign:focus-visible{opacity:.9}
 .rel-sign img{display:block;height:52px;width:auto;max-width:220px;object-fit:contain}
 
-/* přehrávač: platformy jako bílé ikony (stejné jako „Also streaming on“) */
-.pl-links{gap:2px}
-.pl-links a{width:40px;height:40px;padding:0;justify-content:center;border:0;border-radius:0;opacity:.55;transition:opacity .2s}
-.pl-links a:hover,.pl-links a:focus-visible{opacity:1}
-.pl-links svg{width:20px;height:20px;fill:currentColor}
-.pl-links span{display:none}
+/* přehrávač: místo log streamovacích služeb šedé tlačítko Lyrics */
+.pl-links{gap:0}
+.pl-links a.pl-lyr{padding:8px 16px;border:0;border-radius:999px;background:#3b3838;color:#d9d4cc;font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s}
+.pl-links a.pl-lyr:hover,.pl-links a.pl-lyr:focus-visible{background:#575252;color:#fff}
+.pl-links a.pl-lyr[hidden]{display:none}
