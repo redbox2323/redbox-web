@@ -669,7 +669,7 @@
     const picks = A.map((a) => a.line && findTrack(a.line.track) ? { a, f: findTrack(a.line.track) } : null).filter(Boolean);
     const sampler = { title: "One song from each", artist: "", tracks: picks.map((p) => p.f.t) };
     const lines = A.filter((a) => a.line);
-    return '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">' + esc(S.tagline) + " " + esc(S.claim) + "</p></header>" +
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">Five artists, five very different voices. A soul singer between Paris and L.A., a West Coast collective with something to say, a storyteller from the Cascade Mountains, a songwriter of small moments and a studio that keeps trying something new.</p></header>' +
       '<div class="grid artists live">' + A.map(acardLive).join("") + "</div>" +
       (lines.length ? '<section class="ar-lines" aria-label="Lines from the songs"><span class="kicker">Lines from the songs</span><div class="arl-stage" style="--n:' + lines.length + '">' + lines.map((a, i) => {
         const f = findTrack(a.line.track), href = lyrLink(a.line.track);
@@ -678,8 +678,10 @@
       }).join("") + "</div></section>" : "") +
       (picks.length ? '<section class="ar-sampler"><div class="ars-head"><span class="kicker red">Start here</span><h2 class="display h2">One song from each</h2><p class="muted">Five artists, five very different rooms. Press play and see where you want to stay.</p></div>' +
         '<div class="ars-list">' + trackList(sampler, { sub: (t) => { const p = picks.find((x) => x.f.t === t); return p ? esc(p.a.name) + " · " + esc(p.f.r.title) : ""; } }) + "</div></section>" : "") +
-      '<div class="grid artists logo-row" aria-label="Artist logos">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "lg-" + a.slug) + "</a>").join("") + "</div>" +
-      '<a class="ab-invite" href="#/about"><span class="kicker red">The people behind Red Box</span><b class="display">Good music starts with good chemistry.</b><span class="ab-link">Meet the team <span aria-hidden="true">→</span></span></a></div>';
+      (() => { const m = A.map((a) => ({ a, v: ((a.backstage || []).find((b) => b.k === "Best heard") || {}).v })).filter((x) => x.v);
+        return m.length ? '<section class="ar-mood"><span class="kicker red">Not sure where to start?</span><h2 class="display">Pick the moment. We’ll pick the artist.</h2><ul>' +
+          m.map((x) => '<li><a href="#/artist/' + x.a.slug + '"><span class="mo">' + esc(x.v) + '</span><span class="ar">' + esc(x.a.name) + ' <i aria-hidden="true">→</i></span></a></li>').join("") + "</ul></section>" : ""; })() +
+      '<div class="grid artists logo-row" aria-label="Artist logos">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "lg-" + a.slug) + "</a>").join("") + "</div></div>";
   };
 
   pages.artist = (slug, params) => {
