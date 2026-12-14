@@ -125,3 +125,21 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .pl-links a.pl-lyr{padding:8px 16px;border:0;border-radius:999px;background:#3b3838;color:#d9d4cc;font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s}
 .pl-links a.pl-lyr:hover,.pl-links a.pl-lyr:focus-visible{background:#575252;color:#fff}
 .pl-links a.pl-lyr[hidden]{display:none}
+
+/* ---------- artist profile v3: claim, Backstage box, The story ---------- */
+.ahero-claim{margin:14px 0 0;font:500 clamp(16px,1.6vw,22px)/1.4 var(--body);letter-spacing:.01em;color:var(--paper);opacity:.9;max-width:44ch}
+.more-story{display:inline-flex;gap:8px;align-items:center;color:var(--red);font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:4px}
+.more-story:hover{border-color:var(--red)}
+.backstage{border-top:0}
+.backstage dl{border-top:1px solid var(--line)}
+.backstage .f{grid-template-columns:120px 1fr}
+.backstage dd{line-height:1.5}
+.bs-play{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-bottom:1px solid var(--line)}
+.bs-play .tri{flex:none;width:0;height:0;border-left:8px solid var(--red);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.bs-play:hover{color:var(--red);border-color:var(--red)}
+.bs-tags{display:flex;flex-wrap:wrap;gap:6px}
+.bs-tags span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line);color:var(--mute)}
+.story{border-top:1px solid var(--line);scroll-margin-top:80px}
+.story-claim{margin:18px 0 36px;font-size:clamp(34px,5vw,72px);line-height:1.02;max-width:18ch}
+.story-text{columns:2 340px;column-gap:clamp(32px,5vw,80px)}
+.story-text p{font-size:18px;line-height:1.65;margin:0 0 1.1em;break-inside:avoid}
