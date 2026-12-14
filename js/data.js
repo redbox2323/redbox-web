@@ -72,6 +72,7 @@ window.ARTISTS = [
     ],
     "origin": "Los Angeles, CA",
     "claim": "Life. Light. Quiet strength.",
+    "line": {"text": "I choose my gravity. The weight I trust.", "track": "262Zku6yWxOL3lp1vwFJXv"},
     "intro": "There's something about the way Maisha Ray sings that makes a song feel like a conversation you weren't quite ready to have. She blends soul, R&B, jazz and electronic music into songs about desire, independence and the quiet strength of feeling deeply.",
     "story": [
       "Her name is a small poem in itself. Maisha means “life” in Swahili, and a ray is a beam of light. Life and light run through everything she makes: hope, memory, inner energy, and sometimes just the way late-afternoon sun falls across a café table. Her voice is warm, velvety and slightly smoky, and it rarely needs to be loud. More often it sounds like she's singing to just one person. Usually you.",
@@ -145,6 +146,7 @@ window.ARTISTS = [
     ],
     "origin": "Long Beach / L.A., CA",
     "claim": "Beautiful melodies. Ugly sounds. Brutal truth.",
+    "line": {"text": "Don’t tell me to calm down. I’ve seen too much.", "track": "07GsjiZnPDJ8p4NH0UzR37"},
     "intro": "West Coast Mess is exactly what happens when you put a roomful of musicians with very different record collections together and let them get on with it. Straight out of L.A., they mix hip-hop, blues, rock, reggae and electronics into loud, honest and often funny songs about staying human in a messy world.",
     "story": [
       "Born out of the musical and street-level melting pot of Los Angeles, WCM brings together rappers, singers, DJs, instrumentalists and producers from hip-hop, rock, blues, reggae, dub and electronic music. Rap sits at the heart of it, but as a way of talking, not a fence.",
@@ -211,6 +213,7 @@ window.ARTISTS = [
     ],
     "origin": "Seattle, WA",
     "claim": "American roots. Human stories.",
+    "line": {"text": "Everybody loves the uniform, till the man inside comes home.", "track": "1ykoRPNF0wUPc1NRxDHOok"},
     "intro": "Taylor Milles grew up where the forests east of Seattle seem endless and the rain gives you plenty of time to think. His songs blend folk, country, blues and rock into honest stories about ordinary people carrying extraordinary things. Worn guitars, a weathered voice, and a romantic he'd never admit to being.",
     "story": [
       "Taylor Milles was born in the foothills of the Cascade Mountains, east of Seattle, Washington. You can still hear that country in his songs: rivers and back roads, North Bend and Roslyn, small towns and the long stretches of silence between them. Nature here is not a postcard. It's where you go to breathe, to think, and to find your way back to yourself.",
@@ -277,6 +280,7 @@ window.ARTISTS = [
     ],
     "origin": "",
     "claim": "Write small. Mean big.",
+    "line": {"text": "Inside your gaze, the storm can rest.", "track": "4LTMYO3jzyjKuJGmHTV0ei"},
     "intro": "Ludwig Smith has always been fascinated by how much of a life can fit into a few lines of a song. He moves between folk, pop, dreamy ballads and hypnotic electronics, writing simple-looking songs that quietly open into big questions about love, loneliness and how far we'll go just to feel close to someone.",
     "story": [
       "A missed train. An empty chair. Two people standing a little too close. In Ludwig's hands, the smallest moments have a way of opening up into questions about love, time, belonging and what remains of us in the lives of others. His lyrics seem disarmingly simple: a few familiar words, a melody you can sing almost immediately. And then, somewhere around the third listen, a line you barely noticed begins to mean something entirely different.",
@@ -368,6 +372,7 @@ window.ARTISTS = [
     ],
     "origin": "",
     "claim": "What if we tried something completely different?",
+    "line": {"text": "Go beyond. Cross over. Release the old.", "track": "4M4eJlvCK1ge1M71gUDCQO"},
     "intro": "Red Box Music is what we call it when we make music together. And together can mean quite a few people: friends, guest singers, composers and young talents. From lullabies and children's songs to meditation, world music and electronica, every record starts with the same wonderfully dangerous question: what if we tried something completely different?",
     "story": [
       "Red Box Music is the name we use at Red Box Records when we make music together. Alongside our regular team, that means friends, independent musicians, guest vocalists, composers, producers and artistic collectives. It also means young performers and newcomers, who get the space to join in, try things out and discover what they're capable of.",

@@ -655,11 +655,32 @@
   // Logo interpreta: bílé SVG v assets/artists/logos/<slug>.svg. Jen 3 místa: hlavička profilu, podpis pod detailem alba, řada na stránce Artists.
   const alogo = (a, cls) => '<img class="' + cls + '" src="assets/artists/logos/' + a.slug + '.svg" alt="' + esc(a.name) + '" loading="lazy">';
 
-  pages.artists = () =>
-    '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">' + esc(S.tagline) + " " + esc(S.claim) + "</p></header>" +
-    '<div class="grid artists">' + A.map(acard).join("") + "</div>" +
-    '<div class="grid artists logo-row" aria-label="Artist logos">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "lg-" + a.slug) + "</a>").join("") + "</div>" +
-    '<a class="ab-invite" href="#/about"><span class="kicker red">The people behind Red Box</span><b class="display">Good music starts with good chemistry.</b><span class="ab-link">Meet the team <span aria-hidden="true">→</span></span></a></div>';
+  // Stránka Artists: živé karty (claim + ▶ Start with), pás s verši, „One song from each“, loga, tým
+  const startWith = (a) => ((a.backstage || []).find((b) => b.play) || {}).play;
+  const acardLive = (a) => {
+    const sw = startWith(a), f = sw && findTrack(sw);
+    return '<div class="acard-live"><a class="acard" href="#/artist/' + a.slug + '"><img loading="lazy" src="' + a.photo + '" alt="' + esc(a.name) + '">' +
+      '<div class="lbl"><h3 class="display">' + esc(a.profileName || a.name) + "</h3>" + (a.claim ? '<p class="cl">' + esc(a.claim) + "</p>" : "") + "</div></a>" +
+      (f ? '<button class="ac-play" data-play-track="' + sw + '" aria-label="Play ' + esc(f.t.title) + " by " + esc(a.name) + '" title="Start with: ' + esc(f.t.title) + '"><span class="tri"></span></button>' : "") + "</div>";
+  };
+  const lyrLink = (id) => { const f = findTrack(id); return f && f.t.lyrics ? "#/lyrics/album/" + f.r.slug + "?t=" + id : ""; };
+
+  pages.artists = () => {
+    const picks = A.map((a) => a.line && findTrack(a.line.track) ? { a, f: findTrack(a.line.track) } : null).filter(Boolean);
+    const sampler = { title: "One song from each", artist: "", tracks: picks.map((p) => p.f.t) };
+    const lines = A.filter((a) => a.line);
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">Roster</span><h1 class="display h1">Artists</h1><p class="lead muted" style="margin-top:20px">' + esc(S.tagline) + " " + esc(S.claim) + "</p></header>" +
+      '<div class="grid artists live">' + A.map(acardLive).join("") + "</div>" +
+      (lines.length ? '<section class="ar-lines" aria-label="Lines from the songs"><span class="kicker">Lines from the songs</span><div class="arl-stage" style="--n:' + lines.length + '">' + lines.map((a, i) => {
+        const f = findTrack(a.line.track), href = lyrLink(a.line.track);
+        return '<figure class="arl" style="--i:' + i + '"><blockquote>“' + esc(a.line.text.replace(/^[“"]|[”"]$/g, "")) + '”</blockquote><figcaption><b>' + esc(a.name) + "</b> · " + esc(f ? f.t.title : "") +
+          (href ? ' <a href="' + href + '">Read the lyrics →</a>' : "") + "</figcaption></figure>";
+      }).join("") + "</div></section>" : "") +
+      (picks.length ? '<section class="ar-sampler"><div class="ars-head"><span class="kicker red">Start here</span><h2 class="display h2">One song from each</h2><p class="muted">Five artists, five very different rooms. Press play and see where you want to stay.</p></div>' +
+        '<div class="ars-list">' + trackList(sampler, { sub: (t) => { const p = picks.find((x) => x.f.t === t); return p ? esc(p.a.name) + " · " + esc(p.f.r.title) : ""; } }) + "</div></section>" : "") +
+      '<div class="grid artists logo-row" aria-label="Artist logos">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "lg-" + a.slug) + "</a>").join("") + "</div>" +
+      '<a class="ab-invite" href="#/about"><span class="kicker red">The people behind Red Box</span><b class="display">Good music starts with good chemistry.</b><span class="ab-link">Meet the team <span aria-hidden="true">→</span></span></a></div>';
+  };
 
   pages.artist = (slug, params) => {
     const a = artist(slug); if (!a) return pages.notfound();
