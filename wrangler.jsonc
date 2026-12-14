@@ -18,6 +18,9 @@
     "CONTACT_FROM": "web@redboxrecords.com"
   },
   "previews": {
+    "send_email": [
+      { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
+    ],
     "vars": {
       "SHIPPING_CZK": "0",
       "PRINTFUL_AUTO_CONFIRM": "false",
