@@ -190,3 +190,4 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .a-lead .a-pop .tracks .tr:last-child{border-bottom:1px solid var(--line)}
 .a-story .story-text{columns:2 340px;column-gap:clamp(32px,5vw,80px)}
 .a-story .story-text p{font-size:18px;line-height:1.65;margin:0 0 1em;break-inside:avoid}
+.a-lead .a-teaser .more-story{margin-top:4px}
