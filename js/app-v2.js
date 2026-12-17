@@ -567,7 +567,7 @@
       '<section class="section cz-about"><div class="wrap cz-two"><div class="cz-wall" data-reveal>' + czWall().map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(artist(r.artist).name + " — " + r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + '</div><div data-reveal>' +
       '<h2 class="display h2">' + hl(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
       '<div class="cz-roster">' + A.map((a) => '<a href="#/artist/' + a.slug + '" title="' + esc(a.name) + (a.origin ? " · " + esc(a.origin) : "") + '"><img loading="lazy" src="' + a.avatar + '" alt=""><span>' + esc(a.name) + "</span></a>").join("") + "</div>" +
-      '<a class="btn" href="' + (pages.about ? "#/about" : "#/artists") + '">Poznejte nás →</a></div></div></section>' +
+      '<a class="btn" href="#/contact/about">Poznejte nás →</a></div></div></section>' +
       // kontakt
       '<section class="section cz-contact" id="cz-kontakt"><div class="wrap cz-two"><div data-reveal><h2 class="display h2">' + hl(c.title) + "</h2>" + c.text.map((p) => '<p class="lead">' + esc(p) + "</p>").join("") +
       '<p class="cz-punch">' + hl(c.punch) + '</p><p class="muted" style="margin-top:32px">Nebo rovnou na ' + mailLink() + "</p></div>" +
@@ -930,8 +930,27 @@
     return lc("Red Box Records", "", "#/", S.socials) + A.map((a) => lc(a.name, a.avatar, "#/artist/" + a.slug, a.socials)).join("");
   };
 
-  pages.contact = () =>
-    '<div class="wrap"><header class="page-head"><span class="kicker red">Get in touch</span><h1 class="display h1">Contact</h1></header>' +
+  // ---------- Contact (+ About Us: obsah v js/about.js) ----------
+  pages.contact = () => {
+    const B = window.ABOUT || {};
+    const arrow = (l) => '<a class="ab-link" href="' + l.href + '">' + esc(l.label) + ' <span aria-hidden="true">→</span></a>';
+    const paras = (arr, cls) => arr.map((t) => "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(t) + "</p>").join("");
+    const people = (B.people || []).map((m, i) =>
+      '<article class="ab-person" id="ab-p' + i + '" data-reveal><figure class="ab-photo"><img loading="lazy" src="' + m.photo + '" alt="' + esc(m.name) + ' in the studio"></figure>' +
+      '<div class="ab-bio"><p class="ab-role">' + esc(m.role) + '</p><h3 class="display">' + esc(m.name) + "</h3>" + (m.place ? '<p class="ab-place">' + esc(m.place) + "</p>" : "") + paras(m.text) +
+      '<p class="ab-kick">' + esc(m.kicker) + "</p>" + arrow(m.link) + "</div></article>").join("");
+    const L = B.limits, M = B.rbm;
+    const about = !B.hero ? "" : '<div class="ab">' +
+      '<section class="ab-intro" id="about"><div class="wrap" data-reveal><span class="kicker red">' + esc(B.hero.kicker) + '</span><h2 class="display ab-h1">' + B.hero.lines.map((t, i, a) => "<span" + (i === a.length - 1 ? ' class="ab-red"' : "") + ">" + esc(t) + "</span>").join(" ") + "</h2>" +
+      paras(B.hero.lead, "lead") + "</div></section>" +
+      '<section class="section ab-team" id="ab-team"><div class="wrap"><div class="ab-head" data-reveal><span class="kicker red">' + esc(B.team.kicker) + '</span><h2 class="display h2">' + esc(B.team.title) + '</h2><p class="lead">' + esc(B.team.lead) + "</p></div>" +
+      '<div class="ab-people">' + people + "</div></div></section>" +
+      '<section class="section ab-rbm"><div class="wrap ab-two" data-reveal><div><span class="kicker red">' + esc(M.kicker) + '</span><h2 class="display ab-h2">' + esc(M.title) + "</h2></div>" +
+      '<div>' + paras(M.text, "lead") + arrow(M.link) + "</div></div></section>" +
+      '<section class="ab-limits"><div class="wrap" data-reveal><span class="kicker">' + esc(L.kicker) + '</span><h2 class="display ab-lim-h">' + esc(L.title) + '</h2><div class="ab-lines">' + L.lines.map((t) => "<p>" + esc(t) + "</p>").join("") + "</div>" +
+      '<div class="ab-cols">' + L.cols.map((c) => "<div><h3>" + esc(c.h) + "</h3><p>" + esc(c.t) + "</p></div>").join("") + "</div>" +
+      '<div class="ab-q">' + L.questions.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div></div></section></div>";
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">Get in touch</span><h1 class="display h1">Contact</h1></header>' +
     '<div class="two"><div><span class="kicker" style="display:block;margin-bottom:18px">Collaboration request</span>' +
     '<form class="form" id="cform"><div class="row2"><label>Name<input name="name" required autocomplete="name"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>' +
     '<label>Topic<select name="topic"><option>Collaboration</option><option>Production &amp; songwriting</option><option>Remastering</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
@@ -940,54 +959,25 @@
     trap() + '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg" role="status"></div></form></div>' +
     '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><div class="mail-row">' + mailLink("big-mail") + copyBtn() + "</div>" +
     '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div>" +
-    '<a class="ab-link ab-meet" href="#/about">Meet the people behind Red Box <span aria-hidden="true">→</span></a></aside></div>' +
-    '<section class="section" id="links" style="padding-bottom:100px"><div class="sec-head"><h2 class="display h2">Follow us</h2></div>' +
-    '<div class="links-grid">' + linkCards() + "</div></section></div>";
-
-  // ---------- About Us (obsah v js/about.js) ----------
-  pages.about = () => {
-    const B = window.ABOUT; if (!B) return pages.notfound();
-    const arrow = (l) => '<a class="ab-link" href="' + l.href + '">' + esc(l.label) + ' <span aria-hidden="true">→</span></a>';
-    const paras = (arr, cls) => arr.map((t) => "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(t) + "</p>").join("");
-    const rbm = releases().filter((r) => r.artist === "red-box-music").slice(0, 8);
-    const hub = B.people.map((m, i) =>
-      '<a class="ab-hub-i" href="#/about" data-jump="ab-p' + i + '"><img src="' + m.photo + '" alt=""><span><b>' + esc(m.name) + "</b><i>" + esc(m.role) + "</i></span></a>").join("");
-    const people = B.people.map((m, i) =>
-      '<article class="ab-person" id="ab-p' + i + '" data-reveal><figure class="ab-photo"><img loading="lazy" src="' + m.photo + '" alt="' + esc(m.name) + ' in the studio"></figure>' +
-      '<div class="ab-bio"><p class="ab-role">' + esc(m.role) + '</p><h3 class="display">' + esc(m.name) + "</h3>" + (m.place ? '<p class="ab-place">' + esc(m.place) + "</p>" : "") + paras(m.text) +
-      '<p class="ab-kick">' + esc(m.kicker) + "</p>" + arrow(m.link) + "</div></article>").join("");
-    const L = B.limits;
-    return '<div class="ab">' +
-      '<section class="ab-hero"><div class="ab-hero-img" style="background-image:url(\'' + esc(B.studio) + '\')"></div><div class="ab-hero-shade"></div>' +
-      '<div class="wrap ab-hero-in"><span class="kicker">' + esc(B.hero.kicker) + '</span><h1 class="display ab-h1">' + B.hero.lines.map((t, i, a) => "<span" + (i === a.length - 1 ? ' class="ab-red"' : "") + ">" + esc(t) + "</span>").join(" ") + "</h1>" +
-      paras(B.hero.lead, "lead") + "</div></section>" +
-      '<nav class="ab-hub" aria-label="Our team"><div class="wrap ab-hub-in">' + hub + "</div></nav>" +
-      '<section class="ab-start"><div class="wrap" data-reveal>' + B.start.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + '<p class="display ab-red">' + esc(B.startEnd) + "</p></div></section>" +
-      '<section class="section ab-team"><div class="wrap"><div class="ab-head" data-reveal><span class="kicker red">' + esc(B.team.kicker) + '</span><h2 class="display h2">' + esc(B.team.title) + '</h2><p class="lead">' + esc(B.team.lead) + "</p></div>" +
-      '<div class="ab-people">' + people + "</div></div></section>" +
-      '<section class="section ab-sounds"><div class="wrap ab-two"><div data-reveal><span class="kicker red">' + esc(B.sounds.kicker) + '</span><h2 class="display ab-h2">' + esc(B.sounds.title) + '</h2><p class="ab-punch">' + esc(B.sounds.punch) + "</p>" + paras(B.sounds.text) + '<p class="ab-together">' + esc(B.sounds.together) + "</p></div>" +
-      '<div data-reveal><div class="ab-covers">' + rbm.map((r) => '<a href="#/release/' + r.slug + '" title="' + esc(r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + "</div>" +
-      '<div class="ab-rbm"><p><b>Red Box Music</b> ' + esc(B.sounds.rbm.replace(/^Red Box Music /, "")) + "</p>" + arrow(B.sounds.link) + "</div></div></div></section>" +
-      '<section class="ab-limits"><div class="wrap" data-reveal><span class="kicker">' + esc(L.kicker) + '</span><h2 class="display ab-lim-h">' + esc(L.title) + '</h2><div class="ab-lines">' + L.lines.map((t) => "<p>" + esc(t) + "</p>").join("") + "</div>" +
-      '<div class="ab-cols">' + L.cols.map((c) => "<div><h3>" + esc(c.h) + "</h3><p>" + esc(c.t) + "</p></div>").join("") + "</div>" +
-      '<div class="ab-q">' + L.questions.map((t) => '<p class="display">' + esc(t) + "</p>").join("") + "</div></div></section>" +
-      '<figure class="ab-photo-wide"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' +
-      '<section class="section ab-outro"><div class="wrap" data-reveal><h2 class="display h2">' + esc(B.outro.title) + '</h2><p class="lead">' + esc(B.outro.text) + '</p><p class="ab-big">' + esc(B.outro.punch) + '</p><p class="ab-sign"><i></i>' + esc(B.outro.sign) + "</p>" +
-      '<a class="btn red" href="' + B.outro.link.href + '">' + esc(B.outro.link.label) + " →</a>" +
-      (B.note ? '<p class="ab-note">' + esc(B.note) + "</p>" : "") + "</div></section></div>";
+    (about ? '<a class="ab-link ab-meet" href="#/contact/about" data-jump="ab-team">Meet the people behind Red Box <span aria-hidden="true">→</span></a>' : "") + "</aside></div></div>" +
+    about +
+    '<div class="wrap"><section class="section" id="links"><div class="sec-head"><h2 class="display h2">Follow us</h2></div>' +
+    '<div class="links-grid">' + linkCards() + "</div></section></div>" +
+    (B.studio ? '<figure class="ab-end"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' : "");
   };
 
+  // Fotky týmu: černobílé, barva když je fotka uprostřed obrazovky (stejně na mobilu i počítači) nebo pod myší
+  const photoObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-30% 0px -30% 0px" }) : null;
 
   pages.notfound = () => '<div class="wrap"><header class="page-head"><span class="kicker red">404</span><h1 class="display h1">Lost in the mix</h1><p style="margin-top:24px"><a class="btn" href="#/">Back home</a></p></header></div>';
 
   // ---------- patička ----------
   $("#foot").innerHTML = '<div class="wrap"><div class="big" aria-label="Red Box Records"><i></i>RED BOX<small>records</small></div><p class="claim">' + esc(S.claim.replace(/\.$/, "")) + '</p><div class="cols">' +
     '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + "</p></div>" +
-    '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li><li><a href="#/cz" lang="cs">CZ · Česky</a></li></ul></div>' +
+    '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
-    '<div><h4>Label</h4><ul><li><a href="#/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li>' + socialLinks(S.socials).map((l) => "<li>" + l + "</li>").join("") + "</ul></div></div>" +
-    '<nav class="foot-links" aria-label="Footer"><a href="#/about">About Us</a><a href="#/contact">Contact</a>' + socialLinks({ spotify: S.socials.spotify, youtube: S.socials.youtube, instagram: S.socials.instagram }).join("") + (S.privacy ? '<a href="' + esc(S.privacy) + '">Privacy</a>' : "") + "</nav>" +
-    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span><span>" + mailLink() + "</span></div></div>";
+    '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
+    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span></div></div>";
 
   // ---------- šipka nahoru ----------
   const toTop = document.createElement("button");
@@ -1005,7 +995,7 @@
   // ---------- odhalení při scrollu, hlavička přes hero ----------
   const revealObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { threshold: 0.15 }) : null;
   const top = $("#top");
-  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40 || !document.body.matches(".is-home,.is-cz,.is-about"));
+  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40 || !document.body.matches(".is-home,.is-cz"));
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- router ----------
@@ -1015,20 +1005,22 @@
     const params = new URLSearchParams(qs || "");
     const [p, id, sub] = path.split("/");
     if (p === "links") { location.replace("#/contact"); return; }
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"], about: ["about"], team: ["about"] };
+    if (p === "about" || p === "team") { location.replace("#/contact/about"); return; }
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
     document.body.classList.toggle("is-cz", name === "cz");
-    document.body.classList.toggle("is-about", name === "about");
     main.innerHTML = pages[name](arg, params, sub);
     if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home" }[name] || name;
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey || (navKey === "about" && a.dataset.nav === "contact")));
-    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", about: "About Us", cz: (window.CZ && CZ.title) || "Česky" }[name];
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
+    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
     if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
+    if (name === "contact" && id) { const el = document.getElementById(id === "about" ? "about" : "ab-team"); if (el) el.scrollIntoView({ block: "start" }); }
+    if (photoObs) document.querySelectorAll(".ab-photo").forEach((el) => photoObs.observe(el));
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);
     if (name === "cz") bindCz();
@@ -1097,7 +1089,7 @@
   const closeNav = () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); };
   burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
 
-  // About Us: rozcestník s fotkami skočí na profil (hash zůstává #/about)
+  // Odkaz s data-jump skočí na sekci stránky (hash zůstává)
   document.addEventListener("click", (e) => {
     const j = e.target.closest && e.target.closest("[data-jump]"); if (!j) return;
     const el = document.getElementById(j.dataset.jump); if (!el) return;
