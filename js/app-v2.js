@@ -1075,6 +1075,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- router ----------
+  let lastPage = null;
   function route() {
     const raw = location.hash.replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
@@ -1094,7 +1095,9 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey || (navKey === "about" && a.dataset.nav === "contact")));
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", about: "About Us", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
-    if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
+    // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
+    if (!qs || name !== lastPage || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
+    lastPage = name;
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);
     if (name === "cz") bindCz();
