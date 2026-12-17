@@ -1,11 +1,11 @@
 /* ==========================================================
-   RED BOX — STRÁNKA ABOUT US (#/about)
-   Texty a fotky stránky. Vykresluje je js/app-v2.js (pages.about).
+   RED BOX — ČÁST ABOUT US NA STRÁNCE CONTACT (#/contact/about)
+   Texty a fotky. Vykresluje je js/app-v2.js (pages.contact).
    ========================================================== */
 
 window.ABOUT = {
   title: "About Us",
-  // společná fotka ze studia (stejná jako na české stránce)
+  // společná fotka ze studia (černobílá na konci stránky, stejná jako na české stránce)
   studio: "assets/cz/studio-hero.jpg",
 
   hero: {
@@ -16,10 +16,6 @@ window.ABOUT = {
       "We write songs, produce records and develop artists and musical projects across genres, languages and occasionally good judgement."
     ]
   },
-
-  // krátký typografický blok hned pod úvodem
-  start: ["Some of us start with a melody.", "Others with a beat, a story or a perfectly unreasonable idea."],
-  startEnd: "Somehow, it works.",
 
   team: {
     kicker: "The people behind the music",
@@ -82,16 +78,13 @@ window.ABOUT = {
     }
   ],
 
-  sounds: {
-    kicker: "Many sounds. One Red Box.",
-    title: "We’ve never been particularly good at sticking to one genre.",
-    punch: "In fact, we’ve stopped trying.",
+  // blok Red Box Music
+  rbm: {
+    kicker: "Our collective project",
+    title: "Red Box Music",
     text: [
-      "Our catalogue ranges from alternative rock and intimate songwriting to soul, hip-hop, electronic music, children’s songs and contemporary meditation music.",
-      "Some projects grow around a distinctive artistic personality. Others begin with a concept, a story or a simple question: what would that sound like?"
+      "Red Box Music is our collective creative project. It gives us the freedom to explore musical ideas beyond our individual artist identities, from playful songs for children to experimental albums and music in different languages. It’s where some of our most unexpected ideas find a home."
     ],
-    together: "And our best ideas rarely come from one person. They come from the room: a melody meets a beat, a story meets a voice, somebody says “what if…” and everybody leans in.",
-    rbm: "Red Box Music is our collective creative project. It gives us the freedom to explore musical ideas beyond our individual artist identities, from playful songs for children to experimental albums and music in different languages. It’s where some of our most unexpected ideas find a home.",
     link: { label: "Discover Red Box Music", href: "#/artist/red-box-music" }
   },
 
@@ -105,14 +98,6 @@ window.ABOUT = {
       { h: "Human at heart", t: "We use every modern technology available to us, from digital production to AI-assisted tools. They help us experiment and get things right. But the idea, the story and the soul of every song are always ours." }
     ],
     questions: ["Does it feel right?", "Would we play it again?"]
-  },
-
-  outro: {
-    title: "This is where it all comes together.",
-    text: "Different backgrounds. Different tastes. Occasionally very different opinions about the snare drum.",
-    punch: "One shared love of making music.",
-    sign: "Red Box Records.",
-    link: { label: "Get in touch", href: "#/contact" }
   },
 
   // poctivá poznámka o uměleckých identitách (lze smazat nebo upravit)
