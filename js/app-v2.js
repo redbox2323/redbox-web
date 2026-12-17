@@ -689,6 +689,8 @@
   pages.release = (slug) => {
     const r = release(slug); if (!r) return pages.notfound();
     const a = artist(r.artist);
+    // deska jen na webu (zatím bez Spotify ID a odkazů): sekce „Also streaming on“ a Buy on Amazon se skryjí
+    const inStores = !!r.spotify || Object.values(r.links || {}).some(Boolean);
     const svc = SERVICES.map(([k, label, col, fb]) => {
       const url = (r.links && r.links[k]) || (k === "spotify" ? fb(r, a) : null) || (fb ? fb(r, a) : null);
       return url && SVC_ICON[k] ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" title="' + label + '" aria-label="' + label + '">' + SVC_ICON[k] + "</a>" : "";
@@ -705,10 +707,10 @@
       '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>Play ' + r.type.toLowerCase() + "</button>" +
       (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">Lyrics</a>' : "") + "</div>" +
       (r.about ? '<p class="lead" style="margin-top:28px">' + esc(r.about) + "</p>" : "") +
-      '<div class="listen"><span class="kicker">Also streaming on</span><div class="svc">' + svc +
+      (inStores ? '<div class="listen"><span class="kicker">Also streaming on</span><div class="svc">' + svc +
       // „+“ = všechny obchody: odkaz z DistroKidu (HyperFollow) v release.links.all; bez něj se nezobrazí
       (r.links && r.links.all ? '<a href="' + esc(r.links.all) + '" target="_blank" rel="noopener" title="All platforms" aria-label="All platforms">' + SVC_ICON.more + "</a>" : "") + "</div></div>" +
-      '<div style="margin-top:22px">' + amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn") + "</div>" +
+      '<div style="margin-top:22px">' + amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn") + "</div>" : "") +
       "</div></section>" +
       '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { num: w.num }) : trackList(r); })() + "</section>" +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div>" +
