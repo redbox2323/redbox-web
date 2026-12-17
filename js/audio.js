@@ -2,6 +2,7 @@
    v = verze souborů: po novém nahrání MP3 na R2 zvýšit, aby prohlížeč nehrál starou kopii z cache. */
 window.AUDIO_BASE = "https://pub-3e2d0e39690d4c7c90ff942f605c4a21.r2.dev/";
 window.AUDIO = {
+  "love-in-loops": { a: "red-box-music", f: ["01-shake-shake.mp3","02-dance-with-me.mp3","03-love-your-touch.mp3","04-i-can-speak-arabic.mp3","05-butterfly.mp3","06-only-here-a-while.mp3","07-not-dead-yet.mp3","08-i-m-real.mp3","09-too-much.mp3","10-beautiful-mess.mp3","11-wings.mp3","12-love-in-loops.mp3"] },
   "jak-se-mi-to-mohlo-stat": { a: "red-box-music", f: ["01-jak-se-mi-to-mohlo-stat.mp3","02-alimenty.mp3","03-kliste.mp3","04-slune.mp3","05-jira.mp3","06-ryby.mp3","07-cardas.mp3","08-cerna-dira.mp3","09-zjeveni.mp3","10-ta-sila.mp3","11-doprava.mp3","12-modry-zaby.mp3"] },
   "sex-with-the-machine": { a: "red-box-music", f: ["01-let-s-have-some.mp3","02-technik.mp3","03-happy-funktion.mp3","04-junge-komm.mp3","05-corina-2030.mp3","06-dark-explorer.mp3","07-touch-me-baby.mp3","08-electric-habibi.mp3","09-lazy-monster.mp3","10-so-high.mp3","11-miles-to-go.mp3","12-peace-of-mind.mp3","13-ich-liebe-dich.mp3"] },
   "ta-jarni-obloha": { a: "red-box-music", f: ["01-ta-jarni-obloha.mp3","02-koleda.mp3","03-vrabcak.mp3","04-domek-brouka.mp3","05-liska.mp3","06-hadi-a-hadice.mp3","07-chamtiva-zaba.mp3","08-traktor.mp3","09-kaluze.mp3","10-kombajny.mp3","11-hasici.mp3","12-vrtulniky-na-vylete.mp3","13-tulakovy-vanoce.mp3","14-doma.mp3","15-hvezdicka-nanao.mp3","16-balony.mp3","17-ta-zimni-obloha-instrumental.mp3"] },

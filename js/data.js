@@ -25,7 +25,7 @@ window.SITE = {
   "contactFormEndpoint": "/api/contact",
   // Ruční výběr desek do rolleru na úvodní stránce (pořadí = pořadí v rolleru). Ostatní řazení to neovlivní.
   "featured": [
-    "the-light-of-christmas",
+    "love-in-loops",
     "connections",
     "system-songs",
     "power-of-gravity",
@@ -429,6 +429,130 @@ window.ARTISTS = [
 ];
 
 window.RELEASES = [
+  {
+    "slug": "love-in-loops",
+    "title": "Love in Loops",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-12-17",
+    "originalYear": 2026,
+    "writtenYear": null,
+    "remasteredYear": null,
+    "edition": null,
+    "cover": "assets/covers/love-in-loops.jpg",
+    "spotify": "",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "Red Box Music returns to the dance floor with Love in Loops, a new album exploring the many forms of love, desire and human connection. Created in collaboration with Malik Reed of West Coast Mess, the album blends alternative dance, UK house and melodic techno with deep basslines, hypnotic rhythms, unexpected electronic textures and soaring melodies.",
+    "tracks": [
+      {
+        "title": "Shake Shake",
+        "spotify": "love-in-loops-01",
+        "duration": 240,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Dance with Me",
+        "spotify": "love-in-loops-02",
+        "duration": 253,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Love Your Touch",
+        "spotify": "love-in-loops-03",
+        "duration": 231,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I Can Speak Arabic",
+        "spotify": "love-in-loops-04",
+        "duration": 221,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Butterfly",
+        "spotify": "love-in-loops-05",
+        "duration": 283,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Only Here a While",
+        "spotify": "love-in-loops-06",
+        "duration": 230,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Not Dead Yet",
+        "spotify": "love-in-loops-07",
+        "duration": 198,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "I’m Real",
+        "spotify": "love-in-loops-08",
+        "duration": 213,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Too Much",
+        "spotify": "love-in-loops-09",
+        "duration": 254,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Beautiful Mess",
+        "spotify": "love-in-loops-10",
+        "duration": 233,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Wings",
+        "spotify": "love-in-loops-11",
+        "duration": 192,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      },
+      {
+        "title": "Love in Loops",
+        "spotify": "love-in-loops-12",
+        "duration": 372,
+        "feat": [],
+        "lyrics": "",
+        "preview": ""
+      }
+    ]
+  },
   {
     "slug": "jak-se-mi-to-mohlo-stat",
     "lang": "cs",
@@ -5922,6 +6046,18 @@ window.RELEASES = [
 ];
 
 window.NEWS = [
+  {
+    "slug": "love-in-loops-out-now",
+    "date": "2026-12-17",
+    "title": "Love in Loops – Out Now",
+    "release": "love-in-loops",
+    "image": "",
+    "text": [
+      "Twelve tracks. One continuous pulse.",
+      "Red Box Music returns to the dance floor with Love in Loops, a new album exploring the many forms of love, desire and human connection.",
+      "Created in collaboration with Malik Reed of West Coast Mess, the album blends alternative dance, UK house and melodic techno with deep basslines, hypnotic rhythms, unexpected electronic textures and soaring melodies. From me to you. From you to me. Love in loops."
+    ]
+  },
   {
     "slug": "dont-puff-daddy-out-now",
     "date": "2025-02-06",

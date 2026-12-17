@@ -46,7 +46,7 @@
     more: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   };
   const SERVICES = [
-    ["spotify", "Spotify", "#1ed760", (r) => "https://open.spotify.com/album/" + r.spotify],
+    ["spotify", "Spotify", "#1ed760", (r, a) => r.spotify ? "https://open.spotify.com/album/" + r.spotify : "https://open.spotify.com/search/" + q(a.name + " " + r.title)],
     ["apple", "Apple Music", "#fa2d48", (r, a) => "https://music.apple.com/search?term=" + q(a.name + " " + r.title)],
     ["youtube", "YouTube Music", "#ff0000", (r, a) => r.links && r.links.youtube ? r.links.youtube : "https://music.youtube.com/search?q=" + q(a.name + " " + r.title)],
     ["amazon", "Amazon Music", "#25d1da", (r, a) => "https://music.amazon.com/search/" + q(a.name + " " + r.title)],
@@ -111,7 +111,7 @@
     return m.f.map((file) => {
       const bonus = m.bonus && m.bonus[file], t = bonus ? null : r.tracks[ti++];
       return { src: AU_BASE + m.a + "/" + r.slug + "/" + file + (m.v ? "?v=" + m.v : ""), id: t ? t.spotify : file, title: bonus ? bonus.t || bonus : (t && t.title) || file,
-        sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t ? "https://open.spotify.com/track/" + t.spotify : "https://open.spotify.com/album/" + r.spotify };
+        sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t && /^[A-Za-z0-9]{22}$/.test(t.spotify) ? "https://open.spotify.com/track/" + t.spotify : r.spotify ? "https://open.spotify.com/album/" + r.spotify : "https://open.spotify.com/search/" + encodeURIComponent(a.name + " " + r.title) };
     });
   }
   // tracklist desky včetně bonusů jen na webu (z js/audio.js), čísla podle souborů (např. 9b)
