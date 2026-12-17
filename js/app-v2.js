@@ -1065,6 +1065,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- router ----------
+  let lastPage = null;
   function route() {
     const raw = location.hash.replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
@@ -1084,7 +1085,9 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
-    if (!qs || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
+    // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
+    if (!qs || name !== lastPage || name === "home" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
+    lastPage = name;
     if (name === "contact" && id) { const el = document.getElementById(id === "about" ? "about" : "ab-team"); if (el) el.scrollIntoView({ block: "start" }); }
     if (photoObs) document.querySelectorAll(".ab-photo").forEach((el) => photoObs.observe(el));
     closeNav(); markPlaying(); bind(); onScroll();
