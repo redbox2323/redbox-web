@@ -693,7 +693,8 @@
       const url = (r.links && r.links[k]) || (k === "spotify" ? fb(r, a) : null) || (fb ? fb(r, a) : null);
       return url && SVC_ICON[k] ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" title="' + label + '" aria-label="' + label + '">' + SVC_ICON[k] + "</a>" : "";
     }).join("");
-    const more = releases().filter((x) => x.artist === r.artist && x.slug !== r.slug).slice(0, 5);
+    const others = releases().filter((x) => x.artist === r.artist && x.slug !== r.slug), more = others.slice(0, 5);
+    const allRel = "#/releases?artist=" + a.slug + "&type=all";
     const fts = [...new Set(r.tracks.flatMap(feats))];
     return '<div class="wrap"><section class="rel-top"><div class="cover"><img src="' + r.cover + '" alt="' + esc(r.title) + ' cover"></div><div>' +
       '<span class="kicker red">' + r.type + " · " + relWhen(r) + "</span>" +
@@ -710,7 +711,9 @@
       '<div style="margin-top:22px">' + amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn") + "</div>" +
       "</div></section>" +
       '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { num: w.num }) : trackList(r); })() + "</section>" +
-      (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div></section>" : "") +
+      (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div>" +
+        // Náhled ukazuje 5 dalších vydání; když jich je víc, tlačítko vede na Releases filtrované na interpreta
+        (others.length > more.length ? '<div style="margin-top:32px;text-align:center"><a class="btn" href="' + allRel + '">All releases by ' + esc(a.name) + " →</a></div>" : "") + "</section>" : "") +
       '<a class="rel-sign" href="#/artist/' + a.slug + '" title="' + esc(a.name) + '">' + alogo(a, "") + "</a>" +
       "</div>";
   };
