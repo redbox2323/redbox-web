@@ -110,7 +110,7 @@
     const a = artist(r.artist); let ti = 0;
     return m.f.map((file) => {
       const bonus = m.bonus && m.bonus[file], t = bonus ? null : r.tracks[ti++];
-      return { src: AU_BASE + m.a + "/" + r.slug + "/" + file, id: t ? t.spotify : file, title: bonus ? bonus.t || bonus : (t && t.title) || file,
+      return { src: AU_BASE + m.a + "/" + r.slug + "/" + file + (m.v ? "?v=" + m.v : ""), id: t ? t.spotify : file, title: bonus ? bonus.t || bonus : (t && t.title) || file,
         sub: a.name + " — " + r.title, cover: r.cover, r, a, spotify: t ? "https://open.spotify.com/track/" + t.spotify : "https://open.spotify.com/album/" + r.spotify };
     });
   }
