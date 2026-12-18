@@ -85,6 +85,63 @@
   // hraní na pozadí (zhasnutá obrazovka): další skladba se stáhne dopředu celá (blob), přepíná se přímo v "ended" bez časovačů,
   // po výpadku sítě 3 pokusy od stejného místa, pak další skladba; pauzu od posluchače nebo systému (telefonát) nepřebíjíme
   let want = false, switchAt = 0, tries = 0, lastPos = 0;
+  // deník přehrávače (posledních 300 událostí), zobrazí se na adrese #/debug
+  const LOG_KEY = "rbPlayerLog";
+  function plog(ev, extra) {
+    try {
+      const l = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      l.push([new Date().toISOString().slice(5, 19).replace("T", " "), ev, document.visibilityState[0], navigator.onLine ? "" : "offline",
+        queue[qi] ? queue[qi].src.split("/").pop().split("?")[0].slice(0, 30) : "", Math.round(audio.currentTime || 0), extra || ""].join(" "));
+      localStorage.setItem(LOG_KEY, JSON.stringify(l.slice(-300)));
+    } catch (e) {}
+  }
+  ["play", "pause", "ended", "stalled", "waiting", "emptied", "abort"].forEach((e) => audio.addEventListener(e, () => plog(e)));
+  audio.addEventListener("error", () => plog("error", audio.error ? "code " + audio.error.code : ""));
+  document.addEventListener("visibilitychange", () => plog("visibility"));
+  ["online", "offline", "pagehide", "pageshow"].forEach((e) => window.addEventListener(e, () => plog(e)));
+  document.addEventListener("freeze", () => plog("freeze"));
+  document.addEventListener("resume", () => plog("resume"));
+  function showLog() {
+    let box = document.getElementById("plLog");
+    if (!box) {
+      box = document.createElement("div"); box.id = "plLog";
+      box.style.cssText = "position:fixed;inset:0;z-index:9999;background:#111;color:#ddd;font:12px/1.4 monospace;overflow:auto;padding:12px";
+      document.body.appendChild(box);
+    }
+    const l = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    box.innerHTML = '<p><button id="plLogClose">Zavřít</button> <button id="plLogCopy">Kopírovat</button> <button id="plLogClear">Smazat</button> ' +
+      esc(navigator.userAgent) + "</p><pre>" + esc(l.slice().reverse().join("\n")) + "</pre>";
+    $("#plLogClose").onclick = () => { box.remove(); location.hash = "#/"; };
+    $("#plLogCopy").onclick = () => navigator.clipboard && navigator.clipboard.writeText(navigator.userAgent + "\n" + l.join("\n"));
+    $("#plLogClear").onclick = () => { localStorage.removeItem(LOG_KEY); showLog(); };
+  }
+  window.addEventListener("hashchange", () => { if (location.hash === "#/debug") showLog(); });
+  if (location.hash === "#/debug") setTimeout(showLog, 0);
+  // tablet jako reproduktor: tlačítko "Nezhasínat" drží obrazovku zapnutou, dokud hraje (Screen Wake Lock)
+  let wakeOn = false, wakeLock = null;
+  async function wakeSync() {
+    const need = wakeOn && !audio.paused && document.visibilityState === "visible";
+    try {
+      if (need && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); }
+      else if (!need && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (e) { wakeLock = null; }
+  }
+  if ("wakeLock" in navigator) {
+    const lyr = $(".pl-lyr", player), wb = document.createElement("button");
+    wb.type = "button"; wb.className = "pl-lyr pl-wake"; wb.textContent = document.documentElement.lang === "cs" ? "Nezhasínat" : "Keep screen on";
+    wb.title = document.documentElement.lang === "cs" ? "Obrazovka se při hraní neuspí" : "Screen stays on while playing";
+    wb.setAttribute("aria-pressed", "false");
+    wb.style.cssText = "background:none;border:0;cursor:pointer;font:inherit;color:inherit;opacity:.6";
+    wb.addEventListener("click", () => {
+      wakeOn = !wakeOn; wb.setAttribute("aria-pressed", String(wakeOn)); wb.style.opacity = wakeOn ? "1" : ".6";
+      try { localStorage.setItem("rbWake", wakeOn ? "1" : ""); } catch (e) {}
+      wakeSync();
+    });
+    try { if (localStorage.getItem("rbWake")) { wakeOn = true; wb.setAttribute("aria-pressed", "true"); wb.style.opacity = "1"; } } catch (e) {}
+    (lyr ? lyr.parentNode : player).appendChild(wb);
+    ["play", "pause", "ended"].forEach((e) => audio.addEventListener(e, wakeSync));
+    document.addEventListener("visibilitychange", wakeSync);
+  }
   const pre = { src: "", url: "", ctl: null };
   function dropPre() {
     if (pre.ctl) pre.ctl.abort();
@@ -147,7 +204,7 @@
     setMeta(it.title, it.sub, it.cover, it.r, it.id);
     $(".pl-prev", player).disabled = i === 0;
     $(".pl-next", player).disabled = i === queue.length - 1;
-    tries = 0; lastPos = 0;
+    tries = 0; lastPos = 0; plog("load", i + 1 + "/" + queue.length + (pre.url && pre.src === it.src ? " predem" : ""));
     const old = audio.src; switchAt = Date.now();
     audio.src = srcFor(it);
     if (old && old.startsWith("blob:")) URL.revokeObjectURL(old);
@@ -194,7 +251,7 @@
     const it = queue[qi]; if (!it || !want) return;
     if (!navigator.onLine) return; // počká na "online"
     if (tries >= 3) { if (qi < queue.length - 1) loadItem(qi + 1); else want = false; return; }
-    tries++; switchAt = Date.now();
+    tries++; switchAt = Date.now(); plog("recover", "pokus " + tries);
     audio.src = it.src; // blob už neplatí, znovu ze sítě
     audio.play().catch(() => {});
   }
@@ -217,8 +274,6 @@
     on("previoustrack", () => (audio.currentTime > 3 ? (audio.currentTime = 0) : loadItem(qi - 1)));
     on("nexttrack", () => loadItem(qi + 1));
     on("seekto", (d) => { if (d.seekTime != null) { audio.currentTime = d.seekTime; posState(); } });
-    on("seekbackward", (d) => { audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10)); posState(); });
-    on("seekforward", (d) => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (d.seekOffset || 10)); posState(); });
   }
 
   // záloha bez MP3: YouTube (hraje všem), jinak Spotify embed (bez přihlášení jen ukázky)
