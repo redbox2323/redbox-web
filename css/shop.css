@@ -239,3 +239,17 @@ body.fp-open{overflow:hidden}
 #all{scroll-margin-top:84px}
 .shop-page > .wrap > .shop-all:first-child{margin-top:clamp(24px,3vw,40px)}
 @media (max-width:860px){.sh-prods{display:none}.shop-hero .wrap > *{max-width:none!important}}
+
+/* round 4: fotka interpreta zrcadlově – postava vpravo, jméno vlevo na tmavé ploše */
+.shop-hero.flip .sh-bg img{transform:scaleX(-1)}
+.shop-hero.k-artist::after{background:linear-gradient(90deg,rgba(14,12,12,.92) 0%,rgba(14,12,12,.7) 30%,rgba(14,12,12,.1) 60%,rgba(14,12,12,0) 100%),linear-gradient(180deg,rgba(14,12,12,0) 55%,var(--ink) 100%)}
+@media (max-width:700px){.shop-hero.k-artist::after{background:linear-gradient(90deg,rgba(14,12,12,.85) 0%,rgba(14,12,12,.4) 60%,rgba(14,12,12,.1) 100%),linear-gradient(180deg,rgba(14,12,12,0) 40%,var(--ink) 100%)}}
+/* volba podle alba na stránce interpreta */
+.albums{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.albums .lbl{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.albums a{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.albums a:hover{border-color:var(--mute)}
+.albums a small{color:var(--mute);font-size:11px}
+.albums a.on{background:var(--red);border-color:var(--red);color:#fff}
+.albums a.on small{color:#fff}
+@media (max-width:700px){.albums{flex-wrap:nowrap;overflow-x:auto}.albums a,.albums .lbl{flex:none}}

@@ -69,6 +69,20 @@ window.MERCH_EDITORIAL = {
         text: "For the smallest listeners.", products: ["rbm-grandpa-tee-y", "rbm-grandpa-tee-t", "rbm-grandpa-baby"] },
       { slug: "open-land", title: "Open Land, Wide Sky", artist: "taylor-milles", release: "open-land-wide-sky",
         text: "Album art for the wall.", products: ["tm-openland-framed", "tm-openland-poster"] },
+      // Alba s jedním–dvěma kusy: volba „podle alba“ na stránce interpreta (nejsou ve Featured)
+      { slug: "magic-fragments", title: "Magic Fragments", artist: "maisha-ray", release: "magic-fragments", text: "The Magic Fragments artwork.", products: ["mr-magic-tee", "mr-magic-tee-w"] },
+      { slug: "im-just-a-tourist", title: "I'm Just a Tourist", artist: "maisha-ray", release: "im-just-a-tourist", text: "The album cover on a tote.", products: ["mr-tourist-tote"] },
+      { slug: "real-life", title: "Real Life Shit", artist: "west-coast-mess", release: "real-life-shit", text: "The album artwork on the back.", products: ["wcm-reallife-hoodie"] },
+      { slug: "take-half", title: "Take Half Twice a Day!", artist: "west-coast-mess", release: "take-half-twice-a-day", text: "The prescription label.", products: ["wcm-rx-tee", "wcm-rx-sticker"] },
+      { slug: "dont-puff-daddy", title: "Don't Puff, Daddy", artist: "west-coast-mess", release: "dont-puff-daddy-radio-edit", text: "Album art for the wall.", products: ["wcm-puff-poster"] },
+      { slug: "friendly-fire", title: "Friendly Fire", artist: "taylor-milles", release: "friendly-fire", text: "A line from Friendly Fire.", products: ["tm-enamel-mug"] },
+      { slug: "connections", title: "Connections", artist: "ludwig-smith", release: "connections", text: "The Connections artwork on the back.", products: ["ls-connections-hoodie"] },
+      { slug: "afterglow", title: "Afterglow Is Gone", artist: "ludwig-smith", release: "afterglow-is-gone", text: "The glowing window.", products: ["ls-afterglow-tee"] },
+      { slug: "turn-the-lights-on", title: "Turn the Lights On", artist: "ludwig-smith", release: "turn-the-lights-on", text: "The lightbox.", products: ["ls-lights-tee"] },
+      { slug: "into-unseen-worlds", title: "Into Unseen Worlds", artist: "ludwig-smith", release: "into-unseen-worlds", text: "Album art for the wall.", products: ["ls-unseen-framed"] },
+      { slug: "sex-with-the-machine", title: "Sex with the Machine", artist: "red-box-music", release: "sex-with-the-machine", text: "The album cover on a tote.", products: ["rbm-machine-tote"] },
+      { slug: "ancient-china", title: "Songs of Ancient China", artist: "red-box-music", release: "songs-of-ancient-china", text: "On a mug and on the wall.", products: ["rbm-china-mug", "rbm-china-framed"] },
+      { slug: "love-your-chakras", title: "Love Your Chakras", artist: "red-box-music", release: "love-your-chakras", text: "On a mug.", products: ["rbm-chakras-mug"] },
     ],
     picks: ["wcm-13-jersey", "mr-ticket-sticker", "tm-enamel-mug", "ls-notebook", "rbm-heart-beanie", "wcm-calm-tee"],
     artists: {
@@ -76,6 +90,9 @@ window.MERCH_EDITORIAL = {
     },
   },
   products: {
+    // Red Box Records (label) zatím v obchodě nenabízíme
+    "varsity-bomber-jacket": { published: false },
+    "rbm-discography": { published: false },
     // ---- Pilot etapy 1: vícebarevné tričko ----
     "mr-magic-tee": {
       published: true,

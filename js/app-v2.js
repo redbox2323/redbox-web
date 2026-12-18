@@ -1150,7 +1150,8 @@
   function shopMatch(p, q = shopQ) {
     if (!isPublished(p)) return false;
     if (q.a && p.artist !== q.a) return false;
-    if (q.coll) { const c = collBy(q.coll); if (!c || !c.products.includes(p.slug)) return false; }
+    if (q.coll === "core") { if (COLLS.some((c) => c.artist === p.artist && c.products.includes(p.slug))) return false; }
+    else if (q.coll) { const c = collBy(q.coll); if (!c || !c.products.includes(p.slug)) return false; }
     if (q.type) { const t = TYPES.find((x) => x[0] === q.type); if (t && !t[2](p)) return false; }
     if (q.fit && p.aud !== q.fit) return false;
     if (q.size || q.color || q.price) return matchVariants(p, q).length > 0;
@@ -1178,7 +1179,7 @@
   // ----- hlavička: výběr > interpret > kampaň labelu -----
   const prodImgs = (slugs, n) => slugs.map(prodBy).filter((p) => p && isPublished(p)).slice(0, n).map((p) => { const g = gallery(p, startColor(p)); return '<img src="' + g.primary.src + '" alt="" width="800" height="800">'; }).join("");
   function shopHero() {
-    const c = shopQ.coll && collBy(shopQ.coll), a = shopQ.a, h = SHOP.hero || {};
+    const c = shopQ.coll && shopQ.coll !== "core" && collBy(shopQ.coll), a = shopQ.a, h = SHOP.hero || {};
     let d;
     if (c) {
       const r = release(c.release);
@@ -1186,7 +1187,7 @@
         actions: r ? [{ label: "Play the album", play: r.slug }] : [] };
     } else if (a) {
       const ar = artist(a), o = (SHOP.artists || {})[a] || {};
-      d = { kind: "artist", kicker: "Merch", title: o.title || artName(a), text: o.text || (ar && ar.tagline) || "", bg: o.image || (ar && (ar.hero || ar.header)), focus: o.focus || "50% 30%",
+      d = { kind: "artist", kicker: "Merch", title: o.title || artName(a), text: o.text || "", bg: o.image || (ar && (ar.hero || ar.header)), focus: o.focus || "50% 28%", flip: o.flip !== false,
         actions: ar ? [{ label: "Listen to " + ar.name, href: "#/artist/" + a }] : [] };
     } else {
       const r = h.release && release(h.release);
@@ -1199,7 +1200,7 @@
       : '<a class="btn' + (i ? "" : " red") + '" href="' + esc(x.href) + '">' + esc(x.label) + "</a>").join("");
     const style = "--ov:" + (d.overlay != null ? d.overlay : 0.6) + (d.accent ? ";--acc:" + d.accent : "") + (d.focus ? ";--focus:" + d.focus : "");
     // Stejná výška a stavba jako hlavička interpreta (.ahero): obraz přes celou šířku, text dole vlevo
-    return '<section class="ahero shop-hero k-' + d.kind + " al-" + (d.align || "left") + '" style="' + esc(style) + '">' +
+    return '<section class="ahero shop-hero k-' + d.kind + " al-" + (d.align || "left") + (d.flip ? " flip" : "") + '" style="' + esc(style) + '">' +
       (d.bg ? '<picture class="sh-bg' + (d.blur ? " blur" : "") + '">' + (d.bgM ? '<source media="(max-width:700px)" srcset="' + esc(d.bgM) + '">' : "") + '<img src="' + esc(d.bg) + '" alt="" fetchpriority="high"></picture>' : "") +
       (d.imgs ? '<div class="sh-prods" aria-hidden="true">' + d.imgs + "</div>" : "") +
       '<div class="wrap">' + (d.logo ? '<img class="sh-logo" src="' + esc(d.logo) + '" alt="">' : "") +
@@ -1221,9 +1222,8 @@
   };
   // Pod výpisem interpreta / kolekce: pás dalších kolekcí (nejdřív téhož interpreta, pak ostatní)
   const moreColls = () => {
-    const rest = COLLS.filter((c) => c.slug !== shopQ.coll), a = shopQ.a || (collBy(shopQ.coll) || {}).artist;
-    const own = rest.filter((c) => c.artist === a), list = [...own, ...rest.filter((c) => c.artist !== a && c.featured)].slice(0, 4);
-    return collTiles(list, own.length ? "More from " + artName(a) : "More collections");
+    const a = shopQ.a || (collBy(shopQ.coll) || {}).artist;
+    return collTiles(COLLS.filter((c) => c.featured && c.artist !== a).slice(0, 4), "More collections");
   };
   const collTiles = (list = COLLS.filter((c) => c.featured).slice(0, 4), title = "Collections") => {
     if (!list.length) return "";
@@ -1243,7 +1243,7 @@
     const base = (k) => P.filter((p) => shopMatch(p, { ...shopQ, [k]: "" }));
     const g = [];
     const colls = COLLS.filter((c) => !shopQ.a || c.artist === shopQ.a);
-    if (colls.length > 1 || shopQ.coll) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title])]);
+    if (!shopQ.a && (colls.length > 1 || shopQ.coll)) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title])]);
     const fitB = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fitB.some((p) => p.aud === v) || shopQ.fit === v)]);
     const sz = new Set(); base("size").filter((p) => APPAREL.test(p.kind)).forEach((p) => matchVariants(p, { ...shopQ, size: "" }).forEach((x) => sz.add(x.z)));
     g.push(["size", "Size", [...sz].filter((z) => z !== "One size").sort((a, b) => sizeRank(a) - sizeRank(b)).map((z) => [z, z])]);
@@ -1254,7 +1254,7 @@
   }
   const labelOf = (k, v) => {
     if (k === "a") return artName(v);
-    if (k === "coll") return (collBy(v) || {}).title || v;
+    if (k === "coll") return v === "core" ? artName(shopQ.a) + " Essentials" : (collBy(v) || {}).title || v;
     const L = { type: TYPES, fit: FITS, price: PRICES, color: FAMILIES }[k];
     return L ? ((L.find((x) => x[0] === v) || [])[1] || v) : v;
   };
@@ -1264,11 +1264,20 @@
     return '<div class="pills" aria-label="Active filters">' + on.map((k) => '<a class="pill" href="' + shopHref(withQ({ [k]: "" })) + '" aria-label="Remove filter ' + esc(labelOf(k, shopQ[k])) + '">' + esc(labelOf(k, shopQ[k])) + ' <span aria-hidden="true">×</span></a>').join("") +
       '<a class="pill clear" href="' + shopHref({ view: "all", sort: shopQ.sort }) + '">Clear all</a></div>';
   };
+  // Na stránce interpreta: všechno / podle alba / univerzální kusy se jménem interpreta
+  const albumChips = () => {
+    const a = shopQ.a; if (!a) return "";
+    const own = COLLS.filter((c) => c.artist === a), core = P.filter((p) => shopMatch(p, { a, coll: "core" })).length;
+    if (!own.length) return "";
+    const chip = (coll, label, n) => '<a href="' + shopHref({ a, coll, sort: shopQ.sort }) + '"' + (shopQ.coll === coll ? ' class="on" aria-current="true"' : "") + ">" + esc(label) + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
+    return '<div class="albums chips" role="group" aria-label="By album"><span class="lbl">By album</span>' + chip("", "All " + artName(a), P.filter((p) => shopMatch(p, { a })).length) +
+      own.map((c) => chip(c.slug, c.title, c.products.length)).join("") + (core ? chip("core", artName(a) + " Essentials", core) : "") + "</div>";
+  };
   function catalog() {
     const list = sorted(P.filter((p) => shopMatch(p)));
     const types = TYPES.filter(([v, , f]) => P.some((p) => f(p) && shopMatch(p, { ...shopQ, type: "" })) || shopQ.type === v);
     const groups = filterGroups(), nAdv = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
-    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" +
+    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll === "core" ? esc(artName(shopQ.a)) + " Essentials" : shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" + albumChips() +
       '<div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
       types.map(([v, l]) => '<a href="' + shopHref(withQ({ type: shopQ.type === v ? "" : v })) + '"' + (shopQ.type === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>").join("") + "</div>" +
       '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
@@ -1290,7 +1299,7 @@
     if (params) { SHOP_KEYS.forEach((k) => { const v = params.get(k); if (v) shopQ[k] = v; }); if (!shopQ.type && params.get("t")) shopQ.fit = { acc: "", kids: "kids", women: "women", unisex: "unisex" }[params.get("t")] || ""; if (params.get("t") === "acc") shopQ.type = "accessories"; }
     if (!SORTS.some((s) => s[0] === shopQ.sort)) shopQ.sort = "featured";
     if (shopQ.a && !P.some((p) => p.artist === shopQ.a)) shopQ.a = "";
-    if (shopQ.coll && !collBy(shopQ.coll)) shopQ.coll = "";
+    if (shopQ.coll && !(shopQ.coll === "core" ? shopQ.a : collBy(shopQ.coll))) shopQ.coll = "";
     if (shopQ.view !== "all") shopQ.view = "";
     if (filtersOn()) shopQ.view = "";
     const landing = !filtersOn() && !shopQ.view;
