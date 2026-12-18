@@ -1074,15 +1074,22 @@
   }
   // Fotky dané barvy: redakční galerie, jinak mockup z Printfulu. Nikdy fotka jiné barvy.
   function gallery(p, cn) {
-    const e = ed(p), media = e.media || {}, by = (pres(p).byColor || {})[cn] || {};
+    const e = ed(p), media = { ...(e.media || {}) }, by = (pres(p).byColor || {})[cn] || {};
     const col = p.colors.find((c) => c.n === cn) || p.colors[0];
     const mock = { id: "mockup", src: col.img, role: "front", alt: p.title + (cn ? " in " + cn : "") + ", product photo", w: 800, h: 800 };
     const get = (id) => (id === "mockup" ? mock : media[id] && media[id].src && (!media[id].color || media[id].color === cn) ? { id, ...media[id] } : null);
-    let list = (by.gallery || ["mockup"]).map(get).filter(Boolean);
+    const auto = !by.gallery && ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
+    if (auto) {
+      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug" }[p.kind] || "product";
+      const ALT = { back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use" };
+      ["back", "detail", "model", "model-back", "left", "right", "life"].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + ", " + p.title, w: 800, h: 800 }; });
+    }
+    const autoIds = auto ? ["mockup", ...["back", "detail", "model", "model-back", "left", "right", "life"].filter((k) => auto[k]).map((k) => "auto-" + k)] : null;
+    let list = (by.gallery || autoIds || ["mockup"]).map(get).filter(Boolean);
     if (!list.length) list = [mock];
     const primary = get(by.primary) || list[0];
     list = [primary, ...list.filter((m) => m !== primary && m.id !== primary.id)];
-    const hover = by.hover ? get(by.hover) : list[1] || null;
+    const hover = by.hover ? get(by.hover) : auto ? get(auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
     return { list, primary, hover: hover && hover.src !== primary.src ? hover : null };
   }
   const NOIMG = "data:image/svg+xml," + q('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e9e4dc"/></svg>');
@@ -1434,7 +1441,9 @@
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
   const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=1").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  let pdpShip = null;
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
+  const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };
   pages.product = (slug, params) => {
     const p = prodBy(slug);
     const preview = params && params.get("preview") === "1";
@@ -1442,19 +1451,25 @@
       return '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Not here</h1><p class="lead muted" style="margin-top:20px">This product isn\'t available any more.</p><p><a class="btn red" href="#/shop">Browse the shop</a></p></header></div>';
     }
     const want = params && params.get("c");
+    SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; }); // karty doporučení bez filtrů výlohy
+    pdpShip = null;
     const c = startColor(p, want);
     pdp.p = p; pdp.c = c; pdp.z = p.sizes.length === 1 && c && vPrice(p, c, p.sizes[0]) != null ? p.sizes[0] : null; pdp.qty = 1; pdp.i = 0; pdp.busy = false;
     pdp.note = want && want !== c ? "The colour “" + want + "” isn't available" + (c ? ", showing " + c + " instead." : ".") : "";
-    const e = ed(p), r = e.music && release(e.music.release), coll = r ? r.title : "";
-    const crumbs = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/shop">Shop</a><span aria-hidden="true">/</span><a href="#/shop?a=' + q(p.artist) + '">' + esc(artName(p.artist)) + "</a>" + "</nav>";
+    const e = ed(p), cl = prodColl(p), aHref = shopHref({ a: p.artist }), cHref = cl && shopHref({ a: p.artist, coll: cl.slug });
+    // Cesta zpět: Merch / interpret / kolekce (alba). Ze stránky obchodu vede „Back“ na stejné místo výpisu.
+    const back = lastPage === "shop" && shopRet && shopRet.slug === p.slug ? '<a class="crumb-back" href="' + esc(shopRet.hash) + '">← Back</a>' : "";
+    const crumbs = '<nav class="crumbs" aria-label="Breadcrumb">' + back + '<a href="#/shop">Merch</a><span aria-hidden="true">/</span><a href="' + aHref + '">' + esc(artName(p.artist)) + "</a>" +
+      (cl ? '<span aria-hidden="true">/</span><a href="' + cHref + '">' + esc(cl.title) + "</a>" : "") + "</nav>";
     const todo = preview ? '<aside class="pdp-preview"><b>Editor preview</b> · ' + (isPublished(p) ? "published" : "not published") + " · first colour: " + esc(c || "none") +
       " · colours: " + colorList(p).map((x) => esc(x.n)).join(", ") + ((e.todo || []).length ? "<ul>" + e.todo.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>" : "<p>Nothing missing.</p>") + "</aside>" : "";
     return '<div class="wrap pdp" data-pdp="' + p.slug + '">' + crumbs + todo +
       '<div class="pdp-grid"><section class="pdp-gal" aria-label="Product photos"></section>' +
-      '<section class="pdp-buy" aria-label="Buy"><div class="pa">' + esc(artName(p.artist)) + (coll ? " · " + esc(coll) : "") + '</div><h1 class="display pdp-h">' + esc(p.title) + "</h1>" +
+      '<section class="pdp-buy" aria-label="Buy"><div class="pa"><a href="' + aHref + '">' + esc(artName(p.artist)) + "</a>" + (cl ? ' · <a href="' + cHref + '">' + esc(cl.title) + "</a>" : "") + '</div><h1 class="display pdp-h">' + esc(p.title) + "</h1>" +
       '<div class="pdp-price" aria-live="polite"></div>' + ((e.description || p.description) ? '<p class="pdp-lead">' + esc(e.description || p.description) + "</p>" : "") +
       '<div class="pdp-opts"></div><div class="pdp-msg" role="status" aria-live="polite"></div></section></div>' +
-      '<div class="pdp-info"></div>' + musicBlock(p) + relatedBlock(p) + "</div>";
+      '<div class="pdp-info"></div>' + musicBlock(p) + relatedBlock(p) +
+      '<div class="pdp-bar" hidden><div class="pb-t"><b>' + esc(p.title) + '</b><span class="pb-p"></span></div><button type="button" class="btn red small" data-pdp="bar">Add to cart</button></div></div>';
   };
   const fmtIn = (v) => String(v).split("–").map((x) => (isFinite(x) ? Math.round(Number(x) * 4) / 4 : x)).join("–");
   const fmtCm = (v) => String(v).split("–").map((x) => (isFinite(x) ? Math.round(Number(x) * 2.54) : x)).join("–");
@@ -1469,16 +1484,18 @@
       '<p class="muted small">' + (inch ? "Measurements of the garment laid flat, not body measurements. " : "") + esc(t.note || "") + "</p>";
   }
   function infoBlocks(p, sp) {
-    const e = ed(p), pr = e.print || {};
+    const e = ed(p), pr = e.print || ((window.MERCH_EDITORIAL || {}).prints || {})[p.slug] || {};
     const care = sp ? sp.details.filter((x) => /wash|dry|iron|bleach|clean|dishwasher|microwave/i.test(x)).concat(sp.notes || []) : [];
     const details = sp ? sp.details.filter((x) => !care.includes(x)) : [];
     const blk = (id, h, body, open) => (body ? '<details class="pdp-blk" id="' + id + '"' + (open ? " open" : "") + "><summary><h2>" + h + "</h2></summary><div>" + body + "</div></details>" : "");
     const design = (e.idea ? "<p>" + esc(e.idea) + "</p>" : "") + (pr.front || pr.back ? "<dl class=\"pdp-dl\">" + (pr.front ? "<dt>Front</dt><dd>" + esc(pr.front) + "</dd>" : "") + (pr.back ? "<dt>Back</dt><dd>" + esc(pr.back) + "</dd>" : "") + "</dl>" : "");
     const det = sp ? (sp.model ? '<p class="muted small">' + esc(sp.model) + "</p>" : "") + (details.length ? "<ul>" + details.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") : '<p class="muted">Product details couldn\'t be loaded. <button type="button" class="linkish" data-specs-retry>Try again</button></p>';
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
-    const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping cost and delivery time to your country are shown in the cart before you pay.</p>";
+    const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
+      '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.czk) + "." : "") + "</p>" +
+      '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>';
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
-      blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping", ship, false);
+      blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false);
   }
   function musicBlock(p) {
     const m = ed(p).music; if (!m) return "";
@@ -1491,15 +1508,13 @@
       '<a class="btn" href="#/release/' + r.slug + '">Album</a>' + (lyr ? '<a class="btn" href="' + lyr + '">Read the lyrics</a>' : "") + "</div></div></div></section>";
   }
   function relatedBlock(p) {
-    const seen = new Set([p.slug]);
+    const seen = new Set([p.slug, ...(ed(p).styles || [])]);
     const ok = (x) => x && isPublished(x) && !seen.has(x.slug) && colorList(x).length && seen.add(x.slug);
     const list = (ed(p).related || []).map(prodBy).filter(ok);
-    for (const x of P) { if (list.length >= 4) break; if (x.artist === p.artist && ok(x)) list.push(x); }
+    const cl = prodColl(p), pool = [...(cl ? cl.products.map(prodBy) : []), ...COLLS.filter((c) => c.products.includes(p.slug)).flatMap((c) => c.products.map(prodBy)), ...P.filter((x) => x.artist === p.artist)];
+    for (const x of pool) { if (list.length >= 4) break; if (ok(x)) list.push(x); }
     if (!list.length) return "";
-    return '<section class="section pdp-rel" aria-labelledby="pdp-rh"><h2 class="display h3" id="pdp-rh">You may also like</h2><div class="grid shop mini">' + list.slice(0, 4).map((x) => {
-      const c = startColor(x), g = gallery(x, c);
-      return '<a class="prod" href="' + prodUrl(x, c) + '"><div class="pimg"><img loading="lazy" src="' + g.primary.src + '" alt="" width="800" height="800"></div><div class="pb"><div class="pa">' + esc(artName(x.artist)) + '</div><div class="pt">' + esc(x.title) + '</div><div class="pp">' + priceLabel(colorPrices(x, c)) + "</div></div></a>";
-    }).join("") + "</div></section>";
+    return '<section class="section pdp-rel" aria-labelledby="pdp-rh"><h2 class="display h3" id="pdp-rh">You may also like</h2><div class="grid shop rel">' + list.slice(0, 4).map((x) => prodCard(x)).join("") + "</div></section>";
   }
   // Vykreslí galerii a nákupní volby podle stavu pdp (volá se po každé změně)
   function drawPdp(focusSel) {
@@ -1511,6 +1526,7 @@
       (many ? '<button type="button" class="pdp-arr prev" data-pdp="prev" aria-label="Previous photo">‹</button><button type="button" class="pdp-arr next" data-pdp="next" aria-label="Next photo">›</button><span class="pdp-count" aria-hidden="true">' + (pdp.i + 1) + " / " + g.list.length + "</span>" : "") + "</div>" +
       (many ? '<ul class="pdp-thumbs" aria-label="Choose photo">' + g.list.map((x, k) => '<li><button type="button" data-pdp="pic" data-k="' + k + '" aria-label="Photo ' + (k + 1) + (x.role ? ": " + x.role : "") + '" aria-current="' + (k === pdp.i) + '"><img loading="lazy" src="' + x.src + '" alt="" width="120" height="120"></button></li>').join("") + "</ul>" : "");
     const exact = c && pdp.z != null ? vPrice(p, c, pdp.z) : null;
+    const pb = $(".pdp-bar .pb-p", root); if (pb) pb.textContent = exact != null ? price(exact * pdp.qty) : c ? priceLabel(colorPrices(p, c)) : "";
     $(".pdp-price", root).innerHTML = exact != null ? price(exact) + (pdp.qty > 1 ? ' <small class="muted">× ' + pdp.qty + " = " + price(exact * pdp.qty) + "</small>" : "") : c ? priceLabel(colorPrices(p, c)) : "";
     const oneSize = p.sizes.length === 1;
     const avail = !!c && S.checkout;
@@ -1521,6 +1537,7 @@
       (!c ? '<p class="pdp-note">This product is currently unavailable.</p>' : "") +
       (oneSize ? (p.sizes[0] && p.sizes[0] !== "One size" ? '<p class="pdp-f">Size: <b>' + esc(p.sizes[0]) + "</b></p>" : "") :
         '<fieldset class="pdp-f" id="pdp-size"><legend>Size' + (pdp.z ? ": <b>" + esc(pdp.z) + "</b>" : "") + '</legend><div class="sizes">' + p.sizes.map((z) => { const off = !c || vPrice(p, c, z) == null; return '<button type="button" data-z="' + esc(z) + '" aria-pressed="' + (z === pdp.z) + '"' + (off ? ' disabled title="Not available in ' + esc(c || "this colour") + '"' : "") + (z === pdp.z ? ' class="on"' : "") + ">" + esc(z) + "</button>"; }).join("") + "</div>" +
+        (c && p.sizes.some((z) => vPrice(p, c, z) == null) ? '<p class="muted small pdp-off">Crossed-out sizes aren\'t made in ' + esc(c) + ".</p>" : "") +
         '<a class="linkish small" href="#size-fit" data-pdp="guide">Size guide</a></fieldset>') +
       '<div class="pdp-cta"><div class="qty" role="group" aria-label="Quantity"><button type="button" data-pdp="dec" aria-label="Fewer"' + (pdp.qty <= 1 ? " disabled" : "") + '>−</button><span aria-live="polite">' + pdp.qty + '</span><button type="button" data-pdp="inc" aria-label="More"' + (pdp.qty >= 10 ? " disabled" : "") + ">+</button></div>" +
       (avail ? '<button type="button" class="btn red pdp-add" data-pdp="add"' + (pdp.busy ? " disabled" : "") + ">" + (pdp.busy ? "Adding…" : "Add to cart") + "</button>" : '<button class="btn" disabled>' + (c ? "Coming soon" : "Unavailable") + "</button>") + "</div>" +
@@ -1580,11 +1597,26 @@
       .catch(() => { if (pdp.p === p && document.contains(info)) info.innerHTML = infoBlocks(p, null); });
     fill();
     info.addEventListener("click", (e) => { if (e.target.closest("[data-specs-retry]")) fill(); });
+    root.querySelectorAll(".pdp-rel .prod").forEach(bindCard);
+    // odhad doručení do země košíku (stejný výpočet jako v košíku, Printful)
+    const c0 = pdp.c, z0 = p.sizes.find((z) => vPrice(p, c0, z) != null);
+    if (c0 && z0) fetch("/api/shipping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: [{ slug: p.slug, color: c0, size: z0, qty: 1 }], country: cart.country }) })
+      .then((r) => (r.ok ? r.json() : null)).then((d) => { pdpShip = d && d.days ? d : null; const el = $("#pdp-ship-est"); if (el && pdpShip) el.textContent = "Delivery to " + countryName(cart.country) + ": usually " + pdpShip.days + " business days after production, shipping from " + price(pdpShip.czk) + "."; }).catch(() => {});
+    // mobil: spodní lišta s cenou, když hlavní tlačítko odjede nahoru (nikdy nepřekryje volby – zmizí, jakmile jsou na očích)
+    const bar = $(".pdp-bar", root);
+    if (bar && "IntersectionObserver" in window) {
+      let seen = true; const io = new IntersectionObserver((en) => { en.forEach((x) => { seen = x.isIntersecting || x.boundingClientRect.top > 0; }); bar.hidden = seen || !S.checkout || !pdp.c; document.body.classList.toggle("has-bar", !bar.hidden); }, { threshold: 0 });
+      const watch = () => { const t = $(".pdp-opts", root); if (t) io.observe(t); };
+      watch();
+      const stop = () => { io.disconnect(); document.body.classList.remove("has-bar"); window.removeEventListener("hashchange", stop); }; window.addEventListener("hashchange", stop);
+    }
     root.addEventListener("click", (e) => {
       const sw = e.target.closest(".pdp-opts .swatches button");
       if (sw) {
         const c = sw.dataset.c; if (c === pdp.c) return;
-        pdp.c = c; pdp.i = 0; pdp.note = "";
+        const was = gallery(p, pdp.c).list[pdp.i], role = was && (was.id === "mockup" ? "mockup" : was.role + (/back/i.test(was.id || "") ? "-back" : ""));
+        const nl = gallery(p, c).list, k = nl.findIndex((m) => (m.id === "mockup" ? "mockup" : m.role + (/back/i.test(m.id || "") ? "-back" : "")) === role);
+        pdp.c = c; pdp.i = k < 0 ? 0 : k; pdp.note = "";
         if (pdp.z != null && vPrice(p, c, pdp.z) == null) { pdp.note = "Size " + pdp.z + " isn't available in " + c + ". Please choose another size."; pdp.z = null; }
         if (p.sizes.length === 1) pdp.z = vPrice(p, c, p.sizes[0]) != null ? p.sizes[0] : null;
         setPdpUrl(); pdpMsg(""); drawPdp('.swatches button[data-c="' + CSS.escape(c) + '"]'); return;
@@ -1596,6 +1628,7 @@
       if (a === "prev" || a === "next") { pdp.i = (pdp.i + (a === "next" ? 1 : -1) + n) % n; drawPdp(".pdp-arr." + a); }
       else if (a === "pic") { pdp.i = Number(b.dataset.k); drawPdp('.pdp-thumbs [data-k="' + pdp.i + '"]'); }
       else if (a === "zoom") lightbox(pdp.i);
+      else if (a === "bar") { const t = $(".pdp-add") || $(".pdp-opts"); if (pdp.z == null) { const f = $("#pdp-size"); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); f.classList.add("need"); pdpMsg('<span class="err">Choose a size first.</span>'); const fb = f.querySelector("button:not(:disabled)"); if (fb) fb.focus({ preventScroll: true }); } } else if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.click(); } }
       else if (a === "guide") { e.preventDefault(); const d = $("#size-fit"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); d.querySelector("summary").focus({ preventScroll: true }); } }
       else if (a === "inc" || a === "dec") { pdp.qty = Math.max(1, Math.min(10, pdp.qty + (a === "inc" ? 1 : -1))); drawPdp('[data-pdp="' + a + '"]'); }
       else if (a === "add") {
