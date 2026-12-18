@@ -1,9 +1,10 @@
 // Cloudflare Worker: statický web (ASSETS) + /api/checkout (Stripe) + /api/stripe-webhook (-> Printful).
 // Tajné proměnné (wrangler secret / dashboard > Settings > Variables):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
-// Běžné proměnné (wrangler.jsonc "vars"): SHIPPING_CZK, PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
+// Běžné proměnné (wrangler.jsonc "vars"): EUR_CZK (kurz pro dopravu), PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
-import { CATALOG, SHIP_COUNTRIES } from "./catalog.js";
+import { SHIP_COUNTRIES } from "./catalog.js";
+import { PRODUCTS } from "./products.js";
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
@@ -12,6 +13,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/checkout" && request.method === "POST") return checkout(request, env, url);
+    if (url.pathname === "/api/shipping" && request.method === "POST") return shippingQuote(request, env);
     if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return webhook(request, env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
     if (url.pathname === "/api/printful-costs" && request.method === "GET") return pfCosts(env, url);
@@ -73,15 +75,59 @@ async function contact(request, env, url) {
   return json({ ok: true });
 }
 
+// ---------- Košík: ověření položek a doprava ----------
+// Ceny a ID variant bere jen z worker/products.js, z prohlížeče jen slug, barvu, velikost a počet kusů.
+const MAX_ITEMS = 20;
+function cartLines(body) {
+  const items = Array.isArray(body && body.items) ? body.items : [];
+  const lines = [];
+  for (const it of items) {
+    const p = PRODUCTS[it && it.slug];
+    const v = p && p.v[(it.color || "") + "|" + (it.size || "")];
+    const qty = Math.floor(Number(it && it.qty));
+    if (!v || !(qty >= 1 && qty <= 10)) return null;
+    const label = [it.color, it.size].filter((x) => x && x !== "One size").join(" / ");
+    lines.push({ name: p.name + (label ? " – " + label : ""), syncId: v[0], price: v[1], variantId: v[2], qty });
+  }
+  if (!lines.length || lines.reduce((t, l) => t + l.qty, 0) > MAX_ITEMS) return null;
+  return lines;
+}
+const country = (body) => String((body && body.country) || "").toUpperCase();
+
+// Doprava = sazba Printfulu (STANDARD) do dané země vč. DPH, přepočtená na Kč a zaokrouhlená nahoru na desítky.
+async function shippingCzk(env, lines, cc) {
+  const r = await fetch("https://api.printful.com/shipping/rates", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env), "content-type": "application/json" },
+    body: JSON.stringify({ recipient: { country_code: cc }, items: lines.map((l) => ({ variant_id: l.variantId, quantity: l.qty })), currency: "EUR" }),
+  });
+  const d = await r.json().catch(() => ({}));
+  const rates = (r.ok && d.result) || [];
+  const rate = rates.find((x) => x.id === "STANDARD") || rates[0];
+  if (!rate) { console.log("printful shipping error", r.status, JSON.stringify(d.error || d.result)); return null; }
+  const czk = Number(rate.rate) * 1.21 * Number(env.EUR_CZK || 25);
+  return { czk: Math.ceil(czk / 10) * 10, days: rate.minDeliveryDays && rate.maxDeliveryDays ? rate.minDeliveryDays + "–" + rate.maxDeliveryDays : "" };
+}
+
+async function shippingQuote(request, env) {
+  if (!env.PRINTFUL_API_TOKEN) return json({ error: "not configured" }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "bad request" }, 400); }
+  const lines = cartLines(body), cc = country(body);
+  if (!lines || !SHIP_COUNTRIES.includes(cc)) return json({ error: "bad cart" }, 400);
+  const s = await shippingCzk(env, lines, cc);
+  return s ? json(s) : json({ error: "shipping unavailable" }, 502);
+}
+
 // ---------- Stripe Checkout ----------
 async function checkout(request, env, url) {
   if (!env.STRIPE_SECRET_KEY) return json({ error: "checkout not configured" }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ error: "bad request" }, 400); }
-  const p = CATALOG[body.slug];
-  const size = body.size || "";
-  const variantId = p && p.variants[size];
-  if (!p || !variantId) return json({ error: "product not available" }, 400);
+  const lines = cartLines(body), cc = country(body);
+  if (!lines || !SHIP_COUNTRIES.includes(cc)) return json({ error: "product not available" }, 400);
+  const ship = await shippingCzk(env, lines, cc);
+  if (!ship) return json({ error: "shipping unavailable" }, 502);
 
   const origin = url.origin;
   const f = new URLSearchParams();
@@ -89,20 +135,20 @@ async function checkout(request, env, url) {
   f.set("locale", "auto");
   f.set("success_url", origin + "/?paid=1#/shop");
   f.set("cancel_url", origin + "/#/shop");
-  f.set("line_items[0][quantity]", "1");
-  f.set("line_items[0][price_data][currency]", "czk");
-  f.set("line_items[0][price_data][unit_amount]", String(Math.round(((p.prices && p.prices[size]) || p.price) * 100)));
-  f.set("line_items[0][price_data][product_data][name]", p.name + (size ? " – " + size : ""));
-  SHIP_COUNTRIES.forEach((c, i) => f.set(`shipping_address_collection[allowed_countries][${i}]`, c));
+  lines.forEach((l, i) => {
+    f.set(`line_items[${i}][quantity]`, String(l.qty));
+    f.set(`line_items[${i}][price_data][currency]`, "czk");
+    f.set(`line_items[${i}][price_data][unit_amount]`, String(l.price * 100));
+    f.set(`line_items[${i}][price_data][product_data][name]`, l.name);
+  });
+  // adresa jen v zemi, pro kterou byla spočítaná doprava
+  f.set("shipping_address_collection[allowed_countries][0]", cc);
   f.set("phone_number_collection[enabled]", "true");
   f.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-  const ship = Number(env.SHIPPING_CZK || 0);
-  f.set("shipping_options[0][shipping_rate_data][display_name]", ship ? "Shipping" : "Free shipping");
-  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(ship * 100)));
+  f.set("shipping_options[0][shipping_rate_data][display_name]", "Shipping" + (ship.days ? " (" + ship.days + " business days after production)" : ""));
+  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(ship.czk * 100));
   f.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "czk");
-  f.set("metadata[slug]", body.slug);
-  f.set("metadata[size]", size);
-  f.set("metadata[sync_variant_id]", String(variantId));
+  f.set("metadata[items]", lines.map((l) => l.syncId + ":" + l.qty).join(","));
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
@@ -136,7 +182,7 @@ async function webhook(request, env) {
       city: a.city, state_code: a.state || undefined, country_code: a.country, zip: a.postal_code,
       email: cd.email, phone: cd.phone || undefined,
     },
-    items: [{ sync_variant_id: Number(s.metadata.sync_variant_id), quantity: 1 }],
+    items: orderItems(s.metadata || {}),
   };
   const confirm = env.PRINTFUL_AUTO_CONFIRM === "true" ? "true" : "false";
   const r = await fetch("https://api.printful.com/orders?confirm=" + confirm, {
@@ -154,6 +200,11 @@ async function webhook(request, env) {
   console.log("printful error", r.status, err);
   return json({ error: "printful error" }, 500); // Stripe to zkusí znovu
 }
+
+// metadata.items = "syncId:ks,syncId:ks" (starší objednávky: sync_variant_id = 1 kus)
+const orderItems = (m) => m.items
+  ? m.items.split(",").map((x) => x.split(":")).map(([id, q]) => ({ sync_variant_id: Number(id), quantity: Number(q) || 1 }))
+  : [{ sync_variant_id: Number(m.sync_variant_id), quantity: 1 }];
 
 const pfStore = (env) => (env.PRINTFUL_STORE_ID ? { "X-PF-Store-Id": String(env.PRINTFUL_STORE_ID) } : {});
 
@@ -183,9 +234,10 @@ async function pfCosts(env, url) {
   const country = (url.searchParams.get("country") || "CZ").toUpperCase().slice(0, 2);
   const h = { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env), "content-type": "application/json" };
   const out = [];
-  for (const [slug, p] of Object.entries(CATALOG)) {
-    for (const [size, id] of Object.entries(p.variants)) {
-      if (!id) continue;
+  const only = url.searchParams.get("slug");
+  for (const [slug, p] of Object.entries(PRODUCTS)) {
+    if (only && slug !== only) continue;
+    for (const [size, [id]] of Object.entries(p.v)) {
       const r = await fetch("https://api.printful.com/orders/estimate-costs", {
         method: "POST", headers: h,
         body: JSON.stringify({ recipient: { country_code: country, zip: "11000", city: "Praha", address1: "Test 1" }, items: [{ sync_variant_id: id, quantity: 1 }] }),

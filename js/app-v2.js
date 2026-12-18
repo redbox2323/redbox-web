@@ -479,10 +479,11 @@
     '<div class="grid artists">' + A.map(acard).join("") + "</div></div></section>";
   const sectionNews = () => '<section class="section" id="news"><div class="wrap"><div class="sec-head"><h2 class="display h2">News</h2><a class="more" href="#/news">All news →</a></div>' +
     '<div class="news-list">' + newsItems().filter((n) => !isCz(n.release && release(n.release))).slice(0, 4).map(nitem).join("") + "</div></div></section>";
-  const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Coming soon.</h2>' +
-    '<p class="lead muted">We\'re preparing Red Box Records merch — tees, caps, hoodies and jerseys. Follow us on Instagram to be the first to know.</p>' +
-    '<div class="row">' + (S.socials.instagram ? '<a class="btn red" href="' + esc(S.socials.instagram) + '" target="_blank" rel="noopener">Follow on Instagram</a>' : "") + '<a class="btn" href="#/shop">Preview</a></div></div>' +
-    '<div class="merch-soon">' + P.filter((p) => p.image).slice(0, 3).map((p) => '<figure><img loading="lazy" src="' + p.image + '" alt="' + esc(p.title) + ' (preview)"><figcaption>Preview</figcaption></figure>').join("") + "</div></div></section>";
+  const MERCH_PICKS = ["wcm-pig-tee", "tm-road-tee", "rbm-hearts-crew"];
+  const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Wear the music.</h2>' +
+    '<p class="lead muted">Tees, hoodies, caps, posters and mugs with the artwork of our records. For adults and kids, printed on demand and shipped across Europe.</p>' +
+    '<div class="row"><a class="btn red" href="#/shop">Shop merch</a></div></div>' +
+    '<div class="merch-soon">' + MERCH_PICKS.map((s) => P.find((p) => p.slug === s)).filter(Boolean).map((p) => '<a href="#/shop"><figure><img loading="lazy" src="' + p.colors[0].img + '" alt="' + esc(p.title) + '"><figcaption>' + esc(artName(p.artist)) + "</figcaption></figure></a>").join("") + "</div></div></section>";
 
   const HOME = {};
 
@@ -1044,16 +1045,124 @@
     }
   }
 
-  pages.shop = () =>
-    '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Shop</h1><p class="lead muted" style="margin-top:20px">Official Red Box Records merch is coming soon. Here is a preview of what we are preparing.</p></header>' +
-    '<div class="grid shop" style="padding-bottom:100px">' + P.map((p) =>
-      '<article class="prod" data-prod="' + p.slug + '"><div class="pimg">' +
-      (p.image ? '<img loading="lazy" src="' + p.image + '" alt="' + esc(p.title) + '">' : '<div class="ph"><span></span>RED<br>BOX</div>') +
-      (p.soldOut ? '<span class="so">Sold out</span>' : "") + "</div>" +
-      '<div class="pb"><div class="pt">' + esc(p.title) + '</div><div class="pp">' + (p.prices ? "from " : "") + price(p.price) + '</div><div class="pd">' + esc(p.description) + "</div>" +
-      (p.sizes.length ? '<div class="sizes" role="group" aria-label="Size">' + p.sizes.map((s) => '<button type="button"' + (p.soldOut ? " disabled" : "") + ">" + s + "</button>").join("") + "</div>" : "") +
-      (p.soldOut ? '<button class="btn" disabled>Sold out</button>' : S.checkout && p.checkout ? '<button type="button" class="btn red buy">Buy</button>' : '<a class="btn red buy" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buy</a>') +
-      "</div></article>").join("") + "</div></div>";
+  // ---------- Merch shop (produkty v js/merch.js, generované z Printfulu) + košík ----------
+  const AUD = [["", "All"], ["unisex", "Unisex"], ["women", "Women"], ["kids", "Kids"], ["acc", "Accessories"]];
+  const artName = (slug) => (artist(slug) ? artist(slug).name : "Red Box Records");
+  const shopF = { a: "", t: "" };
+  const prodVisible = (p) => (!shopF.a || p.artist === shopF.a) && (!shopF.t || p.aud === shopF.t);
+  const colorPrices = (p, c) => p.sizes.map((z) => p.prices[c + "|" + z]).filter((x) => x != null);
+  const priceLabel = (list) => (Math.min(...list) !== Math.max(...list) ? "from " : "") + price(Math.min(...list));
+  const prodCard = (p) => {
+    const c0 = p.colors[0];
+    const oneSize = p.sizes.length === 1;
+    return '<article class="prod" data-prod="' + p.slug + '"' + (prodVisible(p) ? "" : " hidden") + '><div class="pimg"><img loading="lazy" src="' + c0.img + '" alt="' + esc(p.title + (c0.n ? " – " + c0.n : "")) + '"></div>' +
+      '<div class="pb"><div class="pa">' + esc(artName(p.artist)) + " · " + esc(p.kind) + '</div><div class="pt">' + esc(p.title) + '</div><div class="pp">' + priceLabel(colorPrices(p, c0.n)) + '</div><div class="pd">' + esc(p.description) + "</div>" +
+      (p.colors.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + p.colors.map((c, i) => '<button type="button" style="--c:' + c.hex + '" title="' + esc(c.n) + '" aria-label="' + esc(c.n) + '"' + (i ? "" : ' class="on"') + "></button>").join("") + '<span class="cname">' + esc(c0.n) + "</span></div>" : "") +
+      (oneSize ? "" : '<div class="sizes" role="group" aria-label="Size">' + p.sizes.map((z) => '<button type="button"' + (p.prices[c0.n + "|" + z] == null ? " disabled" : "") + ">" + esc(z) + "</button>").join("") + "</div>") +
+      (S.checkout ? '<button type="button" class="btn red add">Add to cart</button>' : '<button class="btn" disabled>Coming soon</button>') +
+      "</div></article>";
+  };
+  const chips = (key, list) => '<div class="chips" data-f="' + key + '">' + list.map(([v, l]) => '<button type="button" data-v="' + v + '"' + (shopF[key] === v ? ' class="on"' : "") + ">" + esc(l) + "</button>").join("") + "</div>";
+  pages.shop = () => {
+    const arts = [...new Set(P.map((p) => p.artist))];
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Shop</h1><p class="lead muted" style="margin-top:20px">Official merch from Red Box Records and our artists: album art, lyrics and logos on tees, hoodies, caps, posters and more. Every piece is printed on demand for you in Europe. Shipping is calculated in the cart.</p></header>' +
+      '<div class="shop-filters">' + chips("a", [["", "All artists"], ...arts.map((a) => [a, artName(a)])]) + chips("t", AUD) + "</div>" +
+      '<div class="grid shop" style="padding-bottom:100px">' + P.map(prodCard).join("") + '</div><p class="shop-empty muted" hidden>Nothing here yet. Try another filter.</p></div>';
+  };
+
+  // Košík: localStorage, doprava se počítá na serveru podle země (Printful), platba přes Stripe Checkout
+  const SHIP = ["CZ", "SK", "PL", "DE", "AT", "HU", "SI", "HR", "IT", "FR", "BE", "NL", "LU", "DK", "SE", "FI", "IE", "ES", "PT", "EE", "LV", "LT", "RO", "BG", "GR", "GB", "CH", "NO"];
+  const cart = {
+    items: (() => { try { return JSON.parse(localStorage.getItem("rb-cart")) || []; } catch { return []; } })(),
+    country: localStorage.getItem("rb-country") || "CZ",
+    ship: null,
+    save() { localStorage.setItem("rb-cart", JSON.stringify(this.items)); localStorage.setItem("rb-country", this.country); },
+  };
+  cart.items = cart.items.filter((i) => { const p = P.find((x) => x.slug === i.slug); return p && p.prices[i.color + "|" + i.size] != null; });
+  const countryName = (() => { try { const d = new Intl.DisplayNames(["en"], { type: "region" }); return (c) => d.of(c); } catch { return (c) => c; } })();
+  const cartCount = () => cart.items.reduce((t, i) => t + i.qty, 0);
+  const lineInfo = (i) => { const p = P.find((x) => x.slug === i.slug); const c = p.colors.find((x) => x.n === i.color) || p.colors[0]; return { p, img: c.img, unit: p.prices[i.color + "|" + i.size] }; };
+  const cartSub = () => cart.items.reduce((t, i) => t + lineInfo(i).unit * i.qty, 0);
+  function cartUi() {
+    let btn = $("#cart-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "cart-btn"; btn.className = "cart-btn"; btn.type = "button";
+      btn.addEventListener("click", () => openCart(true));
+      $(".top").insertBefore(btn, $(".burger"));
+      const d = document.createElement("aside");
+      d.id = "cart"; d.className = "cart"; d.hidden = true; d.setAttribute("aria-label", "Cart");
+      document.body.appendChild(d);
+      d.addEventListener("click", cartClick);
+      d.addEventListener("change", (e) => { if (e.target.name === "country") { cart.country = e.target.value; cart.save(); quote(); } });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !d.hidden) openCart(false); });
+    }
+    const n = cartCount();
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>' + n + "</span>";
+    btn.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
+    btn.hidden = !n && !location.hash.startsWith("#/shop") && !location.hash.startsWith("#/merch");
+    if (!$("#cart").hidden) drawCart();
+  }
+  function drawCart() {
+    const d = $("#cart"), sub = cartSub();
+    const ship = cart.ship;
+    d.innerHTML = '<div class="cart-in"><div class="cart-hd"><h2 class="display">Cart</h2><button type="button" class="x" data-c="close" aria-label="Close cart">✕</button></div>' +
+      (cart.items.length ? '<ul class="cart-list">' + cart.items.map((i, k) => {
+        const L = lineInfo(i);
+        return '<li><img src="' + L.img + '" alt=""><div><div class="ct">' + esc(L.p.title) + '</div><div class="cv">' + esc([i.color, i.size].filter((x) => x && x !== "One size").join(" / ")) + '</div>' +
+          '<div class="cq"><button type="button" data-c="dec" data-k="' + k + '" aria-label="Fewer">−</button><span>' + i.qty + '</span><button type="button" data-c="inc" data-k="' + k + '" aria-label="More">+</button><button type="button" class="rm" data-c="rm" data-k="' + k + '">Remove</button></div></div><div class="cp">' + price(L.unit * i.qty) + "</div></li>";
+      }).join("") + "</ul>" +
+      '<label class="cart-country">Ship to<select name="country">' + SHIP.map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
+      '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.czk)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.czk) : "…") + "</dd></dl>" +
+      '<button type="button" class="btn red pay" data-c="pay"' + (ship && !ship.err ? "" : " disabled") + ">Checkout</button>" +
+      '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>'
+      : '<p class="muted">Your cart is empty.</p><a class="btn" href="#/shop" data-c="close">Browse merch</a>') + "</div>";
+  }
+  let quoteSeq = 0;
+  async function quote() {
+    cart.ship = null;
+    if (!$("#cart").hidden) drawCart();
+    if (!cart.items.length) return;
+    const seq = ++quoteSeq;
+    let r;
+    try {
+      const res = await fetch("/api/shipping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: cart.items, country: cart.country }) });
+      r = res.ok ? await res.json() : { err: 1 };
+    } catch { r = { err: 1 }; }
+    if (seq !== quoteSeq) return;
+    cart.ship = r;
+    if (!$("#cart").hidden) drawCart();
+  }
+  function openCart(on) {
+    const d = $("#cart");
+    d.hidden = !on;
+    document.body.classList.toggle("cart-open", on);
+    if (on) { drawCart(); quote(); const x = d.querySelector(".x"); if (x) x.focus(); }
+  }
+  async function cartClick(e) {
+    if (e.target === $("#cart")) return openCart(false);
+    const b = e.target.closest("[data-c]");
+    if (!b) return;
+    const c = b.dataset.c, k = Number(b.dataset.k);
+    if (c === "close") return openCart(false);
+    if (c === "inc" && cartCount() < 20) cart.items[k].qty = Math.min(10, cart.items[k].qty + 1);
+    if (c === "dec") { cart.items[k].qty--; if (!cart.items[k].qty) cart.items.splice(k, 1); }
+    if (c === "rm") cart.items.splice(k, 1);
+    if (c === "pay") {
+      b.disabled = true; b.textContent = "…";
+      try {
+        const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: cart.items, country: cart.country }) });
+        const d = await r.json();
+        if (d.url) { location.href = d.url; return; }
+        throw new Error(d.error);
+      } catch {
+        b.textContent = "Payment not available, try again later";
+        setTimeout(() => { b.textContent = "Checkout"; b.disabled = false; }, 3000);
+      }
+      return;
+    }
+    cart.save(); cartUi(); quote();
+  }
 
   // Odkazy (dřív samostatná stránka Links) jsou teď součástí Contact
   const linkCards = () => {
@@ -1174,33 +1283,60 @@
   }
 
   function bind() {
+    if ($("#cart") && !$("#cart").hidden) openCart(false);
+    document.querySelectorAll(".shop-filters .chips").forEach((g) => g.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      shopF[g.dataset.f] = b.dataset.v;
+      g.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      let n = 0;
+      document.querySelectorAll(".grid.shop .prod").forEach((el) => { const v = prodVisible(P.find((p) => p.slug === el.dataset.prod)); el.hidden = !v; n += v; });
+      $(".shop-empty").hidden = !!n;
+    }));
     document.querySelectorAll(".prod").forEach((el) => {
-      const btns = el.querySelectorAll(".sizes button"), buy = el.querySelector(".buy");
-      if (buy && btns.length) {
-        buy.addEventListener("click", (e) => { if (!el.querySelector(".sizes .on")) { e.preventDefault(); el.querySelector(".sizes").animate([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], 240); } });
-      }
-      btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.classList.remove("on")); b.classList.add("on"); if (buy) buy.textContent = "Buy · " + b.textContent; const pr = P.find((x) => x.slug === el.dataset.prod); const pp = el.querySelector(".pp"); if (pr && pr.prices && pp) pp.textContent = price(pr.prices[b.textContent] || pr.price); }));
-      // Vlastní pokladna (Stripe Checkout přes /api/checkout, objednávka jde sama do Printfulu)
-      if (S.checkout && buy && buy.tagName === "BUTTON") buy.addEventListener("click", async () => {
-        const on = el.querySelector(".sizes .on");
-        if (btns.length && !on) { buy.textContent = "Select a size first"; setTimeout(() => { if (!el.querySelector(".sizes .on")) buy.textContent = "Buy"; }, 1800); return; }
-        const label = buy.textContent;
-        buy.disabled = true; buy.textContent = "…";
-        try {
-          const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: el.dataset.prod, size: on ? on.textContent : "" }) });
-          const d = await r.json();
-          if (d.url) { location.href = d.url; return; }
-          throw new Error(d.error);
-        } catch (err) {
-          buy.textContent = "Not available yet"; setTimeout(() => { buy.textContent = label; buy.disabled = false; }, 2500);
+      const p = P.find((x) => x.slug === el.dataset.prod);
+      if (!p) return;
+      const st = { c: p.colors[0].n, z: p.sizes.length === 1 ? p.sizes[0] : null };
+      const add = el.querySelector(".add"), pp = el.querySelector(".pp"), img = el.querySelector(".pimg img");
+      const sizeBtns = el.querySelectorAll(".sizes button");
+      const sync = () => {
+        pp.textContent = st.z != null && p.prices[st.c + "|" + st.z] != null ? price(p.prices[st.c + "|" + st.z]) : priceLabel(colorPrices(p, st.c));
+        sizeBtns.forEach((b) => { b.disabled = p.prices[st.c + "|" + b.textContent] == null; b.classList.toggle("on", b.textContent === st.z && !b.disabled); });
+        if (st.z != null && p.prices[st.c + "|" + st.z] == null) st.z = null;
+        if (add) add.textContent = "Add to cart" + (st.z && sizeBtns.length ? " · " + st.z : "");
+      };
+      el.querySelectorAll(".swatches button").forEach((b, i) => b.addEventListener("click", () => {
+        const c = p.colors[i];
+        st.c = c.n; img.src = c.img; img.alt = p.title + " – " + c.n;
+        el.querySelectorAll(".swatches button").forEach((x) => x.classList.toggle("on", x === b));
+        el.querySelector(".cname").textContent = c.n;
+        sync();
+      }));
+      sizeBtns.forEach((b) => b.addEventListener("click", () => { st.z = b.textContent; sync(); }));
+      if (add) add.addEventListener("click", () => {
+        if (st.z == null) {
+          add.textContent = "Select a size first";
+          el.querySelector(".sizes").animate([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], 240);
+          setTimeout(sync, 1600);
+          return;
         }
+        if (cartCount() >= 20) return;
+        const ex = cart.items.find((i) => i.slug === p.slug && i.color === st.c && i.size === st.z);
+        if (ex) ex.qty = Math.min(10, ex.qty + 1); else cart.items.push({ slug: p.slug, color: st.c, size: st.z, qty: 1 });
+        cart.save(); cartUi();
+        add.textContent = "Added ✓";
+        const cb = $("#cart-btn"); if (cb) cb.animate([{ transform: "scale(1.25)" }, { transform: "none" }], 300);
+        setTimeout(sync, 1400);
       });
     });
     if (document.querySelector(".grid.shop") && /[?&]paid=1/.test(location.search)) {
+      cart.items = []; cart.save();
+      history.replaceState(null, "", location.pathname + location.hash);
       const n = document.createElement("p"); n.className = "lead"; n.style.marginTop = "16px";
       n.textContent = "Thank you for your order! A confirmation is on its way to your e-mail.";
       document.querySelector(".page-head").appendChild(n);
     }
+    cartUi();
     const f = $("#cform");
     if (f) f.addEventListener("submit", async (e) => {
       e.preventDefault();
