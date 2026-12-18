@@ -1557,11 +1557,12 @@
     history.replaceState(history.state, "", "#/shop/product/" + p.slug + (qs ? "?" + qs : ""));
   }
   function pdpMsg(html) { const m = $(".pdp-msg"); if (m) m.innerHTML = html; }
+  const ZOOM = 2.4;
   function lightbox(start) {
     const g = gallery(pdp.p, pdp.c).list; let i = start; const back = document.activeElement;
     const box = document.createElement("div");
     box.className = "lbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", pdp.p.title + " photos");
-    const draw = () => { box.innerHTML = '<div class="lbox-in"><img src="' + g[i].src + '" alt="' + esc(g[i].alt || "") + '"></div><button type="button" class="lbox-x" aria-label="Close">✕</button>' + (g.length > 1 ? '<button type="button" class="pdp-arr prev" aria-label="Previous photo">‹</button><button type="button" class="pdp-arr next" aria-label="Next photo">›</button>' : "") + '<p class="lbox-hint">' + (i + 1) + " / " + g.length + " · click the photo to zoom</p>"; };
+    const draw = () => { box.innerHTML = '<div class="lbox-in"><img src="' + g[i].src + '" alt="' + esc(g[i].alt || "") + '"></div><button type="button" class="lbox-x" aria-label="Close">✕</button>' + (g.length > 1 ? '<button type="button" class="pdp-arr prev" aria-label="Previous photo">‹</button><button type="button" class="pdp-arr next" aria-label="Next photo">›</button>' : "") + '<p class="lbox-hint">' + (i + 1) + " / " + g.length + " · click the photo to zoom, move to look around</p>"; box.classList.remove("zoomed"); };
     const close = () => { box.remove(); document.removeEventListener("keydown", key, true); document.body.classList.remove("cart-open"); if (back) back.focus(); };
     const go = (d) => { i = (i + d + g.length) % g.length; draw(); box.querySelector(".lbox-x").focus(); };
     const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } else if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); else if (e.key === "Tab") { const f = [...box.querySelectorAll("button")]; const k = f.indexOf(document.activeElement); if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && k === f.length - 1) { e.preventDefault(); f[0].focus(); } } };
@@ -1570,8 +1571,26 @@
       if (e.target.closest(".prev")) return go(-1);
       if (e.target.closest(".next")) return go(1);
       const im = e.target.closest(".lbox-in img");
-      if (im) { const z = box.classList.toggle("zoomed"); const inn = box.querySelector(".lbox-in"); if (z) { const r = im.getBoundingClientRect(); requestAnimationFrame(() => { inn.scrollLeft = (e.clientX - r.left) / r.width * inn.scrollWidth - inn.clientWidth / 2; inn.scrollTop = (e.clientY - r.top) / r.height * inn.scrollHeight - inn.clientHeight / 2; }); } }
+      if (im && !moved) { if (box.classList.toggle("zoomed")) { base = im.getBoundingClientRect(); pos = { x: e.clientX, y: e.clientY }; place(); } else im.style.transform = ""; }
+      else if (!moved && box.classList.contains("zoomed") && e.target.closest(".lbox-in")) { box.classList.remove("zoomed"); const i2 = box.querySelector(".lbox-in img"); if (i2) i2.style.transform = ""; }
     });
+    // Přiblížení: obraz se zvětší a jeho okraje dosáhnou okrajů obrazovky – myš (nebo tažení prstem) ukazuje, kam se dívat
+    let moved = false, drag = null, base = null, pos = { x: 0, y: 0 };
+    const place = () => {
+      const im = box.querySelector(".lbox-in img"); if (!im || !base) return;
+      const vw = innerWidth, vh = innerHeight, W = base.width * ZOOM, H = base.height * ZOOM;
+      const fx = Math.min(1, Math.max(0, pos.x / vw)), fy = Math.min(1, Math.max(0, pos.y / vh));
+      const left = W > vw ? -(W - vw) * fx : (vw - W) / 2, top = H > vh ? -(H - vh) * fy : (vh - H) / 2;
+      im.style.transformOrigin = "0 0"; im.style.transform = "translate(" + (left - base.left) + "px," + (top - base.top) + "px) scale(" + ZOOM + ")";
+    };
+    box.addEventListener("pointerdown", (e) => { moved = false; if (e.pointerType !== "mouse" && box.classList.contains("zoomed")) drag = { x: e.clientX, y: e.clientY, p: { ...pos } }; });
+    box.addEventListener("pointermove", (e) => {
+      if (!box.classList.contains("zoomed")) return;
+      if (e.pointerType === "mouse") { pos = { x: e.clientX, y: e.clientY }; return place(); }
+      if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      pos = { x: drag.p.x - dx * 1.5, y: drag.p.y - dy * 1.5 }; place();
+    });
+    box.addEventListener("pointerup", () => { drag = null; });
     draw(); document.body.appendChild(box); document.body.classList.add("cart-open");
     document.addEventListener("keydown", key, true); box.querySelector(".lbox-x").focus();
   }

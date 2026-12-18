@@ -83,11 +83,10 @@
 .pdp-mus h2{margin:12px 0 6px}
 .pdp-rel h2{margin-bottom:24px}
 
-.lbox{position:fixed;inset:0;z-index:120;background:rgba(10,9,9,.96);display:grid;place-items:center}
-.lbox-in{width:100vw;height:100vh;overflow:auto;display:grid;place-items:center}
-.lbox-in img{max-width:96vw;max-height:92vh;object-fit:contain;cursor:zoom-in;background:#e9e4dc}
-.lbox.zoomed .lbox-in{place-items:start}
-.lbox.zoomed .lbox-in img{max-width:none;max-height:none;width:220vw;cursor:zoom-out}
+.lbox{position:fixed;inset:0;z-index:120;background:#0a0909;display:grid;place-items:center}
+.lbox-in{width:100vw;height:100vh;overflow:hidden;display:grid;place-items:center;touch-action:none}
+.lbox-in img{max-width:96vw;max-height:92vh;object-fit:contain;cursor:zoom-in;background:var(--tile);transition:transform .25s ease}
+.lbox.zoomed .lbox-in img{cursor:zoom-out;transition:none}
 .lbox-x{position:fixed;top:14px;right:14px;width:48px;height:48px;border:0;background:rgba(14,12,12,.8);color:var(--paper);font-size:22px;cursor:pointer}
 .lbox .pdp-arr{position:fixed}
 .lbox-hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font:500 12px/1 var(--mono);color:var(--mute);margin:0}
