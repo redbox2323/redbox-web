@@ -1048,7 +1048,6 @@
   // ---------- Merch shop (produkty v js/merch.js, generované z Printfulu) + košík ----------
   // Výrobní data: js/merch.js (varianty, ceny). Redakce: js/merch-editorial.js (texty, barvy, fotky, hudba, doporučení).
   // Parametry výrobku: assets/merch/specs.json (tools/merch/specs.py, veřejný katalog Printfulu).
-  const AUD = [["", "All"], ["unisex", "Unisex"], ["women", "Women"], ["kids", "Kids"], ["acc", "Accessories"]];
   const artName = (slug) => (artist(slug) ? artist(slug).name : "Red Box Records");
   const ED = (window.MERCH_EDITORIAL && window.MERCH_EDITORIAL.products) || {};
   const ed = (p) => ED[p.slug] || {};
@@ -1056,8 +1055,6 @@
   const prodBy = (slug) => P.find((x) => x.slug === slug);
   const isPublished = (p) => ed(p).published !== false;
   const prodUrl = (p, c) => "#/shop/product/" + p.slug + (c && p.colors.length > 1 ? "?c=" + q(c) : "");
-  const shopF = { a: "", t: "" };
-  const prodVisible = (p) => isPublished(p) && (!shopF.a || p.artist === shopF.a) && (!shopF.t || p.aud === shopF.t);
   const vPrice = (p, c, z) => p.prices[c + "|" + z];
   const colorPrices = (p, c) => p.sizes.map((z) => vPrice(p, c, z)).filter((x) => x != null);
   const priceLabel = (list) => (list.length ? (Math.min(...list) !== Math.max(...list) ? "from " : "") + price(Math.min(...list)) : "");
@@ -1093,26 +1090,300 @@
   document.addEventListener("error", (e) => { if (e.target.tagName === "IMG" && e.target.closest(".prod,.pdp,.lbox,.cart")) imgFail(e.target); }, true);
 
   const swatchBtns = (p, list, cur) => list.map((c) => '<button type="button" data-c="' + esc(c.n) + '" style="--c:' + c.hex + '" title="' + esc(c.n) + '" aria-label="' + esc(c.n) + '" aria-pressed="' + (c.n === cur) + '"' + (c.n === cur ? ' class="on"' : "") + "></button>").join("");
+  // ---------- Výloha obchodu #/shop: hlavička, výběry, filtry, řazení (zadání 01 · MERCH_SHOP_UX) ----------
+  const SHOP = (window.MERCH_EDITORIAL && window.MERCH_EDITORIAL.shop) || {};
+  const COLLS = (SHOP.collections || []).map((c) => ({ ...c, products: (c.products || []).filter((s) => { const p = prodBy(s); return p && isPublished(p); }) })).filter((c) => c.products.length);
+  const collBy = (s) => COLLS.find((c) => c.slug === s);
+  const TYPES = [
+    ["tees", "T-Shirts", (p) => p.kind === "Tee"], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
+    ["jackets", "Jackets", (p) => p.kind === "Jacket"], ["jerseys", "Jerseys", (p) => p.kind === "Jersey"], ["headwear", "Headwear", (p) => /^(Cap|Beanie)$/.test(p.kind)],
+    ["accessories", "Accessories", (p) => /^(Bag|Sticker|Patch|Notebook|Socks)$/.test(p.kind)], ["prints", "Art Prints", (p) => p.kind === "Poster"],
+    ["home", "Home", (p) => p.kind === "Mug"], ["kids", "Kids", (p) => p.aud === "kids"],
+  ];
+  const FITS = [["unisex", "Unisex"], ["women", "Women"], ["kids", "Kids"]];
+  const PRICES = [["0-499", "Under 500 Kč"], ["500-999", "500–999 Kč"], ["1000-", "1 000 Kč and more"]];
+  const SORTS = [["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
+  const APPAREL = /^(Tee|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
+  // Barevné rodiny pro filtr podle odstínu vzorku (název barvy zůstává z Printfulu)
+  const FAMILIES = [["black", "Black", "#111"], ["white", "White & cream", "#f3eee6"], ["grey", "Grey", "#8a8a8a"], ["red", "Red & pink", "#d71920"], ["orange", "Orange & yellow", "#e8a33d"], ["green", "Green", "#5f7a4a"], ["blue", "Blue", "#2f4a7a"], ["purple", "Purple", "#8a6bb0"], ["brown", "Brown & beige", "#8a6a4a"]];
+  function family(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return "grey";
+    const n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    if (l < 0.16) return "black";
+    if (s < 0.14) return l > 0.82 ? "white" : l < 0.22 ? "black" : "grey";
+    let h = d === 0 ? 0 : mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4); if (h < 0) h += 360;
+    if (l > 0.8 && h > 25 && h < 70) return "white";
+    if (h < 15 || h >= 330) return "red";
+    if (h < 45) return l < 0.45 || s < 0.45 ? "brown" : "orange";
+    if (h < 70) return s < 0.4 ? "brown" : "orange";
+    if (h < 170) return "green";
+    if (h < 255) return "blue";
+    return h < 300 ? "purple" : "red";
+  }
+  const SIZE_ORDER = ["12M", "18M", "24M", "2", "3", "4", "5/6", "8", "10", "12", "14", "16", "18", "20", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
+  const sizeRank = (z) => { const i = SIZE_ORDER.indexOf(z); return i < 0 ? 999 : i; };
+  const relDate = (s) => (release(s) ? release(s).date : "");
+  // Datum novosti: nejnovější album, ke kterému je výrobek přiřazen (výběr nebo hudební vazba)
+  const prodDate = (p) => [ed(p).music && ed(p).music.release, ...COLLS.filter((c) => c.products.includes(p.slug)).map((c) => c.release)].filter(Boolean).map(relDate).sort().pop() || "";
+  const shopQ = { a: "", coll: "", type: "", fit: "", size: "", color: "", price: "", sort: "featured" };
+  const SHOP_KEYS = Object.keys(shopQ);
+  const cardColor = {}; // barva změněná na kartě (drží se i po návratu z detailu)
+  const filtersOn = () => ["a", "coll", "type", "fit", "size", "color", "price"].some((k) => shopQ[k]);
+  // Varianty výrobku, které projdou filtrem velikosti, barvy a ceny (kombinace musí existovat na jedné variantě)
+  function matchVariants(p, q = shopQ) {
+    const out = [];
+    for (const c of colorList(p)) {
+      if (q.color && family(c.hex) !== q.color) continue;
+      for (const z of p.sizes) {
+        const v = vPrice(p, c.n, z);
+        if (v == null || (q.size && z !== q.size)) continue;
+        if (q.price) { const [lo, hi] = q.price.split("-").map((x) => (x === "" ? null : Number(x))); if ((lo != null && v < lo) || (hi != null && v > hi)) continue; }
+        out.push({ c: c.n, z, v });
+      }
+    }
+    return out;
+  }
+  function shopMatch(p, q = shopQ) {
+    if (!isPublished(p)) return false;
+    if (q.a && p.artist !== q.a) return false;
+    if (q.coll) { const c = collBy(q.coll); if (!c || !c.products.includes(p.slug)) return false; }
+    if (q.type) { const t = TYPES.find((x) => x[0] === q.type); if (t && !t[2](p)) return false; }
+    if (q.fit && p.aud !== q.fit) return false;
+    if (q.size || q.color || q.price) return matchVariants(p, q).length > 0;
+    return true;
+  }
+  const withQ = (patch) => { const q = { ...shopQ, ...patch }; if (patch.a !== undefined && q.coll && collBy(q.coll) && collBy(q.coll).artist !== q.a && q.a) q.coll = ""; return q; };
+  const shopHref = (q) => { const u = new URLSearchParams(); SHOP_KEYS.forEach((k) => { if (q[k] && !(k === "sort" && q[k] === "featured")) u.set(k, q[k]); }); const s = u.toString(); return "#/shop" + (s ? "?" + s : ""); };
+  function featuredRank(p) {
+    if (shopQ.coll) { const c = collBy(shopQ.coll); return c ? c.products.indexOf(p.slug) : 0; }
+    const so = ed(p).sortOrder; return so != null ? so : 1000 + P.indexOf(p);
+  }
+  function sorted(list) {
+    const minP = (p) => Math.min(...matchVariants(p).map((x) => x.v));
+    const by = { featured: (a, b) => featuredRank(a) - featuredRank(b), newest: (a, b) => (prodDate(b) > prodDate(a) ? 1 : prodDate(b) < prodDate(a) ? -1 : featuredRank(a) - featuredRank(b)), "price-asc": (a, b) => minP(a) - minP(b), "price-desc": (a, b) => minP(b) - minP(a) }[shopQ.sort] || (() => 0);
+    return [...list].sort(by);
+  }
+  // Barva karty: změněná na kartě > odpovídá filtru barvy > výchozí
+  function cardStart(p) {
+    const ok = (c) => !c || !(shopQ.size || shopQ.color || shopQ.price) || matchVariants(p).some((x) => x.c === c);
+    if (cardColor[p.slug] && ok(cardColor[p.slug])) return cardColor[p.slug];
+    const s = startColor(p); if (ok(s)) return s;
+    const m = matchVariants(p)[0]; return m ? m.c : s;
+  }
+
+  // ----- hlavička: výběr > interpret > kampaň labelu -----
+  const prodImgs = (slugs, n) => slugs.map(prodBy).filter((p) => p && isPublished(p)).slice(0, n).map((p) => { const g = gallery(p, startColor(p)); return '<img src="' + g.primary.src + '" alt="" width="800" height="800">'; }).join("");
+  function shopHero() {
+    const c = shopQ.coll && collBy(shopQ.coll), a = shopQ.a, h = SHOP.hero || {};
+    let d;
+    if (c) {
+      const r = release(c.release);
+      d = { kind: "coll", kicker: artName(c.artist) + " · Collection", title: c.title, text: c.text, bg: r && r.cover, blur: true, imgs: prodImgs(c.products, 3),
+        actions: r ? [{ label: "Play the album", play: r.slug }] : [] };
+    } else if (a) {
+      const ar = artist(a), o = (SHOP.artists || {})[a] || {};
+      d = { kind: "artist", kicker: "Merch", title: o.title || artName(a), text: o.text || (ar && ar.tagline) || "", bg: o.image || (ar && (ar.hero || ar.header)), focus: o.focus || "50% 30%",
+        actions: ar ? [{ label: "Listen to " + ar.name, href: "#/artist/" + a }] : [] };
+    } else {
+      const r = h.release && release(h.release);
+      d = { kind: "camp", kicker: h.kicker, title: h.title, text: h.text, bg: (h.image && h.image.desktop) || (r && r.cover), bgM: h.image && h.image.mobile, blur: !(h.image && h.image.desktop),
+        focus: h.image && h.image.focus, imgs: h.image && h.image.desktop ? "" : prodImgs(h.products || [], 3), actions: h.actions || [], logo: h.logo, align: h.align, accent: h.accent, overlay: h.overlay };
+      if (filtersOn()) d.compact = true;
+    }
+    if (!d.title) return "";
+    const acts = (d.actions || []).filter((x) => x && x.label && (x.href || x.play)).slice(0, 2).map((x, i) => x.play
+      ? '<button type="button" class="btn' + (i ? "" : " red") + '" data-play-release="' + esc(x.play) + '"><span class="tri"></span>' + esc(x.label) + "</button>"
+      : '<a class="btn' + (i ? "" : " red") + '" href="' + esc(x.href) + '">' + esc(x.label) + "</a>").join("");
+    const style = "--ov:" + (d.overlay != null ? d.overlay : 0.6) + (d.accent ? ";--acc:" + d.accent : "") + (d.focus ? ";--focus:" + d.focus : "");
+    return '<header class="shop-hero ' + d.kind + (d.compact ? " compact" : "") + " al-" + (d.align || "left") + '" style="' + esc(style) + '">' +
+      (d.bg ? '<picture class="sh-bg' + (d.blur ? " blur" : "") + '">' + (d.bgM ? '<source media="(max-width:700px)" srcset="' + esc(d.bgM) + '">' : "") + '<img src="' + esc(d.bg) + '" alt="" fetchpriority="high"></picture>' : "") +
+      '<div class="wrap sh-in"><div class="sh-txt">' + (d.logo ? '<img class="sh-logo" src="' + esc(d.logo) + '" alt="">' : "") +
+      '<span class="kicker red">' + esc(d.kicker || "Merch") + '</span><h1 class="display sh-h">' + esc(d.title) + "</h1>" +
+      (d.text ? '<p class="sh-p">' + esc(d.text) + "</p>" : "") + (acts && !d.compact ? '<div class="row">' + acts + "</div>" : "") +
+      (d.kind !== "camp" ? '<a class="sh-back" href="' + shopHref({ sort: shopQ.sort }) + '">← All artists</a>' : "") + "</div>" +
+      (d.imgs && !d.compact ? '<div class="sh-prods" aria-hidden="true">' + d.imgs + "</div>" : "") + "</div></header>";
+  }
+  // Přímá cesta k interpretovi (portréty) + Shop all
+  const artistPath = () => {
+    const arts = [...new Set(P.filter(isPublished).map((p) => p.artist))];
+    return '<nav class="shop-path" aria-label="Shop by artist"><a class="sp-all" href="' + shopHref({ sort: shopQ.sort }) + '"' + (!shopQ.a ? ' aria-current="true"' : "") + "><span>All</span>Shop all</a>" +
+      arts.map((a) => { const ar = artist(a); return '<a href="' + shopHref({ a, sort: shopQ.sort }) + '"' + (shopQ.a === a ? ' aria-current="true"' : "") + ">" + (ar && ar.avatar ? '<img src="' + ar.avatar + '" alt="" loading="lazy" width="64" height="64">' : '<span class="sp-lbl" aria-hidden="true"></span>') + esc(artName(a)) + "</a>"; }).join("") + "</nav>";
+  };
+  const collTiles = () => {
+    const list = COLLS.filter((c) => c.featured).slice(0, 4);
+    if (!list.length) return "";
+    return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">Featured Collections</h2></div><div class="coll-grid">' + list.map((c) => {
+      const r = release(c.release);
+      return '<a class="coll" href="' + shopHref({ coll: c.slug, a: c.artist }) + '">' + (r ? '<img class="cbg" src="' + r.cover + '" alt="" loading="lazy">' : "") + '<span class="cprod">' + prodImgs(c.products, 1) + '</span><span class="ctxt"><small>' + esc(artName(c.artist)) + "</small><b>" + esc(c.title) + "</b><span>" + esc(c.text || "") + "</span></span></a>";
+    }).join("") + "</div></section>";
+  };
+  const picksRow = () => {
+    const list = (SHOP.picks || []).map(prodBy).filter((p) => p && isPublished(p)).slice(0, 8);
+    if (list.length < 3) return "";
+    return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">Editor\'s Picks</h2></div><div class="grid shop picks">' + list.map((p) => prodCard(p)).join("") + "</div></section>";
+  };
+  const artistTiles = () => {
+    const arts = [...new Set(P.filter(isPublished).map((p) => p.artist))].filter(artist);
+    return '<section class="shop-sec by-artist"><div class="sec-head"><h2 class="display h3">Shop by Artist</h2></div><div class="art-grid">' + arts.map((a) => { const ar = artist(a); return '<a href="' + shopHref({ a }) + '"><img src="' + (ar.photo || ar.avatar) + '" alt="" loading="lazy" width="940" height="1175"><span>' + esc(ar.name) + "</span></a>"; }).join("") + "</div></section>";
+  };
+  // ----- filtry -----
+  const optCount = (patch) => P.filter((p) => shopMatch(p, { ...shopQ, ...patch })).length;
+  function filterGroups() {
+    const base = (k) => P.filter((p) => shopMatch(p, { ...shopQ, [k]: "" }));
+    const g = [];
+    const colls = COLLS.filter((c) => !shopQ.a || c.artist === shopQ.a);
+    if (colls.length > 1 || shopQ.coll) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title])]);
+    const fitB = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fitB.some((p) => p.aud === v) || shopQ.fit === v)]);
+    const sz = new Set(); base("size").filter((p) => APPAREL.test(p.kind)).forEach((p) => matchVariants(p, { ...shopQ, size: "" }).forEach((x) => sz.add(x.z)));
+    g.push(["size", "Size", [...sz].filter((z) => z !== "One size").sort((a, b) => sizeRank(a) - sizeRank(b)).map((z) => [z, z])]);
+    const fam = new Set(); base("color").forEach((p) => matchVariants(p, { ...shopQ, color: "" }).forEach((x) => fam.add(family((p.colors.find((c) => c.n === x.c) || {}).hex))));
+    g.push(["color", "Colour", FAMILIES.filter(([v]) => fam.has(v) || shopQ.color === v).map(([v, l, hx]) => [v, l, hx])]);
+    g.push(["price", "Price", PRICES]);
+    return g.filter((x) => x[2].length);
+  }
+  const labelOf = (k, v) => {
+    if (k === "a") return artName(v);
+    if (k === "coll") return (collBy(v) || {}).title || v;
+    const L = { type: TYPES, fit: FITS, price: PRICES, color: FAMILIES }[k];
+    return L ? ((L.find((x) => x[0] === v) || [])[1] || v) : v;
+  };
+  const activePills = () => {
+    const on = ["a", "coll", "type", "fit", "size", "color", "price"].filter((k) => shopQ[k]);
+    if (!on.length) return "";
+    return '<div class="pills" aria-label="Active filters">' + on.map((k) => '<a class="pill" href="' + shopHref(withQ({ [k]: "" })) + '" aria-label="Remove filter ' + esc(labelOf(k, shopQ[k])) + '">' + esc(labelOf(k, shopQ[k])) + ' <span aria-hidden="true">×</span></a>').join("") +
+      '<a class="pill clear" href="' + shopHref({ sort: shopQ.sort }) + '">Clear all</a></div>';
+  };
+  function catalog() {
+    const list = sorted(P.filter((p) => shopMatch(p)));
+    const types = TYPES.filter(([v, , f]) => P.some((p) => f(p) && shopMatch(p, { ...shopQ, type: "" })) || shopQ.type === v);
+    const groups = filterGroups(), nAdv = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
+    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head"><h2 class="display h3" id="sa-h">' + (filtersOn() ? "Products" : "All Products") + "</h2></div>" +
+      '<div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
+      types.map(([v, l]) => '<a href="' + shopHref(withQ({ type: shopQ.type === v ? "" : v })) + '"' + (shopQ.type === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>").join("") + "</div>" +
+      '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
+      '<label class="tb-sort"><span>Sort</span><select name="sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
+      '<p class="tb-count" role="status">' + list.length + (list.length === 1 ? " product" : " products") + "</p></div>" +
+      '<div class="fpanel" id="shop-fp" hidden><div class="fp-in"><div class="fp-hd"><h3 class="display">Filter</h3><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
+      groups.map(([k, t, opts]) => '<fieldset class="fg"><legend>' + t + '</legend><div class="chips' + (k === "color" ? " fams" : "") + '">' + opts.map(([v, l, hx]) => {
+        const on = shopQ[k] === v, n = on ? null : optCount({ [k]: v });
+        return '<a href="' + shopHref(withQ({ [k]: on ? "" : v })) + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + esc(l) + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
+      }).join("") + "</div></fieldset>").join("") +
+      '<div class="fp-ft"><a class="btn small" href="' + shopHref({ a: shopQ.a, sort: shopQ.sort }) + '">Clear filters</a><button type="button" class="btn small red fp-close">Show ' + list.length + " products</button></div></div></div>" +
+      activePills() +
+      (list.length ? '<div class="grid shop">' + list.map((p) => prodCard(p)).join("") + "</div>"
+        : '<div class="shop-empty"><p class="lead muted">Nothing matches all these filters.</p><p>' + activePills() + "</p></div>") + "</section>";
+  }
+  pages.shop = (_, params) => {
+    SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; });
+    if (params) { SHOP_KEYS.forEach((k) => { const v = params.get(k); if (v) shopQ[k] = v; }); if (!shopQ.type && params.get("t")) shopQ.fit = { acc: "", kids: "kids", women: "women", unisex: "unisex" }[params.get("t")] || ""; if (params.get("t") === "acc") shopQ.type = "accessories"; }
+    if (!SORTS.some((s) => s[0] === shopQ.sort)) shopQ.sort = "featured";
+    if (shopQ.a && !P.some((p) => p.artist === shopQ.a)) shopQ.a = "";
+    if (shopQ.coll && !collBy(shopQ.coll)) shopQ.coll = "";
+    const landing = !filtersOn();
+    return '<div class="shop-page">' + shopHero() + '<div class="wrap">' + artistPath() +
+      (landing ? '<p class="shop-sub muted">' + esc(SHOP.subtitle || "") + "</p>" + collTiles() + picksRow() + artistTiles() : "") + catalog() + "</div></div>";
+  };
+  const BADGES = ["New", "Featured", "Limited Edition"];
   const prodCard = (p) => {
-    const list = colorList(p), c0 = startColor(p) || (p.colors[0] && p.colors[0].n), g = gallery(p, c0);
-    const oneSize = p.sizes.length === 1;
-    const desc = ed(p).description || p.description;
-    return '<article class="prod" data-prod="' + p.slug + '"' + (prodVisible(p) ? "" : " hidden") + '><a class="pimg" href="' + prodUrl(p, c0) + '" tabindex="-1" aria-hidden="true">' +
+    const list = colorList(p), c0 = cardStart(p) || (p.colors[0] && p.colors[0].n), g = gallery(p, c0), one = p.sizes.length === 1;
+    const badge = BADGES.includes(ed(p).badge) ? ed(p).badge : "";
+    const prices = shopQ.size || shopQ.price ? matchVariants(p).filter((x) => x.c === c0).map((x) => x.v) : colorPrices(p, c0);
+    return '<article class="prod" data-prod="' + p.slug + '"><div class="pimg"><a class="pimg-a" href="' + prodUrl(p, c0) + '" tabindex="-1" aria-hidden="true">' +
       '<img loading="lazy" src="' + g.primary.src + '" alt="' + esc(g.primary.alt) + '" width="800" height="800">' + (g.hover ? '<img class="hov" loading="lazy" src="' + g.hover.src + '" alt="" width="800" height="800">' : "") + "</a>" +
-      '<div class="pb"><div class="pa">' + esc(artName(p.artist)) + " · " + esc(p.kind) + '</div><a class="pt" href="' + prodUrl(p, c0) + '">' + esc(p.title) + '</a><div class="pp">' + priceLabel(colorPrices(p, c0)) + '</div><div class="pd">' + esc(desc) + "</div>" +
-      (list.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + swatchBtns(p, list, c0) + '<span class="cname">' + esc(c0) + "</span></div>" : "") +
-      (oneSize ? "" : '<div class="sizes" role="group" aria-label="Size">' + p.sizes.map((z) => '<button type="button"' + (vPrice(p, c0, z) == null ? " disabled" : "") + ">" + esc(z) + "</button>").join("") + "</div>") +
-      (S.checkout ? '<button type="button" class="btn red add">Add to cart</button>' : '<button class="btn" disabled>Coming soon</button>') +
+      (badge ? '<span class="badge">' + esc(badge) + "</span>" : "") + (g.hover ? '<span class="pdots" aria-hidden="true"><i class="on"></i><i></i></span>' : "") + "</div>" +
+      '<div class="pb"><div class="pa">' + esc(artName(p.artist)) + '</div><a class="pt" href="' + prodUrl(p, c0) + '">' + esc(p.title) + '</a><div class="pp">' + priceLabel(prices.length ? prices : colorPrices(p, c0)) + "</div>" +
+      (ed(p).cardText ? '<div class="pd">' + esc(ed(p).cardText) + "</div>" : "") +
+      (list.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + swatchBtns(p, list, c0) + '<span class="cname"><span class="sr">Colour: </span>' + esc(c0) + "</span></div>" : list.length === 1 && list[0].n ? '<div class="cname solo">' + esc(list[0].n) + "</div>" : "") +
+      (S.checkout ? '<div class="qa"><button type="button" class="btn small add"' + (one ? "" : ' aria-expanded="false"') + ">" + (one ? "Add to cart" : "Quick add") + "</button>" +
+        (one ? "" : '<div class="qsizes" role="group" aria-label="Choose a size for ' + esc(p.title) + '" hidden>' + p.sizes.map((z) => '<button type="button"' + (vPrice(p, c0, z) == null ? " disabled" : "") + ">" + esc(z) + "</button>").join("") + '<button type="button" class="qx" aria-label="Close sizes">✕</button></div>') + "</div>"
+        : '<button class="btn small" disabled>Coming soon</button>') +
       "</div></article>";
   };
-  const chips = (key, list) => '<div class="chips" data-f="' + key + '">' + list.map(([v, l]) => '<button type="button" data-v="' + v + '"' + (shopF[key] === v ? ' class="on"' : "") + ">" + esc(l) + "</button>").join("") + "</div>";
-  pages.shop = (_, params, sub) => {
-    if (params) { const a = params.get("a"), t = params.get("t"); if (a !== null) shopF.a = a; if (t !== null) shopF.t = t; }
-    const arts = [...new Set(P.map((p) => p.artist))];
-    return '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Shop</h1><p class="lead muted" style="margin-top:20px">Official merch from Red Box Records and our artists: album art, lyrics and logos on tees, hoodies, caps, posters and more. Every piece is printed on demand for you in Europe. Shipping is calculated in the cart.</p></header>' +
-      '<div class="shop-filters">' + chips("a", [["", "All artists"], ...arts.map((a) => [a, artName(a)])]) + chips("t", AUD) + "</div>" +
-      '<div class="grid shop" style="padding-bottom:100px">' + P.filter(isPublished).map(prodCard).join("") + '</div><p class="shop-empty muted" hidden>Nothing here yet. Try another filter.</p></div>';
-  };
+  // ----- výloha: ovladače -----
+  let shopRet = null; // { hash, y, slug } – návrat z detailu na pozici a fokus karty
+  function bindShop() {
+    const root = $(".shop-page"); if (!root) return;
+    // návrat z detailu: stejná adresa výpisu → pozice a fokus původní karty
+    if (shopRet && shopRet.hash === location.hash && lastFrom === "product") {
+      const y = shopRet.y, to = () => window.scrollTo(0, y);
+      to(); requestAnimationFrame(to); setTimeout(to, 250);
+      const t = root.querySelector('.grid.shop:not(.picks) .prod[data-prod="' + CSS.escape(shopRet.slug) + '"] .pt') || root.querySelector('.prod[data-prod="' + CSS.escape(shopRet.slug) + '"] .pt');
+      if (t) t.focus({ preventScroll: true });
+    }
+    root.addEventListener("click", (e) => {
+      const a = e.target.closest("a.pt, a.pimg-a");
+      if (a) { const el = a.closest(".prod"); shopRet = { hash: location.hash, y: window.scrollY, slug: el.dataset.prod }; }
+      const f = e.target.closest(".fpanel a");
+      if (f) { if (f.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; } sessionStorage.setItem("rb-fp", f.textContent.replace(/\s\d+$/, "").trim()); }
+    });
+    const fp = $("#shop-fp"), fb = root.querySelector(".tb-filter");
+    const openFp = (on) => { fp.hidden = !on; fb.setAttribute("aria-expanded", on); document.body.classList.toggle("fp-open", on); if (on) (fp.querySelector(".fp-close") || fp).focus(); else fb.focus(); };
+    if (fb) {
+      fb.addEventListener("click", () => openFp(fp.hidden));
+      fp.querySelectorAll(".fp-close").forEach((b) => b.addEventListener("click", () => openFp(false)));
+      fp.addEventListener("click", (e) => { if (e.target === fp) openFp(false); });
+      fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false); });
+      const keep = sessionStorage.getItem("rb-fp");
+      if (keep !== null) {
+        sessionStorage.removeItem("rb-fp"); openFp(true);
+        const t = [...fp.querySelectorAll("a")].find((x) => x.textContent.replace(/\s\d+$/, "").replace(/×$/, "").trim() === keep);
+        if (t) t.focus();
+      }
+    }
+    const sel = root.querySelector(".tb-sort select");
+    if (sel) sel.addEventListener("change", () => { location.hash = shopHref({ ...shopQ, sort: sel.value }).slice(1); });
+    root.querySelectorAll(".prod").forEach(bindCard);
+    if (/[?&]paid=1/.test(location.search)) {
+      cart.items = []; cart.save();
+      history.replaceState(null, "", location.pathname + location.hash);
+      const n = document.createElement("p"); n.className = "paid lead";
+      n.textContent = "Thank you for your order! A confirmation is on its way to your e-mail.";
+      root.insertBefore(n, root.firstChild);
+    }
+  }
+  function bindCard(el) {
+    const p = prodBy(el.dataset.prod); if (!p) return;
+    const st = { c: cardStart(p) || p.colors[0].n, i: 0 };
+    const img = el.querySelector(".pimg img"), hov = el.querySelector(".pimg .hov"), pp = el.querySelector(".pp"), dots = el.querySelectorAll(".pdots i");
+    const add = el.querySelector(".add"), qs = el.querySelector(".qsizes");
+    const showImg = (i) => { st.i = hov ? i : 0; el.classList.toggle("alt", st.i === 1); dots.forEach((d, k) => d.classList.toggle("on", k === st.i)); };
+    const prices = () => { const m = shopQ.size || shopQ.price ? matchVariants(p).filter((x) => x.c === st.c).map((x) => x.v) : []; return m.length ? m : colorPrices(p, st.c); };
+    el.querySelectorAll(".swatches button").forEach((b) => b.addEventListener("click", () => {
+      st.c = b.dataset.c; cardColor[p.slug] = st.c;
+      const g = gallery(p, st.c);
+      img.src = g.primary.src; img.alt = g.primary.alt;
+      if (hov) { if (g.hover) hov.src = g.hover.src; hov.hidden = !g.hover; }
+      showImg(0);
+      el.querySelectorAll(".pimg-a, .pt").forEach((a) => { a.href = prodUrl(p, st.c); });
+      el.querySelectorAll(".swatches button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      el.querySelector(".cname").lastChild.textContent = st.c;
+      pp.textContent = priceLabel(prices());
+      if (qs) qs.querySelectorAll("button:not(.qx)").forEach((z) => { z.disabled = vPrice(p, st.c, z.textContent) == null; });
+    }));
+    // dotyk: přejetí prstem listuje záběry, klepnutí otevře detail
+    const pa = el.querySelector(".pimg-a"); let sx = null, swiped = false;
+    pa.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; swiped = false; }, { passive: true });
+    pa.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (hov && Math.abs(dx) > 30) { swiped = true; showImg(st.i ? 0 : 1); } }, { passive: true });
+    pa.addEventListener("click", (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } });
+    if (!add) return;
+    const msg = (t) => { const l = add.dataset.l || (add.dataset.l = add.textContent); add.textContent = t; setTimeout(() => { add.textContent = l; }, 1600); };
+    const closeQs = (focus) => { if (!qs) return; qs.hidden = true; add.hidden = false; add.setAttribute("aria-expanded", "false"); if (focus) add.focus(); };
+    add.addEventListener("click", () => {
+      if (!qs) { const r = addToCart(p, st.c, p.sizes[0], 1); msg(typeof r === "string" ? r : "Added ✓"); return; }
+      qs.hidden = false; add.hidden = true; add.setAttribute("aria-expanded", "true");
+      const f = qs.querySelector("button:not(:disabled):not(.qx)"); if (f) f.focus();
+    });
+    if (qs) {
+      qs.addEventListener("keydown", (e) => { if (e.key === "Escape") closeQs(true); });
+      qs.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        if (b.classList.contains("qx")) return closeQs(true);
+        const r = addToCart(p, st.c, b.textContent, 1);
+        closeQs(true); msg(typeof r === "string" ? r : "Added ✓ · " + b.textContent);
+      });
+    }
+  }
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
@@ -1475,7 +1746,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- router ----------
-  let lastPage = null;
+  let lastPage = null, lastFrom = null;
   function route() {
     const raw = location.hash.replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
@@ -1497,13 +1768,14 @@
     document.title = (t ? t + " — " : "") + "Red Box Records";
     // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
     if (!qs || name !== lastPage || name === "home" || name === "product" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
-    lastPage = name;
+    lastFrom = lastPage; lastPage = name;
     if (name === "contact" && id) { const el = document.getElementById(id === "about" ? "about" : "ab-team"); if (el) el.scrollIntoView({ block: "start" }); }
     if (photoObs) document.querySelectorAll(".ab-photo").forEach((el) => photoObs.observe(el));
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);
     if (name === "cz") bindCz();
     if (name === "product") bindPdp();
+    if (name === "shop") bindShop();
     if (name === "release" && params.get("t")) {
       const row = document.querySelector('.tr[data-id="' + CSS.escape(params.get("t")) + '"]');
       if (row) { row.scrollIntoView({ block: "center" }); row.classList.add("flash"); }
@@ -1515,60 +1787,6 @@
 
   function bind() {
     if ($("#cart") && !$("#cart").hidden) openCart(false);
-    document.querySelectorAll(".shop-filters .chips").forEach((g) => g.addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      shopF[g.dataset.f] = b.dataset.v;
-      g.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-      const fq = new URLSearchParams(); if (shopF.a) fq.set("a", shopF.a); if (shopF.t) fq.set("t", shopF.t);
-      history.replaceState(history.state, "", "#/shop" + (fq.toString() ? "?" + fq : ""));
-      let n = 0;
-      document.querySelectorAll(".grid.shop .prod").forEach((el) => { const v = prodVisible(prodBy(el.dataset.prod)); el.hidden = !v; n += v; });
-      $(".shop-empty").hidden = !!n;
-    }));
-    document.querySelectorAll(".grid.shop:not(.mini) .prod").forEach((el) => {
-      const p = prodBy(el.dataset.prod);
-      if (!p) return;
-      const st = { c: startColor(p) || p.colors[0].n, z: p.sizes.length === 1 ? p.sizes[0] : null };
-      const add = el.querySelector(".add"), pp = el.querySelector(".pp"), img = el.querySelector(".pimg img"), hov = el.querySelector(".pimg .hov");
-      const sizeBtns = el.querySelectorAll(".sizes button");
-      const sync = () => {
-        pp.textContent = st.z != null && vPrice(p, st.c, st.z) != null ? price(vPrice(p, st.c, st.z)) : priceLabel(colorPrices(p, st.c));
-        sizeBtns.forEach((b) => { b.disabled = vPrice(p, st.c, b.textContent) == null; b.classList.toggle("on", b.textContent === st.z && !b.disabled); });
-        if (st.z != null && vPrice(p, st.c, st.z) == null) st.z = null;
-        if (add) add.textContent = "Add to cart" + (st.z && sizeBtns.length ? " · " + st.z : "");
-      };
-      el.querySelectorAll(".swatches button").forEach((b) => b.addEventListener("click", () => {
-        st.c = b.dataset.c;
-        const g = gallery(p, st.c);
-        img.src = g.primary.src; img.alt = g.primary.alt;
-        if (hov) { hov.hidden = !g.hover; if (g.hover) hov.src = g.hover.src; }
-        el.querySelectorAll(".pimg, .pt").forEach((a) => { a.href = prodUrl(p, st.c); });
-        el.querySelectorAll(".swatches button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-        el.querySelector(".cname").textContent = st.c;
-        sync();
-      }));
-      sizeBtns.forEach((b) => b.addEventListener("click", () => { st.z = b.textContent; sync(); }));
-      if (add) add.addEventListener("click", () => {
-        if (st.z == null) {
-          add.textContent = "Select a size first";
-          el.querySelector(".sizes").animate([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], 240);
-          const f = el.querySelector(".sizes button:not(:disabled)"); if (f) f.focus();
-          setTimeout(sync, 1600);
-          return;
-        }
-        const res = addToCart(p, st.c, st.z, 1);
-        add.textContent = typeof res === "string" ? res : "Added ✓";
-        setTimeout(sync, 1400);
-      });
-    });
-    if (document.querySelector(".grid.shop") && /[?&]paid=1/.test(location.search)) {
-      cart.items = []; cart.save();
-      history.replaceState(null, "", location.pathname + location.hash);
-      const n = document.createElement("p"); n.className = "lead"; n.style.marginTop = "16px";
-      n.textContent = "Thank you for your order! A confirmation is on its way to your e-mail.";
-      document.querySelector(".page-head").appendChild(n);
-    }
     cartUi();
     const f = $("#cform");
     if (f) f.addEventListener("submit", async (e) => {
