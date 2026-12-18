@@ -1,0 +1,63 @@
+import json, math, os, re, subprocess, io
+from PIL import Image
+from meta import M
+RATE = 25.0      # Kč za 1 €
+VAT = 1.21
+MARGIN = 1.30
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
+os.chdir(HERE)
+H = ['-H', 'Authorization: Bearer ' + os.environ['PRINTFUL_API_TOKEN'], '-H', 'X-PF-Store-Id: 19230658']
+SIZE_ORDER = ['NB','0-3m','3-6m','6-12m','12M','12-18m','18M','18-24m','24M','2T','2','3T','3','4T','5T','4','5','5/6','6','7','8','10','12','14','16','18','20','2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL']
+ART_ORDER = ['red-box-records','maisha-ray','west-coast-mess','taylor-milles','ludwig-smith','red-box-music']
+AUD_ORDER = ['unisex','women','kids','acc']
+data = json.load(open('data.json'))
+cc = {}
+def color_code(pid, vid):
+    f = os.path.join('/tmp', 'pf-p%d.json' % pid)
+    if not os.path.exists(f):
+        subprocess.run(['curl', '-s', '-o', f, 'https://api.printful.com/products/%d' % pid] + H)
+    for v in json.load(open(f))['result']['variants']:
+        if v['id'] == vid: return v['color_code'] or '#cccccc'
+    return '#cccccc'
+slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+price = lambda sub: int(math.ceil(sub * VAT * MARGIN * RATE / 10.0) * 10)
+os.makedirs(WEB + '/assets/merch', exist_ok=True)
+products, catalog = [], {}
+for p in data.values():
+    ext = p['external_id']
+    key = ext if ext in M else ('BOMBER' if 'bomber' in p['name'].lower() else None)
+    if key:
+        art, aud, kind, title, desc = M[key]
+    else:  # produkt přidaný ručně v Printfulu: rozumné výchozí hodnoty, doplň ho do meta.py
+        n = p['name']; low = n.lower()
+        art = next((a for a in ART_ORDER if a.replace('-', ' ') in low), 'red-box-records')
+        aud = 'kids' if any(w in low for w in ('kid', 'youth', 'toddler', 'baby')) else 'women' if 'women' in low else 'unisex' if any(w in low for w in ('tee', 'shirt', 'hoodie', 'sweat', 'jacket', 'jersey')) else 'acc'
+        kind = next((k for w, k in (('hoodie', 'Hoodie'), ('sweatshirt', 'Sweatshirt'), ('tee', 'Tee'), ('t-shirt', 'Tee'), ('cap', 'Cap'), ('hat', 'Cap'), ('beanie', 'Beanie'), ('mug', 'Mug'), ('poster', 'Poster'), ('tote', 'Bag'), ('sticker', 'Sticker')) if w in low), 'Merch')
+        title = n.split(' · ', 1)[-1]; desc = ''
+        print('BEZ META:', ext, n)
+    slug = 'varsity-bomber-jacket' if key == 'BOMBER' else slugify(ext)
+    colors, sizes, v = [], [], {}
+    for x in p['variants']:
+        if not x['costs']: raise SystemExit('no cost ' + x['name'])
+        col = x['color'] or ''; sz = x['size'] or ''
+        if col not in [c['n'] for c in colors]:
+            img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
+            if not os.path.exists(WEB + '/' + img):
+                raw = subprocess.run(['curl', '-s', x['preview'] or p['thumb']], capture_output=True).stdout
+                im = Image.open(io.BytesIO(raw)); im.thumbnail((800, 800))
+                im.save(WEB + '/' + img, 'WEBP', quality=82, method=4)
+            colors.append({'n': col, 'hex': color_code(x['product']['product_id'], x['variant_id']), 'img': img})
+        if sz not in sizes: sizes.append(sz)
+        v[col + '|' + sz] = [x['id'], price(x['costs']['subtotal']), x['variant_id']]
+    sizes.sort(key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 100)
+    products.append({'slug': slug, 'artist': art, 'aud': aud, 'kind': kind, 'title': title, 'description': desc,
+                     'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}})
+    catalog[slug] = {'name': title, 'v': v}
+order = list(M.keys())
+products.sort(key=lambda q: (ART_ORDER.index(q['artist']), AUD_ORDER.index(q['aud']), order.index(q['slug']) if q['slug'] in M else (order.index('BOMBER') if q['slug'] == 'varsity-bomber-jacket' else 999)))
+hdr = '/* Merch – generuje tools/merch/build.py z Printful API store (ceny: výroba + potisk vč. DPH × 1,3; kurz %s Kč/€). Ručně needitovat. */\n' % RATE
+open(WEB + '/js/merch.js', 'w').write(hdr + 'window.PRODUCTS = ' + json.dumps(products, ensure_ascii=False, separators=(',', ':')) + ';\n')
+open(WEB + '/worker/products.js', 'w').write('// Merch katalog: slug -> { name, v: { "Barva|Velikost": [sync_variant_id, cena Kč, catalog variant_id] } }\n// Generováno z Printful API (build.py). Ceny = (výroba + potisk) vč. DPH × 1,3, kurz %s Kč/€.\nexport const PRODUCTS = ' % RATE + json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print(len(products), 'products', sum(len(c['v']) for c in catalog.values()), 'variants')
+for q in products: print(q['slug'], q['kind'], min(q['prices'].values()), max(q['prices'].values()), [c['n'] for c in q['colors']][:6], q['sizes'])
