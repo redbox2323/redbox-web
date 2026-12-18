@@ -59,27 +59,25 @@ Do `tracks[].lyrics` vlož text (nové řádky přes `\n`). Skladba pak bude v L
 
 Apple Music / Amazon / YouTube: stačí odkazy, vlastní přehrávač pro ně není potřeba.
 
-## Merch shop – napojení
+## Merch shop
 
-Teď: každý produkt má `url` na stávající Wix produkt → nákup proběhne ve Wix košíku (funguje hned, nic se nerozbije).
-Možnosti do budoucna:
+Produkty jsou v `js/merch.js` (web) a `worker/products.js` (ceny a ID variant pro pokladnu). Oba soubory se generují z Printful API store skriptem `build.py` (mimo repo): stáhne produkty, náklady Printfulu pro každou variantu a mockupy v každé barvě (`assets/merch/*.webp`).
 
-1. **Stripe Payment Links** – nejjednodušší pro statický web: v Stripe vytvoříš odkaz na produkt (i s výběrem velikosti) a vložíš ho do `url`. Bez měsíčního poplatku.
-2. **Shopify Buy Button** – plnohodnotný košík a sklad, vkládá se do stránky; placené.
-3. **Bandcamp merch** – merch u hudby, jednoduché pro fanoušky.
-4. **Printful / Printify + Stripe/Shopify** – tisk na objednávku, žádný sklad.
+**Ceny:** (výroba + potisk podle Printfulu, vč. 21 % DPH) × 1,3, kurz 25 Kč/€, zaokrouhleno nahoru na desítky.
+**Doprava** se platí zvlášť: Worker se při otevření košíku zeptá Printfulu na sazbu STANDARD do vybrané země (vč. DPH, kurz `EUR_CZK`), stejná částka jde do Stripe.
 
-Pole produktu: `title`, `price`, `image`, `sizes`, `soldOut`, `url`, `description`.
+Shop má filtry podle umělce a typu (Unisex, Women, Kids, Accessories), výběr barvy a velikosti a košík (localStorage, max. 20 kusů).
 
 ## Merch – vlastní pokladna (Stripe → Printful)
 
 `wrangler.jsonc` + `worker/` = Cloudflare Worker, který servíruje web a navíc:
-- `POST /api/checkout` – založí Stripe Checkout (ceny – i pro jednotlivé velikosti – a doprava ze `worker/catalog.js`, ne z prohlížeče),
+- `POST /api/shipping` – cena dopravy pro košík a zemi (Printful shipping rates),
+- `POST /api/checkout` – založí Stripe Checkout pro celý košík (ceny ze `worker/products.js`, doprava z Printfulu, ne z prohlížeče),
 - `POST /api/stripe-webhook` – po zaplacení pošle objednávku do Printfulu (API store).
 
 Zapnutí:
 1. Printful: Stores → Add store → **Manual order platform / API**; přidat produkty; Settings → API → vytvořit token pro tento store.
-2. Do `worker/catalog.js` doplnit `sync variant id` každé velikosti (seznam vypíše `https://redboxrecords.com/api/printful-products`, až je nastavený token).
+2. Produkty a varianty: přegenerovat `js/merch.js` + `worker/products.js` (viz Merch shop výše).
 3. Cloudflare → Workers → redbox-web → Settings → Variables: secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PRINTFUL_API_TOKEN` (+ `PRINTFUL_STORE_ID`, jen když je token na celý účet).
 4. Stripe → Webhooks → endpoint `https://redboxrecords.com/api/stripe-webhook`, událost `checkout.session.completed`.
 5. V `js/data.js` nastavit `SITE.checkout = true`.
@@ -94,7 +92,6 @@ Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho 
 - **E-mail:** web používá `redbox.sounds@gmail.com`, schovaný před roboty v `SITE.emailCode` (base64 z adresy pozpátku). Změna: v konzoli prohlížeče `btoa("nova@adresa.cz".split("").reverse().join(""))` a výsledek vložit do `emailCode`.
 - **Sociální sítě:** na Wixu vedly ikony Facebook/Twitter/YouTube všechny na Instagram. Teď se zobrazují jen vyplněné odkazy – doplň skutečné do `SITE.socials` a `socials` u umělců.
 - **Ludwig Smith** nemá Instagram ani místo původu.
-- **Mikina:** chybí fotka a velikosti (Wix stránku produktu nevrátil).
 - Texty umělců jsou převzaté ze Spotify profilů; novinky „Out now“ k novým deskám se generují automaticky – ruční text dej do `NEWS`.
 - Obrázky jsou stažené z Wixu a Spotify do `assets/`.
 
