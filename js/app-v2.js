@@ -160,7 +160,16 @@
     if (pre.src !== it.src) dropPre();
     return it.src;
   }
-  function startPlay() { want = true; audio.play().catch(() => {}); }
+  function startPlay() { want = true; audio.play().catch((e) => plog("play-fail", e && e.name)); }
+  // Chrome na Androidu při skryté stránce (zhasnutá obrazovka) pozastaví novou skladbu hned po přepnutí, dokud neví,
+  // že jde jen o zvuk (bez videa). Jakmile má metadata, smí hrát i na pozadí → pustit znovu, max. 3× na skladbu.
+  function stopPlay() { want = false; audio.pause(); }
+  let kicks = 0;
+  function kick(why) {
+    if (!want || !audio.paused || audio.ended || !queue[qi] || kicks >= 3) return;
+    kicks++; plog("kick", why + " " + kicks);
+    audio.play().catch((e) => plog("play-fail", e && e.name));
+  }
   // fronta desky: skladby z data.js v pořadí + bonusy, které jsou jen na webu (např. 09b)
   function audioQueue(r) {
     const m = AU[r.slug]; if (!m) return null;
@@ -204,7 +213,7 @@
     setMeta(it.title, it.sub, it.cover, it.r, it.id);
     $(".pl-prev", player).disabled = i === 0;
     $(".pl-next", player).disabled = i === queue.length - 1;
-    tries = 0; lastPos = 0; plog("load", i + 1 + "/" + queue.length + (pre.url && pre.src === it.src ? " predem" : ""));
+    tries = 0; lastPos = 0; kicks = 0; plog("load", i + 1 + "/" + queue.length + (pre.url && pre.src === it.src ? " predem" : ""));
     const old = audio.src; switchAt = Date.now();
     audio.src = srcFor(it);
     if (old && old.startsWith("blob:")) URL.revokeObjectURL(old);
@@ -237,15 +246,20 @@
     $(".pl-d", player).textContent = clock(audio.duration);
     if (tries && lastPos) { try { audio.currentTime = lastPos; } catch (e) {} }
     posState();
+    if (want && audio.paused && Date.now() - switchAt < 15000) kick("metadata");
   });
+  audio.addEventListener("canplay", () => { if (want && audio.paused && Date.now() - switchAt < 15000) kick("canplay"); });
   audio.addEventListener("playing", () => { tries = 0; posState(); });
   audio.addEventListener("seeked", posState);
   audio.addEventListener("play", () => { player.classList.add("on"); if (ms) ms.playbackState = "playing"; });
   audio.addEventListener("pause", () => {
     player.classList.remove("on");
     if (ms) ms.playbackState = "paused";
-    if (Date.now() - switchAt > 1000 && !audio.ended && !audio.error) want = false; // posluchač nebo systém (telefonát) → nepřebíjet
+    if (Date.now() - switchAt > (document.hidden ? 5000 : 1000) && !audio.ended && !audio.error) want = false; // posluchač nebo systém (telefonát) → nepřebíjet
+    else if (want && !audio.ended && audio.readyState >= 1) setTimeout(() => kick("pause"), 0); // pauza těsně po přepnutí skladby = prohlížeč, ne posluchač
   });
+  // návrat na stránku: když se skladba po přepnutí zasekla, rozjet ji
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && want && audio.paused && Date.now() - switchAt < 600000) { kicks = 0; kick("visible"); } });
   // výpadek sítě: zkusit stejnou skladbu znovu od stejného místa, po 3 pokusech další skladba
   function recover() {
     const it = queue[qi]; if (!it || !want) return;
@@ -264,13 +278,13 @@
     else { want = false; if (ms) ms.playbackState = "none"; }
   });
   seek.addEventListener("input", () => { if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration; seek.style.setProperty("--p", seek.value / 10 + "%"); });
-  btnPlay.addEventListener("click", () => (audio.paused ? startPlay() : audio.pause()));
+  btnPlay.addEventListener("click", () => (audio.paused ? startPlay() : stopPlay()));
   $(".pl-prev", player).addEventListener("click", () => (audio.currentTime > 3 ? (audio.currentTime = 0) : loadItem(qi - 1)));
   $(".pl-next", player).addEventListener("click", () => loadItem(qi + 1));
   if (ms) {
     const on = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
     on("play", () => { if (queue.length) startPlay(); });
-    on("pause", () => audio.pause());
+    on("pause", stopPlay);
     on("previoustrack", () => (audio.currentTime > 3 ? (audio.currentTime = 0) : loadItem(qi - 1)));
     on("nexttrack", () => loadItem(qi + 1));
     on("seekto", (d) => { if (d.seekTime != null) { audio.currentTime = d.seekTime; posState(); } });
@@ -301,11 +315,11 @@
     else play("album", r.spotify, r.title, sub, r.cover);
   }
   function playTrack(id) {
-    if (nowPlaying === id && queue.length) { audio.paused ? startPlay() : audio.pause(); return; }
+    if (nowPlaying === id && queue.length) { audio.paused ? startPlay() : stopPlay(); return; }
     const bonusRel = !findTrack(id) && R.find((r) => AU[r.slug] && AU[r.slug].bonus && AU[r.slug].bonus[id]);
     if (bonusRel) { queue = audioQueue(bonusRel); loadItem(Math.max(0, queue.findIndex((x) => x.id === id))); return; }
     const f = findTrack(id); if (!f) return;
-    if (nowPlaying === id && queue.length) { audio.paused ? startPlay() : audio.pause(); return; }
+    if (nowPlaying === id && queue.length) { audio.paused ? startPlay() : stopPlay(); return; }
     const qu = audioQueue(f.r);
     if (qu) { queue = qu; loadItem(Math.max(0, qu.findIndex((x) => x.id === id))); return; }
     const a = artist(f.r.artist), list = ytList(f.r), video = f.r.tracks.length === 1 && ytVideo(f.r), sub = a.name + " — " + f.r.title;
