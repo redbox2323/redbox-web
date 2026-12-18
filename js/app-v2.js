@@ -1078,7 +1078,7 @@
     const col = p.colors.find((c) => c.n === cn) || p.colors[0];
     const mock = { id: "mockup", src: col.img, role: "front", alt: p.title + (cn ? " in " + cn : "") + ", product photo", w: 800, h: 800 };
     const get = (id) => (id === "mockup" ? mock : media[id] && media[id].src && (!media[id].color || media[id].color === cn) ? { id, ...media[id] } : null);
-    const auto = !by.gallery && ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
+    const auto = ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
     if (auto) {
       const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug" }[p.kind] || "product";
       const ALT = { back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use" };
@@ -1086,10 +1086,12 @@
     }
     const autoIds = auto ? ["mockup", ...["back", "detail", "model", "model-back", "left", "right", "life"].filter((k) => auto[k]).map((k) => "auto-" + k)] : null;
     let list = (by.gallery || autoIds || ["mockup"]).map(get).filter(Boolean);
+    // redakční galerie + záběry z Printfulu, které v ní ještě nejsou (podle souboru)
+    if (by.gallery && autoIds) autoIds.map(get).filter((m) => m && !list.some((x) => x.src === m.src)).forEach((m) => list.push(m));
     if (!list.length) list = [mock];
     const primary = get(by.primary) || list[0];
     list = [primary, ...list.filter((m) => m !== primary && m.id !== primary.id)];
-    const hover = by.hover ? get(by.hover) : auto ? get(auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
+    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
     return { list, primary, hover: hover && hover.src !== primary.src ? hover : null };
   }
   const NOIMG = "data:image/svg+xml," + q('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e9e4dc"/></svg>');
