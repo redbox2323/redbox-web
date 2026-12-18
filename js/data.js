@@ -460,7 +460,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-01",
         "duration": 240,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "Clap your hands!\nShake, shake, baby!\n\nClap clap clap clap clap\nClap your hands!\n\nShake, shake, baby, shake, shake\nShake, shake, baby, shake, shake\n\nYeah, give me love, yeah\nGive me love, yeah!\n\nClap your hands!\nShake, shake, baby, shake, shake",
         "preview": ""
       },
       {
@@ -468,7 +468,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-02",
         "duration": 253,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "Dance with me\nGo wild with me\nAll night with me\nJump up with me!\n\nDance in my arms\nLike kids at play\nDance all night\nJump a little higher!\n\nDance with me\nGo wild with me\nAll night with me\nJump up with me!\n\nDance!",
         "preview": ""
       },
       {
@@ -476,7 +476,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-03",
         "duration": 231,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "Touch me, baby, I need your touch\nI love you, baby, love you so much\nMove your body, love your touch\nLove your body, I love it so much",
         "preview": ""
       },
       {
@@ -484,7 +484,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-04",
         "duration": 221,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "I can speak Arabic\n\nI'm here because I wanna be\nI'm here because I wanna be\nI'm gonna give myself to you\nMyself to you, myself to you\n\nYou smell wonderful\nI'll taste better\n\nI can speak Arabic\n\nI'm here because I wanna be\nI'm here because I wanna be\nI'm gonna give myself to you\nMyself to you, myself to you\n\nI can speak Arabic\nI can can can can\nI can speak Arabic\n\nI'll taste better\n\nI can can can can\nI can speak Arabic",
         "preview": ""
       },
       {
@@ -492,7 +492,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-05",
         "duration": 283,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "The night is getting dark\nThe night is getting long\nDo you hear me, butterfly?\n\nMiles away from you\nAnd I just wanna be with you\nDo you hear me, butterfly?\n\nMiles through the cold of the night\nMiles and miles to feel your love\nDo you hear me, butterfly?\n\nMiles away from you\nAnd I just wanna be with you\nDo you hear me, butterfly?",
         "preview": ""
       },
       {
@@ -500,7 +500,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-06",
         "duration": 230,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "And life keeps slipping by\nLike clouds across the sky\nWe're only here a while\nLove keeps on passing us by, oh-oh\n\nAnd life keeps slipping by\nNo matter how we try\nWe're only here a while\nLove keeps on flowing through us, oh-oh",
         "preview": ""
       },
       {
@@ -508,7 +508,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-07",
         "duration": 198,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "Still alive\nStill around\nFeet keep moving\nFeel that sound\n\nNot dead yet\nNot dead yet\nLucky me\nLucky me\n\nStill got time\nStill got moves\nNothing left\nNothing to prove\n\nNot dead yet\nLucky me\n\nStill alive\nLucky me\n\nNot dead yet\nNot dead yet",
         "preview": ""
       },
       {
@@ -516,7 +516,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-08",
         "duration": 213,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "Are you real?\nI'm real\n\nI think\nI feel\nI'm real\n\nAm I real?\nI'm real\n\nTouch my skin\nTell me now\nAm I real?\n\nI'm real\nI'm real\n\nYou can't measure\nWhat I feel\nI'm not a number\n\nI'm real\nI'm real\nI'm real",
         "preview": ""
       },
       {
@@ -524,7 +524,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-09",
         "duration": 254,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "Too much noise\nToo much stimulation\nToo many people\nToo many expectations\n\nToo much\nToo much\n\nGive me less\nGive me love\nGive me love!\n\nToo much talking\nToo much running\nToo much wanting\nAlways something\n\nToo much\n\nGive me less\nGive me love\n\nToo much love?\nNever too much\nNever too much\n\nGive me less\nGive me love\nGive me love!",
         "preview": ""
       },
       {
@@ -532,7 +532,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-10",
         "duration": 233,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "I'm a beautiful mess\nYou're a beautiful mess\nWe're a beautiful mess\n\nA little crazy\nA little strange\nI don't need fixing\nI don't wanna change\n\nWho needs perfect?\n\nNot me\nNot you\nNot us",
         "preview": ""
       },
       {
@@ -540,7 +540,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-11",
         "duration": 192,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "I wish you wings to fly\nTo take you to the sky\nTo take you where you wanna be\n\nI wish you dreams so deep\nThe kind you wanna keep\nThe kind that set your spirit free\n\nI'm waiting for you\nI'm waiting for you\n\nAnd if you still believe\nIn everything you dream\nDon't ever let that feeling go\n\nI'm waiting for you\nI'm waiting for you\n\nSpread your wings\nSpread your wings\nNever stop dreaming\nNever stop dreaming",
         "preview": ""
       },
       {
@@ -548,7 +548,7 @@ window.RELEASES = [
         "spotify": "love-in-loops-12",
         "duration": 372,
         "feat": [],
-        "lyrics": "",
+        "lyrics": "From me to you\nFrom you to me\n\nLove in loops\nLove in loops\n\nLove goes round\nLove goes round\n\nNo beginning\nNo end\n\nLove in loops\n\nAgain\nAgain\nAgain\n\nFrom me to you\nFrom you to me\n\nLove in loops\nLove in loops",
         "preview": ""
       }
     ]
