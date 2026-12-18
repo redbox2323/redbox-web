@@ -1,0 +1,221 @@
+/* Merch – REDAKČNÍ VRSTVA (edituje se ručně, build.py ji nepřepisuje).
+   Výrobní data (varianty, ceny, ID pro Printful) jsou v js/merch.js + worker/products.js a generuje je tools/merch/build.py.
+   Parametry výrobků (materiál, rozměry, tabulka velikostí) jsou v assets/merch/specs.json (tools/merch/specs.py).
+   Tady je jen to, o čem rozhoduje Red Box: texty, pořadí a výběr barev, fotky, hudební vazby, doporučení, zveřejnění.
+
+   Klíč = slug produktu z js/merch.js. Barva = přesný název barvy z js/merch.js (např. "Ivory"); stejný název nese košík.
+   Produkt bez záznamu tady se zobrazí s výchozími hodnotami (všechny barvy v pořadí z Printfulu, první mockup).
+
+   Pole (všechna volitelná):
+     published      false = produkt se v katalogu nezobrazí (detail funguje jen s ?preview=1)
+     featured, sortOrder   zařazení do výběru a místní pořadí (zatím jen evidence, použije etapa 2)
+     collections    ["magic-fragments"] – slug kolekce / alba
+     description    krátký text na kartě místo textu z build.py
+     idea           1–3 věty „The Design“ na detailu
+     print          { front: "přesný přepis motivu", back: "…" }
+     styles         ["slug", …] – stejný motiv v jiném střihu (Choose your style); každý zůstává samostatný produkt
+     presentation:
+       defaultColor   barva, kterou karta a detail ukážou jako první
+       fallbackColor  když výchozí barva není dostupná
+       visibleColors  povolené barvy (ostatní se neukážou); chybí = všechny dostupné
+       colorOrder     pořadí vzorků (nezávislé na výchozí barvě)
+       byColor        { "Ivory": { primary: "id", hover: "id", gallery: ["id", …] } }
+                      id = klíč z media, nebo "mockup" (mockup barvy z Printfulu)
+     media          { id: { src, color, role: front|back|detail|model|lifestyle|scale, alt, w, h } }
+     music          { release: "slug alba", track: "spotify id skladby" }
+     related        ["slug", …] – You May Also Like (doplní se ze stejného interpreta)
+     todo           seznam chybějících podkladů – vidí ho jen redakce v náhledu (?preview=1)
+*/
+window.MERCH_EDITORIAL = {
+  version: "2026-12-18",
+  // ---- VÝLOHA OBCHODU (#/shop) ----
+  // hero: kampaň nahoře. image.desktop / image.mobile = vlastní fotka (2400×900 / 1080×1350); bez ní se složí z obalu alba a fotek výrobků.
+  //   focus = ohnisko ořezu (CSS object-position), overlay 0–1 = síla přechodu, align left|center|right, accent = barva akcentu,
+  //   logo = cesta k logu (volitelné), actions = až dvě tlačítka { label, href } nebo { label, play: "slug alba" }. Prázdné pole se nezobrazí.
+  // collections: výběry. featured = zobrazit ve Featured Collections (3–4). products = pořadí ve výběru. release = album (obal + přehrání).
+  // picks: Editor's Picks (6–8, ruční pořadí). artists: přepis hlavičky interpreta (jinak fotka a text z profilu umělce).
+  shop: {
+    subtitle: "Original clothing, art and objects inspired by the music of Red Box Records.",
+    hero: {
+      kicker: "New collection",
+      title: "Love in Loops",
+      text: "Pixel hearts and the album artwork from the new Red Box Music record, on a sweatshirt, a beanie and socks.",
+      release: "love-in-loops",
+      products: ["rbm-hearts-crew", "rbm-heart-beanie", "rbm-loops-socks"],
+      image: { desktop: "", mobile: "", focus: "50% 50%" },
+      overlay: 0.6,
+      align: "left",
+      accent: "#d71920",
+      logo: "",
+      actions: [
+        { label: "Shop the collection", href: "#/shop?coll=love-in-loops" },
+        { label: "Play the album", play: "love-in-loops" },
+      ],
+    },
+    collections: [
+      { slug: "love-in-loops", title: "Love in Loops", artist: "red-box-music", release: "love-in-loops", featured: true,
+        text: "Pixel hearts from the new Red Box Music album.", products: ["rbm-hearts-crew", "rbm-heart-beanie", "rbm-loops-socks"] },
+      { slug: "system-songs", title: "System Songs", artist: "west-coast-mess", release: "system-songs", featured: true,
+        text: "The System Songs pig, on a heavyweight tee and hoodie.", products: ["wcm-pig-tee", "wcm-pig-hoodie"] },
+      { slug: "the-open-road", title: "The Open Road", artist: "taylor-milles", release: "road-to-light", featured: true,
+        text: "Road to Light on the front, the release list on the back.", products: ["tm-road-tee", "tm-road-tee-w", "tm-road-tee-y", "tm-enamel-mug", "tm-patch", "tm-trucker"] },
+      { slug: "soft-power", title: "Soft Power", artist: "maisha-ray", release: "sacred-touch", featured: true,
+        text: "Quiet lyrics, a gold sunray and Sacred Touch on the wall.", products: ["mr-lyric-tee", "mr-lyric-tee-w", "mr-sunray-crew", "mr-magic-tee", "mr-sacred-framed", "mr-sacred-poster"] },
+      { slug: "you-me-we", title: "YOU ME WE", artist: "ludwig-smith", release: "you-me-we",
+        text: "Three words, big type.", products: ["ls-ymw-crew", "ls-ymw-tee", "ls-ymw-tee-w", "ls-ymw-tee-y"] },
+      { slug: "13-deadly-sins", title: "13 Deadly Sins", artist: "west-coast-mess", release: "13-deadly-sins",
+        text: "Number 13, front and back.", products: ["wcm-13-jersey", "wcm-13-jersey-y"] },
+      { slug: "grandpas-songs", title: "Grandpa's Songs", artist: "red-box-music", release: "grandpa-s-songs-for-kids",
+        text: "For the smallest listeners.", products: ["rbm-grandpa-tee-y", "rbm-grandpa-tee-t", "rbm-grandpa-baby"] },
+      { slug: "open-land", title: "Open Land, Wide Sky", artist: "taylor-milles", release: "open-land-wide-sky",
+        text: "Album art for the wall.", products: ["tm-openland-framed", "tm-openland-poster"] },
+      // Alba s jedním–dvěma kusy: volba „podle alba“ na stránce interpreta (nejsou ve Featured)
+      { slug: "magic-fragments", title: "Magic Fragments", artist: "maisha-ray", release: "magic-fragments", text: "The Magic Fragments artwork.", products: ["mr-magic-tee", "mr-magic-tee-w"] },
+      { slug: "im-just-a-tourist", title: "I'm Just a Tourist", artist: "maisha-ray", release: "im-just-a-tourist", text: "The album cover on a tote.", products: ["mr-tourist-tote"] },
+      { slug: "real-life", title: "Real Life Shit", artist: "west-coast-mess", release: "real-life-shit", text: "The album artwork on the back.", products: ["wcm-reallife-hoodie"] },
+      { slug: "take-half", title: "Take Half Twice a Day!", artist: "west-coast-mess", release: "take-half-twice-a-day", text: "The prescription label.", products: ["wcm-rx-tee", "wcm-rx-sticker"] },
+      { slug: "dont-puff-daddy", title: "Don't Puff, Daddy", artist: "west-coast-mess", release: "dont-puff-daddy-radio-edit", text: "Album art for the wall.", products: ["wcm-puff-poster"] },
+      { slug: "friendly-fire", title: "Friendly Fire", artist: "taylor-milles", release: "friendly-fire", text: "A line from Friendly Fire.", products: ["tm-enamel-mug"] },
+      { slug: "connections", title: "Connections", artist: "ludwig-smith", release: "connections", text: "The Connections artwork on the back.", products: ["ls-connections-hoodie"] },
+      { slug: "afterglow", title: "Afterglow Is Gone", artist: "ludwig-smith", release: "afterglow-is-gone", text: "The glowing window.", products: ["ls-afterglow-tee"] },
+      { slug: "turn-the-lights-on", title: "Turn the Lights On", artist: "ludwig-smith", release: "turn-the-lights-on", text: "The lightbox.", products: ["ls-lights-tee"] },
+      { slug: "into-unseen-worlds", title: "Into Unseen Worlds", artist: "ludwig-smith", release: "into-unseen-worlds", text: "Album art for the wall.", products: ["ls-unseen-framed"] },
+      { slug: "sex-with-the-machine", title: "Sex with the Machine", artist: "red-box-music", release: "sex-with-the-machine", text: "The album cover on a tote.", products: ["rbm-machine-tote"] },
+      { slug: "ancient-china", title: "Songs of Ancient China", artist: "red-box-music", release: "songs-of-ancient-china", text: "On a mug and on the wall.", products: ["rbm-china-mug", "rbm-china-framed"] },
+      { slug: "love-your-chakras", title: "Love Your Chakras", artist: "red-box-music", release: "love-your-chakras", text: "On a mug.", products: ["rbm-chakras-mug"] },
+    ],
+    picks: ["wcm-13-jersey", "mr-ticket-sticker", "tm-enamel-mug", "ls-notebook", "rbm-heart-beanie", "wcm-calm-tee"],
+    artists: {
+      "red-box-records": { title: "Red Box Records", text: "The label's own pieces: the varsity bomber and every cover from 2025–2026 on one poster.", image: "assets/artists/red-box-music-hero.jpg" },
+    },
+  },
+  products: {
+    // Red Box Records (label) zatím v obchodě nenabízíme
+    "varsity-bomber-jacket": { published: false },
+    "rbm-discography": { published: false },
+    // ---- Pilot etapy 1: vícebarevné tričko ----
+    "mr-magic-tee": {
+      published: true,
+      featured: true,
+      sortOrder: 10,
+      collections: ["magic-fragments", "soft-power"],
+      description: "Heavyweight garment-dyed tee: the Maisha Ray sunrise emblem on the chest, the Magic Fragments artwork on the back.",
+      idea: "The rising-sun emblem on the chest and the full Magic Fragments cover on the back, on a soft heavyweight tee.",
+      print: { front: "Maisha Ray, under a rising-sun emblem", back: "Magic Fragments album artwork" },
+      styles: ["mr-magic-tee", "mr-magic-tee-w"],
+      presentation: {
+        defaultColor: "Ivory",
+        fallbackColor: "Sandstone",
+        colorOrder: ["Ivory", "Sandstone", "Mustard", "Pepper", "Black"],
+        cardStyle: "studio",
+        byColor: {
+          Ivory: { primary: "mockup", hover: "ivory-back", gallery: ["mockup", "ivory-back", "ivory-model", "ivory-model-back", "iv-detail"] },
+          Sandstone: { primary: "mockup", hover: "sandstone-model", gallery: ["mockup", "sandstone-model", "sa-detail"] },
+          Mustard: { primary: "mockup", hover: "mustard-model", gallery: ["mockup", "mustard-model", "mu-detail"] },
+          Pepper: { primary: "mockup", hover: "pepper-back", gallery: ["mockup", "pepper-back", "pepper-model", "pepper-model-back", "pe-detail"] },
+          Black: { primary: "mockup", hover: "black-back", gallery: ["mockup", "black-back", "black-model", "black-model-back", "bl-detail"] },
+        },
+      },
+      media: {
+        "black-back": {"src": "assets/merch/mr-magic-tee-black-back.webp", "color": "Black", "role": "back", "alt": "Back of the tee in Black", "w": 800, "h": 800},
+        "black-model": {"src": "assets/merch/mr-magic-tee-black-model.webp", "color": "Black", "role": "model", "alt": "Worn by a model, front, in Black", "w": 800, "h": 800},
+        "black-model-back": {"src": "assets/merch/mr-magic-tee-black-model-back.webp", "color": "Black", "role": "model", "alt": "Worn by a model, back, in Black", "w": 800, "h": 800},
+        "pepper-back": {"src": "assets/merch/mr-magic-tee-pepper-back.webp", "color": "Pepper", "role": "back", "alt": "Back of the tee in Pepper", "w": 800, "h": 800},
+        "pepper-model": {"src": "assets/merch/mr-magic-tee-pepper-model.webp", "color": "Pepper", "role": "model", "alt": "Worn by a model, front, in Pepper", "w": 800, "h": 800},
+        "pepper-model-back": {"src": "assets/merch/mr-magic-tee-pepper-model-back.webp", "color": "Pepper", "role": "model", "alt": "Worn by a model, back, in Pepper", "w": 800, "h": 800},
+        "sandstone-model": {"src": "assets/merch/mr-magic-tee-sandstone-model.webp", "color": "Sandstone", "role": "model", "alt": "Worn by a model, front, in Sandstone", "w": 800, "h": 800},
+        "mustard-model": {"src": "assets/merch/mr-magic-tee-mustard-model.webp", "color": "Mustard", "role": "model", "alt": "Worn by a model, front, in Mustard", "w": 800, "h": 800},
+        "ivory-back": {"src": "assets/merch/mr-magic-tee-ivory-back.webp", "color": "Ivory", "role": "back", "alt": "Back of the tee in Ivory", "w": 800, "h": 800},
+        "ivory-model": {"src": "assets/merch/mr-magic-tee-ivory-model.webp", "color": "Ivory", "role": "model", "alt": "Worn by a model, front, in Ivory", "w": 800, "h": 800},
+        "ivory-model-back": {"src": "assets/merch/mr-magic-tee-ivory-model-back.webp", "color": "Ivory", "role": "model", "alt": "Worn by a model, back, in Ivory", "w": 800, "h": 800},
+        "iv-detail": { src: "assets/merch/mr-magic-tee-ivory-detail.webp", color: "Ivory", role: "detail", alt: "Close-up of the front print on the Ivory tee: Maisha Ray wordmark under a rising-sun emblem", w: 540, h: 540 },
+        "sa-detail": { src: "assets/merch/mr-magic-tee-sandstone-detail.webp", color: "Sandstone", role: "detail", alt: "Close-up of the front print on the Sandstone tee", w: 540, h: 540 },
+        "mu-detail": { src: "assets/merch/mr-magic-tee-mustard-detail.webp", color: "Mustard", role: "detail", alt: "Close-up of the front print on the Mustard tee", w: 540, h: 540 },
+        "pe-detail": { src: "assets/merch/mr-magic-tee-pepper-detail.webp", color: "Pepper", role: "detail", alt: "Close-up of the front print on the Pepper tee", w: 540, h: 540 },
+        "bl-detail": { src: "assets/merch/mr-magic-tee-black-detail.webp", color: "Black", role: "detail", alt: "Close-up of the front print on the Black tee", w: 540, h: 540 },
+      },
+      music: { release: "magic-fragments" },
+      related: ["mr-magic-tee-w", "mr-sunray-crew", "mr-lyric-tee", "mr-tourist-tote"],
+      todo: [
+        "Photos: back view and model shots added from the Printful mockup generator for Ivory, Pepper and Black; Sandstone and Mustard have the model shot only",
+        "Print technique (DTG / embroidery) and print size on the garment",
+        "Care instructions",
+        "Composition per colour (Printful lists only 100% ring-spun cotton)",
+        "Link to returns and complaints policy (no page on the site yet)",
+      ],
+    },
+
+    // ---- Pilot etapy 1: položka bez velikostí ----
+    "tm-enamel-mug": {
+      published: true,
+      featured: true,
+      sortOrder: 20,
+      collections: ["friendly-fire"],
+      description: "White enamel camp mug with a line from No Parade for This on Friendly Fire.",
+      idea: "A line from No Parade for This, from the Taylor Milles album Friendly Fire, on a light enamel camp mug.",
+      print: { front: "…Till the man inside comes home. — Friendly Fire" },
+      music: { release: "friendly-fire", track: "1ykoRPNF0wUPc1NRxDHOok" },
+      related: ["tm-road-tee", "tm-trucker", "tm-patch", "tm-openland-poster"],
+      todo: [
+        "Check the full printed text against the print file (the mockup shows only “…the man inside comes home.” and “Friendly Fire”)",
+        "Photos: second side, mug in use (scale)",
+      ],
+    },
+
+    // ---- Mikiny a trička s potiskem zad: fotky zad z generátoru mockupů Printfulu (karta ukazuje u mikin záda jako první) ----
+    "wcm-reallife-hoodie": {"published": true, "collections": ["real-life"], "print": {"front": "WCM logo on the chest", "back": "Real Life Shit album artwork"}, "music": {"release": "real-life-shit"}, "presentation": {"byColor": {"Black": {"gallery": ["mockup", "black-back"], "primary": "black-back", "hover": "mockup"}, "Charcoal Heather": {"gallery": ["mockup", "charcoal-heather-back"], "primary": "charcoal-heather-back", "hover": "mockup"}, "Vintage Black": {"gallery": ["mockup", "vintage-black-back"], "primary": "vintage-black-back", "hover": "mockup"}, "Carbon Grey": {"gallery": ["mockup", "carbon-grey-back"], "primary": "carbon-grey-back", "hover": "mockup"}}}, "media": {"black-back": {"src": "assets/merch/wcm-reallife-hoodie-black-model-back.webp", "color": "Black", "role": "back", "alt": "Back of the hoodie in Black", "w": 800, "h": 800}, "charcoal-heather-back": {"src": "assets/merch/wcm-reallife-hoodie-charcoal-heather-model-back.webp", "color": "Charcoal Heather", "role": "back", "alt": "Back of the hoodie in Charcoal Heather", "w": 800, "h": 800}, "vintage-black-back": {"src": "assets/merch/wcm-reallife-hoodie-vintage-black-back.webp", "color": "Vintage Black", "role": "back", "alt": "Back of the hoodie in Vintage Black", "w": 800, "h": 800}, "carbon-grey-back": {"src": "assets/merch/wcm-reallife-hoodie-carbon-grey-model-back.webp", "color": "Carbon Grey", "role": "back", "alt": "Back of the hoodie in Carbon Grey", "w": 800, "h": 800}}},
+    "ls-connections-hoodie": {"published": true, "collections": ["connections"], "print": {"front": "Ludwig Smith wordmark", "back": "Connections album artwork"}, "music": {"release": "connections"}, "presentation": {"byColor": {"Black": {"gallery": ["mockup", "black-back"], "primary": "black-back", "hover": "mockup"}, "Navy Blazer": {"gallery": ["mockup", "navy-blazer-back"], "primary": "navy-blazer-back", "hover": "mockup"}, "Vintage Black": {"gallery": ["mockup", "vintage-black-back"], "primary": "vintage-black-back", "hover": "mockup"}}}, "media": {"black-back": {"src": "assets/merch/ls-connections-hoodie-black-model-back.webp", "color": "Black", "role": "back", "alt": "Back of the hoodie in Black", "w": 800, "h": 800}, "navy-blazer-back": {"src": "assets/merch/ls-connections-hoodie-navy-blazer-model-back.webp", "color": "Navy Blazer", "role": "back", "alt": "Back of the hoodie in Navy Blazer", "w": 800, "h": 800}, "vintage-black-back": {"src": "assets/merch/ls-connections-hoodie-vintage-black-back.webp", "color": "Vintage Black", "role": "back", "alt": "Back of the hoodie in Vintage Black", "w": 800, "h": 800}}},
+    "tm-road-tee": {"published": true, "collections": ["the-open-road"], "print": {"front": "Road to Light cover", "back": "Taylor Milles · release list · American Roots. Human Stories."}, "music": {"release": "road-to-light"}, "presentation": {"byColor": {"Sandstone": {"gallery": ["mockup", "sandstone-model"], "hover": "sandstone-model"}, "Khaki": {"gallery": ["mockup", "khaki-model"], "hover": "khaki-model"}, "Ivory": {"gallery": ["mockup", "ivory-back", "ivory-model", "ivory-model-back"], "hover": "ivory-back"}, "Pepper": {"gallery": ["mockup", "pepper-back", "pepper-model", "pepper-model-back"], "hover": "pepper-back"}, "Moss": {"gallery": ["mockup", "moss-back", "moss-model", "moss-model-back"], "hover": "moss-back"}, "Blue Jean": {"gallery": ["mockup", "blue-jean-back", "blue-jean-model", "blue-jean-model-back"], "hover": "blue-jean-back"}}}, "media": {"sandstone-model": {"src": "assets/merch/tm-road-tee-sandstone-model.webp", "color": "Sandstone", "role": "model", "alt": "Worn by a model, front, in Sandstone", "w": 800, "h": 800}, "khaki-model": {"src": "assets/merch/tm-road-tee-khaki-model.webp", "color": "Khaki", "role": "model", "alt": "Worn by a model, front, in Khaki", "w": 800, "h": 800}, "ivory-back": {"src": "assets/merch/tm-road-tee-ivory-back.webp", "color": "Ivory", "role": "back", "alt": "Back of the tee in Ivory", "w": 800, "h": 800}, "ivory-model": {"src": "assets/merch/tm-road-tee-ivory-model.webp", "color": "Ivory", "role": "model", "alt": "Worn by a model, front, in Ivory", "w": 800, "h": 800}, "ivory-model-back": {"src": "assets/merch/tm-road-tee-ivory-model-back.webp", "color": "Ivory", "role": "model", "alt": "Worn by a model, back, in Ivory", "w": 800, "h": 800}, "pepper-back": {"src": "assets/merch/tm-road-tee-pepper-back.webp", "color": "Pepper", "role": "back", "alt": "Back of the tee in Pepper", "w": 800, "h": 800}, "pepper-model": {"src": "assets/merch/tm-road-tee-pepper-model.webp", "color": "Pepper", "role": "model", "alt": "Worn by a model, front, in Pepper", "w": 800, "h": 800}, "pepper-model-back": {"src": "assets/merch/tm-road-tee-pepper-model-back.webp", "color": "Pepper", "role": "model", "alt": "Worn by a model, back, in Pepper", "w": 800, "h": 800}, "moss-back": {"src": "assets/merch/tm-road-tee-moss-back.webp", "color": "Moss", "role": "back", "alt": "Back of the tee in Moss", "w": 800, "h": 800}, "moss-model": {"src": "assets/merch/tm-road-tee-moss-model.webp", "color": "Moss", "role": "model", "alt": "Worn by a model, front, in Moss", "w": 800, "h": 800}, "moss-model-back": {"src": "assets/merch/tm-road-tee-moss-model-back.webp", "color": "Moss", "role": "model", "alt": "Worn by a model, back, in Moss", "w": 800, "h": 800}, "blue-jean-back": {"src": "assets/merch/tm-road-tee-blue-jean-back.webp", "color": "Blue Jean", "role": "back", "alt": "Back of the tee in Blue Jean", "w": 800, "h": 800}, "blue-jean-model": {"src": "assets/merch/tm-road-tee-blue-jean-model.webp", "color": "Blue Jean", "role": "model", "alt": "Worn by a model, front, in Blue Jean", "w": 800, "h": 800}, "blue-jean-model-back": {"src": "assets/merch/tm-road-tee-blue-jean-model-back.webp", "color": "Blue Jean", "role": "model", "alt": "Worn by a model, back, in Blue Jean", "w": 800, "h": 800}}},
+  },
+};
+
+// ---- Přepis motivu (The Design → Front / Back). Přepsáno z tiskových podkladů v Printfulu; záznam u produktu výše má přednost. ----
+window.MERCH_EDITORIAL.prints = {
+  "ls-afterglow-tee": { front: "The glowing window from the Afterglow Is Gone cover" },
+  "ls-lights-tee": { front: "“TURN THE LIGHTS ON” in a black lightbox frame" },
+  "ls-notebook": { front: "“Write small. Mean big.” · LUDWIG SMITH, with a green spine stripe" },
+  "ls-unseen-framed": { front: "Into Unseen Worlds album art · INTO UNSEEN WORLDS · Ludwig Smith · 2026" },
+  "ls-ymw-crew": { front: "“YOU / ME / WE” in tall stacked letters" },
+  "ls-ymw-tee": { front: "“YOU / ME / WE” in tall stacked letters" },
+  "ls-ymw-tee-w": { front: "“YOU / ME / WE” in tall stacked letters" },
+  "ls-ymw-tee-y": { front: "“YOU / ME / WE” in tall stacked letters" },
+  "mr-lyric-tee": { front: "“My silence is not a question. / My softness is not a sign.”" },
+  "mr-lyric-tee-w": { front: "“My silence is not a question. / My softness is not a sign.”" },
+  "mr-magic-tee-w": { front: "Maisha Ray, under a rising-sun emblem", back: "Magic Fragments album artwork" },
+  "mr-sacred-framed": { front: "Sacred Touch album art · SACRED TOUCH · Maisha Ray · 2025" },
+  "mr-sacred-poster": { front: "Sacred Touch album art · SACRED TOUCH · Maisha Ray · 2025" },
+  "mr-sunray-crew": { front: "Small Maisha Ray sunray logo on the chest, embroidered" },
+  "mr-ticket-sticker": { front: "A train ticket: “LAST TRAIN HOME · Paris → wherever you are · Maisha Ray”" },
+  "mr-tourist-tote": { front: "The I'm Just a Tourist cover in a soft round vignette" },
+  "rbm-chakras-mug": { front: "Love Your Chakras artwork, all around the mug" },
+  "rbm-china-framed": { front: "Songs of Ancient China album art · SONGS OF ANCIENT CHINA · Red Box Music · 2025" },
+  "rbm-china-mug": { front: "Songs of Ancient China cover: plum blossom, butterflies and brush lettering" },
+  "rbm-grandpa-baby": { front: "The Grandpa's Songs for Kids cover" },
+  "rbm-grandpa-tee-t": { front: "The Grandpa's Songs for Kids cover" },
+  "rbm-grandpa-tee-y": { front: "The Grandpa's Songs for Kids cover" },
+  "rbm-heart-beanie": { front: "One pink pixel heart on the cuff" },
+  "rbm-hearts-crew": { front: "Six pixel hearts in pink and green, three rows of two" },
+  "rbm-logo-hoodie": { front: "“red box music” logo across the chest" },
+  "rbm-logo-tee": { front: "“red box music” logo across the chest" },
+  "rbm-logo-tee-w": { front: "“red box music” logo across the chest" },
+  "rbm-logo-tee-y": { front: "“red box music” logo across the chest" },
+  "rbm-loops-socks": { front: "Love in Loops artwork: a tunnel of neon hearts" },
+  "rbm-machine-tote": { front: "The Sex with the Machine cover" },
+  "tm-beanie": { front: "“TAYLOR MILLES” on the cuff" },
+  "tm-openland-framed": { front: "Open Land, Wide Sky album art · OPEN LAND · WIDE SKY · Taylor Milles · 2026" },
+  "tm-openland-poster": { front: "Open Land, Wide Sky album art · OPEN LAND · WIDE SKY · Taylor Milles · 2026" },
+  "tm-patch": { front: "“TAYLOR [cowboy hat] MILLES · AMERICAN ROOTS” on a round white patch" },
+  "tm-road-tee-w": { front: "Road to Light cover: TAYLOR MILLES · ROAD TO LIGHT" },
+  "tm-road-tee-y": { front: "Road to Light cover: TAYLOR MILLES · ROAD TO LIGHT" },
+  "tm-trucker": { front: "“TAYLOR [cowboy hat] MILLES” logo" },
+  "wcm-13-jersey": { front: "Big gold 13 · DEADLY SINS", back: "Number 13" },
+  "wcm-13-jersey-y": { front: "Big gold 13", back: "Number 13" },
+  "wcm-calm-tee": { front: "“DON'T TELL ME TO CALM DOWN. I'VE SEEN TOO MUCH.”" },
+  "wcm-calm-tee-w": { front: "“DON'T TELL ME TO CALM DOWN. I'VE SEEN TOO MUCH.”" },
+  "wcm-pig-hoodie": { front: "The System Songs pig · SYSTEM SONGS · WEST COAST MESS" },
+  "wcm-pig-tee": { front: "The System Songs pig · SYSTEM SONGS · WEST COAST MESS" },
+  "wcm-puff-poster": { front: "Don't Puff, Daddy album art · DON'T PUFF, DADDY · West Coast Mess · 2025" },
+  "wcm-rx-sticker": { front: "A prescription label: “Rx · WEST COAST MESS · TAKE HALF TWICE A DAY! · Play loud. Repeat as needed. Refills: unlimited”" },
+  "wcm-rx-tee": { front: "A prescription label: “Rx · WEST COAST MESS · TAKE HALF TWICE A DAY! · Play loud. Repeat as needed. Refills: unlimited”" },
+  "wcm-trucker": { front: "WCM logo" },
+};

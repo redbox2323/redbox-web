@@ -68,6 +68,8 @@ Produkty jsou v `js/merch.js` (web) a `worker/products.js` (ceny a ID variant pr
 
 Shop má filtry podle umělce a typu (Unisex, Women, Kids, Accessories), výběr barvy a velikosti a košík (localStorage, max. 20 kusů).
 
+**Detail produktu** `#/shop/product/<slug>?c=<barva>`. Redakční vrstva (pořadí a výchozí barva, fotky, texty, hudba, doporučení, zveřejnění) je v `js/merch-editorial.js` – edituje se ručně, build.py ji nepřepisuje. Parametry výrobků a tabulky velikostí jsou v `assets/merch/specs.json` (`python3 tools/merch/specs.py`, bez tokenu). Náhled pro redakci: `?preview=1`. Audit a plán: `docs/merch-audit.md`.
+
 ## Merch – vlastní pokladna (Stripe → Printful)
 
 `wrangler.jsonc` + `worker/` = Cloudflare Worker, který servíruje web a navíc:
