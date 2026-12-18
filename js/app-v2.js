@@ -1219,10 +1219,15 @@
         return '<a href="' + shopHref({ a }) + '"' + (shopQ.a === a ? ' aria-current="true"' : "") + ">" + (img ? '<img src="' + img + '" alt="" loading="lazy" width="940" height="1175">' : '<span class="sp-lbl" aria-hidden="true">' + labelTile(a) + "</span>") + "<b>" + esc(artName(a)) + "</b></a>";
       }).join("") + "</nav>";
   };
-  const collTiles = () => {
-    const list = COLLS.filter((c) => c.featured).slice(0, 4);
+  // Pod výpisem interpreta / kolekce: pás dalších kolekcí (nejdřív téhož interpreta, pak ostatní)
+  const moreColls = () => {
+    const rest = COLLS.filter((c) => c.slug !== shopQ.coll), a = shopQ.a || (collBy(shopQ.coll) || {}).artist;
+    const own = rest.filter((c) => c.artist === a), list = [...own, ...rest.filter((c) => c.artist !== a && c.featured)].slice(0, 4);
+    return collTiles(list, own.length ? "More from " + artName(a) : "More collections");
+  };
+  const collTiles = (list = COLLS.filter((c) => c.featured).slice(0, 4), title = "Collections") => {
     if (!list.length) return "";
-    return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">Collections</h2></div><div class="coll-grid">' + list.map((c) => {
+    return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">' + esc(title) + '</h2></div><div class="coll-grid">' + list.map((c) => {
       const r = release(c.release);
       return '<a class="coll" href="' + shopHref({ coll: c.slug, a: c.artist }) + '">' + (r ? '<img class="cbg" src="' + r.cover + '" alt="" loading="lazy" width="640" height="640">' : "") + '<span class="ctxt"><small>' + esc(artName(c.artist)) + " · " + c.products.length + " pieces</small><b>" + esc(c.title) + "</b><span>" + esc(c.text || "") + "</span></span></a>";
     }).join("") + "</div></section>";
@@ -1263,7 +1268,7 @@
     const list = sorted(P.filter((p) => shopMatch(p)));
     const types = TYPES.filter(([v, , f]) => P.some((p) => f(p) && shopMatch(p, { ...shopQ, type: "" })) || shopQ.type === v);
     const groups = filterGroups(), nAdv = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
-    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head"><h2 class="display h3" id="sa-h">' + (shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" +
+    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" +
       '<div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
       types.map(([v, l]) => '<a href="' + shopHref(withQ({ type: shopQ.type === v ? "" : v })) + '"' + (shopQ.type === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>").join("") + "</div>" +
       '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
@@ -1289,6 +1294,8 @@
     if (shopQ.view !== "all") shopQ.view = "";
     if (filtersOn()) shopQ.view = "";
     const landing = !filtersOn() && !shopQ.view;
+    // Interpret / kolekce: hlavička → hned výrobky → další kolekce (rozcestník se neopakuje)
+    if (shopQ.a || shopQ.coll) return '<div class="shop-page">' + shopHero() + '<div class="wrap">' + catalog() + moreColls() + "</div></div>";
     return '<div class="shop-page">' + shopHero() + '<div class="wrap">' + artistStrip() +
       (landing ? picksRow() + collTiles() : "") + catalog() + "</div></div>";
   };
@@ -1316,7 +1323,9 @@
     const key = [shopQ.view, shopQ.a, shopQ.coll].join("|");
     const returning = shopRet && shopRet.hash === location.hash && lastFrom === "product";
     // jiný interpret / výběr / Shop all → vždy nahoru; filtr v katalogu → začátek výpisu, pokud je stránka níž
-    if (!returning && lastFrom === "shop") {
+    // Shop all → rovnou na výrobky (ne na hlavičku)
+    if (!returning && shopQ.view === "all" && !filtersOn() && key !== shopKey) { const all = $("#all"); if (all) { all.scrollIntoView(); requestAnimationFrame(() => all.scrollIntoView()); } }
+    else if (!returning && lastFrom === "shop") {
       if (key !== shopKey) window.scrollTo(0, 0);
       else { const all = $("#all"); if (all && window.scrollY > all.offsetTop) all.scrollIntoView(); }
     }
