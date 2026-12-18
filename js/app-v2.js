@@ -1672,7 +1672,8 @@
   }
 
   // Košík: localStorage, doprava se počítá na serveru podle země (Printful), platba přes Stripe Checkout
-  const SHIP = ["CZ", "SK", "PL", "DE", "AT", "HU", "SI", "HR", "IT", "FR", "BE", "NL", "LU", "DK", "SE", "FI", "IE", "ES", "PT", "EE", "LV", "LT", "RO", "BG", "GR", "GB", "CH", "NO"];
+  // Stejný seznam jako worker/catalog.js SHIP_COUNTRIES (celý svět), v nabídce seřazený podle názvu.
+  const SHIP = ["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AR", "AT", "AU", "AW", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BM", "BN", "BO", "BR", "BS", "BT", "BW", "BZ", "CA", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CV", "CW", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GT", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IQ", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RW", "SA", "SB", "SC", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "ST", "SV", "SX", "SZ", "TC", "TD", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW"];
   const cart = {
     items: (() => { try { return JSON.parse(localStorage.getItem("rb-cart")) || []; } catch { return []; } })(),
     country: localStorage.getItem("rb-country") || "CZ",
@@ -1713,7 +1714,7 @@
         return '<li><img src="' + L.img + '" alt=""><div><div class="ct">' + esc(L.p.title) + '</div><div class="cv">' + esc([i.color, i.size].filter((x) => x && x !== "One size").join(" / ")) + '</div>' +
           '<div class="cq"><button type="button" data-c="dec" data-k="' + k + '" aria-label="Fewer">−</button><span>' + i.qty + '</span><button type="button" data-c="inc" data-k="' + k + '" aria-label="More">+</button><button type="button" class="rm" data-c="rm" data-k="' + k + '">Remove</button></div></div><div class="cp">' + price(L.unit * i.qty) + "</div></li>";
       }).join("") + "</ul>" +
-      '<label class="cart-country">Ship to<select name="country">' + SHIP.map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
+      '<label class="cart-country">Ship to<select name="country">' + SHIP.slice().sort((x, y) => countryName(x).localeCompare(countryName(y))).map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
       '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.czk)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.czk) : "…") + "</dd></dl>" +
       '<button type="button" class="btn red pay" data-c="pay"' + (ship && !ship.err ? "" : " disabled") + ">Checkout</button>" +
       '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>'

@@ -3,7 +3,7 @@
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
 // Běžné proměnné (wrangler.jsonc "vars"): EUR_CZK (kurz pro dopravu), PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
-import { SHIP_COUNTRIES } from "./catalog.js";
+import { SHIP_COUNTRIES, DEFAULT_STATE } from "./catalog.js";
 import { PRODUCTS } from "./products.js";
 
 const json = (data, status = 200) =>
@@ -99,7 +99,7 @@ async function shippingCzk(env, lines, cc) {
   const r = await fetch("https://api.printful.com/shipping/rates", {
     method: "POST",
     headers: { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env), "content-type": "application/json" },
-    body: JSON.stringify({ recipient: { country_code: cc }, items: lines.map((l) => ({ variant_id: l.variantId, quantity: l.qty })), currency: "EUR" }),
+    body: JSON.stringify({ recipient: { country_code: cc, ...(DEFAULT_STATE[cc] ? { state_code: DEFAULT_STATE[cc] } : {}) }, items: lines.map((l) => ({ variant_id: l.variantId, quantity: l.qty })), currency: "EUR" }),
   });
   const d = await r.json().catch(() => ({}));
   const rates = (r.ok && d.result) || [];
