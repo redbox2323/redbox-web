@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
 os.chdir(HERE)
 H = ['-H', 'Authorization: Bearer ' + os.environ['PRINTFUL_API_TOKEN'], '-H', 'X-PF-Store-Id: 19230658']
-SIZE_ORDER = ['NB','0-3m','3-6m','6-12m','12M','12-18m','18M','18-24m','24M','2T','2','3T','3','4T','5T','4','5','5/6','6','7','8','10','12','14','16','18','20','2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL']
+SIZE_ORDER = ['NB','0-3m','3-6m','6-12m','12M','12-18m','18M','18-24m','24M','2T','2','3T','3','4T','5T','4','5','5/6','6','7','8','10','12','14','16','18','20','4Y','6Y','8Y','10Y','12Y','14Y','2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL']
 ART_ORDER = ['red-box-records','maisha-ray','west-coast-mess','taylor-milles','ludwig-smith','red-box-music']
 AUD_ORDER = ['unisex','women','kids','acc']
 # --add soubor.json: přidá / aktualizuje jen produkty z tohoto souboru (collect.py --only … --out …), ostatní zůstanou z js/merch.js

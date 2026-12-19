@@ -66,4 +66,18 @@ M = {
  "rbm-discography": ("red-box-records","acc","Poster","Discography 2025–2026 Poster","Every Red Box cover from 2025–2026 on one A2 poster."),
  # Red Box Records
  "BOMBER": ("red-box-records","unisex","Jacket","Varsity Bomber Jacket","Black varsity bomber jacket with the Red Box logo on the back."),
+ # auto (sync.py) – zkontroluj název a popis
+ "wcm-glitch-kids-sols03576": ("west-coast-mess","kids","Hoodie","WCM Glitch Little Kids Hoodie","Little kids' hoodie with the WCM glitch logo printed on the front."),
+ "wcm-glitch-kids-18500b": ("west-coast-mess","kids","Hoodie","WCM Glitch Kids Hoodie","Kids' hoodie with the WCM glitch logo printed on the front."),
+ "wcm-classic-chest-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Classic Zip Hoodie","Premium zip hoodie with the classic West Coast Mess logo across the chest."),
+ "wcm-glitch-red-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Red","Zip hoodie with the WCM glitch logo embroidered on the left chest in red thread."),
+ "wcm-glitch-black-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Black","Zip hoodie with the WCM glitch logo embroidered on the left chest in black thread."),
+ "wcm-glitch-white-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – White","Zip hoodie with the WCM glitch logo embroidered on the left chest in white thread."),
+ "wcm-glitch-black-w-sasw035": ("west-coast-mess","women","Hoodie","WCM Glitch Women's Hoodie – Black","Women's hoodie with the WCM glitch logo in black."),
+ "wcm-glitch-white-w-sasw035": ("west-coast-mess","women","Hoodie","WCM Glitch Women's Hoodie – White","Women's hoodie with the WCM glitch logo in white."),
+ "wcm-glitch-amber-w-sasw035": ("west-coast-mess","women","Hoodie","WCM Glitch Women's Hoodie – Amber","Women's hoodie with the WCM glitch logo in amber."),
+ "wcm-classic-front-m2580": ("west-coast-mess","unisex","Hoodie","WCM Classic Hoodie","Premium hoodie with the classic West Coast Mess logo on the front."),
+ "wcm-classic-chest-m2580": ("west-coast-mess","unisex","Hoodie","WCM Classic Chest Hoodie","Premium hoodie with the classic West Coast Mess logo on the chest."),
+ "wcm-glitch-chest-m2580": ("west-coast-mess","unisex","Hoodie","WCM Glitch Hoodie","Premium hoodie with the WCM glitch logo on the chest."),
+ "wcm-glitch-gold-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Gold","Zip hoodie with the WCM glitch logo embroidered on the left chest in gold thread."),
 }
