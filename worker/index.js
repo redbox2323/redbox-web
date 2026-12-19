@@ -6,6 +6,7 @@
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
 import { SHIP_COUNTRIES, DEFAULT_STATE } from "./catalog.js";
 import { PRODUCTS } from "./products.js";
+import { seo } from "./seo.js";
 import { stockResponse, outOfStock, updateStock, weeklyReport, loadSnap, stockReport } from "./stock.js";
 
 const json = (data, status = 200) =>
@@ -30,6 +31,8 @@ export default {
     if (url.pathname === "/api/printful-costs" && request.method === "GET") return pfCosts(env, url);
     if (url.pathname === "/api/contact" && request.method === "POST") return contact(request, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
+    // Stránky s textem pro vyhledávače a AI (/artist/x, /release/x, /lyrics/…, sitemap.xml, llms.txt), viz worker/seo.js
+    try { const page = await seo(request, env); if (page) return page; } catch (e) { console.error("seo", e); }
     return env.ASSETS.fetch(request);
   },
 };

@@ -86,6 +86,24 @@ Zapnutí:
 
 `PRINTFUL_AUTO_CONFIRM = "false"` → objednávka v Printfulu čeká jako koncept na ruční potvrzení (bezpečné pro start). `"true"` → jde rovnou do výroby.
 
+## Vyhledávače a AI roboti (SEO)
+
+Web je SPA s hash adresami (`#/artist/...`), které roboti bez JavaScriptu nevidí. Proto má každá stránka i **skutečnou adresu**, kterou vrací Worker (`worker/seo.js`) rovnou s textem v HTML:
+
+| Adresa | Obsah v HTML |
+|---|---|
+| `/`, `/artists`, `/artist/<slug>` | úvod, umělci, celé bio (intro, story, backstage), diskografie |
+| `/releases`, `/release/<slug>` | deska, popis, tracklist |
+| `/lyrics`, `/lyrics/album/<slug>`, `/lyrics/album/<slug>/<píseň>` | texty písní (celé album i každá píseň zvlášť) |
+| `/news`, `/news/<slug>`, `/contact`, `/about`, `/cz` | novinky, About Us, česká stránka |
+| `/sitemap.xml`, `/robots.txt` | seznam všech adres pro Google/Bing |
+| `/llms.txt`, `/llms-full.txt` | přehled pro AI a všechny bia + texty v jednom souboru |
+
+Obsah se bere přímo z `js/data.js`, `js/lyrics.js`, `js/about.js` a `js/cz.js` – **nic se negeneruje ručně**, nová deska nebo text se objeví samo. Každá stránka má titulek, popis, canonical, Open Graph a JSON-LD (MusicGroup, MusicAlbum, MusicComposition s textem).
+Návštěvník s JavaScriptem dostane normální web: `js/app-v2.js` přepne `/artist/x` na `#/artist/x`.
+Datové soubory musí zůstat „objekty“ (texty, čísla, pole) – bez funkcí a výpočtů. Kontrola: `node tools/seo/check.mjs`.
+Na náhledech (workers.dev) mají stránky `noindex`, aby nevznikaly duplicity.
+
 ## Kontaktní formulář
 Bez nastavení otevře formulář e-mailového klienta s předvyplněnou zprávou.
 Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho URL vlož do `SITE.contactFormEndpoint`.
@@ -98,7 +116,7 @@ Pro skutečné odesílání si zdarma založ formulář na **Formspree** a jeho 
 - Obrázky jsou stažené z Wixu a Spotify do `assets/`.
 
 ## Publikování (až budeš chtít)
-Celou složku stačí nahrát na libovolný hosting (Netlify, Vercel, GitHub Pages, Wedos…). V `index.html` pak smaž řádek `<meta name="robots" content="noindex">`.
+Celou složku stačí nahrát na libovolný hosting (Netlify, Vercel, GitHub Pages, Wedos…). Pro vyhledávače viz sekci *Vyhledávače a AI roboti* výše. Po nasazení stačí v Google Search Console (a Bing Webmaster Tools) přidat `https://redboxrecords.com/sitemap.xml`.
 
 ## Návrhy designu v2 (k výběru)
 

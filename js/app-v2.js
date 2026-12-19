@@ -2023,6 +2023,22 @@
     e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  // Skutečné adresy pro vyhledávače (/artist/x, /lyrics/album/x/pisen … – vrací je worker/seo.js) -> hash adresy SPA
+  (function pathToHash() {
+    if (location.hash) return;
+    const s = location.pathname.split("/").filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch (_) { return x; } });
+    if (!s.length || s[0] === "index.html") return;
+    const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
+    let h = null;
+    if (s[0] === "lyrics" && s[1] === "album" && s[3]) {
+      const r = release(s[2]), seen = {};
+      const t = r && r.tracks.find((x) => { let k = slug(x.title); seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) k += "-" + seen[k]; return k === s[3]; });
+      h = "#/lyrics/album/" + s[2] + (t ? "?t=" + t.spotify : "");
+    } else if (s[0] === "about") h = "#/contact/about";
+    else if (/^(artists?|releases?|lyrics|news|contact|cz)$/.test(s[0])) h = "#/" + s.join("/") + location.search;
+    if (h) history.replaceState(null, "", "/" + h);
+  })();
+
   window.addEventListener("hashchange", route);
   route();
 })();
