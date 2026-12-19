@@ -95,6 +95,13 @@ window.MERCH_EDITORIAL = {
     // Red Box Records (label) zatím v obchodě nenabízíme
     "varsity-bomber-jacket": { published: false },
     "rbm-discography": { published: false },
+    // ---- West Coast Mess: logo trička (přidaná v Printfulu 2026-12-19), bez alba → WCM Essentials ----
+    "wcm-classic-gold-1717": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Pepper", colorOrder: ["Black", "Pepper", "True Navy", "Moss"] } },
+    "wcm-classic-gold-1717-ii": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Crimson", colorOrder: ["Red", "Crimson", "Brick", "Berry", "Wine", "Grape", "Espresso", "Hemp", "Blue Spruce", "Denim", "Navy", "Graphite"] } },
+    "wcm-glitch-original-3001": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Dark Grey Heather", colorOrder: ["Black", "White", "Natural", "Athletic Heather", "Dark Grey Heather", "Navy", "True Royal", "Forest", "Military Green", "Aqua", "Pink"] } },
+    "wcm-glitch-gold-emb-5082": { published: true, presentation: { defaultColor: "Faded Black", fallbackColor: "Faded Coal", colorOrder: ["Faded Black", "Faded Coal", "Faded Indigo", "Faded Grey", "Faded Khaki", "Faded Eucalyptus", "Faded Bone", "Faded White"] } },
+    "wcm-glitch-black-emb-5082": { published: true, presentation: { defaultColor: "Faded Bone", fallbackColor: "Faded White", colorOrder: ["Faded Bone", "Faded White", "Faded Khaki", "Faded Eucalyptus", "Faded Grey", "Faded Indigo", "Faded Coal", "Faded Black"] } },
+    "wcm-glitch-amber-6400": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Navy", colorOrder: ["Black", "Navy", "Heather Navy", "Dark Grey Heather", "Maroon", "Heather Red", "Mauve", "Heather Mauve", "Forest Green", "Military Green", "Sage", "Heather Deep Teal", "Heather Blue Lagoon", "Heather True Royal"] } },
     // ---- Pilot etapy 1: vícebarevné tričko ----
     "mr-magic-tee": {
       published: true,
@@ -221,4 +228,10 @@ window.MERCH_EDITORIAL.prints = {
   "wcm-rx-sticker": { front: "A prescription label: “Rx · WEST COAST MESS · TAKE HALF TWICE A DAY! · Play loud. Repeat as needed. Refills: unlimited”" },
   "wcm-rx-tee": { front: "A prescription label: “Rx · WEST COAST MESS · TAKE HALF TWICE A DAY! · Play loud. Repeat as needed. Refills: unlimited”" },
   "wcm-trucker": { front: "WCM logo" },
+  "wcm-classic-gold-1717": { front: "WEST COAST MESS classic logo in gold" },
+  "wcm-classic-gold-1717-ii": { front: "WEST COAST MESS classic logo in gold" },
+  "wcm-glitch-original-3001": { front: "WCM glitch logo in amber on a red block" },
+  "wcm-glitch-gold-emb-5082": { front: "WCM glitch logo on the left chest, embroidered in gold thread" },
+  "wcm-glitch-black-emb-5082": { front: "WCM glitch logo on the left chest, embroidered in black thread" },
+  "wcm-glitch-amber-6400": { front: "WCM glitch logo in an amber-to-yellow gradient" },
 };

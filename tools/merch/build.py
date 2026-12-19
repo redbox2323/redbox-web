@@ -11,7 +11,9 @@ H = ['-H', 'Authorization: Bearer ' + os.environ['PRINTFUL_API_TOKEN'], '-H', 'X
 SIZE_ORDER = ['NB','0-3m','3-6m','6-12m','12M','12-18m','18M','18-24m','24M','2T','2','3T','3','4T','5T','4','5','5/6','6','7','8','10','12','14','16','18','20','2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL']
 ART_ORDER = ['red-box-records','maisha-ray','west-coast-mess','taylor-milles','ludwig-smith','red-box-music']
 AUD_ORDER = ['unisex','women','kids','acc']
-data = json.load(open('data.json'))
+# --add soubor.json: přidá / aktualizuje jen produkty z tohoto souboru (collect.py --only … --out …), ostatní zůstanou z js/merch.js
+ADD = os.sys.argv[os.sys.argv.index('--add') + 1] if '--add' in os.sys.argv else None
+data = json.load(open(ADD or 'data.json'))
 cc = {}
 def color_code(pid, vid):
     f = os.path.join('/tmp', 'pf-p%d.json' % pid)
@@ -26,6 +28,8 @@ os.makedirs(WEB + '/assets/merch', exist_ok=True)
 products, catalog = [], {}
 for p in data.values():
     ext = p['external_id']
+    m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])  # nové produkty: slug je na konci názvu (… #wcm-glitch-original-3001), external_id je hash
+    if m: ext = m.group(1)
     key = ext if ext in M else ('BOMBER' if 'bomber' in p['name'].lower() else None)
     if key:
         art, aud, kind, title, desc = M[key]
@@ -39,7 +43,7 @@ for p in data.values():
     slug = 'varsity-bomber-jacket' if key == 'BOMBER' else slugify(ext)
     colors, sizes, v = [], [], {}
     for x in p['variants']:
-        if not x['costs']: raise SystemExit('no cost ' + x['name'])
+        if not x['costs']: print('BEZ CENY (do CZ se nedoručuje), vynecháno:', x['name']); continue
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:
             img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
@@ -54,6 +58,11 @@ for p in data.values():
     products.append({'slug': slug, 'artist': art, 'aud': aud, 'kind': kind, 'title': title, 'description': desc,
                      'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}})
     catalog[slug] = {'name': title, 'v': v}
+if ADD:  # ponech dosavadní produkty, nahraď jen ty se stejným slugem
+    keep = [q for q in json.loads(open(WEB + '/js/merch.js').read().split('window.PRODUCTS = ', 1)[1].rstrip().rstrip(';')) if q['slug'] not in catalog]
+    old = json.loads(open(WEB + '/worker/products.js').read().split('export const PRODUCTS = ', 1)[1].rstrip().rstrip(';'))
+    catalog = {**{k: x for k, x in old.items() if k not in catalog}, **catalog}
+    products = keep + products
 order = list(M.keys())
 products.sort(key=lambda q: (ART_ORDER.index(q['artist']), AUD_ORDER.index(q['aud']), order.index(q['slug']) if q['slug'] in M else (order.index('BOMBER') if q['slug'] == 'varsity-bomber-jacket' else 999)))
 hdr = '/* Merch – generuje tools/merch/build.py z Printful API store (ceny: výroba + potisk vč. DPH × 1,3; kurz %s Kč/€). Ručně needitovat. */\n' % RATE
