@@ -1277,9 +1277,6 @@
     if (shopQ.a) {
       const colls = COLLS.filter((c) => c.artist === shopQ.a), core = P.some((p) => shopMatch(p, { a: shopQ.a, coll: "core" }));
       g.push(["coll", "Album", colls.map((c) => [c.slug, c.title]).concat(core ? [["core", artName(shopQ.a) + " Essentials"]] : []), { all: "All " + artName(shopQ.a) }]);
-    } else {
-      const colls = COLLS.filter((c) => c.featured);
-      if (colls.length) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title]), {}]);
     }
     const tb = base("type"); g.push(["type", "Type", TYPES.filter(([v, , f]) => tb.some(f) || shopQ.type === v).map(([v, l]) => [v, l]), {}]);
     const fb = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fb.some((p) => fitOk(p, v)) || shopQ.fit === v), {}]);
@@ -1299,13 +1296,14 @@
     const chip = (k, v, l, hx) => {
       const on = shopQ[k] === v, n = on ? null : k === "a" ? P.filter((p) => shopMatch(p, { ...withQ({ a: v, coll: "" }) })).length : optCount({ [k]: v });
       const href = k === "a" ? shopHref(withQ({ a: on ? "" : v, coll: "" })) : shopHref(withQ({ [k]: on ? "" : v }));
-      return '<a href="' + href + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + esc(l) + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
+      const label = k === "a" ? '<img class="lg-' + v + '" src="assets/artists/logos/' + v + '.svg" alt="' + esc(l) + '">' : esc(l);
+      return '<a href="' + href + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + (k === "a" ? ' data-name="' + esc(l) + '"' : "") + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + label + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
     };
     const allChip = (k, l) => '<a href="' + shopHref(withQ(k === "a" ? { a: "", coll: "" } : { [k]: "" })) + '"' + (!shopQ[k] ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>";
     const body = (k, opts, o) => {
       if (o.note && !opts.length) return '<p class="muted small">' + esc(o.note) + "</p>";
       if (o.seg) { const segs = [...new Set(opts.map(([v]) => o.seg(v)))]; return segs.map((sg) => (segs.length > 1 ? '<span class="fg-seg">' + esc(sg) + "</span>" : "") + '<div class="chips">' + opts.filter(([v]) => o.seg(v) === sg).map(([v, l]) => chip(k, v, l)).join("") + "</div>").join(""); }
-      return '<div class="chips' + (k === "color" ? " fams" : "") + '">' + (o.all ? allChip(k, o.all) : "") + opts.map(([v, l, hx]) => chip(k, v, l, hx)).join("") + "</div>";
+      return '<div class="chips' + (k === "color" ? " fams" : k === "a" ? " logos" : "") + '">' + (o.all ? allChip(k, o.all) : "") + opts.map(([v, l, hx]) => chip(k, v, l, hx)).join("") + "</div>";
     };
     return '<aside class="fside" id="shop-fp" aria-label="Filter"' + (fpOpen ? "" : " hidden") + '><div class="fp-hd"><h3 class="display">Filter</h3><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
       filterGroups().map(([k, t, opts, o]) => '<fieldset class="fg"><legend>' + t + "</legend>" + body(k, opts, o) + "</fieldset>").join("") +
@@ -1347,8 +1345,8 @@
     if (filtersOn()) shopQ.view = "";
     const landing = !filtersOn() && !shopQ.view;
     // Interpret / kolekce: hlavička → hned výrobky → další kolekce (rozcestník se neopakuje)
-    if (shopQ.a || shopQ.coll) return '<div class="shop-page">' + shopHero() + '<div class="wrap">' + catalog() + moreColls() + "</div></div>";
-    return '<div class="shop-page">' + shopHero() + '<div class="wrap">' + artistStrip() +
+    if (shopQ.a || shopQ.coll) return '<div class="shop-page' + (fpOpen ? " fp-mode" : "") + '">' + shopHero() + '<div class="wrap">' + catalog() + moreColls() + "</div></div>";
+    return '<div class="shop-page' + (fpOpen ? " fp-mode" : "") + '">' + shopHero() + '<div class="wrap">' + artistStrip() +
       (landing ? picksRow() + collTiles() : "") + catalog() + "</div></div>";
   };
   const BADGES = ["New", "Featured", "Limited Edition"];
@@ -1425,10 +1423,10 @@
       const a = e.target.closest("a.pt, a.pimg-a");
       if (a) { const el = a.closest(".prod"); shopRet = { hash: location.hash, y: window.scrollY, slug: el.dataset.prod }; }
       const f = e.target.closest(".fside a");
-      if (f) { if (f.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; } sessionStorage.setItem("rb-fp", f.textContent.replace(/\s\d+$/, "").trim()); }
+      if (f) { if (f.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; } sessionStorage.setItem("rb-fp", f.dataset.name || f.textContent.replace(/\s\d+$/, "").trim()); }
     });
     const fp = $("#shop-fp"), fb = root.querySelector(".tb-filter"), body = root.querySelector(".shop-body");
-    const openFp = (on, focus) => { setFp(on); fp.hidden = !on; body.classList.toggle("fp-on", on); fb.setAttribute("aria-expanded", on); if (focus) (on ? fp.querySelector("a,button") : fb).focus(); };
+    const openFp = (on, focus) => { setFp(on); fp.hidden = !on; body.classList.toggle("fp-on", on); root.classList.toggle("fp-mode", on); if (on) { const all = $("#all"); if (all) all.scrollIntoView({ block: "start" }); } fb.setAttribute("aria-expanded", on); if (focus) (on ? fp.querySelector("a,button") : fb).focus(); };
     if (fb && fp) {
       fb.addEventListener("click", () => openFp(fp.hidden, true));
       fp.querySelector(".fp-close").addEventListener("click", () => openFp(false, true));
@@ -1438,7 +1436,7 @@
       const keep = sessionStorage.getItem("rb-fp");
       if (keep !== null) {
         sessionStorage.removeItem("rb-fp");
-        const t = [...fp.querySelectorAll("a")].find((x) => x.textContent.replace(/\s\d+$/, "").trim() === keep);
+        const t = [...fp.querySelectorAll("a")].find((x) => (x.dataset.name || x.textContent.replace(/\s\d+$/, "").trim()) === keep);
         if (t) t.focus({ preventScroll: true });
       }
     }

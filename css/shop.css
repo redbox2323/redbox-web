@@ -309,6 +309,21 @@ body.fp-open{overflow:hidden}
 .fside .fp-ft{position:sticky;bottom:0;background:var(--ink);padding:12px 0;margin-top:auto;display:flex;gap:8px}
 .fside .fp-ft .btn{flex:1;justify-content:center}
 .fside .fp-show{display:none}
+/* Otevřený filtr: rozcestník, výběry a kolekce zmizí, výpis jde nahoru */
+.shop-page.fp-mode .shop-path,.shop-page.fp-mode .shop-sec:not(.shop-all){display:none}
+/* Artist: loga interpretů (bílá SVG), vybrané logo zčerná na světlém podkladu */
+.fside .chips.logos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fside .chips.logos a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:8px 10px;position:relative}
+.fside .chips.logos a:first-child{grid-column:1/-1;min-height:0}
+.fside .chips.logos img{display:block;max-width:100%;height:24px;width:auto;object-fit:contain}
+.fside .chips.logos .lg-maisha-ray{height:36px}
+.fside .chips.logos .lg-west-coast-mess{height:26px}
+.fside .chips.logos .lg-taylor-milles{height:20px}
+.fside .chips.logos .lg-ludwig-smith{height:12px}
+.fside .chips.logos .lg-red-box-music{height:18px}
+.fside .chips.logos small{position:absolute;top:4px;right:6px}
+.fside .chips.logos a.on img{filter:invert(1)}
+.fside .chips.logos a.off img{opacity:.35}
 .shop-body.fp-on .grid.shop,.shop-body.fp-on .shop-all .grid.shop{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1100px){.shop-body.fp-on .grid.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){
