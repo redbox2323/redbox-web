@@ -1292,11 +1292,14 @@
   // Boční panel filtru: součást stránky (ne okno přes produkty), zůstává otevřený i po změně filtru
   let fpOpen = (() => { try { return sessionStorage.getItem("rb-fp-open") === "1"; } catch (_) { return false; } })();
   const setFp = (on) => { fpOpen = on; try { sessionStorage.setItem("rb-fp-open", on ? "1" : ""); } catch (_) {} };
+  // Loga interpretů ve filtru: barevná, předem vyrenderovaná na přesnou velikost (tools/brand/render-filter-logos.js)
+  const FLOGO = { "maisha-ray": [76, 34], "west-coast-mess": [60, 24], "taylor-milles": [104, 17], "ludwig-smith": [105, 10], "red-box-music": [106, 17] };
   function filterPanel(list) {
     const chip = (k, v, l, hx) => {
       const on = shopQ[k] === v, n = on ? null : k === "a" ? P.filter((p) => shopMatch(p, { ...withQ({ a: v, coll: "" }) })).length : optCount({ [k]: v });
       const href = k === "a" ? shopHref(withQ({ a: on ? "" : v, coll: "" })) : shopHref(withQ({ [k]: on ? "" : v }));
-      const label = k === "a" ? '<img class="lg-' + v + '" src="assets/artists/logos/' + v + '.svg" alt="' + esc(l) + '">' : esc(l);
+      const lz = k === "a" && FLOGO[v];
+      const label = lz ? '<img src="assets/artists/logos/filter/' + v + '.png" srcset="assets/artists/logos/filter/' + v + '@2x.png 2x" width="' + lz[0] + '" height="' + lz[1] + '" alt="' + esc(l) + '">' : esc(l);
       return '<a href="' + href + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + (k === "a" ? ' data-name="' + esc(l) + '"' : "") + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + label + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
     };
     const allChip = (k, l) => '<a href="' + shopHref(withQ(k === "a" ? { a: "", coll: "" } : { [k]: "" })) + '"' + (!shopQ[k] ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>";

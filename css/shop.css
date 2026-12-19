@@ -314,18 +314,14 @@ body.fp-open{overflow:hidden}
 .fside .fp-show{display:none}
 /* Otevřený filtr: rozcestník, výběry a kolekce zmizí, výpis jde nahoru */
 .shop-page.fp-mode .shop-path,.shop-page.fp-mode .shop-sec:not(.shop-all){display:none}
-/* Artist: loga interpretů (bílá SVG), vybrané logo zčerná na světlém podkladu */
-.fside .chips.logos{display:grid;grid-template-columns:1fr;gap:6px}
-.fside .chips.logos a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:68px;padding:10px 14px;position:relative}
-.fside .chips.logos a:first-child{min-height:0}
-.fside .chips.logos img{display:block;max-width:100%;height:28px;width:auto;object-fit:contain}
-.fside .chips.logos .lg-maisha-ray{height:48px}
-.fside .chips.logos .lg-west-coast-mess{height:38px}
-.fside .chips.logos .lg-taylor-milles{height:30px}
-.fside .chips.logos .lg-ludwig-smith{height:19px}
-.fside .chips.logos .lg-red-box-music{height:28px}
-.fside .chips.logos small{position:absolute;top:6px;right:8px}
-.fside .chips.logos a.on img{filter:invert(1)}
+/* Artist: barevná loga interpretů v přesné velikosti (bez škálování); vybrané = červený rámeček */
+.fside .chips.logos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fside .chips.logos a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 10px;position:relative}
+.fside .chips.logos a:first-child{grid-column:1/-1;min-height:0}
+.fside .chips.logos img{display:block;flex:none;max-width:none}
+.fside .chips.logos small{position:absolute;top:4px;right:6px}
+.fside .chips.logos a.on{background:transparent;border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.fside .chips.logos a:first-child.on{background:var(--paper);box-shadow:none;border-color:var(--paper)}
 .fside .chips.logos a.off img{opacity:.35}
 .shop-body.fp-on .grid.shop,.shop-body.fp-on .shop-all .grid.shop{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:1100px){.shop-body.fp-on .grid.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
