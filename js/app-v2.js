@@ -1299,7 +1299,7 @@
       const on = shopQ[k] === v, n = on ? null : k === "a" ? P.filter((p) => shopMatch(p, { ...withQ({ a: v, coll: "" }) })).length : optCount({ [k]: v });
       const href = k === "a" ? shopHref(withQ({ a: on ? "" : v, coll: "" })) : shopHref(withQ({ [k]: on ? "" : v }));
       const lz = k === "a" && FLOGO[v];
-      const label = lz ? '<img src="assets/artists/logos/filter/' + v + '.png" srcset="assets/artists/logos/filter/' + v + '@2x.png 2x" width="' + lz[0] + '" height="' + lz[1] + '" alt="' + esc(l) + '">' : esc(l);
+      const label = lz ? '<img src="assets/artists/logos/filter/' + v + '.png?v=2" srcset="assets/artists/logos/filter/' + v + '@2x.png?v=2 2x" width="' + lz[0] + '" height="' + lz[1] + '" alt="' + esc(l) + '">' : esc(l);
       return '<a href="' + href + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + (k === "a" ? ' data-name="' + esc(l) + '"' : "") + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + label + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
     };
     const allChip = (k, l) => '<a href="' + shopHref(withQ(k === "a" ? { a: "", coll: "" } : { [k]: "" })) + '"' + (!shopQ[k] ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>";
