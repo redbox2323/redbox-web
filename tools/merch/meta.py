@@ -11,6 +11,12 @@ M = {
  "mr-sacred-poster": ("maisha-ray","acc","Poster","Sacred Touch Poster","Sacred Touch album art on matte museum-grade paper, 30×40 cm."),
  "mr-ticket-sticker": ("maisha-ray","acc","Sticker","Last Train Home Sticker","Kiss-cut vinyl sticker shaped like a train ticket."),
  # West Coast Mess
+ "wcm-classic-gold-1717": ("west-coast-mess","unisex","Tee","WCM Classic Gold Tee","Garment-dyed heavyweight tee with the classic West Coast Mess logo in gold."),
+ "wcm-classic-gold-1717-ii": ("west-coast-mess","unisex","Tee","WCM Classic Gold Tee – Colours","The classic gold WCM logo on garment-dyed heavyweight tees in bolder colours."),
+ "wcm-glitch-original-3001": ("west-coast-mess","unisex","Tee","WCM Glitch Tee","Soft jersey tee with the WCM glitch logo in amber on a red block."),
+ "wcm-glitch-gold-emb-5082": ("west-coast-mess","unisex","Tee","WCM Glitch Stitch Tee – Gold","Heavy faded oversized tee with the WCM glitch logo embroidered on the chest."),
+ "wcm-glitch-black-emb-5082": ("west-coast-mess","unisex","Tee","WCM Glitch Stitch Tee – Black","Heavy faded oversized tee with the WCM glitch logo embroidered on the chest."),
+ "wcm-glitch-amber-6400": ("west-coast-mess","women","Tee","WCM Glitch Women's Tee","Relaxed women's tee with the WCM glitch logo in amber."),
  "wcm-pig-tee": ("west-coast-mess","unisex","Tee","System Songs Tee","Heavyweight black tee with the System Songs pig on the front."),
  "wcm-pig-hoodie": ("west-coast-mess","unisex","Hoodie","System Songs Hoodie","Black hoodie with the System Songs pig on the front."),
  "wcm-reallife-hoodie": ("west-coast-mess","unisex","Hoodie","Real Life Hoodie","Hoodie with the WCM logo on the chest and the Real Life Shit artwork on the back."),
