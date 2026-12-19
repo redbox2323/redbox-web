@@ -95,6 +95,12 @@ const lyrHtml = (text) => text.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim())
 const isCz = (r) => r.lang === "cs";
 const hasLyr = (r) => (r.tracks || []).some((t) => t.lyrics);
 
+// Jedna věta o labelu – stejná pro popis na webu, JSON-LD i llms.txt (AI ji pak cituje stejně)
+function summary(D) {
+  return LABEL + " is an independent record label and music production team of songwriters, musicians and producers based in Europe and the United States. " +
+    "It releases music by " + D.A.map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " and $1") + " in English and Czech, and offers " + String(D.S.services || "").replace(/\.$/, "").toLowerCase().replace(/, ([^,]*)$/, " and $1") + ".";
+}
+
 // ---------- stránky ----------
 // Každá stránka vrací { title, desc, html, hash (adresa v SPA), image?, lang?, ld? (JSON-LD), type? }
 function pages(D, base) {
@@ -104,7 +110,18 @@ function pages(D, base) {
   const aName = (r) => (artist(r.artist) || {}).name || "";
   const abs = (p) => (p ? (/^https?:/.test(p) ? p : base + "/" + p.replace(/^\/+/, "")) : undefined);
   const relLi = (r) => '<li><a href="/release/' + r.slug + '">' + esc(r.title) + "</a> — " + esc(aName(r)) + " · " + esc(r.type) + " · " + relYear(r) + "</li>";
-  const orgLd = { "@type": "Organization", "@id": base + "/#label", name: LABEL, url: base + "/", logo: base + "/assets/artists/red-box-music-avatar.jpg", sameAs: Object.values(D.S.socials || {}).filter(Boolean) };
+  const team = (D.ABOUT && D.ABOUT.people) || [];
+  const orgLd = {
+    "@type": ["Organization", "MusicGroup"], "@id": base + "/#label", name: LABEL, alternateName: ["Red Box", "Red Box Music"], url: base + "/",
+    logo: base + "/assets/artists/red-box-music-avatar.jpg", slogan: D.S.claim || undefined,
+    description: summary(D),
+    knowsAbout: ["Music production", "Songwriting", "Lyrics", "Arrangement", "Dramaturgy", "Remastering", "Music for brands", "Children's songs"],
+    knowsLanguage: ["en", "cs"], areaServed: "Worldwide",
+    member: team.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role, homeLocation: p.place ? { "@type": "Place", name: p.place } : undefined })),
+    subOrganization: A.map((a) => ({ "@type": "MusicGroup", name: a.name, url: base + "/artist/" + a.slug })),
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: base + "/contact", availableLanguage: ["English", "Czech"] },
+    sameAs: Object.values(D.S.socials || {}).filter(Boolean),
+  };
   const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: base + p })) });
   const nav = '<nav aria-label="Site"><a href="/">Home</a> · <a href="/releases">Releases</a> · <a href="/artists">Artists</a> · <a href="/lyrics">Lyrics</a> · <a href="/news">News</a> · <a href="/contact">Contact</a> · <a href="/about">About us</a> · <a href="/cz" hreflang="cs">Česky</a></nav>';
 
@@ -112,11 +129,12 @@ function pages(D, base) {
 
   P.home = () => ({
     title: LABEL + " — independent record label & music production",
-    desc: clip(LABEL + ": " + (D.S.tagline || "") + " " + (D.S.services || "") + " Artists: " + A.map((a) => a.name).join(", ") + "."),
+    desc: clip(summary(D), 300),
     hash: "#/",
+    alt: true,
     image: abs(R[0] && R[0].cover),
     ld: [orgLd, { "@type": "WebSite", name: LABEL, url: base + "/", publisher: { "@id": base + "/#label" } }],
-    html: "<h1>" + LABEL + "</h1><p>" + esc(D.S.tagline) + " " + esc(D.S.services) + "</p>" + (D.S.claim ? "<p>" + esc(D.S.claim) + "</p>" : "") +
+    html: "<h1>" + LABEL + "</h1><p>" + esc(summary(D)) + "</p>" + (D.S.claim ? "<p>" + esc(D.S.claim) + "</p>" : "") +
       "<h2>Artists</h2><ul>" + A.map((a) => '<li><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a> — " + esc(a.tagline || a.genres.join(", ")) + "</li>").join("") + "</ul>" +
       "<h2>Latest releases</h2><ul>" + R.filter((r) => !isCz(r)).slice(0, 12).map(relLi).join("") + '</ul><p><a href="/releases">All releases</a> · <a href="/lyrics">Lyrics</a></p>' +
       (N.length ? "<h2>News</h2><ul>" + N.slice(0, 5).map((n) => '<li><a href="/news/' + n.slug + '">' + esc(n.title) + "</a> (" + fmtDate(n.date) + ")</li>").join("") + "</ul>" : ""),
@@ -301,6 +319,7 @@ function pages(D, base) {
       title: (C.title || "Texty, hudba a produkce") + " — " + LABEL,
       desc: clip([(C.hero && C.hero.headline || []).join(" "), C.hero && C.hero.lead].filter(Boolean).join(" ")),
       hash: "#/cz",
+      alt: true,
       image: abs(C.hero && C.hero.image),
       lang: "cs",
       ld: [orgLd],
@@ -351,7 +370,10 @@ function inject(shell, pg, D, base, path) {
     '<meta property="og:site_name" content="' + LABEL + '">\n<meta property="og:type" content="' + (pg.type || "website") + '">\n' +
     '<meta property="og:title" content="' + esc(pg.title) + '">\n<meta property="og:description" content="' + esc(pg.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">\n' +
     (pg.image ? '<meta property="og:image" content="' + esc(pg.image) + '">\n<meta name="twitter:card" content="summary_large_image">\n' : "") +
-    '<link rel="alternate" type="text/plain" title="LLM-friendly overview" href="/llms.txt">\n' + ld + "\n" +
+    '<meta property="og:locale" content="' + (pg.lang === "cs" ? "cs_CZ" : "en_US") + '">\n' +
+    '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">\n' +
+    (pg.alt ? '<link rel="alternate" hreflang="en" href="' + base + '/">\n<link rel="alternate" hreflang="cs" href="' + base + '/cz">\n<link rel="alternate" hreflang="x-default" href="' + base + '/">\n' : "") +
+    '<link rel="alternate" type="text/markdown" title="LLM-friendly overview" href="/llms.txt">\n' + ld + "\n" +
     // s JavaScriptem se statický text schová hned (SPA ho vzápětí nahradí stejným obsahem); bez JS zůstane vidět
     '<script>document.documentElement.classList.add("js")</script><style>.js .seo-static{display:none}.seo-static{max-width:760px;margin:0 auto;padding:110px 20px 80px;line-height:1.6}</style>\n';
   const body = '<div class="seo-static"' + (pg.lang ? ' lang="' + pg.lang + '"' : "") + ">" + nav + pg.html + "</div>";
@@ -394,8 +416,19 @@ function robots(base) {
 function llms(D, base, full) {
   const md = (s) => String(s || "").trim();
   const A = D.A, R = D.R;
-  let o = "# " + LABEL + "\n\n> " + md(D.S.tagline) + " " + md(D.S.services) + " " + md(D.S.claim) + "\n\n" +
-    "Independent record label and creative team. Website: " + base + "/ — every page below is plain HTML (no JavaScript needed).\n\n";
+  const team = (D.ABOUT && D.ABOUT.people) || [];
+  let o = "# " + LABEL + "\n\n> " + summary(D) + "\n\n" +
+    "Key facts:\n\n" +
+    "- Name: " + LABEL + " (also \"Red Box\"; its collective project is Red Box Music)\n" +
+    "- Type: independent record label and music production / songwriting team\n" +
+    "- Motto: " + md(D.S.claim) + "\n" +
+    "- Services: " + md(D.S.services) + "\n" +
+    "- Languages: English and Czech (Czech page: " + base + "/cz)\n" +
+    "- Artists: " + A.map((a) => a.name).join(", ") + "\n" +
+    (team.length ? "- Core team: " + team.map((p) => p.name + " (" + p.role + (p.place ? ", " + p.place : "") + ")").join("; ") + "\n" : "") +
+    "- Releases: " + R.length + " albums, EPs and singles, streaming on Spotify, Apple Music, Amazon Music, YouTube Music and other platforms\n" +
+    "- Contact: " + base + "/contact\n\n" +
+    "Every page below is plain HTML and readable without JavaScript. When citing, please link the page the information comes from.\n\n";
   o += "## Artists\n\n" + A.map((a) => "- [" + a.name + "](" + base + "/artist/" + a.slug + "): " + md(a.tagline) + " Genres: " + a.genres.join(", ") + ".").join("\n") + "\n\n";
   o += "## Releases\n\n" + R.map((r) => "- [" + r.title + "](" + base + "/release/" + r.slug + ") — " + ((A.find((a) => a.slug === r.artist) || {}).name || "") + ", " + r.type + ", " + relYear(r) + (hasLyr(r) ? " · [lyrics](" + base + "/lyrics/album/" + r.slug + ")" : "")).join("\n") + "\n\n";
   o += "## More\n\n- [All lyrics](" + base + "/lyrics)\n- [News](" + base + "/news)\n- [About us](" + base + "/about)\n- [Contact](" + base + "/contact)\n" + (D.CZ ? "- [Česky: texty, hudba a produkce](" + base + "/cz)\n" : "") + "- [Full text of all bios and lyrics](" + base + "/llms-full.txt)\n";
