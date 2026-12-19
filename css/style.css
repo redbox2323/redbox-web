@@ -401,3 +401,4 @@ body.cart-open{overflow:hidden}
 .cart .pay{justify-content:center}
 .cart .pay:disabled{opacity:.5;cursor:wait}
 .cart-note{font-size:13px;margin:0}
+.cart-notice{background:rgba(215,25,32,.12);border-left:3px solid #d71920;color:inherit;padding:10px 12px;margin:0 0 14px;font-size:14px}.cart-notice p{margin:0}.cart-notice p+p{margin-top:6px}
