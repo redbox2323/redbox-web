@@ -6,7 +6,7 @@
 #   PRINTFUL_API_TOKEN=… python3 tools/merch/sync.py --only slug1,slug2
 #
 # Název v Printfulu: „Interpret · Motiv … · model #slug“ (tak je zakládá Red Box). Z toho se vezme interpret a slug;
-# název na webu = motiv + typ (bez interpreta a kódu modelu), popis z vlastností blanku a umístění motivu.
+# název na webu = [WCM] + motiv + [Embroidered] + [Women's/Kids] + typ + [– varianta] (bez kódu modelu), popis z vlastností blanku a umístění motivu.
 # Odvozené hodnoty se zapíší do meta.py (blok „auto“), kde se dají kdykoli přepsat; vazba na Printful jde přes
 # sync_variant_id ve worker/products.js, takže název na webu se může měnit bez vlivu na objednávky.
 # Produkty bez interpreta v názvu (např. „Trucker Cap“) se nepřidají, jen se vypíšou.
@@ -71,6 +71,7 @@ def derive(sp, sv, art_map):
         elif emb and k in ('gold', 'black', 'white', 'red'): var = w.capitalize()
         else: keep.append(w)
     title = ' '.join(keep + ([tech] if tech else []) + (["Women's"] if aud == 'women' else ['Kids'] if aud == 'kids' else []) + [kind if kind != 'Merch' else '']).strip()
+    if art == 'west-coast-mess': title = 'WCM ' + title  # jediný interpret se zkratkou v názvu (pravidlo A)
     if var: title += ' – ' + var
     adj = [a for a in ADJ if a in blank.lower() and not (a == 'heavy' and 'heavyweight' in blank.lower())]
     place = next((PLACE[f['type']] for f in sv['files'] if f['type'] in PLACE), 'on the front')

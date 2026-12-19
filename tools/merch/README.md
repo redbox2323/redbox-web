@@ -20,4 +20,5 @@ v pondělí v 6:00 UTC pošle přehled na `CONTACT_TO`. Náhled přehledu: `/api
 Interpret, typ, název a popis odvodí z názvu v Printfulu („Interpret · Motiv · model #slug“) a z blanku;
 zapíše je do `meta.py` (blok auto), kde se dají přepsat. Název na webu je jen náš – objednávky jdou přes
 `sync_variant_id`, takže přejmenování vazbu na Printful nepřeruší. Produkty bez interpreta v názvu přeskočí.
-Pravidla názvů: motiv/album + typ, bez interpreta (je zvlášť) a bez kódu modelu; technika jen když odlišuje (Embroidered).
+Pravidlo názvů (A): [WCM] + motiv + [Embroidered u výšivky] + [Women's / Kids] + typ + [– varianta, např. barva nitě].
+Unisex se nepíše; WCM jen u West Coast Mess, ostatní interpreti jsou na kartě zvlášť; bez kódů modelů a bez slova Logo.
