@@ -47,7 +47,12 @@ for p in data.values():
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:
             img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
-            if not os.path.exists(WEB + '/' + img):
+            # Sync previews ignore the two distinct placements. Keep the positioned mockups.
+            if slug in ('wcm-classic-front-m2580', 'wcm-classic-chest-m2580'):
+                if not os.path.isfile(WEB + '/' + img):
+                    raise FileNotFoundError('Generate a positioned Printful mockup for ' + img)
+                img += '?v=placement1'
+            elif not os.path.exists(WEB + '/' + img):
                 raw = subprocess.run(['curl', '-s', x['preview'] or p['thumb']], capture_output=True).stdout
                 im = Image.open(io.BytesIO(raw)); im.thumbnail((800, 800))
                 im.save(WEB + '/' + img, 'WEBP', quality=82, method=4)
