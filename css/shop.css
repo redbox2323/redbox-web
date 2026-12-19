@@ -272,3 +272,64 @@ body.fp-open{overflow:hidden}
 .pdp-bar .btn{flex:none;padding:12px 18px}
 @media (min-width:861px){.pdp-bar{display:none!important}}
 @media (max-width:860px){body.has-bar .to-top{bottom:calc(var(--player-h,0px) + 86px)}}
+
+/* ---- Popisek karty (varianta C · Compact): název, pod ním výrazná cena a malé vzorky barev v jednom řádku ---- */
+.prod .pb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:10px;align-items:center;align-content:start}
+.prod .pb > *{grid-column:1/-1}
+.prod .pt{margin-top:0}
+.prod .pp,.grid.shop .prod .pp,.grid.shop.mini .pp{grid-column:1;font:800 19px/1 var(--body);color:var(--red);white-space:nowrap;letter-spacing:-.01em}
+.prod .swatches,.prod .cname.solo{grid-column:2;justify-self:end}
+.prod .swatches{gap:5px;flex-wrap:wrap;justify-content:flex-end;padding:2px}
+.prod .swatches button,.grid.shop .swatches button{width:14px;height:14px}
+.prod .swatches button[aria-pressed="true"]::after{width:4px;height:4px;box-shadow:0 0 0 1px var(--paper)}
+.prod .swatches .cname{display:none}
+.prod .qa{margin-top:auto}
+@media (max-width:700px){
+  .prod .pp,.grid.shop .prod .pp{font-size:17px}
+  .prod .pp:has(+ .swatches){grid-column:1/-1}
+  .prod .pp + .swatches{grid-column:1/-1;justify-self:start;justify-content:flex-start}
+  .prod .swatches button,.grid.shop .swatches button{width:13px;height:13px}
+}
+
+/* ---- Lišta nad výpisem: Filter, řazení, počet ---- */
+.shop-all .toolbar{flex-wrap:nowrap;gap:8px;margin-bottom:14px}
+.shop-all .toolbar .tb-count{margin:0 0 0 auto;white-space:nowrap}
+
+/* ---- Boční panel filtru: součást stránky vedle výpisu, lepí se při posunu ---- */
+.shop-body.fp-on{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start}
+.fside{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;display:flex;flex-direction:column;gap:20px;padding:4px 14px 0 0;border-right:1px solid var(--line);scrollbar-width:thin}
+.fside[hidden]{display:none}
+.fside .fp-hd{display:flex;justify-content:space-between;align-items:center}
+.fside .fp-hd h3{font-size:26px;margin:0}
+.fside .fp-hd .x{background:none;border:0;color:var(--paper);font-size:18px;cursor:pointer;width:36px;height:36px}
+.fside .fp-hd{gap:8px}.fside .fp-hd h3{margin-right:auto}
+.fside .fp-clear{padding:8px 12px}
+.shop-all .toolbar .tb-count{margin-right:6px}
+.fside .chips{display:flex;flex-wrap:wrap;gap:6px}
+.fside .chips a{padding:8px 10px}
+.fside .fg-seg{display:block;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 6px}
+.fside .fg-seg:first-of-type{margin-top:0}
+.fside .fp-ft{position:sticky;bottom:0;background:var(--ink);padding:12px 0;margin-top:auto;display:flex;gap:8px}
+.fside .fp-ft .btn{flex:1;justify-content:center}
+.fside .fp-show{display:none}
+/* Otevřený filtr: rozcestník, výběry a kolekce zmizí, výpis jde nahoru */
+.shop-page.fp-mode .shop-path,.shop-page.fp-mode .shop-sec:not(.shop-all){display:none}
+/* Artist: barevná loga interpretů v přesné velikosti (bez škálování); vybrané = červený rámeček */
+.fside .chips.logos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fside .chips.logos a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 10px;position:relative}
+.fside .chips.logos a:first-child{grid-column:1/-1;min-height:0}
+.fside .chips.logos img{display:block;flex:none;max-width:none}
+.fside .chips.logos small{position:absolute;top:4px;right:6px}
+.fside .chips.logos a.on{background:transparent;border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.fside .chips.logos a:first-child.on{background:var(--paper);box-shadow:none;border-color:var(--paper)}
+.fside .chips.logos a.off img{opacity:.35}
+.shop-body.fp-on .grid.shop,.shop-body.fp-on .shop-all .grid.shop{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.shop-body.fp-on .grid.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .shop-all .toolbar .tb-filter,.shop-all .toolbar .tb-sort{flex:1}
+  .shop-all .toolbar .tb-count{display:none}
+  .shop-body.fp-on{display:block}
+  .fside{position:static;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:0 0 4px;margin-bottom:16px}
+  .fside .fp-show{display:inline-flex}
+  .fside .fp-ft{position:sticky;bottom:0;z-index:4}
+}
