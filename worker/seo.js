@@ -2,7 +2,7 @@
 // Web je SPA s hash adresami (#/artist/...), které roboti bez JavaScriptu nevidí. Worker proto na skutečných
 // adresách (/artist/<slug>, /release/<slug>, /lyrics/album/<slug>, ...) vrátí index.html, do kterého rovnou
 // vloží texty (bio, tracklist, texty písní) jako obyčejné HTML + titulek, popis, canonical a JSON-LD.
-// Návštěvník s JavaScriptem dostane hned normální web (js/app-v2.js přepne /artist/x na #/artist/x).
+// Návštěvník s JavaScriptem dostane hned normální web; js/app-v2.js používá stejné čisté adresy (History API).
 // Data se berou přímo z js/data.js, js/lyrics.js, js/about.js a js/cz.js, takže se nic negeneruje ručně.
 // Navíc: /sitemap.xml, /robots.txt, /llms.txt (přehled pro AI) a /llms-full.txt (všechny texty v jednom).
 
@@ -109,7 +109,10 @@ function pages(D, base) {
   const release = (s) => R.find((r) => r.slug === s);
   const aName = (r) => (artist(r.artist) || {}).name || "";
   const abs = (p) => (p ? (/^https?:/.test(p) ? p : base + "/" + p.replace(/^\/+/, "")) : undefined);
-  const relLi = (r) => '<li><a href="/release/' + r.slug + '">' + esc(r.title) + "</a> — " + esc(aName(r)) + " · " + esc(r.type) + " · " + relYear(r) + "</li>";
+  // obrázky jsou obyčejné <img> s popisem (alt), aby je vyhledávače a AI viděly i bez JavaScriptu
+  const img = (src, alt, size, cls) => src ? '<img src="/' + esc(src.replace(/^\/+/, "")) + '" alt="' + esc(alt) + '" width="' + size + '" height="' + size + '" loading="lazy"' + (cls ? ' class="' + cls + '"' : "") + ">" : "";
+  const coverAlt = (r) => r.title + " — " + aName(r) + " " + r.type.toLowerCase() + " cover (" + relYear(r) + ")";
+  const relLi = (r) => '<li class="seo-rel"><a href="/release/' + r.slug + '">' + img(r.cover, coverAlt(r), 120) + esc(r.title) + "</a> — " + esc(aName(r)) + " · " + esc(r.type) + " · " + relYear(r) + "</li>";
   const team = (D.ABOUT && D.ABOUT.people) || [];
   const orgLd = {
     "@type": ["Organization", "MusicGroup"], "@id": base + "/#label", name: LABEL, alternateName: ["Red Box", "Red Box Music"], url: base + "/",
@@ -135,7 +138,7 @@ function pages(D, base) {
     image: abs(R[0] && R[0].cover),
     ld: [orgLd, { "@type": "WebSite", name: LABEL, url: base + "/", publisher: { "@id": base + "/#label" } }],
     html: "<h1>" + LABEL + "</h1><p>" + esc(summary(D)) + "</p>" + (D.S.claim ? "<p>" + esc(D.S.claim) + "</p>" : "") +
-      "<h2>Artists</h2><ul>" + A.map((a) => '<li><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a> — " + esc(a.tagline || a.genres.join(", ")) + "</li>").join("") + "</ul>" +
+      "<h2>Artists</h2><ul>" + A.map((a) => '<li class="seo-rel"><a href="/artist/' + a.slug + '">' + img(a.avatar || a.photo, a.name, 120) + esc(a.name) + "</a> — " + esc(a.tagline || a.genres.join(", ")) + "</li>").join("") + "</ul>" +
       "<h2>Latest releases</h2><ul>" + R.filter((r) => !isCz(r)).slice(0, 12).map(relLi).join("") + '</ul><p><a href="/releases">All releases</a> · <a href="/lyrics">Lyrics</a></p>' +
       (N.length ? "<h2>News</h2><ul>" + N.slice(0, 5).map((n) => '<li><a href="/news/' + n.slug + '">' + esc(n.title) + "</a> (" + fmtDate(n.date) + ")</li>").join("") + "</ul>" : ""),
   });
@@ -145,7 +148,7 @@ function pages(D, base) {
     desc: clip("The artists of " + LABEL + ": " + A.map((a) => a.name + " (" + a.genres.slice(0, 3).join(", ") + ")").join(", ") + "."),
     hash: "#/artists",
     ld: [crumbs([["Home", "/"], ["Artists", "/artists"]])],
-    html: "<h1>Artists</h1>" + A.map((a) => '<section><h2><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a></h2><p>" + esc(a.tagline || "") + "</p><p>" + esc(a.intro || "") + "</p><p>Genres: " + esc(a.genres.join(", ")) + "</p></section>").join(""),
+    html: "<h1>Artists</h1>" + A.map((a) => '<section><h2><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a></h2>" + img(a.photo, a.name, 240) + "<p>" + esc(a.tagline || "") + "</p><p>" + esc(a.intro || "") + "</p><p>Genres: " + esc(a.genres.join(", ")) + "</p></section>").join(""),
   });
 
   P.artist = (slug) => {
@@ -169,7 +172,7 @@ function pages(D, base) {
         sameAs: socials.length ? socials : undefined, recordLabel: { "@id": base + "/#label" },
         album: own.map((r) => ({ "@type": "MusicAlbum", name: r.title, url: base + "/release/" + r.slug })),
       }, crumbs([["Home", "/"], ["Artists", "/artists"], [a.name, "/artist/" + slug]])],
-      html: "<article><h1>" + esc(a.profileName || a.name) + "</h1>" + (a.claim ? "<p><strong>" + esc(a.claim) + "</strong></p>" : "") +
+      html: "<article><h1>" + esc(a.profileName || a.name) + "</h1>" + img(a.photo || a.hero, a.name + " — " + a.genres.slice(0, 3).join(", ") + " artist on " + LABEL, 480, "seo-hero") + (a.claim ? "<p><strong>" + esc(a.claim) + "</strong></p>" : "") +
         (a.tagline ? "<p>" + esc(a.tagline) + "</p>" : "") + (a.intro ? "<p>" + esc(a.intro) + "</p>" : "") +
         ((a.story || a.bio || []).length ? "<h2>The story</h2>" + paras(a.story || a.bio) : "") +
         "<h2>Backstage</h2><dl>" + facts + "<dt>Genres</dt><dd>" + esc(a.genres.join(", ")) + "</dd>" + (a.origin ? "<dt>From</dt><dd>" + esc(a.origin) + "</dd>" : "") + (a.activeSince ? "<dt>Active since</dt><dd>" + a.activeSince + "</dd>" : "") + "</dl>" +
@@ -182,12 +185,29 @@ function pages(D, base) {
     };
   };
 
-  P.releases = () => ({
+  P.releases = (q) => {
+    const fa = artist(q.get("artist") || ""), ft = q.get("type") || "all";
+    const pick = (r) => ft === "albums" ? r.type === "Album" : ft === "singles" ? r.type !== "Album" : true;
+    if (!fa) return P.releasesAll();
+    const l = R.filter((r) => r.artist === fa.slug && pick(r));
+    const kind = ft === "albums" ? "Albums" : ft === "singles" ? "Singles & EPs" : "Releases";
+    return {
+      title: fa.name + " — " + kind.toLowerCase() + " (discography) | " + LABEL,
+      desc: clip(fa.name + " discography: " + l.map((r) => r.title + " (" + relYear(r) + ")").join(", ") + "."),
+      hash: "#/releases?artist=" + fa.slug + "&type=" + ft,
+      canonical: "/releases?artist=" + fa.slug + (ft !== "all" ? "&type=" + ft : ""),
+      image: abs(l[0] && l[0].cover),
+      ld: [{ "@type": "ItemList", name: fa.name + " discography", itemListElement: l.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: base + "/release/" + r.slug, name: r.title, image: abs(r.cover) })) },
+        crumbs([["Home", "/"], ["Releases", "/releases"], [fa.name, "/releases?artist=" + fa.slug]])],
+      html: "<h1>" + esc(fa.name) + " — " + kind + '</h1><p><a href="/artist/' + fa.slug + '">About ' + esc(fa.name) + "</a></p><ul>" + l.map(relLi).join("") + "</ul>",
+    };
+  };
+  P.releasesAll = () => ({
     title: "Releases — discography | " + LABEL,
     desc: clip("All albums, EPs and singles released by " + LABEL + " — " + R.length + " releases by " + A.map((a) => a.name).join(", ") + "."),
     hash: "#/releases",
-    ld: [crumbs([["Home", "/"], ["Releases", "/releases"]])],
-    html: "<h1>Releases</h1>" + A.map((a) => { const l = R.filter((r) => r.artist === a.slug); return l.length ? '<h2><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a></h2><ul>" + l.map(relLi).join("") + "</ul>" : ""; }).join(""),
+    ld: [{ "@type": "ItemList", name: LABEL + " releases", itemListElement: R.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: base + "/release/" + r.slug, name: r.title, image: abs(r.cover) })) }, crumbs([["Home", "/"], ["Releases", "/releases"]])],
+    html: "<h1>Releases</h1>" + A.map((a) => { const l = R.filter((r) => r.artist === a.slug); return l.length ? '<h2><a href="/releases?artist=' + a.slug + '">' + esc(a.name) + "</a></h2><ul>" + l.map(relLi).join("") + "</ul>" : ""; }).join(""),
   });
 
   P.release = (slug) => {
@@ -210,7 +230,7 @@ function pages(D, base) {
         track: r.tracks.map((t, i) => ({ "@type": "MusicRecording", position: i + 1, name: t.title, duration: isoDur(t.duration), url: t.lyrics ? base + "/lyrics/album/" + slug + "/" + t.slug : undefined })),
         sameAs: [r.spotify ? "https://open.spotify.com/album/" + r.spotify : null, ...Object.values(r.links || {})].filter(Boolean),
       }, crumbs([["Home", "/"], ["Releases", "/releases"], [r.title, "/release/" + slug]])],
-      html: "<article><h1>" + esc(r.title) + '</h1><p>' + esc(r.type) + ' by <a href="/artist/' + a.slug + '">' + esc(a.name) + "</a> · released " + fmtDate(r.date) +
+      html: "<article><h1>" + esc(r.title) + "</h1>" + img(r.cover, coverAlt(r), 480, "seo-hero") + '<p>' + esc(r.type) + ' by <a href="/artist/' + a.slug + '">' + esc(a.name) + "</a> · released " + fmtDate(r.date) +
         (r.originalYear && String(r.originalYear) !== r.date.slice(0, 4) ? " (first released " + r.originalYear + ")" : "") + " · " + r.tracks.length + " tracks</p>" +
         (r.about ? "<p>" + esc(r.about) + "</p>" : "") +
         "<h2>Tracklist</h2><ol>" + r.tracks.map((t) => "<li>" + (t.lyrics ? '<a href="/lyrics/album/' + slug + "/" + t.slug + '">' + esc(t.title) + "</a>" : esc(t.title)) +
@@ -242,7 +262,7 @@ function pages(D, base) {
       image: abs(r.cover),
       lang: isCz(r) ? "cs" : undefined,
       ld: [crumbs([["Home", "/"], ["Lyrics", "/lyrics"], [r.title, "/lyrics/album/" + slug]])],
-      html: "<article><h1>" + esc(r.title) + ' — lyrics</h1><p><a href="/artist/' + a.slug + '">' + esc(a.name) + '</a> · <a href="/release/' + slug + '">' + esc(r.type) + " (" + relYear(r) + ")</a></p>" +
+      html: "<article><h1>" + esc(r.title) + ' — lyrics</h1>' + img(r.cover, coverAlt(r), 240) + '<p><a href="/artist/' + a.slug + '">' + esc(a.name) + '</a> · <a href="/release/' + slug + '">' + esc(r.type) + " (" + relYear(r) + ")</a></p>" +
         r.tracks.map((t, i) => '<section><h2><a href="/lyrics/album/' + slug + "/" + t.slug + '">' + (i + 1) + ". " + esc(t.title) + "</a></h2>" +
           (t.feat.length ? "<p>feat. " + esc(t.feat.join(", ")) + "</p>" : "") + (t.lyrics ? lyrHtml(t.lyrics) : "<p>" + (/instrumental/i.test(t.title) || t.instrumental ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</section>").join("") + "</article>",
     };
@@ -264,7 +284,7 @@ function pages(D, base) {
         lyrics: { "@type": "CreativeWork", text: t.lyrics }, composer: { "@type": "MusicGroup", name: a.name, url: base + "/artist/" + a.slug },
         recordedAs: { "@type": "MusicRecording", name: t.title, duration: isoDur(t.duration), byArtist: { "@type": "MusicGroup", name: a.name }, inAlbum: { "@type": "MusicAlbum", name: r.title, url: base + "/release/" + slug } },
       }, crumbs([["Home", "/"], ["Lyrics", "/lyrics"], [r.title, "/lyrics/album/" + slug], [t.title, "/lyrics/album/" + slug + "/" + t.slug]])],
-      html: "<article><h1>" + esc(t.title) + ' — lyrics</h1><p><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a>" + (t.feat.length ? " feat. " + esc(t.feat.join(", ")) : "") +
+      html: "<article><h1>" + esc(t.title) + ' — lyrics</h1>' + img(r.cover, coverAlt(r), 240) + '<p><a href="/artist/' + a.slug + '">' + esc(a.name) + "</a>" + (t.feat.length ? " feat. " + esc(t.feat.join(", ")) : "") +
         ' · track ' + (i + 1) + ' on <a href="/release/' + slug + '">' + esc(r.title) + "</a> (" + relYear(r) + ")" + (t.duration ? " · " + dur(t.duration) : "") + "</p>" +
         lyrHtml(t.lyrics) + '<p><a href="/lyrics/album/' + slug + '">All lyrics from ' + esc(r.title) + "</a></p></article>",
     };
@@ -338,14 +358,14 @@ function pages(D, base) {
 }
 
 // adresa -> stránka
-function pageFor(D, base, path) {
+function pageFor(D, base, path, query = new URLSearchParams()) {
   const { P } = pages(D, base);
   const s = path.split("/").filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch (_) { return x; } });
   if (!s.length) return P.home();
   const [p, a, b, c] = s;
   if (p === "artists" && !a) return P.artists();
   if (p === "artist" && a && !b) return P.artist(a);
-  if (p === "releases" && !a) return P.releases();
+  if (p === "releases" && !a) return P.releases(query);
   if (p === "release" && a && !b) return P.release(a);
   if (p === "lyrics" && !a) return P.lyrics();
   if (p === "lyrics" && a === "album" && b && !c) return P.lyricsAlbum(b);
@@ -353,19 +373,20 @@ function pageFor(D, base, path) {
   if (p === "news" && !a) return P.news();
   if (p === "news" && a && !b) return P.post(a);
   if (p === "contact" && !a) return P.about(true);
+  if (p === "contact" && a === "about" && !b) return Object.assign(P.about(false), { canonical: "/about" });
   if (p === "about" && !a) return P.about(false);
   if (p === "cz" && !a) return P.cz();
   return null;
 }
 
-const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz)(\/|$)/;
+const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|shop|merch|links|team)(\/|$)/;
 
 // ---------- vložení do index.html ----------
 function inject(shell, pg, D, base, path) {
   const { nav } = pages(D, base);
-  const url = base + (path === "/" ? "/" : path);
+  const url = base + (pg.canonical || (path === "/" ? "/" : path));
   const ld = pg.ld && pg.ld.length ? '<script type="application/ld+json">' + JSON.stringify({ "@context": "https://schema.org", "@graph": pg.ld }).replace(/</g, "\\u003c") + "</script>" : "";
-  const head = '<base href="/">\n' +
+  const head = (/<base /.test(shell) ? "" : '<base href="/">\n') +
     '<link rel="canonical" href="' + esc(url) + '">\n' +
     '<meta property="og:site_name" content="' + LABEL + '">\n<meta property="og:type" content="' + (pg.type || "website") + '">\n' +
     '<meta property="og:title" content="' + esc(pg.title) + '">\n<meta property="og:description" content="' + esc(pg.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">\n' +
@@ -375,14 +396,13 @@ function inject(shell, pg, D, base, path) {
     (pg.alt ? '<link rel="alternate" hreflang="en" href="' + base + '/">\n<link rel="alternate" hreflang="cs" href="' + base + '/cz">\n<link rel="alternate" hreflang="x-default" href="' + base + '/">\n' : "") +
     '<link rel="alternate" type="text/markdown" title="LLM-friendly overview" href="/llms.txt">\n' + ld + "\n" +
     // s JavaScriptem se statický text schová hned (SPA ho vzápětí nahradí stejným obsahem); bez JS zůstane vidět
-    '<script>document.documentElement.classList.add("js")</script><style>.js .seo-static{display:none}.seo-static{max-width:760px;margin:0 auto;padding:110px 20px 80px;line-height:1.6}</style>\n';
+    '<script>document.documentElement.classList.add("js")</script><style>.js .seo-static{display:none}.seo-static{max-width:760px;margin:0 auto;padding:110px 20px 80px;line-height:1.6}.seo-static img{max-width:100%;height:auto;display:block;margin:12px 0}.seo-rel img{width:60px;height:60px;display:inline-block;vertical-align:middle;margin:4px 12px 4px 0;object-fit:cover}.seo-static ul{list-style:none;padding:0}</style>\n';
   const body = '<div class="seo-static"' + (pg.lang ? ' lang="' + pg.lang + '"' : "") + ">" + nav + pg.html + "</div>";
   let out = shell
     .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(pg.title) + "</title>")
     .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + esc(pg.desc) + '">')
     .replace(/<link rel="canonical"[^>]*>\s*/g, "")
-    .replace(/<head>/, "<head>\n" + head.split("\n")[0])
-    .replace(/<\/head>/, head.split("\n").slice(1).join("\n") + "</head>")
+    .replace(/<\/head>/, head + "</head>")
     .replace(/<main id="main"([^>]*)><\/main>/, '<main id="main"$1>' + body + "</main>");
   if (pg.lang) out = out.replace(/<html lang="[^"]*"/, '<html lang="' + pg.lang + '"');
   return out;
@@ -392,7 +412,7 @@ function inject(shell, pg, D, base, path) {
 function allPaths(D) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
-  D.A.forEach((a) => out.push(["/artist/" + a.slug]));
+  D.A.forEach((a) => { out.push(["/artist/" + a.slug]); out.push(["/releases?artist=" + a.slug]); });
   D.R.forEach((r) => {
     out.push(["/release/" + r.slug, r.date]);
     if (hasLyr(r)) {
@@ -442,7 +462,7 @@ function llms(D, base, full) {
   o += "\n\n# Releases and lyrics\n";
   R.forEach((r) => {
     const a = A.find((x) => x.slug === r.artist) || {};
-    o += "\n## " + r.title + " — " + (a.name || "") + "\n\nURL: " + base + "/release/" + r.slug + "\n" + r.type + ", released " + r.date + (r.lang ? ", language: " + r.lang : "") + "\n\n" + (r.about ? md(r.about) + "\n\n" : "") +
+    o += "\n## " + r.title + " — " + (a.name || "") + "\n\nURL: " + base + "/release/" + r.slug + "\nCover: " + base + "/" + r.cover + "\n" + r.type + ", released " + r.date + (r.lang ? ", language: " + r.lang : "") + "\n\n" + (r.about ? md(r.about) + "\n\n" : "") +
       r.tracks.map((t, i) => "### " + (i + 1) + ". " + t.title + (t.feat.length ? " (feat. " + t.feat.join(", ") + ")" : "") + "\n\n" + (t.lyrics ? md(t.lyrics) : "(no lyrics published)")).join("\n\n") + "\n";
   });
   return o;
@@ -473,11 +493,18 @@ export async function seo(request, env) {
   if (path === "/llms.txt" || path === "/llms-full.txt") return new Response(llms(D, base, path === "/llms-full.txt"), { headers: headers("text/markdown; charset=utf-8") });
 
   if (path === "/index.html") path = "/";
-  const pg = pageFor(D, base, path);
-  if (!pg) return null;
+  const pg = pageFor(D, base, path, url.searchParams);
   const shellRes = await env.ASSETS.fetch(new Request(url.origin + "/"));
   if (!shellRes.ok) return null;
-  const html = inject(await shellRes.text(), pg, D, base, path);
+  const shell = await shellRes.text();
+  if (!pg) {
+    // ostatní stránky webu (merch, neznámý umělec …): jen web bez předrenderovaného textu; neznámé desky/umělci = 404
+    const known = /^\/(shop|merch|links|team)(\/|$)/.test(path) || /^\/contact\//.test(path);
+    const h = headers("text/html; charset=utf-8");
+    if (!known) h.set("x-robots-tag", "noindex");
+    return new Response(request.method === "HEAD" ? null : shell, { status: known ? 200 : 404, headers: h });
+  }
+  const html = inject(shell, pg, D, base, path);
   return new Response(request.method === "HEAD" ? null : html, { headers: headers("text/html; charset=utf-8") });
 }
 

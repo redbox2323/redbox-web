@@ -71,7 +71,7 @@ async function contact(request, env, url) {
   }
 
   const L = lang === "cs" ? ["Jméno", "E-mail", "Téma", "Odkaz", "Odesláno z"] : ["Name", "E-mail", "Topic", "Link", "Sent from"];
-  const text = [L[0] + ": " + name, L[1] + ": " + email, L[2] + ": " + topic, L[3] + ": " + (link || "-"), "", message, "", "--", L[4] + ": " + url.origin + (lang === "cs" ? "/#/cz" : "/#/contact")].join("\n");
+  const text = [L[0] + ": " + name, L[1] + ": " + email, L[2] + ": " + topic, L[3] + ": " + (link || "-"), "", message, "", "--", L[4] + ": " + url.origin + (lang === "cs" ? "/cz" : "/contact")].join("\n");
   const mail = {
     from: { email: env.CONTACT_FROM || "web@redboxrecords.com", name: "Red Box web" },
     to: env.CONTACT_TO,
@@ -150,8 +150,8 @@ async function checkout(request, env, url) {
   const f = new URLSearchParams();
   f.set("mode", "payment");
   f.set("locale", "auto");
-  f.set("success_url", origin + "/?paid=1#/shop");
-  f.set("cancel_url", origin + "/#/shop");
+  f.set("success_url", origin + "/shop?paid=1");
+  f.set("cancel_url", origin + "/shop");
   lines.forEach((l, i) => {
     f.set(`line_items[${i}][quantity]`, String(l.qty));
     f.set(`line_items[${i}][price_data][currency]`, "czk");
