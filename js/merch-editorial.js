@@ -84,6 +84,8 @@ window.MERCH_EDITORIAL = {
       { slug: "ancient-china", title: "Songs of Ancient China", artist: "red-box-music", release: "songs-of-ancient-china", text: "On a mug and on the wall.", products: ["rbm-china-mug", "rbm-china-framed"] },
       { slug: "love-your-chakras", title: "Love Your Chakras", artist: "red-box-music", release: "love-your-chakras", text: "On a mug.", products: ["rbm-chakras-mug"] },
     ],
+    // Merch na úvodní stránce webu (3 kusy; produkt mimo sklad se přeskočí a doplní z Editor's Picks)
+    home: ["wcm-pig-tee", "tm-road-tee", "rbm-hearts-crew"],
     picks: ["wcm-13-jersey", "mr-ticket-sticker", "tm-enamel-mug", "ls-notebook", "rbm-heart-beanie", "wcm-calm-tee"],
     artists: {
       "red-box-records": { title: "Red Box Records", text: "The label's own pieces: the varsity bomber and every cover from 2025–2026 on one poster.", image: "assets/artists/red-box-music-hero.jpg" },
