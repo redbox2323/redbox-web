@@ -1344,6 +1344,17 @@
       (landing ? picksRow() + collTiles() : "") + catalog() + "</div></div>";
   };
   const BADGES = ["New", "Featured", "Limited Edition"];
+  // Cena na kartě: „from“ zvlášť, aby ho varianty popisku mohly skrýt (čtečka ho slyší dál)
+  const cardPrice = (list) => (list.length ? (Math.min(...list) !== Math.max(...list) ? '<span class="pfrom">from </span>' : "") + '<span class="pv">' + price(Math.min(...list)) + "</span>" : "");
+  // NÁHLED variant popisku karty: ?card=a|b|c před # (např. /?card=b#/shop); drží se v rámci záložky
+  const CARD_V = (() => { try { const v = new URLSearchParams(location.search).get("card"); if (v) sessionStorage.setItem("rb-card", v); return sessionStorage.getItem("rb-card") || ""; } catch (_) { return ""; } })();
+  if (/^[abc0]$/.test(CARD_V)) {
+    if (CARD_V !== "0") document.body.dataset.card = CARD_V;
+    const bar = document.createElement("nav"); bar.className = "card-switch"; bar.setAttribute("aria-label", "Card label variants");
+    bar.innerHTML = "<b>Card label</b>" + [["a", "A · Row"], ["b", "B · Tag"], ["c", "C · Compact"], ["0", "Current"]].map(([v, l]) => '<a href="?card=' + v + location.hash + '"' + (v === CARD_V ? ' class="on"' : "") + ">" + l + "</a>").join("");
+    bar.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) a.href = "?card=" + a.getAttribute("href").slice(6, 7) + location.hash; });
+    document.body.appendChild(bar);
+  }
   // Merch u hudby: pod albem produkty jeho kolekcí, na profilu interpreta jeho kusy v redakčním pořadí (jen skladem)
   // Kus jiného alba (vlastní hudební vazba nebo albová kolekce jiné desky) se pod deskou neukáže, i když je ve stejném tematickém výběru
   const otherAlbum = (p, rel) => { const m = ed(p).music; return m && m.release ? m.release !== rel : COLLS.some((c) => !c.featured && c.release && c.release !== rel && c.products.includes(p.slug)); };
@@ -1367,8 +1378,8 @@
     const prices = shopQ.size || shopQ.price ? matchVariants(p).filter((x) => x.c === c0).map((x) => x.v) : colorPrices(p, c0);
     return '<article class="prod" data-prod="' + p.slug + '"><div class="pimg"><a class="pimg-a" href="' + prodUrl(p, c0) + '" tabindex="-1" aria-hidden="true">' +
       '<img loading="lazy" src="' + g.primary.src + '" alt="' + esc(g.primary.alt) + '" width="800" height="800">' + (g.hover ? '<img class="hov" loading="lazy" src="' + g.hover.src + '" alt="" width="800" height="800">' : "") + "</a>" +
-      (badge ? '<span class="badge">' + esc(badge) + "</span>" : "") + (g.hover ? '<span class="pdots" aria-hidden="true"><i class="on"></i><i></i></span>' : "") + "</div>" +
-      '<div class="pb"><div class="pa">' + esc(artName(p.artist)) + '</div><a class="pt" href="' + prodUrl(p, c0) + '">' + esc(p.title) + '</a><div class="pp">' + priceLabel(prices.length ? prices : colorPrices(p, c0)) + "</div>" +
+      (badge ? '<span class="badge">' + esc(badge) + "</span>" : "") + '<span class="ptag" aria-hidden="true">' + cardPrice(prices.length ? prices : colorPrices(p, c0)) + "</span>" + (g.hover ? '<span class="pdots" aria-hidden="true"><i class="on"></i><i></i></span>' : "") + "</div>" +
+      '<div class="pb"><div class="pa">' + esc(artName(p.artist)) + '</div><a class="pt" href="' + prodUrl(p, c0) + '">' + esc(p.title) + '</a><div class="pp">' + cardPrice(prices.length ? prices : colorPrices(p, c0)) + "</div>" +
       (ed(p).cardText ? '<div class="pd">' + esc(ed(p).cardText) + "</div>" : "") +
       (list.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + swatchBtns(p, list, c0) + '<span class="cname"><span class="sr">Colour: </span>' + esc(c0) + "</span></div>" : list.length === 1 && list[0].n ? '<div class="cname solo">' + esc(list[0].n) + "</div>" : "") +
       (S.checkout ? '<div class="qa"><button type="button" class="btn small add"' + (one ? "" : ' aria-expanded="false"') + ">" + (one ? "Add to cart" : "Quick add") + "</button>" +
@@ -1456,7 +1467,7 @@
       el.querySelectorAll(".pimg-a, .pt").forEach((a) => { a.href = prodUrl(p, st.c); });
       el.querySelectorAll(".swatches button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
       el.querySelector(".cname").lastChild.textContent = st.c;
-      pp.textContent = priceLabel(prices());
+      pp.innerHTML = cardPrice(prices()); const tag = el.querySelector(".ptag"); if (tag) tag.innerHTML = cardPrice(prices());
       if (qs) qs.querySelectorAll("button:not(.qx)").forEach((z) => { z.disabled = vPrice(p, st.c, z.textContent) == null; });
     }));
     // dotyk: přejetí prstem listuje záběry, klepnutí otevře detail
