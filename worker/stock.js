@@ -68,9 +68,12 @@ export async function productStock(env, slug, cat = {}) {
   }
   // co web zná, ale v obchodě Printfulu už není
   for (const k of Object.keys(known)) if (!(k in variants)) variants[k] = "removed";
-  // barvy a velikosti, které výrobce má skladem, ale v našem produktu nejsou (nabídka k doplnění)
+  // díry v naší nabídce: barva i velikost už prodáváme, jen ne v této kombinaci, a výrobce ji má skladem
+  // (celý katalog výrobce s desítkami dalších barev do reportu nepatří)
   const mine = new Set(sv.map((v) => v.variant_id));
-  const options = vars.filter((v) => !mine.has(v.id) && catalogOk(v)).map((v) => (v.color || "") + "|" + (v.size || ""));
+  const cols = new Set(sv.map((v) => v.color || "")), sizes = new Set(sv.map((v) => v.size || ""));
+  const free = vars.filter((v) => !mine.has(v.id) && catalogOk(v));
+  const options = free.filter((v) => cols.has(v.color || "") && sizes.has(v.size || "")).map((v) => (v.color || "") + "|" + (v.size || ""));
   return { variants, unknown, options };
 }
 
@@ -210,7 +213,7 @@ export function stockReport(snap, kv) {
   sec("Nahradit – výrobce variantu vyřadil:", gone);
   sec("Zvážit náhradu – mimo sklad " + LONG_OUT_DAYS + " a více dní (na webu skryto):", long);
   sec("Krátce mimo sklad (na webu skryto, vrátí se samo):", short);
-  sec("Výrobce má skladem, ale v našem produktu chybí (lze doplnit v Printfulu):", options);
+  sec("Díry v nabídce – naše barva i velikost, jen ne v této kombinaci; výrobce ji má skladem (lze doplnit v Printfulu):", options);
   sec("Přidáno v Printfulu, web to ještě nezná (spustit tools/merch/build.py):", unknown);
   if (snap.store && snap.store.checkedAt) {
     sec("Nové produkty v obchodě Printfulu, které nejsou na webu:", snap.store.notOnWeb.map((x) => x.name + " (" + x.slug + ")"));
