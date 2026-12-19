@@ -9,8 +9,11 @@ const SIZES = { "maisha-ray": 34, "west-coast-mess": 24, "taylor-milles": 17, "l
   const b = await chromium.launch(), out = "assets/artists/logos/filter";
   for (const dpr of [1, 2]) {
     const pg = await (await b.newContext({ deviceScaleFactor: dpr })).newPage();
-    for (const [slug, h] of Object.entries(SIZES)) {
-      const svg = fs.readFileSync(path.join("assets/artists/logos/color", slug + ".svg"), "utf8");
+    // varianty (např. maisha-ray-gradient.svg) dostanou velikost svého interpreta
+    for (const file of fs.readdirSync("assets/artists/logos/color").filter((f) => f.endsWith(".svg"))) {
+      const slug = file.slice(0, -4), h = SIZES[Object.keys(SIZES).find((k) => slug.startsWith(k))];
+      if (!h) continue;
+      const svg = fs.readFileSync(path.join("assets/artists/logos/color", file), "utf8");
       const [, , vw, vh] = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number), w = Math.round((vw / vh) * h);
       await pg.setContent('<body style="margin:0;background:transparent"><img id="l" style="display:block;width:' + w + "px;height:" + h + 'px" src="data:image/svg+xml;base64,' + Buffer.from(svg).toString("base64") + '"></body>');
       await pg.waitForTimeout(50);
