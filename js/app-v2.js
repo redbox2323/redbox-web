@@ -1965,6 +1965,8 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", product: pdp.p && pdp.p.slug === sub ? pdp.p.title + " — Merch" : "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
+    // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
+    if (window.gtag) gtag("event", "page_view", { page_location: location.origin + "/" + raw, page_title: document.title });
     // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
     if (!qs || name !== lastPage || name === "home" || name === "product" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     lastFrom = lastPage; lastPage = name;
