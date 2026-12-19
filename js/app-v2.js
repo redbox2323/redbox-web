@@ -1305,9 +1305,9 @@
       if (o.seg) { const segs = [...new Set(opts.map(([v]) => o.seg(v)))]; return segs.map((sg) => (segs.length > 1 ? '<span class="fg-seg">' + esc(sg) + "</span>" : "") + '<div class="chips">' + opts.filter(([v]) => o.seg(v) === sg).map(([v, l]) => chip(k, v, l)).join("") + "</div>").join(""); }
       return '<div class="chips' + (k === "color" ? " fams" : k === "a" ? " logos" : "") + '">' + (o.all ? allChip(k, o.all) : "") + opts.map(([v, l, hx]) => chip(k, v, l, hx)).join("") + "</div>";
     };
-    return '<aside class="fside" id="shop-fp" aria-label="Filter"' + (fpOpen ? "" : " hidden") + '><div class="fp-hd"><h3 class="display">Filter</h3><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
+    return '<aside class="fside" id="shop-fp" aria-label="Filter"' + (fpOpen ? "" : " hidden") + '><div class="fp-hd"><h3 class="display">Filter</h3><a class="btn small fp-clear" href="#/shop">Clear all</a><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
       filterGroups().map(([k, t, opts, o]) => '<fieldset class="fg"><legend>' + t + "</legend>" + body(k, opts, o) + "</fieldset>").join("") +
-      '<div class="fp-ft"><a class="btn small" href="' + shopHref({ view: "all", sort: shopQ.sort }) + '">Clear all</a><button type="button" class="btn small red fp-close fp-show">Show ' + list.length + " products</button></div></aside>";
+      '<div class="fp-ft"><a class="btn small fp-clear" href="#/shop">Clear all</a><button type="button" class="btn small red fp-close fp-show">Show ' + list.length + " products</button></div></aside>";
   }
   const labelOf = (k, v) => {
     if (k === "a") return artName(v);
@@ -1328,8 +1328,8 @@
     // Nad výpisem jen Filter, řazení a počet; filtr je boční panel vedle produktů (na mobilu nad nimi)
     return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll === "core" ? esc(artName(shopQ.a)) + " Essentials" : shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" +
       '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="' + fpOpen + '" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
-      '<label class="tb-sort"><span class="sr">Sort</span><select name="sort" aria-label="Sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
-      '<p class="tb-count" role="status">' + list.length + (list.length === 1 ? " product" : " products") + "</p></div>" +
+      '<p class="tb-count" role="status">' + list.length + (list.length === 1 ? " product" : " products") + "</p>" +
+      '<label class="tb-sort"><span class="sr">Sort</span><select name="sort" aria-label="Sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label></div>" +
       '<div class="shop-body' + (fpOpen ? " fp-on" : "") + '">' + filterPanel(list) + '<div class="shop-list">' +
       (list.length ? '<div class="grid shop">' + list.slice(0, shopShown()).map((p) => prodCard(p)).join("") + "</div>" +
         (list.length > shopShown() ? '<div class="more-row"><p class="muted">Showing ' + shopShown() + " of " + list.length + '</p><button type="button" class="btn more-btn">Show ' + Math.min(PAGE, list.length - shopShown()) + " more</button></div>" : "")
@@ -1387,7 +1387,7 @@
       "</div></article>";
   };
   // ----- výloha: ovladače -----
-  let shopRet = null, shopKey = null; // shopRet = { hash, y, slug } – návrat z detailu na pozici a fokus karty
+  let shopRet = null, shopKey = null, shopTop = false; // shopRet = { hash, y, slug } – návrat z detailu na pozici a fokus karty
   function bindShop() {
     const root = $(".shop-page"); if (!root) return;
     // návrat z detailu: stejná adresa výpisu → pozice a fokus původní karty
@@ -1401,6 +1401,7 @@
       else { const all = $("#all"); if (all && window.scrollY > all.offsetTop) all.scrollIntoView(); }
     }
     shopKey = key;
+    if (shopTop) { shopTop = false; window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); }
     const more = root.querySelector(".more-btn");
     if (more) more.addEventListener("click", () => {
       const list = sorted(P.filter((p) => shopMatch(p))), from = shopShown(), to = Math.min(list.length, from + PAGE);
@@ -1430,6 +1431,8 @@
     if (fb && fp) {
       fb.addEventListener("click", () => openFp(fp.hidden, true));
       fp.querySelector(".fp-close").addEventListener("click", () => openFp(false, true));
+      // Clear all: začátek shopu (hlavička, rozcestník artistů), filtr zavřený
+      fp.querySelectorAll(".fp-clear").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); setFp(false); shopTop = true; if (location.hash === "#/shop") { openFp(false); shopTop = false; window.scrollTo(0, 0); } else location.hash = "#/shop"; }));
       // mobil: „Show N products“ zavře panel a sjede k produktům
       fp.querySelector(".fp-show").addEventListener("click", () => { openFp(false); const l = root.querySelector(".shop-list"); if (l) l.scrollIntoView({ block: "start" }); });
       fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false, true); });
