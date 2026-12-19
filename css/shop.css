@@ -291,17 +291,31 @@ body.fp-open{overflow:hidden}
   .prod .swatches button,.grid.shop .swatches button{width:13px;height:13px}
 }
 
-/* ---- Kompaktní lišta filtrů: typy v jednom posuvném řádku + Filter + řazení ---- */
-.shop-all .toolbar{flex-wrap:nowrap;gap:8px;margin-bottom:12px}
-.shop-all .toolbar .ptypes{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;margin:0;scrollbar-width:none}
-.shop-all .toolbar .ptypes::-webkit-scrollbar{display:none}
-.shop-all .toolbar .ptypes a{flex:none}
-.shop-all .toolbar .tb-filter,.shop-all .toolbar .tb-sort{flex:none}
-.shop-all .toolbar .tb-count{flex:none;margin:0 0 0 4px;white-space:nowrap}
-.shop-all .pills{margin:0 0 12px}
+/* ---- Lišta nad výpisem: Filter, řazení, počet ---- */
+.shop-all .toolbar{flex-wrap:nowrap;gap:8px;margin-bottom:14px}
+.shop-all .toolbar .tb-count{margin:0 0 0 auto;white-space:nowrap}
+
+/* ---- Boční panel filtru: součást stránky vedle výpisu, lepí se při posunu ---- */
+.shop-body.fp-on{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start}
+.fside{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;display:flex;flex-direction:column;gap:20px;padding:4px 14px 0 0;border-right:1px solid var(--line);scrollbar-width:thin}
+.fside[hidden]{display:none}
+.fside .fp-hd{display:flex;justify-content:space-between;align-items:center}
+.fside .fp-hd h3{font-size:26px;margin:0}
+.fside .fp-hd .x{background:none;border:0;color:var(--paper);font-size:18px;cursor:pointer;width:36px;height:36px}
+.fside .chips{display:flex;flex-wrap:wrap;gap:6px}
+.fside .chips a{padding:8px 10px}
+.fside .fg-seg{display:block;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 6px}
+.fside .fg-seg:first-of-type{margin-top:0}
+.fside .fp-ft{position:sticky;bottom:0;background:var(--ink);padding:12px 0;margin-top:auto;display:flex;gap:8px}
+.fside .fp-ft .btn{flex:1;justify-content:center}
+.fside .fp-show{display:none}
+.shop-body.fp-on .grid.shop,.shop-body.fp-on .shop-all .grid.shop{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.shop-body.fp-on .grid.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){
-  .shop-all .toolbar{flex-wrap:wrap;row-gap:8px}
-  .shop-all .toolbar .ptypes{flex-basis:100%}
   .shop-all .toolbar .tb-filter,.shop-all .toolbar .tb-sort{flex:1}
   .shop-all .toolbar .tb-count{display:none}
+  .shop-body.fp-on{display:block}
+  .fside{position:static;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:0 0 4px;margin-bottom:16px}
+  .fside .fp-show{display:inline-flex}
+  .fside .fp-ft{position:sticky;bottom:0;z-index:4}
 }

@@ -1265,19 +1265,51 @@
   };
   // ----- filtry -----
   const optCount = (patch) => P.filter((p) => shopMatch(p, { ...shopQ, ...patch })).length;
+  // Velikosti po segmentech: dospělí / děti / batolata / miminka (ukážou se až po volbě střihu)
+  const SIZE_SEG = [["Baby", /^\d+M$/], ["Toddler", /^(2|3|4|5\/6)$/], ["Kids", /^(8|10|12|14|16|18|20)$/]];
+  const sizeSeg = (z, kids) => { const s = SIZE_SEG.find(([, re]) => re.test(z)); return s ? s[0] : kids ? "Kids" : "Adult"; };
+  // Skupiny filtru v pořadí: interpret, album / brand merch, druh, střih, velikost (po střihu), barva, cena
+  // každá skupina: [klíč, nadpis, volby [hodnota, popisek, barva?], { all: popisek volby „vše“, note, seg }]
   function filterGroups() {
     const base = (k) => P.filter((p) => shopMatch(p, { ...shopQ, [k]: "" }));
     const g = [];
-    const colls = COLLS.filter((c) => !shopQ.a || c.artist === shopQ.a);
-    if (!shopQ.a && (colls.length > 1 || shopQ.coll)) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title])]);
-    if (shopQ.a && colls.length) { const core = P.some((p) => shopMatch(p, { a: shopQ.a, coll: "core" })); g.push(["coll", "Album", colls.map((c) => [c.slug, c.title]).concat(core ? [["core", artName(shopQ.a) + " Essentials"]] : [])]); }
-    const fitB = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fitB.some((p) => fitOk(p, v)) || shopQ.fit === v)]);
-    const sz = new Set(); base("size").filter((p) => APPAREL.test(p.kind)).forEach((p) => matchVariants(p, { ...shopQ, size: "" }).forEach((x) => sz.add(x.z)));
-    g.push(["size", "Size", [...sz].filter((z) => z !== "One size").sort((a, b) => sizeRank(a) - sizeRank(b)).map((z) => [z, z])]);
+    g.push(["a", "Artist", shopArtists().map((a) => [a, artName(a)]), { all: "All artists" }]);
+    if (shopQ.a) {
+      const colls = COLLS.filter((c) => c.artist === shopQ.a), core = P.some((p) => shopMatch(p, { a: shopQ.a, coll: "core" }));
+      g.push(["coll", "Album", colls.map((c) => [c.slug, c.title]).concat(core ? [["core", artName(shopQ.a) + " Essentials"]] : []), { all: "All " + artName(shopQ.a) }]);
+    } else {
+      const colls = COLLS.filter((c) => c.featured);
+      if (colls.length) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title]), {}]);
+    }
+    const tb = base("type"); g.push(["type", "Type", TYPES.filter(([v, , f]) => tb.some(f) || shopQ.type === v).map(([v, l]) => [v, l]), {}]);
+    const fb = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fb.some((p) => fitOk(p, v)) || shopQ.fit === v), {}]);
+    if (shopQ.fit) {
+      const sz = new Set(); base("size").filter((p) => APPAREL.test(p.kind)).forEach((p) => matchVariants(p, { ...shopQ, size: "" }).forEach((x) => sz.add(x.z)));
+      g.push(["size", "Size", [...sz].filter((z) => z !== "One size").sort((a, b) => sizeRank(a) - sizeRank(b)).map((z) => [z, z]), { seg: (z) => sizeSeg(z, shopQ.fit === "kids") }]);
+    } else g.push(["size", "Size", [], { note: "Choose a fit to see sizes." }]);
     const fam = new Set(); base("color").forEach((p) => matchVariants(p, { ...shopQ, color: "" }).forEach((x) => fam.add(family((p.colors.find((c) => c.n === x.c) || {}).hex))));
-    g.push(["color", "Colour", FAMILIES.filter(([v]) => fam.has(v) || shopQ.color === v).map(([v, l, hx]) => [v, l, hx])]);
-    g.push(["price", "Price", PRICES]);
-    return g.filter((x) => x[2].length);
+    g.push(["color", "Colour", FAMILIES.filter(([v]) => fam.has(v) || shopQ.color === v).map(([v, l, hx]) => [v, l, hx]), {}]);
+    g.push(["price", "Price", PRICES, {}]);
+    return g.filter((x) => x[2].length || x[3].note);
+  }
+  // Boční panel filtru: součást stránky (ne okno přes produkty), zůstává otevřený i po změně filtru
+  let fpOpen = (() => { try { return sessionStorage.getItem("rb-fp-open") === "1"; } catch (_) { return false; } })();
+  const setFp = (on) => { fpOpen = on; try { sessionStorage.setItem("rb-fp-open", on ? "1" : ""); } catch (_) {} };
+  function filterPanel(list) {
+    const chip = (k, v, l, hx) => {
+      const on = shopQ[k] === v, n = on ? null : k === "a" ? P.filter((p) => shopMatch(p, { ...withQ({ a: v, coll: "" }) })).length : optCount({ [k]: v });
+      const href = k === "a" ? shopHref(withQ({ a: on ? "" : v, coll: "" })) : shopHref(withQ({ [k]: on ? "" : v }));
+      return '<a href="' + href + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + esc(l) + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
+    };
+    const allChip = (k, l) => '<a href="' + shopHref(withQ(k === "a" ? { a: "", coll: "" } : { [k]: "" })) + '"' + (!shopQ[k] ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>";
+    const body = (k, opts, o) => {
+      if (o.note && !opts.length) return '<p class="muted small">' + esc(o.note) + "</p>";
+      if (o.seg) { const segs = [...new Set(opts.map(([v]) => o.seg(v)))]; return segs.map((sg) => (segs.length > 1 ? '<span class="fg-seg">' + esc(sg) + "</span>" : "") + '<div class="chips">' + opts.filter(([v]) => o.seg(v) === sg).map(([v, l]) => chip(k, v, l)).join("") + "</div>").join(""); }
+      return '<div class="chips' + (k === "color" ? " fams" : "") + '">' + (o.all ? allChip(k, o.all) : "") + opts.map(([v, l, hx]) => chip(k, v, l, hx)).join("") + "</div>";
+    };
+    return '<aside class="fside" id="shop-fp" aria-label="Filter"' + (fpOpen ? "" : " hidden") + '><div class="fp-hd"><h3 class="display">Filter</h3><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
+      filterGroups().map(([k, t, opts, o]) => '<fieldset class="fg"><legend>' + t + "</legend>" + body(k, opts, o) + "</fieldset>").join("") +
+      '<div class="fp-ft"><a class="btn small" href="' + shopHref({ view: "all", sort: shopQ.sort }) + '">Clear all</a><button type="button" class="btn small red fp-close fp-show">Show ' + list.length + " products</button></div></aside>";
   }
   const labelOf = (k, v) => {
     if (k === "a") return artName(v);
@@ -1294,24 +1326,16 @@
   function catalog() {
     const list = sorted(P.filter((p) => shopMatch(p)));
     const types = TYPES.filter(([v, , f]) => P.some((p) => f(p) && shopMatch(p, { ...shopQ, type: "" })) || shopQ.type === v);
-    const groups = filterGroups(), nAdv = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
-    // Kompaktní lišta: typy v jednom posuvném řádku, vpravo Filter (album, střih, velikost, barva, cena) a řazení
+    const nAdv = ["a", "coll", "type", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
+    // Nad výpisem jen Filter, řazení a počet; filtr je boční panel vedle produktů (na mobilu nad nimi)
     return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll === "core" ? esc(artName(shopQ.a)) + " Essentials" : shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" +
-      '<div class="toolbar"><div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
-      types.map(([v, l]) => '<a href="' + shopHref(withQ({ type: shopQ.type === v ? "" : v })) + '"' + (shopQ.type === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>").join("") + "</div>" +
-      '<button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
+      '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="' + fpOpen + '" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
       '<label class="tb-sort"><span class="sr">Sort</span><select name="sort" aria-label="Sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
       '<p class="tb-count" role="status">' + list.length + (list.length === 1 ? " product" : " products") + "</p></div>" +
-      '<div class="fpanel" id="shop-fp" hidden><div class="fp-in"><div class="fp-hd"><h3 class="display">Filter</h3><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
-      groups.map(([k, t, opts]) => '<fieldset class="fg"><legend>' + t + '</legend><div class="chips' + (k === "color" ? " fams" : "") + '">' + opts.map(([v, l, hx]) => {
-        const on = shopQ[k] === v, n = on ? null : optCount({ [k]: v });
-        return '<a href="' + shopHref(withQ({ [k]: on ? "" : v })) + '"' + (on ? ' class="on" aria-current="true"' : n ? "" : ' class="off" aria-disabled="true" tabindex="-1"') + ">" + (hx ? '<i style="background:' + hx + '"></i>' : "") + esc(l) + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
-      }).join("") + "</div></fieldset>").join("") +
-      '<div class="fp-ft"><a class="btn small" href="' + shopHref({ view: "all", a: shopQ.a, sort: shopQ.sort }) + '">Clear filters</a><button type="button" class="btn small red fp-close">Show ' + list.length + " products</button></div></div></div>" +
-      activePills() +
+      '<div class="shop-body' + (fpOpen ? " fp-on" : "") + '">' + filterPanel(list) + '<div class="shop-list">' +
       (list.length ? '<div class="grid shop">' + list.slice(0, shopShown()).map((p) => prodCard(p)).join("") + "</div>" +
         (list.length > shopShown() ? '<div class="more-row"><p class="muted">Showing ' + shopShown() + " of " + list.length + '</p><button type="button" class="btn more-btn">Show ' + Math.min(PAGE, list.length - shopShown()) + " more</button></div>" : "")
-        : '<div class="shop-empty"><p class="lead muted">Nothing matches all these filters.</p><p>' + activePills() + "</p></div>") + "</section>";
+        : '<div class="shop-empty"><p class="lead muted">Nothing matches all these filters.</p><p>' + activePills() + "</p></div>") + "</div></div></section>";
   }
   pages.shop = (_, params) => {
     SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; });
@@ -1400,21 +1424,22 @@
     root.addEventListener("click", (e) => {
       const a = e.target.closest("a.pt, a.pimg-a");
       if (a) { const el = a.closest(".prod"); shopRet = { hash: location.hash, y: window.scrollY, slug: el.dataset.prod }; }
-      const f = e.target.closest(".fpanel a");
+      const f = e.target.closest(".fside a");
       if (f) { if (f.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; } sessionStorage.setItem("rb-fp", f.textContent.replace(/\s\d+$/, "").trim()); }
     });
-    const fp = $("#shop-fp"), fb = root.querySelector(".tb-filter");
-    const openFp = (on) => { fp.hidden = !on; fb.setAttribute("aria-expanded", on); document.body.classList.toggle("fp-open", on); if (on) (fp.querySelector(".fp-close") || fp).focus(); else fb.focus(); };
-    if (fb) {
-      fb.addEventListener("click", () => openFp(fp.hidden));
-      fp.querySelectorAll(".fp-close").forEach((b) => b.addEventListener("click", () => openFp(false)));
-      fp.addEventListener("click", (e) => { if (e.target === fp) openFp(false); });
-      fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false); });
+    const fp = $("#shop-fp"), fb = root.querySelector(".tb-filter"), body = root.querySelector(".shop-body");
+    const openFp = (on, focus) => { setFp(on); fp.hidden = !on; body.classList.toggle("fp-on", on); fb.setAttribute("aria-expanded", on); if (focus) (on ? fp.querySelector("a,button") : fb).focus(); };
+    if (fb && fp) {
+      fb.addEventListener("click", () => openFp(fp.hidden, true));
+      fp.querySelector(".fp-close").addEventListener("click", () => openFp(false, true));
+      // mobil: „Show N products“ zavře panel a sjede k produktům
+      fp.querySelector(".fp-show").addEventListener("click", () => { openFp(false); const l = root.querySelector(".shop-list"); if (l) l.scrollIntoView({ block: "start" }); });
+      fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false, true); });
       const keep = sessionStorage.getItem("rb-fp");
       if (keep !== null) {
-        sessionStorage.removeItem("rb-fp"); openFp(true);
-        const t = [...fp.querySelectorAll("a")].find((x) => x.textContent.replace(/\s\d+$/, "").replace(/×$/, "").trim() === keep);
-        if (t) t.focus();
+        sessionStorage.removeItem("rb-fp");
+        const t = [...fp.querySelectorAll("a")].find((x) => x.textContent.replace(/\s\d+$/, "").trim() === keep);
+        if (t) t.focus({ preventScroll: true });
       }
     }
     const sel = root.querySelector(".tb-sort select");
