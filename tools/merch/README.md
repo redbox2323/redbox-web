@@ -12,3 +12,13 @@ Web ukazuje jen varianty, které Printful právě vyrobí (`GET /api/stock`), a 
 Hlídá všechny produkty (`STOCK_WATCH = "all"` v `worker/catalog.js`), region `STOCK_REGION`, hranice „dlouho mimo sklad“ `LONG_OUT_DAYS`.
 Cron (wrangler.jsonc): každou hodinu zkontroluje dalších `STOCK_CHUNK` produktů (limit dotazů workeru, celé kolo ~5 h),
 v pondělí v 6:00 UTC pošle přehled na `CONTACT_TO`. Náhled přehledu: `/api/stock-report`. Snímek je v KV `MERCH_STOCK`.
+
+## Nové produkty jedním příkazem (sync.py)
+
+`PRINTFUL_API_TOKEN=… python3 tools/merch/sync.py` najde v Printfulu produkty, které na webu nejsou, a přidá je
+(collect → build --add → specs, zvýší ?v= v index.html). `--dry` jen vypíše, `--only slug1,slug2` omezí výběr.
+Interpret, typ, název a popis odvodí z názvu v Printfulu („Interpret · Motiv · model #slug“) a z blanku;
+zapíše je do `meta.py` (blok auto), kde se dají přepsat. Název na webu je jen náš – objednávky jdou přes
+`sync_variant_id`, takže přejmenování vazbu na Printful nepřeruší. Produkty bez interpreta v názvu přeskočí.
+Pravidlo názvů (A): [WCM] + motiv + [Embroidered u výšivky] + [Women's / Kids] + typ + [– varianta, např. barva nitě].
+Unisex se nepíše; WCM jen u West Coast Mess, ostatní interpreti jsou na kartě zvlášť; bez kódů modelů a bez slova Logo.
