@@ -92,7 +92,7 @@ Web je SPA s hash adresami (`#/artist/...`), které roboti bez JavaScriptu nevid
 
 | Adresa | Obsah v HTML |
 |---|---|
-| `/`, `/artists`, `/artist/<slug>` | úvod, umělci, celé bio (intro, story, backstage), diskografie |
+| `/`, `/artists`, `/artist/<slug>`, `/releases?artist=<slug>` | úvod, umělci, celé bio (intro, story, backstage), diskografie |
 | `/releases`, `/release/<slug>` | deska, popis, tracklist |
 | `/lyrics`, `/lyrics/album/<slug>`, `/lyrics/album/<slug>/<píseň>` | texty písní (celé album i každá píseň zvlášť) |
 | `/news`, `/news/<slug>`, `/contact`, `/about`, `/cz` | novinky, About Us, česká stránka |
@@ -100,7 +100,7 @@ Web je SPA s hash adresami (`#/artist/...`), které roboti bez JavaScriptu nevid
 | `/llms.txt`, `/llms-full.txt` | přehled pro AI a všechny bia + texty v jednom souboru |
 
 Obsah se bere přímo z `js/data.js`, `js/lyrics.js`, `js/about.js` a `js/cz.js` – **nic se negeneruje ručně**, nová deska nebo text se objeví samo. Každá stránka má titulek, popis, canonical, Open Graph a JSON-LD (MusicGroup, MusicAlbum, MusicComposition s textem).
-Návštěvník s JavaScriptem dostane normální web: `js/app-v2.js` přepne `/artist/x` na `#/artist/x`.
+Web používá jen čisté adresy bez `#` (History API): v adresním řádku je `/artist/x`, `/releases?artist=x`, `/lyrics/album/x/pisen`, takže každý zkopírovaný odkaz vede na stránku s textem. Staré odkazy `#/…` se samy přepnou na novou adresu. V kódu mohou odkazy dál být `#/…` (`js/app-v2.js` je přepíše). Obaly, fotky umělců a obrázky mají v HTML `<img>` s popisem (alt).
 Datové soubory musí zůstat „objekty“ (texty, čísla, pole) – bez funkcí a výpočtů. Kontrola: `node tools/seo/check.mjs`.
 Na náhledech (workers.dev) mají stránky `noindex`, aby nevznikaly duplicity.
 

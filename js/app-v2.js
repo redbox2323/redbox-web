@@ -31,6 +31,45 @@
   const price = (v) => (typeof v === "number" ? v.toLocaleString("cs-CZ", { minimumFractionDigits: v % 1 ? 2 : 0 }) : esc(v)) + " " + S.currency;
   const findTrack = (id) => { for (const r of R) { const t = r.tracks.find((t) => t.spotify === id); if (t) return { r, t }; } return null; };
   const q = (s) => encodeURIComponent(s);
+
+  // ---------- adresy bez # ----------
+  // Stránky mají čisté adresy (/artist/x, /release/x, /releases?artist=x, /lyrics/album/x/pisen …), které worker/seo.js
+  // vrací i s textem pro vyhledávače. Uvnitř kódu se dál pracuje s "logickou" adresou ve tvaru "#/artist/x?…" (H()),
+  // odkazy v HTML mohou zůstat "#/…" – klik se zachytí a do adresního řádku jde čistá adresa (pushState).
+  const slugify = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
+  const trackSlugs = (r) => { const seen = {}; return r.tracks.map((x) => { const k = slugify(x.title); seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? k + "-" + seen[k] : k; }); };
+  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|shop|merch|links|team)(\/|$)/;
+  // "#/x?y" -> "/x?y"
+  const toUrl = (h) => {
+    const [path, qs] = String(h).replace(/^#?\/?/, "").split("?");
+    const seg = path.split("/"), prm = new URLSearchParams(qs || "");
+    if (seg[0] === "contact" && seg[1] === "about") return "/about";
+    if (seg[0] === "lyrics" && seg[1] === "album" && seg[2] && prm.get("t")) {
+      const r = release(seg[2]), i = r ? r.tracks.findIndex((t) => t.spotify === prm.get("t")) : -1;
+      if (i >= 0) { prm.delete("t"); const rest = prm.toString(); return "/lyrics/album/" + r.slug + "/" + trackSlugs(r)[i] + (rest ? "?" + rest : ""); }
+    }
+    return "/" + path + (qs ? "?" + qs : "");
+  };
+  // aktuální logická adresa "#/x?y"
+  const H = () => (location.hash.startsWith("#/") ? location.hash : hashOf(location.pathname, location.search));
+  const hashOf = (pathname, search) => {
+    const seg = pathname.split("/").filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch (_) { return x; } });
+    if (seg[0] === "index.html") seg.shift();
+    if (seg[0] === "about") return "#/contact/about";
+    if (seg[0] === "lyrics" && seg[1] === "album" && seg[2] && seg[3]) {
+      const r = release(seg[2]), i = r ? trackSlugs(r).indexOf(seg[3]) : -1;
+      const prm = new URLSearchParams(search); if (i >= 0) prm.set("t", r.tracks[i].spotify);
+      return "#/lyrics/album/" + seg[2] + (prm.toString() ? "?" + prm : "");
+    }
+    return "#/" + seg.join("/") + search;
+  };
+  // přechod na stránku (bez znovunačtení); route() až po dokončení aktuálního kódu
+  const go = (h, replace) => {
+    history[replace ? "replaceState" : "pushState"](null, "", toUrl(h));
+    Promise.resolve().then(() => route());
+  };
+  // replaceState pro logickou adresu (filtry, ?t= u textů …)
+  const setUrl = (h, state = null) => history.replaceState(state, "", toUrl(h));
   // hosté: na webu jen umělci labelu (odkaz na profil); ostatní jména byla nutná jen pro Apple Music
   const feats = (t) => t.feat.filter((f) => A.some((a) => a.name === f));
 
@@ -111,7 +150,7 @@
     const l = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
     box.innerHTML = '<p><button id="plLogClose">Zavřít</button> <button id="plLogCopy">Kopírovat</button> <button id="plLogClear">Smazat</button> ' +
       esc(navigator.userAgent) + "</p><pre>" + esc(l.slice().reverse().join("\n")) + "</pre>";
-    $("#plLogClose").onclick = () => { box.remove(); location.hash = "#/"; };
+    $("#plLogClose").onclick = () => { box.remove(); go("#/"); };
     $("#plLogCopy").onclick = () => navigator.clipboard && navigator.clipboard.writeText(navigator.userAgent + "\n" + l.join("\n"));
     $("#plLogClear").onclick = () => { localStorage.removeItem(LOG_KEY); showLog(); };
   }
@@ -938,7 +977,7 @@
 
   pages.lyrics = (id, params, sub) => {
     if (id === "album") return pages.lyricsAlbum(sub, params);
-    if (id) { const f = findTrack(id); if (!f) return pages.notfound(); location.replace(lyrUrl(f.r, f.t)); return ""; }
+    if (id) { const f = findTrack(id); if (!f) return pages.notfound(); go(lyrUrl(f.r, f.t), true); return ""; }
     const q = params.get("q") || "", fa = params.get("artist") || "";
     const albums = lyrAlbums().filter((r) => !fa || r.artist === fa);
     const total = buildLyrIndex().length, top = lyrTop();
@@ -990,9 +1029,9 @@
         clearTimeout(tm);
         tm = setTimeout(() => {
           $("#lyrRes").innerHTML = lyrSearch(qi.value);
-          const base = location.hash.split("?")[0], p = new URLSearchParams(location.hash.split("?")[1] || "");
+          const base = H().split("?")[0], p = new URLSearchParams(H().split("?")[1] || "");
           qi.value.trim() ? p.set("q", qi.value.trim()) : p.delete("q");
-          history.replaceState(null, "", base + (p.toString() ? "?" + p : ""));
+          setUrl(base + (p.toString() ? "?" + p : ""));
         }, 120);
       });
       if (!params.get("q") && matchMedia("(hover:hover)").matches) qi.focus({ preventScroll: true });
@@ -1013,7 +1052,7 @@
       $("#nbTitle").textContent = String(i + 1).padStart(2, "0") + "  " + s.querySelector("h2").textContent;
       sel.value = s.id.slice(2);
     };
-    const go = (i) => { if (songs[i]) { songs[i].scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", location.hash.split("?")[0] + "?t=" + songs[i].id.slice(2)); } };
+    const go = (i) => { if (songs[i]) { songs[i].scrollIntoView({ behavior: "smooth", block: "start" }); setUrl(H().split("?")[0] + "?t=" + songs[i].id.slice(2)); } };
     $("#nbPrev").addEventListener("click", () => go(curI - 1));
     $("#nbNext").addEventListener("click", () => go(curI + 1));
     sel.addEventListener("change", () => go(songs.findIndex((s) => s.id === "t-" + sel.value)));
@@ -1022,7 +1061,7 @@
     const jump = (id, smooth) => { const el = document.getElementById("t-" + id); if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); };
     document.querySelectorAll("[data-jump]").forEach((l) => l.addEventListener("click", (e) => {
       e.preventDefault(); jump(l.dataset.jump, true);
-      history.replaceState(null, "", location.hash.split("?")[0] + "?t=" + l.dataset.jump);
+      setUrl(H().split("?")[0] + "?t=" + l.dataset.jump);
     }));
     const tid = params.get("t"); if (tid) setTimeout(() => jump(tid, false), 30);
     const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTimeout(() => (b.textContent = o), 1400); };
@@ -1031,7 +1070,7 @@
       try { await navigator.clipboard.writeText(f.t.title + "\n" + artist(f.r.artist).name + "\n\n" + f.t.lyrics); flash(b, "Copied ✓"); } catch (_) { flash(b, "Copy failed"); }
     }));
     document.querySelectorAll("[data-link]").forEach((b) => b.addEventListener("click", async () => {
-      const url = location.href.split("#")[0] + location.hash.split("?")[0] + "?t=" + b.dataset.link;
+      const url = location.origin + toUrl(H().split("?")[0] + "?t=" + b.dataset.link);
       try { await navigator.clipboard.writeText(url); flash(b, "Link copied ✓"); } catch (_) { flash(b, "Copy failed"); }
     }));
     // zvýraznění aktuální skladby v menu
@@ -1155,7 +1194,7 @@
   const shopQ = { view: "", a: "", coll: "", type: "", fit: "", size: "", color: "", price: "", sort: "featured" };
   // Výpis po 16 kusech (4 řady na desktopu); počet načtených se pamatuje pro návrat z detailu
   const PAGE = 16, shownBy = {};
-  const shopShown = () => shownBy[location.hash] || PAGE;
+  const shopShown = () => shownBy[H()] || PAGE;
   const SHOP_KEYS = Object.keys(shopQ);
   const cardColor = {}; // barva změněná na kartě (drží se i po návratu z detailu)
   const filtersOn = () => ["a", "coll", "type", "fit", "size", "color", "price"].some((k) => shopQ[k]);
@@ -1395,7 +1434,7 @@
     const root = $(".shop-page"); if (!root) return;
     // návrat z detailu: stejná adresa výpisu → pozice a fokus původní karty
     const key = [shopQ.view, shopQ.a, shopQ.coll].join("|");
-    const returning = shopRet && shopRet.hash === location.hash && lastFrom === "product";
+    const returning = shopRet && shopRet.hash === H() && lastFrom === "product";
     // jiný interpret / výběr / Shop all → vždy nahoru; filtr v katalogu → začátek výpisu, pokud je stránka níž
     // Shop all → rovnou na výrobky (ne na hlavičku)
     if (!returning && shopQ.view === "all" && !filtersOn() && key !== shopKey) { const all = $("#all"); if (all) { all.scrollIntoView(); requestAnimationFrame(() => all.scrollIntoView()); } }
@@ -1408,7 +1447,7 @@
     const more = root.querySelector(".more-btn");
     if (more) more.addEventListener("click", () => {
       const list = sorted(P.filter((p) => shopMatch(p))), from = shopShown(), to = Math.min(list.length, from + PAGE);
-      shownBy[location.hash] = to;
+      shownBy[H()] = to;
       const grid = root.querySelector(".shop-all .grid.shop"), tmp = document.createElement("div");
       tmp.innerHTML = list.slice(from, to).map((p) => prodCard(p)).join("");
       const first = tmp.firstElementChild;
@@ -1425,7 +1464,7 @@
     }
     root.addEventListener("click", (e) => {
       const a = e.target.closest("a.pt, a.pimg-a");
-      if (a) { const el = a.closest(".prod"); shopRet = { hash: location.hash, y: window.scrollY, slug: el.dataset.prod }; }
+      if (a) { const el = a.closest(".prod"); shopRet = { hash: H(), y: window.scrollY, slug: el.dataset.prod }; }
       const f = e.target.closest(".fside a");
       if (f) { if (f.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; } sessionStorage.setItem("rb-fp", f.dataset.name || f.textContent.replace(/\s\d+$/, "").trim()); }
     });
@@ -1435,7 +1474,7 @@
       fb.addEventListener("click", () => openFp(fp.hidden, true));
       fp.querySelector(".fp-close").addEventListener("click", () => openFp(false, true));
       // Clear all: všechny produkty bez filtrů, panel zůstane otevřený, pohled na začátek výpisu (All Products)
-      fp.querySelectorAll(".fp-clear").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); shopTop = true; if (location.hash === "#/shop?view=all") { shopTop = false; const all = $("#all"); if (all) all.scrollIntoView({ block: "start" }); } else location.hash = "#/shop?view=all"; }));
+      fp.querySelectorAll(".fp-clear").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); shopTop = true; if (H() === "#/shop?view=all") { shopTop = false; const all = $("#all"); if (all) all.scrollIntoView({ block: "start" }); } else go("#/shop?view=all"); }));
       // mobil: „Show N products“ zavře panel a sjede k produktům
       fp.querySelector(".fp-show").addEventListener("click", () => { openFp(false); const l = root.querySelector(".shop-list"); if (l) l.scrollIntoView({ block: "start" }); });
       fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false, true); });
@@ -1447,11 +1486,11 @@
       }
     }
     const sel = root.querySelector(".tb-sort select");
-    if (sel) sel.addEventListener("change", () => { location.hash = shopHref({ ...shopQ, sort: sel.value }).slice(1); });
+    if (sel) sel.addEventListener("change", () => { go(shopHref({ ...shopQ, sort: sel.value })); });
     root.querySelectorAll(".prod").forEach(bindCard);
     if (/[?&]paid=1/.test(location.search)) {
       cart.items = []; cart.save();
-      history.replaceState(null, "", location.pathname + location.hash);
+      history.replaceState(null, "", location.pathname);
       const n = document.createElement("p"); n.className = "paid lead";
       n.textContent = "Thank you for your order! A confirmation is on its way to your e-mail.";
       root.insertBefore(n, root.firstChild);
@@ -1613,10 +1652,10 @@
   }
   function setPdpUrl() {
     const p = pdp.p; if (!p) return;
-    const keep = new URLSearchParams(location.hash.split("?")[1] || ""); keep.delete("c");
+    const keep = new URLSearchParams(H().split("?")[1] || ""); keep.delete("c");
     if (pdp.c && p.colors.length > 1) keep.set("c", pdp.c);
     const qs = keep.toString();
-    history.replaceState(history.state, "", "#/shop/product/" + p.slug + (qs ? "?" + qs : ""));
+    setUrl("#/shop/product/" + p.slug + (qs ? "?" + qs : ""), history.state);
   }
   // Proč je velikost přeškrtnutá: výrobce ji v této barvě nedělá, nebo je zrovna mimo sklad
   function offNote(p, c) {
@@ -1698,7 +1737,7 @@
       let seen = true; const io = new IntersectionObserver((en) => { en.forEach((x) => { seen = x.isIntersecting || x.boundingClientRect.top > 0; }); bar.hidden = seen || !S.checkout || !pdp.c; document.body.classList.toggle("has-bar", !bar.hidden); }, { threshold: 0 });
       const watch = () => { const t = $(".pdp-opts", root); if (t) io.observe(t); };
       watch();
-      const stop = () => { io.disconnect(); document.body.classList.remove("has-bar"); window.removeEventListener("hashchange", stop); }; window.addEventListener("hashchange", stop);
+      const stop = () => { io.disconnect(); document.body.classList.remove("has-bar"); window.removeEventListener("rb:route", stop); }; window.addEventListener("rb:route", stop);
     }
     root.addEventListener("click", (e) => {
       const sw = e.target.closest(".pdp-opts .swatches button");
@@ -1791,7 +1830,7 @@
     const n = cartCount();
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>' + n + "</span>";
     btn.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
-    btn.hidden = !n && !location.hash.startsWith("#/shop") && !location.hash.startsWith("#/merch");
+    btn.hidden = !n && !H().startsWith("#/shop") && !H().startsWith("#/merch");
     if (!$("#cart").hidden) drawCart();
   }
   function drawCart() {
@@ -1946,12 +1985,13 @@
   // ---------- router ----------
   let lastPage = null, lastFrom = null;
   function route() {
-    const raw = location.hash.replace(/^#\/?/, "");
+    const raw = H().replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
     const params = new URLSearchParams(qs || "");
     const [p, id, sub] = path.split("/");
-    if (p === "links") { location.replace("#/contact"); return; }
-    if (p === "about" || p === "team") { location.replace("#/contact/about"); return; }
+    if (p === "links") { go("#/contact", true); return; }
+    if (p === "about" || p === "team") { go("#/contact/about", true); return; }
+    window.dispatchEvent(new Event("rb:route"));
     const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
@@ -1966,7 +2006,7 @@
     const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", product: pdp.p && pdp.p.slug === sub ? pdp.p.title + " — Merch" : "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
     document.title = (t ? t + " — " : "") + "Red Box Records";
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
-    if (window.gtag) gtag("event", "page_view", { page_location: location.origin + "/" + raw, page_title: document.title });
+    if (window.gtag) gtag("event", "page_view", { page_location: location.origin + toUrl(raw), page_title: document.title });
     // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
     if (!qs || name !== lastPage || name === "home" || name === "product" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
     lastFrom = lastPage; lastPage = name;
@@ -2025,22 +2065,35 @@
     e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // Skutečné adresy pro vyhledávače (/artist/x, /lyrics/album/x/pisen … – vrací je worker/seo.js) -> hash adresy SPA
-  (function pathToHash() {
-    if (location.hash) return;
-    const s = location.pathname.split("/").filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch (_) { return x; } });
-    if (!s.length || s[0] === "index.html") return;
-    const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
+  // staré odkazy s # (#/artist/x) -> čistá adresa; ?paid=1 apod. z adresy se zachová
+  if (location.hash.startsWith("#/") && location.hash !== "#/debug") {
+    const [hp, hq] = location.hash.split("?"), prm = new URLSearchParams(location.search);
+    new URLSearchParams(hq || "").forEach((v, k) => prm.set(k, v));
+    history.replaceState(null, "", toUrl(hp + (prm.toString() ? "?" + prm : "")));
+  }
+  // klik na interní odkaz (#/… nebo /artist/…) -> pushState bez znovunačtení
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    const href = a.getAttribute("href");
+    // kotva na stejné stránce (#main, #story …): kvůli <base href="/"> by jinak vedla na úvodní stránku
+    if (/^#[^/]/.test(href)) { const el = document.getElementById(href.slice(1)); e.preventDefault(); if (el) { el.scrollIntoView({ block: "start" }); if (el.tabIndex >= 0 || el.id === "main") el.focus({ preventScroll: true }); } return; }
     let h = null;
-    if (s[0] === "lyrics" && s[1] === "album" && s[3]) {
-      const r = release(s[2]), seen = {};
-      const t = r && r.tracks.find((x) => { let k = slug(x.title); seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) k += "-" + seen[k]; return k === s[3]; });
-      h = "#/lyrics/album/" + s[2] + (t ? "?t=" + t.spotify : "");
-    } else if (s[0] === "about") h = "#/contact/about";
-    else if (/^(artists?|releases?|lyrics|news|contact|cz)$/.test(s[0])) h = "#/" + s.join("/") + location.search;
-    if (h) history.replaceState(null, "", "/" + h);
-  })();
+    if (href.startsWith("#/")) h = href;
+    else if (href === "/" || (href.startsWith("/") && !href.startsWith("//") && SPA_PATH.test(href.split("?")[0]))) {
+      const u = new URL(href, location.origin); h = hashOf(u.pathname, u.search);
+    }
+    if (!h) return;
+    e.preventDefault();
+    if (toUrl(h) === location.pathname + location.search && !location.hash) { route(); return; }
+    go(h);
+  });
+  window.addEventListener("popstate", () => route());
+  // ruční změna #/… v adresním řádku
+  window.addEventListener("hashchange", () => { if (location.hash.startsWith("#/") && location.hash !== "#/debug") { history.replaceState(null, "", toUrl(location.hash)); route(); } });
+  // odkazy v HTML ukazují čistou adresu (kopírování odkazu, otevření v nové kartě)
+  new MutationObserver(() => document.querySelectorAll('a[href^="#/"]').forEach((a) => a.setAttribute("href", toUrl(a.getAttribute("href"))))).observe(document.body, { childList: true, subtree: true });
+  document.querySelectorAll('a[href^="#/"]').forEach((a) => a.setAttribute("href", toUrl(a.getAttribute("href"))));
 
-  window.addEventListener("hashchange", route);
   route();
 })();
