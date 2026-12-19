@@ -479,11 +479,12 @@
     '<div class="grid artists">' + A.map(acard).join("") + "</div></div></section>";
   const sectionNews = () => '<section class="section" id="news"><div class="wrap"><div class="sec-head"><h2 class="display h2">News</h2><a class="more" href="#/news">All news →</a></div>' +
     '<div class="news-list">' + newsItems().filter((n) => !isCz(n.release && release(n.release))).slice(0, 4).map(nitem).join("") + "</div></div></section>";
-  const MERCH_PICKS = ["wcm-pig-tee", "tm-road-tee", "rbm-hearts-crew"];
+  // Merch na úvodu: redakce v merch-editorial.js (shop.home), jinak Editor's Picks; jen produkty skladem, první tři
+  const homeMerch = () => { const sh = (window.MERCH_EDITORIAL || {}).shop || {}; return [...(sh.home || []), ...(sh.picks || [])].map(prodBy).filter((p, i, l) => p && isListed(p) && l.indexOf(p) === i).slice(0, 3); };
   const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Wear the music.</h2>' +
-    '<p class="lead muted">Tees, hoodies, caps, posters and mugs with the artwork of our records. For adults and kids, printed on demand and shipped across Europe.</p>' +
+    '<p class="lead muted">Tees, hoodies, caps, posters and mugs with the artwork of our records. For adults and kids, printed on demand and shipped worldwide.</p>' +
     '<div class="row"><a class="btn red" href="#/shop">Shop merch</a></div></div>' +
-    '<div class="merch-soon">' + MERCH_PICKS.map((s) => P.find((p) => p.slug === s)).filter(Boolean).map((p) => '<a href="' + prodUrl(p, startColor(p)) + '"><figure><img loading="lazy" src="' + gallery(p, startColor(p)).primary.src + '" alt="' + esc(p.title) + '"><figcaption>' + esc(artName(p.artist)) + "</figcaption></figure></a>").join("") + "</div></div></section>";
+    '<div class="merch-soon">' + homeMerch().map((p) => '<a href="' + prodUrl(p, startColor(p)) + '"><figure><img loading="lazy" src="' + gallery(p, startColor(p)).primary.src + '" alt="' + esc(p.title) + '"><figcaption>' + esc(artName(p.artist)) + "</figcaption></figure></a>").join("") + "</div></div></section>";
 
   const HOME = {};
 
@@ -783,6 +784,7 @@
       '<div style="margin-top:22px">' + amzBtn(amzAlbum(r, a), "Buy on Amazon", "btn") + "</div>" : "") +
       "</div></section>" +
       '<section style="padding-bottom:80px"><div class="sec-head"><h2 class="display h3">Tracklist</h2></div>' + (() => { const w = webTracks(r); return w ? trackList(Object.assign({}, r, { tracks: w.tracks }), { num: w.num }) : trackList(r); })() + "</section>" +
+      merchRow(relMerch(r), "Merch from this " + r.type.toLowerCase(), shopHref({ a: r.artist, coll: (COLLS.find((c) => c.release === r.slug) || {}).slug || "" }), "Shop the collection") +
       (more.length ? '<section class="section" style="border-top:1px solid var(--line)"><div class="sec-head"><h2 class="display h3">More from ' + esc(a.name) + '</h2><a class="more" href="#/artist/' + a.slug + '">Artist page →</a></div><div class="grid rel">' + more.map((x) => card(x, false)).join("") + "</div>" +
         // Náhled ukazuje 5 dalších vydání; když jich je víc, tlačítko vede na Releases filtrované na interpreta
         (others.length > more.length ? '<div style="margin-top:32px;text-align:center"><a class="btn" href="' + allRel + '">All releases by ' + esc(a.name) + " →</a></div>" : "") + "</section>" : "") +
@@ -859,6 +861,7 @@
         shown.length ? '<div class="grid rel">' + shown.map((r) => card(r, false)).join("") + "</div>" : '<div class="empty">No releases in this category yet.</div>') +
       "</div></section>" +
 
+      merchRow(artistMerch(a.slug), "Merch", shopHref({ a: a.slug }), "Shop all " + a.name) +
       (a.story && a.story.length ? '<section class="a-sec a-story" id="story"><div class="wrap"><span class="kicker red">The story</span>' +
         (a.claim ? '<blockquote class="display story-claim">' + esc(a.claim) + "</blockquote>" : "") +
         '<div class="story-text">' + a.story.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div></div></section>" : "");
@@ -1120,7 +1123,10 @@
     ["accessories", "Accessories", (p) => /^(Bag|Sticker|Patch|Notebook|Socks)$/.test(p.kind)], ["prints", "Art Prints", (p) => p.kind === "Poster"],
     ["home", "Home", (p) => p.kind === "Mug"], ["kids", "Kids", (p) => p.aud === "kids"],
   ];
-  const FITS = [["unisex", "Unisex"], ["women", "Women"], ["kids", "Kids"]];
+  // Střih ve filtru: unisex kusy patří k pánským i dámským, samostatná kategorie Unisex není
+  const FITS = [["men", "Men"], ["women", "Women"], ["kids", "Kids"]];
+  const FIT_AUD = { men: ["men", "unisex"], women: ["women", "unisex"], kids: ["kids"] };
+  const fitOk = (p, f) => (FIT_AUD[f] || [f]).includes(p.aud);
   const PRICES = [["0-499", "Under 500 Kč"], ["500-999", "500–999 Kč"], ["1000-", "1 000 Kč and more"]];
   const SORTS = [["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
   const APPAREL = /^(Tee|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
@@ -1173,7 +1179,7 @@
     if (q.coll === "core") { if (COLLS.some((c) => c.artist === p.artist && c.products.includes(p.slug))) return false; }
     else if (q.coll) { const c = collBy(q.coll); if (!c || !c.products.includes(p.slug)) return false; }
     if (q.type) { const t = TYPES.find((x) => x[0] === q.type); if (t && !t[2](p)) return false; }
-    if (q.fit && p.aud !== q.fit) return false;
+    if (q.fit && !fitOk(p, q.fit)) return false;
     if (q.size || q.color || q.price) return matchVariants(p, q).length > 0;
     return true;
   }
@@ -1264,7 +1270,6 @@
     const g = [];
     const colls = COLLS.filter((c) => !shopQ.a || c.artist === shopQ.a);
     if (!shopQ.a && (colls.length > 1 || shopQ.coll)) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title])]);
-    const fitB = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fitB.some((p) => p.aud === v) || shopQ.fit === v)]);
     const sz = new Set(); base("size").filter((p) => APPAREL.test(p.kind)).forEach((p) => matchVariants(p, { ...shopQ, size: "" }).forEach((x) => sz.add(x.z)));
     g.push(["size", "Size", [...sz].filter((z) => z !== "One size").sort((a, b) => sizeRank(a) - sizeRank(b)).map((z) => [z, z])]);
     const fam = new Set(); base("color").forEach((p) => matchVariants(p, { ...shopQ, color: "" }).forEach((x) => fam.add(family((p.colors.find((c) => c.n === x.c) || {}).hex))));
@@ -1293,13 +1298,23 @@
     return '<div class="albums chips" role="group" aria-label="By album"><span class="lbl">By album</span>' + chip("", "All " + artName(a), P.filter((p) => shopMatch(p, { a })).length) +
       own.map((c) => chip(c.slug, c.title, c.products.length)).join("") + (core ? chip("core", artName(a) + " Essentials", core) : "") + "</div>";
   };
+  // Střih (pánské / dámské / dětské): vždy viditelný řádek, jen střihy, které ve výběru opravdu jsou
+  function fitChips() {
+    const base = P.filter((p) => shopMatch(p, { ...shopQ, fit: "" }));
+    const fits = FITS.filter(([v]) => base.some((p) => fitOk(p, v)) || shopQ.fit === v);
+    if (fits.length < 2 && !shopQ.fit) return "";
+    const n = (v) => base.filter((p) => fitOk(p, v)).length;
+    return '<div class="pfits chips" role="group" aria-label="Fit"><span class="lbl">Fit</span><a href="' + shopHref(withQ({ fit: "" })) + '"' + (!shopQ.fit ? ' class="on" aria-current="true"' : "") + ">All</a>" +
+      fits.map(([v, l]) => '<a href="' + shopHref(withQ({ fit: shopQ.fit === v ? "" : v })) + '"' + (shopQ.fit === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + " <small>" + n(v) + "</small></a>").join("") + "</div>";
+  }
   function catalog() {
     const list = sorted(P.filter((p) => shopMatch(p)));
     const types = TYPES.filter(([v, , f]) => P.some((p) => f(p) && shopMatch(p, { ...shopQ, type: "" })) || shopQ.type === v);
-    const groups = filterGroups(), nAdv = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
+    const groups = filterGroups(), nAdv = ["coll", "size", "color", "price"].filter((k) => shopQ[k]).length;
     return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll === "core" ? esc(artName(shopQ.a)) + " Essentials" : shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" + albumChips() +
       '<div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
       types.map(([v, l]) => '<a href="' + shopHref(withQ({ type: shopQ.type === v ? "" : v })) + '"' + (shopQ.type === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>").join("") + "</div>" +
+      fitChips() +
       '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
       '<label class="tb-sort"><span>Sort</span><select name="sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
       '<p class="tb-count" role="status">' + list.length + (list.length === 1 ? " product" : " products") + "</p></div>" +
@@ -1316,7 +1331,7 @@
   }
   pages.shop = (_, params) => {
     SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; });
-    if (params) { SHOP_KEYS.forEach((k) => { const v = params.get(k); if (v) shopQ[k] = v; }); if (!shopQ.type && params.get("t")) shopQ.fit = { acc: "", kids: "kids", women: "women", unisex: "unisex" }[params.get("t")] || ""; if (params.get("t") === "acc") shopQ.type = "accessories"; }
+    if (params) { SHOP_KEYS.forEach((k) => { const v = params.get(k); if (v) shopQ[k] = v; }); if (!shopQ.type && params.get("t")) shopQ.fit = { acc: "", kids: "kids", women: "women", men: "men" }[params.get("t")] || ""; if (params.get("t") === "acc") shopQ.type = "accessories"; }
     if (!SORTS.some((s) => s[0] === shopQ.sort)) shopQ.sort = "featured";
     if (shopQ.a && !P.some((p) => p.artist === shopQ.a)) shopQ.a = "";
     if (shopQ.coll && !(shopQ.coll === "core" ? shopQ.a : collBy(shopQ.coll))) shopQ.coll = "";
@@ -1329,6 +1344,23 @@
       (landing ? picksRow() + collTiles() : "") + catalog() + "</div></div>";
   };
   const BADGES = ["New", "Featured", "Limited Edition"];
+  // Merch u hudby: pod albem produkty jeho kolekcí, na profilu interpreta jeho kusy v redakčním pořadí (jen skladem)
+  // Kus jiného alba (vlastní hudební vazba nebo albová kolekce jiné desky) se pod deskou neukáže, i když je ve stejném tematickém výběru
+  const otherAlbum = (p, rel) => { const m = ed(p).music; return m && m.release ? m.release !== rel : COLLS.some((c) => !c.featured && c.release && c.release !== rel && c.products.includes(p.slug)); };
+  // Tematický výběr (např. Soft Power k Sacred Touch) dá pod desku jen kusy s názvem desky; výběr pojmenovaný po desce dá všechny
+  const norm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const relMerch = (r) => {
+    const rt = norm(r.title);
+    const fromColl = (c) => { const ct = norm(c.title), album = rt.startsWith(ct) || ct.startsWith(rt); return c.products.map(prodBy).filter((p) => p && (album || norm(p.title).includes(rt))); };
+    return [...new Set(COLLS.filter((c) => c.release === r.slug).flatMap(fromColl))].filter((p) => isListed(p) && !otherAlbum(p, r.slug));
+  };
+  const artistMerch = (a) => P.filter((p) => p.artist === a && isListed(p)).sort((x, y) => featuredRank(x) - featuredRank(y));
+  function merchRow(list, title, href, more) {
+    if (!list.length) return "";
+    SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; }); // karty bez filtrů výlohy
+    return '<section class="section merch-row" style="border-top:1px solid var(--line)"><div class="wrap"><div class="sec-head"><h2 class="display h3">' + esc(title) + '</h2><a class="more" href="' + href + '">' + esc(more) + ' →</a></div>' +
+      '<div class="grid shop">' + list.slice(0, 4).map((p) => prodCard(p)).join("") + "</div></div></section>";
+  }
   const prodCard = (p) => {
     const list = colorList(p), c0 = cardStart(p) || (p.colors[0] && p.colors[0].n), g = gallery(p, c0), one = p.sizes.length === 1;
     const badge = BADGES.includes(ed(p).badge) ? ed(p).badge : "";
@@ -1506,7 +1538,7 @@
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.czk) + "." : "") + "</p>" +
-      '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>';
+      '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
       blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false);
   }
@@ -1576,6 +1608,8 @@
     if (stock.length === off.length) return "Crossed-out sizes are out of stock in " + esc(c) + " right now.";
     return "Crossed-out sizes are out of stock or aren't made in " + esc(c) + ".";
   }
+  // Doručení a vrácení: řídí se pravidly Printfulu (výroba i doprava), vlastní text nemáme
+  const POLICY = '<p class="muted small">Production and delivery are handled by Printful: <a href="https://www.printful.com/shipping" target="_blank" rel="noopener">shipping times and rates</a> · <a href="https://www.printful.com/policies/returns" target="_blank" rel="noopener">returns and reprints</a>.</p>';
   function pdpMsg(html) { const m = $(".pdp-msg"); if (m) m.innerHTML = html; }
   const ZOOM = 2.4;
   function lightbox(start) {
@@ -1714,6 +1748,7 @@
   // Stav skladu dorazil: přepočítat výběry a košík; když dorazil pozdě, jen košík (stránka se nepřekresluje pod rukama)
   function stockApplied() {
     COLLS = buildColls();
+    const ms = $(".merch-sec .merch-soon"); if (ms) { const t = document.createElement("div"); t.innerHTML = sectionMerch(); const n = t.querySelector(".merch-soon"); if (n) ms.replaceWith(n); }
     const n = cart.items.length;
     cartSweep();
     if (n !== cart.items.length && $("#cart-btn")) cartUi();
@@ -1755,7 +1790,7 @@
       '<label class="cart-country">Ship to<select name="country">' + SHIP.slice().sort((x, y) => countryName(x).localeCompare(countryName(y))).map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
       '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.czk)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.czk) : "…") + "</dd></dl>" +
       '<button type="button" class="btn red pay" data-c="pay"' + (ship && !ship.err ? "" : " disabled") + ">Checkout</button>" +
-      '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>'
+      '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>' + POLICY
       : '<p class="muted">Your cart is empty.</p><a class="btn" href="#/shop" data-c="close">Browse merch</a>') + "</div>";
   }
   let quoteSeq = 0;
@@ -1902,7 +1937,7 @@
     if (p === "about" || p === "team") { location.replace("#/contact/about"); return; }
     const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
-    if (!stockReady && (name === "shop" || name === "product")) { stockWait.then(route); return; }
+    if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
     document.body.classList.toggle("is-cz", name === "cz");
@@ -1923,6 +1958,7 @@
     if (name === "cz") bindCz();
     if (name === "product") bindPdp();
     if (name === "shop") bindShop();
+    if (name === "release" || name === "artist") document.querySelectorAll(".merch-row .prod").forEach(bindCard);
     if (name === "release" && params.get("t")) {
       const row = document.querySelector('.tr[data-id="' + CSS.escape(params.get("t")) + '"]');
       if (row) { row.scrollIntoView({ block: "center" }); row.classList.add("flash"); }
