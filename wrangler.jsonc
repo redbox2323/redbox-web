@@ -7,8 +7,9 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // Sklad merche (worker/stock.js): denně v 5:00 UTC obnova stavu z Printfulu, v pondělí v 6:00 UTC přehled e-mailem
-  "triggers": { "crons": ["0 5 * * *", "0 6 * * 1"] },
+  // Sklad merche (worker/stock.js): každou hodinu další dávka produktů z Printfulu, v pondělí v 6:00 UTC přehled e-mailem
+  "triggers": { "crons": ["15 * * * *", "0 6 * * 1"] },
+  "kv_namespaces": [{ "binding": "MERCH_STOCK", "id": "93b39533fc584c86a2ab453648fe1ac1" }],
   // Kontaktní formulář: posílá přes Cloudflare Email Routing na ověřenou adresu (Email Routing > Destination addresses)
   "send_email": [
     { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
@@ -20,6 +21,7 @@
     "CONTACT_FROM": "web@redboxrecords.com"
   },
   "previews": {
+    "kv_namespaces": [{ "binding": "MERCH_STOCK", "id": "93b39533fc584c86a2ab453648fe1ac1" }],
     "send_email": [
       { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
     ],

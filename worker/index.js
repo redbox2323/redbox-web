@@ -1,7 +1,7 @@
 // Cloudflare Worker: statický web (ASSETS) + /api/checkout (Stripe) + /api/stripe-webhook (-> Printful).
 // Tajné proměnné (wrangler secret / dashboard > Settings > Variables):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
-// Volitelně KV MERCH_STOCK (snímek skladu, worker/stock.js). Cron: denně obnova skladu, v pondělí přehled e-mailem.
+// KV MERCH_STOCK (snímek skladu, worker/stock.js). Cron: každou hodinu další dávka produktů, v pondělí přehled e-mailem.
 // Běžné proměnné (wrangler.jsonc "vars"): EUR_CZK (kurz pro dopravu), PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
 import { SHIP_COUNTRIES, DEFAULT_STATE } from "./catalog.js";
