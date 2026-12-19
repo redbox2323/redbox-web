@@ -9,10 +9,10 @@
 <!-- Google Analytics 4: ID měření (G-…) z analytics.google.com. Měří jen na redboxrecords.com, náhledy a lokální kopie ne.
      Zobrazení stránek posílá router v js/app-v2.js (každá podstránka zvlášť, i bez # v adrese). -->
 <script>
-window.GA_ID = "G-PLACEHOLDER";
+window.GA_ID = "G-H579SRKBMM";
 (function () {
   var id = window.GA_ID;
-  if (!/^G-[A-Z0-9]+$/.test(id) || id === "G-PLACEHOLDER" || !/(^|\.)redboxrecords\.com$/.test(location.hostname)) return;
+  if (!/^G-[A-Z0-9]+$/.test(id) || !/(^|\.)redboxrecords\.com$/.test(location.hostname)) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
