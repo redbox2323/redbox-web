@@ -1305,9 +1305,9 @@
       if (o.seg) { const segs = [...new Set(opts.map(([v]) => o.seg(v)))]; return segs.map((sg) => (segs.length > 1 ? '<span class="fg-seg">' + esc(sg) + "</span>" : "") + '<div class="chips">' + opts.filter(([v]) => o.seg(v) === sg).map(([v, l]) => chip(k, v, l)).join("") + "</div>").join(""); }
       return '<div class="chips' + (k === "color" ? " fams" : k === "a" ? " logos" : "") + '">' + (o.all ? allChip(k, o.all) : "") + opts.map(([v, l, hx]) => chip(k, v, l, hx)).join("") + "</div>";
     };
-    return '<aside class="fside" id="shop-fp" aria-label="Filter"' + (fpOpen ? "" : " hidden") + '><div class="fp-hd"><h3 class="display">Filter</h3><a class="btn small fp-clear" href="#/shop">Clear all</a><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
+    return '<aside class="fside" id="shop-fp" aria-label="Filter"' + (fpOpen ? "" : " hidden") + '><div class="fp-hd"><h3 class="display">Filter</h3><a class="btn small fp-clear" href="#/shop?view=all">Clear all</a><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
       filterGroups().map(([k, t, opts, o]) => '<fieldset class="fg"><legend>' + t + "</legend>" + body(k, opts, o) + "</fieldset>").join("") +
-      '<div class="fp-ft"><a class="btn small fp-clear" href="#/shop">Clear all</a><button type="button" class="btn small red fp-close fp-show">Show ' + list.length + " products</button></div></aside>";
+      '<div class="fp-ft"><a class="btn small fp-clear" href="#/shop?view=all">Clear all</a><button type="button" class="btn small red fp-close fp-show">Show ' + list.length + " products</button></div></aside>";
   }
   const labelOf = (k, v) => {
     if (k === "a") return artName(v);
@@ -1401,7 +1401,7 @@
       else { const all = $("#all"); if (all && window.scrollY > all.offsetTop) all.scrollIntoView(); }
     }
     shopKey = key;
-    if (shopTop) { shopTop = false; window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); }
+    if (shopTop) { shopTop = false; const all = $("#all"); if (all) { all.scrollIntoView({ block: "start" }); requestAnimationFrame(() => all.scrollIntoView({ block: "start" })); } }
     const more = root.querySelector(".more-btn");
     if (more) more.addEventListener("click", () => {
       const list = sorted(P.filter((p) => shopMatch(p))), from = shopShown(), to = Math.min(list.length, from + PAGE);
@@ -1431,8 +1431,8 @@
     if (fb && fp) {
       fb.addEventListener("click", () => openFp(fp.hidden, true));
       fp.querySelector(".fp-close").addEventListener("click", () => openFp(false, true));
-      // Clear all: začátek shopu (hlavička, rozcestník artistů), filtr zavřený
-      fp.querySelectorAll(".fp-clear").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); setFp(false); shopTop = true; if (location.hash === "#/shop") { openFp(false); shopTop = false; window.scrollTo(0, 0); } else location.hash = "#/shop"; }));
+      // Clear all: všechny produkty bez filtrů, panel zůstane otevřený, pohled na začátek výpisu (All Products)
+      fp.querySelectorAll(".fp-clear").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); shopTop = true; if (location.hash === "#/shop?view=all") { shopTop = false; const all = $("#all"); if (all) all.scrollIntoView({ block: "start" }); } else location.hash = "#/shop?view=all"; }));
       // mobil: „Show N products“ zavře panel a sjede k produktům
       fp.querySelector(".fp-show").addEventListener("click", () => { openFp(false); const l = root.querySelector(".shop-list"); if (l) l.scrollIntoView({ block: "start" }); });
       fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false, true); });
