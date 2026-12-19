@@ -156,7 +156,7 @@
   }
   window.addEventListener("hashchange", () => { if (location.hash === "#/debug") showLog(); });
   if (location.hash === "#/debug") setTimeout(showLog, 0);
-  // tablet jako reproduktor: tlačítko "Nezhasínat" drží obrazovku zapnutou, dokud hraje (Screen Wake Lock)
+  // tablet jako reproduktor: ikona "Nezhasínat" drží obrazovku zapnutou, dokud hraje (Screen Wake Lock)
   let wakeOn = false, wakeLock = null;
   async function wakeSync() {
     const need = wakeOn && !audio.paused && document.visibilityState === "visible";
@@ -166,17 +166,24 @@
     } catch (e) { wakeLock = null; }
   }
   if ("wakeLock" in navigator) {
+    // malá ikona (sluníčko) vedle Lyrics: vypnuto = obrazovka se chová normálně, zapnuto = sluníčko svítí červeně
+    const cs = document.documentElement.lang === "cs";
     const lyr = $(".pl-lyr", player), wb = document.createElement("button");
-    wb.type = "button"; wb.className = "pl-lyr pl-wake"; wb.textContent = document.documentElement.lang === "cs" ? "Nezhasínat" : "Keep screen on";
-    wb.title = document.documentElement.lang === "cs" ? "Obrazovka se při hraní neuspí" : "Screen stays on while playing";
-    wb.setAttribute("aria-pressed", "false");
-    wb.style.cssText = "background:none;border:0;cursor:pointer;font:inherit;color:inherit;opacity:.6";
+    wb.type = "button"; wb.className = "pl-wake";
+    wb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
+    const wSet = (on) => {
+      wakeOn = on; wb.setAttribute("aria-pressed", String(on));
+      const t = cs ? (on ? "Obrazovka při hraní nezhasne (zapnuto)" : "Nechat obrazovku při hraní svítit (vypnuto)")
+                   : (on ? "Screen stays on while playing (on)" : "Keep screen on while playing (off)");
+      wb.title = t; wb.setAttribute("aria-label", t);
+    };
+    wSet(false);
     wb.addEventListener("click", () => {
-      wakeOn = !wakeOn; wb.setAttribute("aria-pressed", String(wakeOn)); wb.style.opacity = wakeOn ? "1" : ".6";
+      wSet(!wakeOn);
       try { localStorage.setItem("rbWake", wakeOn ? "1" : ""); } catch (e) {}
       wakeSync();
     });
-    try { if (localStorage.getItem("rbWake")) { wakeOn = true; wb.setAttribute("aria-pressed", "true"); wb.style.opacity = "1"; } } catch (e) {}
+    try { if (localStorage.getItem("rbWake")) wSet(true); } catch (e) {}
     (lyr ? lyr.parentNode : player).appendChild(wb);
     ["play", "pause", "ended"].forEach((e) => audio.addEventListener(e, wakeSync));
     document.addEventListener("visibilitychange", wakeSync);
