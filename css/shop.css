@@ -273,45 +273,35 @@ body.fp-open{overflow:hidden}
 @media (min-width:861px){.pdp-bar{display:none!important}}
 @media (max-width:860px){body.has-bar .to-top{bottom:calc(var(--player-h,0px) + 86px)}}
 
-/* ---- Popisek karty: cena a štítek (varianty A/B/C, náhled ?card=) ---- */
-.prod .ptag{display:none}
-.card-switch{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--ink);border:1px solid var(--line);padding:6px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-.card-switch b{color:var(--mute);font-weight:500;padding:0 6px}
-.card-switch a{color:var(--paper);text-decoration:none;padding:8px 9px;border:1px solid var(--line)}
-.card-switch a.on{background:var(--red);border-color:var(--red)}
-body[data-card] .prod .pfrom{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* A · Řádek: název vlevo, cena vpravo na stejném řádku, čitelné písmo */
-body[data-card="a"] .prod .pb{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-content:start}
-body[data-card="a"] .prod .pb > *{grid-column:1/-1}
-body[data-card="a"] .prod .pt{grid-column:1;margin-top:0}
-body[data-card="a"] .prod .pp{grid-column:2;grid-row:2;font:700 17px/1.35 var(--body);white-space:nowrap;color:var(--paper)}
-body[data-card="a"] .prod .qa{margin-top:6px}
-
-/* B · Štítek: cena jako cenovka na fotce, pod fotkou jen interpret, název a barvy */
-body[data-card="b"] .prod .ptag{display:block;position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font:600 14px/1 var(--mono);letter-spacing:.02em;padding:9px 11px}
-body[data-card="b"] .prod .pp{display:none}
-body[data-card="b"] .prod .pdots{left:auto;right:10px;transform:none}
-
-/* C · Kompaktní: cena a vzorky barev v jednom řádku pod názvem */
-body[data-card="c"] .prod .pb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;align-content:start}
-body[data-card="c"] .prod .pb > *{grid-column:1/-1}
-body[data-card="c"] .prod .pp{grid-column:1;font:700 18px/1 var(--body);color:var(--paper);white-space:nowrap}
-body[data-card="c"] .prod .swatches,body[data-card="c"] .prod .cname.solo{grid-column:2;justify-self:end}
-body[data-card="c"] .prod .swatches .cname{display:none}
-body[data-card="c"] .prod .pd{order:5}
+/* ---- Popisek karty (varianta C · Compact): název, pod ním výrazná cena a malé vzorky barev v jednom řádku ---- */
+.prod .pb{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:10px;align-items:center;align-content:start}
+.prod .pb > *{grid-column:1/-1}
+.prod .pt{margin-top:0}
+.prod .pp,.grid.shop .prod .pp,.grid.shop.mini .pp{grid-column:1;font:800 19px/1 var(--body);color:var(--red);white-space:nowrap;letter-spacing:-.01em}
+.prod .swatches,.prod .cname.solo{grid-column:2;justify-self:end}
+.prod .swatches{gap:5px;flex-wrap:wrap;justify-content:flex-end;padding:2px}
+.prod .swatches button,.grid.shop .swatches button{width:14px;height:14px}
+.prod .swatches button[aria-pressed="true"]::after{width:4px;height:4px;box-shadow:0 0 0 1px var(--paper)}
+.prod .swatches .cname{display:none}
+.prod .qa{margin-top:auto}
 @media (max-width:700px){
-  body[data-card="a"] .prod .pb{grid-template-columns:1fr}
-  body[data-card="a"] .prod .pp{grid-column:1;grid-row:auto;font-size:16px}
-  body[data-card="b"] .prod .ptag{font-size:12px;padding:7px 8px}
-  body[data-card="c"] .prod .pb{row-gap:8px}
-  body[data-card="c"] .prod .pp{font-size:16px}
-  body[data-card="c"] .prod .swatches{gap:6px;flex-wrap:wrap;padding:3px}
-  body[data-card="c"] .prod .swatches,body[data-card="c"] .prod .cname.solo{grid-column:2;justify-self:end}
-  body[data-card="c"] .prod .pp:has(+ .swatches){grid-column:1/-1}
-  body[data-card="c"] .prod .pp + .swatches{grid-column:1/-1;justify-self:start}
-  body[data-card="c"] .grid.shop .prod .swatches button,body[data-card="c"] .prod .swatches button{width:15px;height:15px;flex:none}
-  body[data-card="c"] .prod .swatches button[aria-pressed="true"]::after{width:5px;height:5px}
-  .card-switch{left:8px;right:8px;bottom:8px;justify-content:center}
-  .card-switch b{display:none}
+  .prod .pp,.grid.shop .prod .pp{font-size:17px}
+  .prod .pp:has(+ .swatches){grid-column:1/-1}
+  .prod .pp + .swatches{grid-column:1/-1;justify-self:start;justify-content:flex-start}
+  .prod .swatches button,.grid.shop .swatches button{width:13px;height:13px}
+}
+
+/* ---- Kompaktní lišta filtrů: typy v jednom posuvném řádku + Filter + řazení ---- */
+.shop-all .toolbar{flex-wrap:nowrap;gap:8px;margin-bottom:12px}
+.shop-all .toolbar .ptypes{display:flex;gap:6px;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;margin:0;scrollbar-width:none}
+.shop-all .toolbar .ptypes::-webkit-scrollbar{display:none}
+.shop-all .toolbar .ptypes a{flex:none}
+.shop-all .toolbar .tb-filter,.shop-all .toolbar .tb-sort{flex:none}
+.shop-all .toolbar .tb-count{flex:none;margin:0 0 0 4px;white-space:nowrap}
+.shop-all .pills{margin:0 0 12px}
+@media (max-width:700px){
+  .shop-all .toolbar{flex-wrap:wrap;row-gap:8px}
+  .shop-all .toolbar .ptypes{flex-basis:100%}
+  .shop-all .toolbar .tb-filter,.shop-all .toolbar .tb-sort{flex:1}
+  .shop-all .toolbar .tb-count{display:none}
 }

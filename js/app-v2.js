@@ -1270,6 +1270,8 @@
     const g = [];
     const colls = COLLS.filter((c) => !shopQ.a || c.artist === shopQ.a);
     if (!shopQ.a && (colls.length > 1 || shopQ.coll)) g.push(["coll", "Collection", colls.map((c) => [c.slug, c.title])]);
+    if (shopQ.a && colls.length) { const core = P.some((p) => shopMatch(p, { a: shopQ.a, coll: "core" })); g.push(["coll", "Album", colls.map((c) => [c.slug, c.title]).concat(core ? [["core", artName(shopQ.a) + " Essentials"]] : [])]); }
+    const fitB = base("fit"); g.push(["fit", "Fit", FITS.filter(([v]) => fitB.some((p) => fitOk(p, v)) || shopQ.fit === v)]);
     const sz = new Set(); base("size").filter((p) => APPAREL.test(p.kind)).forEach((p) => matchVariants(p, { ...shopQ, size: "" }).forEach((x) => sz.add(x.z)));
     g.push(["size", "Size", [...sz].filter((z) => z !== "One size").sort((a, b) => sizeRank(a) - sizeRank(b)).map((z) => [z, z])]);
     const fam = new Set(); base("color").forEach((p) => matchVariants(p, { ...shopQ, color: "" }).forEach((x) => fam.add(family((p.colors.find((c) => c.n === x.c) || {}).hex))));
@@ -1284,39 +1286,21 @@
     return L ? ((L.find((x) => x[0] === v) || [])[1] || v) : v;
   };
   const activePills = () => {
-    const on = ["a", "coll", "type", "fit", "size", "color", "price"].filter((k) => shopQ[k]);
+    const on = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]);
     if (!on.length) return "";
     return '<div class="pills" aria-label="Active filters">' + on.map((k) => '<a class="pill" href="' + shopHref(withQ({ [k]: "" })) + '" aria-label="Remove filter ' + esc(labelOf(k, shopQ[k])) + '">' + esc(labelOf(k, shopQ[k])) + ' <span aria-hidden="true">×</span></a>').join("") +
-      '<a class="pill clear" href="' + shopHref({ view: "all", sort: shopQ.sort }) + '">Clear all</a></div>';
+      '<a class="pill clear" href="' + shopHref({ view: "all", a: shopQ.a, sort: shopQ.sort }) + '">Clear all</a></div>';
   };
-  // Na stránce interpreta: všechno / podle alba / univerzální kusy se jménem interpreta
-  const albumChips = () => {
-    const a = shopQ.a; if (!a) return "";
-    const own = COLLS.filter((c) => c.artist === a), core = P.filter((p) => shopMatch(p, { a, coll: "core" })).length;
-    if (!own.length) return "";
-    const chip = (coll, label, n) => '<a href="' + shopHref({ a, coll, sort: shopQ.sort }) + '"' + (shopQ.coll === coll ? ' class="on" aria-current="true"' : "") + ">" + esc(label) + (n != null ? " <small>" + n + "</small>" : "") + "</a>";
-    return '<div class="albums chips" role="group" aria-label="By album"><span class="lbl">By album</span>' + chip("", "All " + artName(a), P.filter((p) => shopMatch(p, { a })).length) +
-      own.map((c) => chip(c.slug, c.title, c.products.length)).join("") + (core ? chip("core", artName(a) + " Essentials", core) : "") + "</div>";
-  };
-  // Střih (pánské / dámské / dětské): vždy viditelný řádek, jen střihy, které ve výběru opravdu jsou
-  function fitChips() {
-    const base = P.filter((p) => shopMatch(p, { ...shopQ, fit: "" }));
-    const fits = FITS.filter(([v]) => base.some((p) => fitOk(p, v)) || shopQ.fit === v);
-    if (fits.length < 2 && !shopQ.fit) return "";
-    const n = (v) => base.filter((p) => fitOk(p, v)).length;
-    return '<div class="pfits chips" role="group" aria-label="Fit"><span class="lbl">Fit</span><a href="' + shopHref(withQ({ fit: "" })) + '"' + (!shopQ.fit ? ' class="on" aria-current="true"' : "") + ">All</a>" +
-      fits.map(([v, l]) => '<a href="' + shopHref(withQ({ fit: shopQ.fit === v ? "" : v })) + '"' + (shopQ.fit === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + " <small>" + n(v) + "</small></a>").join("") + "</div>";
-  }
   function catalog() {
     const list = sorted(P.filter((p) => shopMatch(p)));
     const types = TYPES.filter(([v, , f]) => P.some((p) => f(p) && shopMatch(p, { ...shopQ, type: "" })) || shopQ.type === v);
-    const groups = filterGroups(), nAdv = ["coll", "size", "color", "price"].filter((k) => shopQ[k]).length;
-    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll === "core" ? esc(artName(shopQ.a)) + " Essentials" : shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" + albumChips() +
-      '<div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
+    const groups = filterGroups(), nAdv = ["coll", "fit", "size", "color", "price"].filter((k) => shopQ[k]).length;
+    // Kompaktní lišta: typy v jednom posuvném řádku, vpravo Filter (album, střih, velikost, barva, cena) a řazení
+    return '<section class="shop-sec shop-all" id="all" aria-labelledby="sa-h"><div class="sec-head' + (shopQ.a || shopQ.coll ? " sr" : "") + '"><h2 class="display h3" id="sa-h">' + (shopQ.coll === "core" ? esc(artName(shopQ.a)) + " Essentials" : shopQ.coll ? esc((collBy(shopQ.coll) || {}).title) : shopQ.a ? esc(artName(shopQ.a)) : "All Products") + "</h2></div>" +
+      '<div class="toolbar"><div class="ptypes chips" role="group" aria-label="Product type"><a href="' + shopHref(withQ({ type: "" })) + '"' + (!shopQ.type ? ' class="on" aria-current="true"' : "") + ">All</a>" +
       types.map(([v, l]) => '<a href="' + shopHref(withQ({ type: shopQ.type === v ? "" : v })) + '"' + (shopQ.type === v ? ' class="on" aria-current="true"' : "") + ">" + esc(l) + "</a>").join("") + "</div>" +
-      fitChips() +
-      '<div class="toolbar"><button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
-      '<label class="tb-sort"><span>Sort</span><select name="sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
+      '<button type="button" class="btn small tb-filter" aria-expanded="false" aria-controls="shop-fp">Filter' + (nAdv ? " (" + nAdv + ")" : "") + '</button>' +
+      '<label class="tb-sort"><span class="sr">Sort</span><select name="sort" aria-label="Sort">' + SORTS.map(([v, l]) => '<option value="' + v + '"' + (shopQ.sort === v ? " selected" : "") + ">" + l + "</option>").join("") + "</select></label>" +
       '<p class="tb-count" role="status">' + list.length + (list.length === 1 ? " product" : " products") + "</p></div>" +
       '<div class="fpanel" id="shop-fp" hidden><div class="fp-in"><div class="fp-hd"><h3 class="display">Filter</h3><button type="button" class="x fp-close" aria-label="Close filters">✕</button></div>' +
       groups.map(([k, t, opts]) => '<fieldset class="fg"><legend>' + t + '</legend><div class="chips' + (k === "color" ? " fams" : "") + '">' + opts.map(([v, l, hx]) => {
@@ -1344,17 +1328,10 @@
       (landing ? picksRow() + collTiles() : "") + catalog() + "</div></div>";
   };
   const BADGES = ["New", "Featured", "Limited Edition"];
-  // Cena na kartě: „from“ zvlášť, aby ho varianty popisku mohly skrýt (čtečka ho slyší dál)
-  const cardPrice = (list) => (list.length ? (Math.min(...list) !== Math.max(...list) ? '<span class="pfrom">from </span>' : "") + '<span class="pv">' + price(Math.min(...list)) + "</span>" : "");
-  // NÁHLED variant popisku karty: ?card=a|b|c před # (např. /?card=b#/shop); drží se v rámci záložky
-  const CARD_V = (() => { try { const v = new URLSearchParams(location.search).get("card"); if (v) sessionStorage.setItem("rb-card", v); return sessionStorage.getItem("rb-card") || ""; } catch (_) { return ""; } })();
-  if (/^[abc0]$/.test(CARD_V)) {
-    if (CARD_V !== "0") document.body.dataset.card = CARD_V;
-    const bar = document.createElement("nav"); bar.className = "card-switch"; bar.setAttribute("aria-label", "Card label variants");
-    bar.innerHTML = "<b>Card label</b>" + [["a", "A · Row"], ["b", "B · Tag"], ["c", "C · Compact"], ["0", "Current"]].map(([v, l]) => '<a href="?card=' + v + location.hash + '"' + (v === CARD_V ? ' class="on"' : "") + ">" + l + "</a>").join("");
-    bar.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a) a.href = "?card=" + a.getAttribute("href").slice(6, 7) + location.hash; });
-    document.body.appendChild(bar);
-  }
+  // Jméno interpreta na kartě jen ve výpisech více interpretů (na stránce interpreta, alba a ve filtru interpreta ho říká hlavička)
+  let cardArtist = true;
+  // Cena na kartě: nejnižší cena; „from“ slyší jen čtečka (vizuálně skryté)
+  const cardPrice = (list) => (list.length ? (Math.min(...list) !== Math.max(...list) ? '<span class="pfrom sr">from </span>' : "") + '<span class="pv">' + price(Math.min(...list)) + "</span>" : "");
   // Merch u hudby: pod albem produkty jeho kolekcí, na profilu interpreta jeho kusy v redakčním pořadí (jen skladem)
   // Kus jiného alba (vlastní hudební vazba nebo albová kolekce jiné desky) se pod deskou neukáže, i když je ve stejném tematickém výběru
   const otherAlbum = (p, rel) => { const m = ed(p).music; return m && m.release ? m.release !== rel : COLLS.some((c) => !c.featured && c.release && c.release !== rel && c.products.includes(p.slug)); };
@@ -1370,7 +1347,7 @@
     if (!list.length) return "";
     SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; }); // karty bez filtrů výlohy
     return '<section class="section merch-row" style="border-top:1px solid var(--line)"><div class="wrap"><div class="sec-head"><h2 class="display h3">' + esc(title) + '</h2><a class="more" href="' + href + '">' + esc(more) + ' →</a></div>' +
-      '<div class="grid shop">' + list.slice(0, 4).map((p) => prodCard(p)).join("") + "</div></div></section>";
+      '<div class="grid shop">' + (() => { cardArtist = false; const h = list.slice(0, 4).map((p) => prodCard(p)).join(""); cardArtist = true; return h; })() + "</div></div></section>";
   }
   const prodCard = (p) => {
     const list = colorList(p), c0 = cardStart(p) || (p.colors[0] && p.colors[0].n), g = gallery(p, c0), one = p.sizes.length === 1;
@@ -1378,8 +1355,8 @@
     const prices = shopQ.size || shopQ.price ? matchVariants(p).filter((x) => x.c === c0).map((x) => x.v) : colorPrices(p, c0);
     return '<article class="prod" data-prod="' + p.slug + '"><div class="pimg"><a class="pimg-a" href="' + prodUrl(p, c0) + '" tabindex="-1" aria-hidden="true">' +
       '<img loading="lazy" src="' + g.primary.src + '" alt="' + esc(g.primary.alt) + '" width="800" height="800">' + (g.hover ? '<img class="hov" loading="lazy" src="' + g.hover.src + '" alt="" width="800" height="800">' : "") + "</a>" +
-      (badge ? '<span class="badge">' + esc(badge) + "</span>" : "") + '<span class="ptag" aria-hidden="true">' + cardPrice(prices.length ? prices : colorPrices(p, c0)) + "</span>" + (g.hover ? '<span class="pdots" aria-hidden="true"><i class="on"></i><i></i></span>' : "") + "</div>" +
-      '<div class="pb"><div class="pa">' + esc(artName(p.artist)) + '</div><a class="pt" href="' + prodUrl(p, c0) + '">' + esc(p.title) + '</a><div class="pp">' + cardPrice(prices.length ? prices : colorPrices(p, c0)) + "</div>" +
+      (badge ? '<span class="badge">' + esc(badge) + "</span>" : "") + (g.hover ? '<span class="pdots" aria-hidden="true"><i class="on"></i><i></i></span>' : "") + "</div>" +
+      '<div class="pb">' + (cardArtist && !shopQ.a ? '<div class="pa">' + esc(artName(p.artist)) + "</div>" : "") + '<a class="pt" href="' + prodUrl(p, c0) + '">' + esc(p.title) + '</a><div class="pp">' + cardPrice(prices.length ? prices : colorPrices(p, c0)) + "</div>" +
       (ed(p).cardText ? '<div class="pd">' + esc(ed(p).cardText) + "</div>" : "") +
       (list.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + swatchBtns(p, list, c0) + '<span class="cname"><span class="sr">Colour: </span>' + esc(c0) + "</span></div>" : list.length === 1 && list[0].n ? '<div class="cname solo">' + esc(list[0].n) + "</div>" : "") +
       (S.checkout ? '<div class="qa"><button type="button" class="btn small add"' + (one ? "" : ' aria-expanded="false"') + ">" + (one ? "Add to cart" : "Quick add") + "</button>" +
@@ -1467,7 +1444,7 @@
       el.querySelectorAll(".pimg-a, .pt").forEach((a) => { a.href = prodUrl(p, st.c); });
       el.querySelectorAll(".swatches button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
       el.querySelector(".cname").lastChild.textContent = st.c;
-      pp.innerHTML = cardPrice(prices()); const tag = el.querySelector(".ptag"); if (tag) tag.innerHTML = cardPrice(prices());
+      pp.innerHTML = cardPrice(prices());
       if (qs) qs.querySelectorAll("button:not(.qx)").forEach((z) => { z.disabled = vPrice(p, st.c, z.textContent) == null; });
     }));
     // dotyk: přejetí prstem listuje záběry, klepnutí otevře detail
