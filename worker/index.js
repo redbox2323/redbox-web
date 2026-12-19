@@ -1,20 +1,31 @@
 // Cloudflare Worker: statický web (ASSETS) + /api/checkout (Stripe) + /api/stripe-webhook (-> Printful).
 // Tajné proměnné (wrangler secret / dashboard > Settings > Variables):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
+// KV MERCH_STOCK (snímek skladu, worker/stock.js). Cron: každou hodinu další dávka produktů, v pondělí přehled e-mailem.
 // Běžné proměnné (wrangler.jsonc "vars"): EUR_CZK (kurz pro dopravu), PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
 import { SHIP_COUNTRIES, DEFAULT_STATE } from "./catalog.js";
 import { PRODUCTS } from "./products.js";
+import { stockResponse, outOfStock, updateStock, weeklyReport, loadSnap, stockReport } from "./stock.js";
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
+const WEEKLY_CRON = "0 6 * * 1";
+
 export default {
-  async fetch(request, env) {
+  async scheduled(event, env, ctx) {
+    if (!env.PRINTFUL_API_TOKEN) return;
+    const snap = await updateStock(env);
+    if (event.cron === WEEKLY_CRON) await weeklyReport(env, snap);
+  },
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/checkout" && request.method === "POST") return checkout(request, env, url);
     if (url.pathname === "/api/shipping" && request.method === "POST") return shippingQuote(request, env);
     if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return webhook(request, env);
+    if (url.pathname === "/api/stock" && request.method === "GET") return stockResponse(env, ctx);
+    if (url.pathname === "/api/stock-report" && request.method === "GET") return stockReportPage(env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
     if (url.pathname === "/api/printful-costs" && request.method === "GET") return pfCosts(env, url);
     if (url.pathname === "/api/contact" && request.method === "POST") return contact(request, env, url);
@@ -87,7 +98,7 @@ function cartLines(body) {
     const qty = Math.floor(Number(it && it.qty));
     if (!v || !(qty >= 1 && qty <= 10)) return null;
     const label = [it.color, it.size].filter((x) => x && x !== "One size").join(" / ");
-    lines.push({ name: p.name + (label ? " – " + label : ""), syncId: v[0], price: v[1], variantId: v[2], qty });
+    lines.push({ name: p.name + (label ? " – " + label : ""), syncId: v[0], price: v[1], variantId: v[2], qty, slug: it.slug, color: it.color || "", size: it.size || "", key: (it.color || "") + "|" + (it.size || "") });
   }
   if (!lines.length || lines.reduce((t, l) => t + l.qty, 0) > MAX_ITEMS) return null;
   return lines;
@@ -126,6 +137,9 @@ async function checkout(request, env, url) {
   try { body = await request.json(); } catch { return json({ error: "bad request" }, 400); }
   const lines = cartLines(body), cc = country(body);
   if (!lines || !SHIP_COUNTRIES.includes(cc)) return json({ error: "product not available" }, 400);
+  // těsně před platbou ověřit sklad v Printfulu; nic se nezamění, zákazník dostane seznam a rozhodne sám
+  const out = await outOfStock(env, lines);
+  if (out.length) return json({ error: "out of stock", items: out }, 409);
   const ship = await shippingCzk(env, lines, cc);
   if (!ship) return json({ error: "shipping unavailable" }, 502);
 
@@ -207,6 +221,13 @@ const orderItems = (m) => m.items
   : [{ sync_variant_id: Number(m.sync_variant_id), quantity: 1 }];
 
 const pfStore = (env) => (env.PRINTFUL_STORE_ID ? { "X-PF-Store-Id": String(env.PRINTFUL_STORE_ID) } : {});
+
+// Náhled týdenního přehledu skladu (stejný text jako e-mail; jen veřejné informace o merchi)
+async function stockReportPage(env) {
+  if (!env.PRINTFUL_API_TOKEN) return json({ error: "PRINTFUL_API_TOKEN not set" }, 503);
+  const snap = (await loadSnap(env)) || (await updateStock(env));
+  return new Response(stockReport(snap, !!env.MERCH_STOCK), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+}
 
 // Pomocník pro nastavení: vypíše produkty a varianty z Printful API store (veřejné info o merchi, nic tajného).
 async function pfProducts(env) {

@@ -1054,8 +1054,18 @@
   const pres = (p) => ed(p).presentation || {};
   const prodBy = (slug) => P.find((x) => x.slug === slug);
   const isPublished = (p) => ed(p).published !== false;
+  // Ve výpisech jen produkty, které mají aspoň jednu variantu skladem (detail zůstává dostupný s vypnutým nákupem)
+  const isListed = (p) => isPublished(p) && colorList(p).length > 0;
   const prodUrl = (p, c) => "#/shop/product/" + p.slug + (c && p.colors.length > 1 ? "?c=" + q(c) : "");
-  const vPrice = (p, c, z) => p.prices[c + "|" + z];
+  // Sklad: /api/stock (worker/stock.js) vrací varianty, které Printful právě nevyrobí. Web je skryje, jako by neexistovaly.
+  // Když stav skladu nepřijde (výpadek, web z disku), platí nabídka z buildu: výpadek dat není vyprodání.
+  const OUT = new Set();
+  const stockOut = (p, c, z) => OUT.has(p.slug + "|" + c + "|" + z);
+  let stockReady = false;
+  const stockP = (/^https?:/.test(location.protocol) ? fetch("/api/stock").then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null)).catch(() => null)
+    .then((d) => { if (d && d.products) Object.entries(d.products).forEach(([s, ks]) => ks.forEach((k) => OUT.add(s + "|" + k))); if (stockReady) stockApplied(); });
+  const stockWait = Promise.race([stockP, new Promise((r) => setTimeout(r, 2500))]).then(() => { stockReady = true; stockApplied(); });
+  const vPrice = (p, c, z) => (stockOut(p, c, z) ? undefined : p.prices[c + "|" + z]);
   const colorPrices = (p, c) => p.sizes.map((z) => vPrice(p, c, z)).filter((x) => x != null);
   const priceLabel = (list) => (list.length ? (Math.min(...list) !== Math.max(...list) ? "from " : "") + price(Math.min(...list)) : "");
   const hasColor = (p, c) => colorPrices(p, c).length > 0;
@@ -1101,7 +1111,8 @@
   const swatchBtns = (p, list, cur) => list.map((c) => '<button type="button" data-c="' + esc(c.n) + '" style="--c:' + c.hex + '" title="' + esc(c.n) + '" aria-label="' + esc(c.n) + '" aria-pressed="' + (c.n === cur) + '"' + (c.n === cur ? ' class="on"' : "") + "></button>").join("");
   // ---------- Výloha obchodu #/shop: hlavička, výběry, filtry, řazení (zadání 01 · MERCH_SHOP_UX) ----------
   const SHOP = (window.MERCH_EDITORIAL && window.MERCH_EDITORIAL.shop) || {};
-  const COLLS = (SHOP.collections || []).map((c) => ({ ...c, products: (c.products || []).filter((s) => { const p = prodBy(s); return p && isPublished(p); }) })).filter((c) => c.products.length);
+  const buildColls = () => (SHOP.collections || []).map((c) => ({ ...c, products: (c.products || []).filter((s) => { const p = prodBy(s); return p && isListed(p); }) })).filter((c) => c.products.length);
+  let COLLS = buildColls();
   const collBy = (s) => COLLS.find((c) => c.slug === s);
   const TYPES = [
     ["tees", "T-Shirts", (p) => p.kind === "Tee"], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
@@ -1157,7 +1168,7 @@
     return out;
   }
   function shopMatch(p, q = shopQ) {
-    if (!isPublished(p)) return false;
+    if (!isListed(p)) return false;
     if (q.a && p.artist !== q.a) return false;
     if (q.coll === "core") { if (COLLS.some((c) => c.artist === p.artist && c.products.includes(p.slug))) return false; }
     else if (q.coll) { const c = collBy(q.coll); if (!c || !c.products.includes(p.slug)) return false; }
@@ -1186,7 +1197,7 @@
   }
 
   // ----- hlavička: výběr > interpret > kampaň labelu -----
-  const prodImgs = (slugs, n) => slugs.map(prodBy).filter((p) => p && isPublished(p)).slice(0, n).map((p) => { const g = gallery(p, startColor(p)); return '<img src="' + g.primary.src + '" alt="" width="800" height="800">'; }).join("");
+  const prodImgs = (slugs, n) => slugs.map(prodBy).filter((p) => p && isListed(p)).slice(0, n).map((p) => { const g = gallery(p, startColor(p)); return '<img src="' + g.primary.src + '" alt="" width="800" height="800">'; }).join("");
   function shopHero() {
     const c = shopQ.coll && shopQ.coll !== "core" && collBy(shopQ.coll), a = shopQ.a, h = SHOP.hero || {};
     let d;
@@ -1218,9 +1229,9 @@
   }
   // Rozcestník: velké dlaždice interpretů (jediná volba interpreta na stránce). Label a Red Box Music vždy na konci.
   const LAST = ["red-box-music", "red-box-records"];
-  const shopArtists = () => { const arts = [...new Set(P.filter(isPublished).map((p) => p.artist))]; return [...arts.filter((a) => !LAST.includes(a)), ...LAST.filter((a) => arts.includes(a))]; };
+  const shopArtists = () => { const arts = [...new Set(P.filter(isListed).map((p) => p.artist))]; return [...arts.filter((a) => !LAST.includes(a)), ...LAST.filter((a) => arts.includes(a))]; };
   // Dlaždice bez fotky interpreta (label): první výrobek interpreta, jinak logo labelu
-  const labelTile = (a) => { const p = P.find((x) => x.artist === a && isPublished(x)); return p ? '<img src="' + gallery(p, startColor(p)).primary.src + '" alt="">' : '<span class="brand-box"></span>'; };
+  const labelTile = (a) => { const p = P.find((x) => x.artist === a && isListed(x)); return p ? '<img src="' + gallery(p, startColor(p)).primary.src + '" alt="">' : '<span class="brand-box"></span>'; };
   const artistStrip = () => {
     const all = !shopQ.a && !shopQ.coll && shopQ.view === "all";
     return '<nav class="shop-path" aria-label="Shop by artist"><a class="sp-all" href="' + shopHref({ view: "all" }) + '"' + (all ? ' aria-current="true"' : "") + '><span class="sp-n">' + P.filter(isPublished).length + '</span><b>Shop all</b></a>' +
@@ -1242,7 +1253,7 @@
     }).join("") + "</div></section>";
   };
   const picksRow = () => {
-    const list = (SHOP.picks || []).map(prodBy).filter((p) => p && isPublished(p)).slice(0, 8);
+    const list = (SHOP.picks || []).map(prodBy).filter((p) => p && isListed(p)).slice(0, 8);
     if (list.length < 3) return "";
     return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">Editor\'s Picks</h2></div><div class="grid shop picks">' + list.map((p) => prodCard(p)).join("") + "</div></section>";
   };
@@ -1511,7 +1522,7 @@
   }
   function relatedBlock(p) {
     const seen = new Set([p.slug, ...(ed(p).styles || [])]);
-    const ok = (x) => x && isPublished(x) && !seen.has(x.slug) && colorList(x).length && seen.add(x.slug);
+    const ok = (x) => x && isListed(x) && !seen.has(x.slug) && colorList(x).length && seen.add(x.slug);
     const list = (ed(p).related || []).map(prodBy).filter(ok);
     const cl = prodColl(p), pool = [...(cl ? cl.products.map(prodBy) : []), ...COLLS.filter((c) => c.products.includes(p.slug)).flatMap((c) => c.products.map(prodBy)), ...P.filter((x) => x.artist === p.artist)];
     for (const x of pool) { if (list.length >= 4) break; if (ok(x)) list.push(x); }
@@ -1539,7 +1550,7 @@
       (!c ? '<p class="pdp-note">This product is currently unavailable.</p>' : "") +
       (oneSize ? (p.sizes[0] && p.sizes[0] !== "One size" ? '<p class="pdp-f">Size: <b>' + esc(p.sizes[0]) + "</b></p>" : "") :
         '<fieldset class="pdp-f" id="pdp-size"><legend>Size' + (pdp.z ? ": <b>" + esc(pdp.z) + "</b>" : "") + '</legend><div class="sizes">' + p.sizes.map((z) => { const off = !c || vPrice(p, c, z) == null; return '<button type="button" data-z="' + esc(z) + '" aria-pressed="' + (z === pdp.z) + '"' + (off ? ' disabled title="Not available in ' + esc(c || "this colour") + '"' : "") + (z === pdp.z ? ' class="on"' : "") + ">" + esc(z) + "</button>"; }).join("") + "</div>" +
-        (c && p.sizes.some((z) => vPrice(p, c, z) == null) ? '<p class="muted small pdp-off">Crossed-out sizes aren\'t made in ' + esc(c) + ".</p>" : "") +
+        (c && p.sizes.some((z) => vPrice(p, c, z) == null) ? '<p class="muted small pdp-off">' + offNote(p, c) + "</p>" : "") +
         '<a class="linkish small" href="#size-fit" data-pdp="guide">Size guide</a></fieldset>') +
       '<div class="pdp-cta"><div class="qty" role="group" aria-label="Quantity"><button type="button" data-pdp="dec" aria-label="Fewer"' + (pdp.qty <= 1 ? " disabled" : "") + '>−</button><span aria-live="polite">' + pdp.qty + '</span><button type="button" data-pdp="inc" aria-label="More"' + (pdp.qty >= 10 ? " disabled" : "") + ">+</button></div>" +
       (avail ? '<button type="button" class="btn red pdp-add" data-pdp="add"' + (pdp.busy ? " disabled" : "") + ">" + (pdp.busy ? "Adding…" : "Add to cart") + "</button>" : '<button class="btn" disabled>' + (c ? "Coming soon" : "Unavailable") + "</button>") + "</div>" +
@@ -1547,7 +1558,7 @@
     if (focusSel) { const f = root.querySelector(focusSel); if (f) f.focus(); }
   }
   function styleBlock(p) {
-    const st = (ed(p).styles || []).map(prodBy).filter((x) => x && isPublished(x));
+    const st = (ed(p).styles || []).map(prodBy).filter((x) => x && isListed(x));
     if (st.length < 2) return "";
     return '<div class="pdp-f"><span class="lbl">Choose your style</span><div class="chips">' + st.map((x) => '<a href="' + prodUrl(x, startColor(x, pdp.c)) + '"' + (x === p ? ' class="on" aria-current="page"' : "") + ">" + esc({ unisex: "Unisex", women: "Women", kids: "Kids", acc: x.kind }[x.aud] || x.kind) + " " + esc(x.kind) + "</a>").join("") + "</div></div>";
   }
@@ -1557,6 +1568,13 @@
     if (pdp.c && p.colors.length > 1) keep.set("c", pdp.c);
     const qs = keep.toString();
     history.replaceState(history.state, "", "#/shop/product/" + p.slug + (qs ? "?" + qs : ""));
+  }
+  // Proč je velikost přeškrtnutá: výrobce ji v této barvě nedělá, nebo je zrovna mimo sklad
+  function offNote(p, c) {
+    const off = p.sizes.filter((z) => vPrice(p, c, z) == null), stock = off.filter((z) => stockOut(p, c, z));
+    if (!stock.length) return "Crossed-out sizes aren't made in " + esc(c) + ".";
+    if (stock.length === off.length) return "Crossed-out sizes are out of stock in " + esc(c) + " right now.";
+    return "Crossed-out sizes are out of stock or aren't made in " + esc(c) + ".";
   }
   function pdpMsg(html) { const m = $(".pdp-msg"); if (m) m.innerHTML = html; }
   const ZOOM = 2.4;
@@ -1680,7 +1698,26 @@
     ship: null,
     save() { localStorage.setItem("rb-cart", JSON.stringify(this.items)); localStorage.setItem("rb-country", this.country); },
   };
-  cart.items = cart.items.filter((i) => { const p = P.find((x) => x.slug === i.slug); return p && p.prices[i.color + "|" + i.size] != null; });
+  // Položky, které už nejde koupit, košík odebere a řekne to zákazníkovi (nic nezamění za jinou variantu)
+  cart.notice = [];
+  function cartSweep() {
+    const keep = [];
+    for (const i of cart.items) {
+      const p = P.find((x) => x.slug === i.slug);
+      if (p && vPrice(p, i.color, i.size) != null) { keep.push(i); continue; }
+      const what = (p ? p.title : "An item") + ([i.color, i.size].filter((x) => x && x !== "One size").length ? " (" + [i.color, i.size].filter((x) => x && x !== "One size").join(" / ") + ")" : "");
+      cart.notice.push(what + (p && p.prices[i.color + "|" + i.size] != null ? " is out of stock right now" : " is no longer available") + " and was removed from your cart.");
+    }
+    if (keep.length !== cart.items.length) { cart.items = keep; cart.save(); }
+  }
+  cartSweep();
+  // Stav skladu dorazil: přepočítat výběry a košík; když dorazil pozdě, jen košík (stránka se nepřekresluje pod rukama)
+  function stockApplied() {
+    COLLS = buildColls();
+    const n = cart.items.length;
+    cartSweep();
+    if (n !== cart.items.length && $("#cart-btn")) cartUi();
+  }
   const countryName = (() => { try { const d = new Intl.DisplayNames(["en"], { type: "region" }); return (c) => d.of(c); } catch { return (c) => c; } })();
   const cartCount = () => cart.items.reduce((t, i) => t + i.qty, 0);
   const lineInfo = (i) => { const p = P.find((x) => x.slug === i.slug); const c = p.colors.find((x) => x.n === i.color) || p.colors[0]; return { p, img: c.img, unit: p.prices[i.color + "|" + i.size] }; };
@@ -1709,6 +1746,7 @@
     const d = $("#cart"), sub = cartSub();
     const ship = cart.ship;
     d.innerHTML = '<div class="cart-in"><div class="cart-hd"><h2 class="display">Cart</h2><button type="button" class="x" data-c="close" aria-label="Close cart">✕</button></div>' +
+      (cart.notice.length ? '<div class="cart-notice" role="status">' + cart.notice.map((t) => "<p>" + esc(t) + "</p>").join("") + "</div>" : "") +
       (cart.items.length ? '<ul class="cart-list">' + cart.items.map((i, k) => {
         const L = lineInfo(i);
         return '<li><img src="' + L.img + '" alt=""><div><div class="ct">' + esc(L.p.title) + '</div><div class="cv">' + esc([i.color, i.size].filter((x) => x && x !== "One size").join(" / ")) + '</div>' +
@@ -1738,6 +1776,7 @@
   function openCart(on) {
     const d = $("#cart");
     d.hidden = !on;
+    if (!on) cart.notice = [];
     document.body.classList.toggle("cart-open", on);
     if (on) { drawCart(); quote(); const x = d.querySelector(".x"); if (x) x.focus(); }
   }
@@ -1756,6 +1795,12 @@
         const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: cart.items, country: cart.country }) });
         const d = await r.json();
         if (d.url) { location.href = d.url; return; }
+        // těsně před platbou se ukázalo, že něco není skladem: odebrat, říct proč, zákazník zaplatí znovu sám
+        if (r.status === 409 && Array.isArray(d.items) && d.items.length) {
+          d.items.forEach((x) => OUT.add(x.slug + "|" + x.color + "|" + x.size));
+          cartSweep(); cart.save(); cartUi(); drawCart(); quote();
+          return;
+        }
         throw new Error(d.error);
       } catch {
         b.textContent = "Payment not available, try again later";
@@ -1857,6 +1902,7 @@
     if (p === "about" || p === "team") { location.replace("#/contact/about"); return; }
     const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
+    if (!stockReady && (name === "shop" || name === "product")) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
     document.body.classList.toggle("is-cz", name === "cz");
