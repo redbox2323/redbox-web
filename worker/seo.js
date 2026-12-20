@@ -78,6 +78,26 @@ async function loadData(env, origin) {
       t.slug = s;
     });
   });
+  // Stejný text písně na víc místech (singl + album, remix, bonus): jen jedna adresa je hlavní (canonical),
+  // ostatní na ni odkazují a do sitemap.xml nejdou – jinak je Google hlásí jako duplicity.
+  // Hlavní = verze na albu, pak ta nejstarší, pak dřívější skladba v pořadí.
+  const songPath = (r, t) => "/lyrics/album/" + r.slug + "/" + t.slug;
+  const groups = {};
+  data.R.forEach((r) => (r.tracks || []).forEach((t, i) => {
+    if (!t.lyrics) return;
+    const k = t.lyrics.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    (groups[k] = groups[k] || []).push({ r, t, i });
+  }));
+  Object.values(groups).forEach((g) => {
+    g.sort((x, y) => (x.r.type === "Album" ? 0 : 1) - (y.r.type === "Album" ? 0 : 1) || (x.r.date < y.r.date ? -1 : x.r.date > y.r.date ? 1 : 0) || x.i - y.i);
+    const main = songPath(g[0].r, g[0].t);
+    g.forEach((x) => { x.t.canon = main; });
+  });
+  // Deska s jediným textem: stránka „všechny texty z desky“ = totéž co stránka písně, hlavní je stránka písně
+  data.R.forEach((r) => {
+    const l = (r.tracks || []).filter((t) => t.lyrics);
+    if (l.length === 1) r.lyricsCanon = l[0].canon;
+  });
   cache = data;
   return data;
 }
@@ -195,7 +215,8 @@ function pages(D, base) {
       title: fa.name + " — " + kind.toLowerCase() + " (discography) | " + LABEL,
       desc: clip(fa.name + " discography: " + l.map((r) => r.title + " (" + relYear(r) + ")").join(", ") + "."),
       hash: "#/releases?artist=" + fa.slug + "&type=" + ft,
-      canonical: "/releases?artist=" + fa.slug + (ft !== "all" ? "&type=" + ft : ""),
+      // seznam desek umělce je podmnožina jeho profilu (Discography) – hlavní adresa je profil
+      canonical: "/artist/" + fa.slug,
       image: abs(l[0] && l[0].cover),
       ld: [{ "@type": "ItemList", name: fa.name + " discography", itemListElement: l.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: base + "/release/" + r.slug, name: r.title, image: abs(r.cover) })) },
         crumbs([["Home", "/"], ["Releases", "/releases"], [fa.name, "/releases?artist=" + fa.slug]])],
@@ -259,6 +280,7 @@ function pages(D, base) {
       title: r.title + " lyrics — " + a.name + " | " + LABEL,
       desc: clip("Lyrics to all songs from " + r.title + " by " + a.name + ": " + r.tracks.map((t) => t.title).join(", ") + "."),
       hash: "#/lyrics/album/" + slug,
+      canonical: r.lyricsCanon,
       image: abs(r.cover),
       lang: isCz(r) ? "cs" : undefined,
       ld: [crumbs([["Home", "/"], ["Lyrics", "/lyrics"], [r.title, "/lyrics/album/" + slug]])],
@@ -277,6 +299,7 @@ function pages(D, base) {
       title: t.title + " lyrics — " + a.name + " | " + LABEL,
       desc: clip("“" + t.title + "” by " + a.name + " (" + r.title + ", " + relYear(r) + "). Lyrics: " + t.lyrics.replace(/\n+/g, " / ")),
       hash: "#/lyrics/album/" + slug + "?t=" + t.spotify,
+      canonical: t.canon,
       image: abs(r.cover),
       lang: isCz(r) ? "cs" : undefined,
       ld: [{
@@ -327,7 +350,8 @@ function pages(D, base) {
       hash: asContact ? "#/contact" : "#/contact/about",
       image: abs(B && B.studio),
       ld: [orgLd],
-      html: (asContact ? "<h1>Contact</h1>" + contact : "<h1>About " + LABEL + "</h1>") + body,
+      // Contact má vlastní krátký text a odkaz na About us; celé About us je jen na /about (jinak duplicita)
+      html: asContact ? "<h1>Contact</h1>" + contact + '<p><a href="/about">About ' + LABEL + "</a></p>" : "<h1>About " + LABEL + "</h1>" + body,
     };
   };
 
@@ -412,12 +436,13 @@ function inject(shell, pg, D, base, path) {
 function allPaths(D) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
-  D.A.forEach((a) => { out.push(["/artist/" + a.slug]); out.push(["/releases?artist=" + a.slug]); });
+  // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky desek s jediným textem ne
+  D.A.forEach((a) => out.push(["/artist/" + a.slug]));
   D.R.forEach((r) => {
     out.push(["/release/" + r.slug, r.date]);
     if (hasLyr(r)) {
-      out.push(["/lyrics/album/" + r.slug, r.date]);
-      r.tracks.filter((t) => t.lyrics).forEach((t) => out.push(["/lyrics/album/" + r.slug + "/" + t.slug, r.date]));
+      if (!r.lyricsCanon) out.push(["/lyrics/album/" + r.slug, r.date]);
+      r.tracks.filter((t) => t.lyrics).forEach((t) => { const p = "/lyrics/album/" + r.slug + "/" + t.slug; if (!t.canon || t.canon === p) out.push([p, r.date]); });
     }
   });
   D.N.forEach((n) => out.push(["/news/" + n.slug, n.date]));
@@ -477,6 +502,8 @@ export async function seo(request, env) {
   const special = ["/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"].includes(path);
   if (!special && path !== "/" && path !== "/index.html" && !NAV_PATHS.test(path)) return null;
   if (path.length > 1 && path.endsWith("/")) return Response.redirect(url.origin + path.replace(/\/+$/, "") + url.search, 301);
+  // stará adresa About us -> /about natrvalo (dřív vracela kopii stránky s canonical, Google ji hlásil jako alternativní stránku)
+  if (/^\/contact\/about$/.test(path)) return Response.redirect(url.origin + "/about", 301);
 
   const prod = url.hostname === SITE_HOST || url.hostname === "www." + SITE_HOST;
   const base = prod ? "https://" + SITE_HOST : url.origin;
