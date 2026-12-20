@@ -1,8 +1,8 @@
 // Kontrola stránek pro vyhledávače (worker/seo.js) bez nasazení: node tools/seo/check.mjs
 // 1) data z js/*.js se načtou stejně jako v prohlížeči, 2) každá adresa ze sitemap.xml vrátí stránku s textem.
-import fs from "fs"; import vm from "vm"; import path from "path"; import { fileURLToPath } from "url";
+import fs from "fs"; import vm from "vm"; import path from "path"; import { fileURLToPath, pathToFileURL } from "url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const { seo, parseGlobals } = await import(path.join(root, "worker/seo.js"));
+const { seo, parseGlobals } = await import(pathToFileURL(path.join(root, "worker/seo.js")).href);
 let fail = 0;
 for (const f of ["data", "lyrics", "about", "cz"]) {
   const src = fs.readFileSync(path.join(root, "js", f + ".js"), "utf8");

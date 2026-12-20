@@ -10,7 +10,7 @@
 # Odvozené hodnoty se zapíší do meta.py (blok „auto“), kde se dají kdykoli přepsat; vazba na Printful jde přes
 # sync_variant_id ve worker/products.js, takže název na webu se může měnit bez vlivu na objednávky.
 # Produkty bez interpreta v názvu (např. „Trucker Cap“) se nepřidají, jen se vypíšou.
-import json, os, re, subprocess, sys, urllib.request
+import json, os, re, subprocess, sys, tempfile, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -52,7 +52,7 @@ MODEL = re.compile(r'\b(\d{3,5}|DTG|DTF|AOP|II|III|Bella|Canvas|Gildan|Comfort C
 KINDS = (('hoodie', 'Hoodie', 'hoodie'), ('zip', 'Hoodie', 'hoodie'), ('sweatshirt', 'Sweatshirt', 'sweatshirt'), ('crewneck', 'Sweatshirt', 'sweatshirt'),
          ('polo', 'Polo', 'polo shirt'), ('jersey', 'Tee', 'tee'), ('t-shirt', 'Tee', 'tee'), ('tee', 'Tee', 'tee'), ('tank', 'Tank', 'tank top'),
          ('jacket', 'Jacket', 'jacket'), ('bomber', 'Jacket', 'jacket'), ('trucker', 'Cap', 'cap'), ('dad hat', 'Cap', 'cap'), ('cap', 'Cap', 'cap'),
-         ('beanie', 'Beanie', 'beanie'), ('mug', 'Mug', 'mug'), ('poster', 'Poster', 'poster'), ('tote', 'Bag', 'tote bag'), ('sticker', 'Sticker', 'sticker'),
+         ('beanie', 'Beanie', 'beanie'), ('mug', 'Mug', 'mug'), ('bottle', 'Bottle', 'water bottle'), ('poster', 'Poster', 'poster'), ('tote', 'Bag', 'tote bag'), ('sticker', 'Sticker', 'sticker'),
          ('sock', 'Socks', 'socks'), ('patch', 'Patch', 'patch'), ('notebook', 'Notebook', 'notebook'))
 ADJ = ('garment-dyed', 'heavyweight', 'heavy', 'faded', 'oversized', 'relaxed', 'organic', 'premium', 'vintage', 'distressed', 'pique', 'varsity', 'enamel', 'glossy')
 PLACE = {'front': 'on the front', 'front_large': 'on the front', 'default': 'on the front', 'back': 'on the back', 'embroidery_chest_left': 'on the left chest',
@@ -111,7 +111,7 @@ def main():
         assert src.endswith('}')
         lines = ''.join(' %s: %s,\n' % (json.dumps(s), json.dumps(list(m), ensure_ascii=False).replace('[', '(', 1)[:-1] + ')') for s, m in auto)
         open(os.path.join(HERE, 'meta.py'), 'w', encoding='utf-8').write(src[:-1] + ' # auto (sync.py) – zkontroluj název a popis\n' + lines + '}\n')
-    out = '/tmp/merch-sync.json'
+    out = os.path.join(tempfile.gettempdir(), 'merch-sync.json')
     subprocess.run([sys.executable, 'collect.py', '--only', ','.join(p['external_id'] for _, p, _ in new), '--out', out], cwd=HERE, check=True)
     subprocess.run([sys.executable, 'build.py', '--add', out], cwd=HERE, check=True)
     subprocess.run([sys.executable, 'specs.py'], cwd=HERE, check=True)

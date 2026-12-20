@@ -1132,7 +1132,7 @@
     const get = (id) => (id === "mockup" ? mock : media[id] && media[id].src && (!media[id].color || media[id].color === cn) ? { id, ...media[id] } : null);
     const auto = ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
     if (auto) {
-      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug" }[p.kind] || "product";
+      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug", Polo: "polo", Tank: "tank top", Cap: "cap", Beanie: "beanie", Bag: "bag", Bottle: "bottle" }[p.kind] || "product";
       const ALT = { back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use" };
       ["back", "detail", "model", "model-back", "left", "right", "life"].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + ", " + p.title, w: 800, h: 800 }; });
     }
@@ -1157,10 +1157,10 @@
   let COLLS = buildColls();
   const collBy = (s) => COLLS.find((c) => c.slug === s);
   const TYPES = [
-    ["tees", "T-Shirts", (p) => /^(Tee|Polo)$/.test(p.kind)], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
+    ["tees", "T-Shirts", (p) => /^(Tee|Polo|Tank)$/.test(p.kind)], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
     ["jackets", "Jackets", (p) => p.kind === "Jacket"], ["jerseys", "Jerseys", (p) => p.kind === "Jersey"], ["headwear", "Headwear", (p) => /^(Cap|Beanie)$/.test(p.kind)],
     ["accessories", "Accessories", (p) => /^(Bag|Sticker|Patch|Notebook|Socks)$/.test(p.kind)], ["prints", "Art Prints", (p) => p.kind === "Poster"],
-    ["home", "Home", (p) => p.kind === "Mug"], ["kids", "Kids", (p) => p.aud === "kids"],
+    ["home", "Home", (p) => /^(Mug|Bottle)$/.test(p.kind)], ["kids", "Kids", (p) => p.aud === "kids"],
   ];
   // Střih ve filtru: unisex kusy patří k pánským i dámským, samostatná kategorie Unisex není
   const FITS = [["men", "Men"], ["women", "Women"], ["kids", "Kids"]];
@@ -1168,7 +1168,7 @@
   const fitOk = (p, f) => (FIT_AUD[f] || [f]).includes(p.aud);
   const PRICES = [["0-499", "Under 500 Kč"], ["500-999", "500–999 Kč"], ["1000-", "1 000 Kč and more"]];
   const SORTS = [["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
-  const APPAREL = /^(Tee|Polo|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
+  const APPAREL = /^(Tee|Polo|Tank|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
   // Barevné rodiny pro filtr podle odstínu vzorku (název barvy zůstává z Printfulu)
   const FAMILIES = [["black", "Black", "#111"], ["white", "White & cream", "#f3eee6"], ["grey", "Grey", "#8a8a8a"], ["red", "Red & pink", "#d71920"], ["orange", "Orange & yellow", "#e8a33d"], ["green", "Green", "#5f7a4a"], ["blue", "Blue", "#2f4a7a"], ["purple", "Purple", "#8a6bb0"], ["brown", "Brown & beige", "#8a6a4a"]];
   function family(hex) {
@@ -1541,7 +1541,7 @@
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
-  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=6").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=7").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
   let pdpShip = null;
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
   const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };
