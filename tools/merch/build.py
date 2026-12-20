@@ -1,6 +1,6 @@
 import json, math, os, re, subprocess, io, tempfile
 from PIL import Image
-from meta import M, SLUGS, POSITIONED
+from meta import M, SLUGS, POSITIONED, SKIP
 from merge import merge
 RATE = 25.0      # Kč za 1 €
 VAT = 1.21
@@ -44,6 +44,7 @@ for p in data.values():
     slug = 'varsity-bomber-jacket' if key == 'BOMBER' else slugify(ext)
     colors, sizes, v = [], [], {}
     for x in p['variants']:
+        if (x['color'] or '') in SKIP.get(p['id'], ()): continue
         if not x['costs']: print('BEZ CENY (do CZ se nedoručuje), vynecháno:', x['name']); continue
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:

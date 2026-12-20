@@ -2,6 +2,7 @@
 # Pro každý produkt z js/merch.js vezme katalogovou variantu z worker/products.js, stáhne popis výrobku
 # (odrážky: materiál, gramáž, střih, původ) a tabulku rozměrů oděvu (product_measure), převedenou na cm.
 # Spuštění: python3 tools/merch/specs.py   (opakované spuštění dá stejný výsledek; při chybě ponechá starý soubor)
+# S --add stáhne jen produkty, které v souboru ještě nejsou.
 import json, os, re, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +64,12 @@ def main():
     products = load_js('js/merch.js', r'window\.PRODUCTS')
     catalog = load_js('worker/products.js', r'export const PRODUCTS')
     out, cache = {}, {}
+    if '--add' in sys.argv:   # jen nové produkty, ostatní zůstanou
+        old = json.load(open(OUT, encoding='utf-8'))
+        out = {p['slug']: old[p['slug']] for p in products if p['slug'] in old}
     for p in products:
+        if p['slug'] in out:
+            continue
         variants = catalog[p['slug']]['v']
         vid = next(iter(variants.values()))[2]
         v = get('https://api.printful.com/products/variant/%d' % vid)

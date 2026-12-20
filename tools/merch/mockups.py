@@ -8,7 +8,8 @@
 import io, json, os, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-from shots import SHOTS, OVERRIDE, STARRED
+from shots import SHOTS, OVERRIDE, STARRED, ART
+from meta import SKIP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -18,6 +19,7 @@ MAIN = ('Ghost', 'Flat', 'Default')                     # pořadí kategorií pr
 MODEL = ("Women's", "Men's", "Women's 2", "Men's 2", "Women's Lifestyle", "Men's Lifestyle", 'Lifestyle')
 slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
+MAINV1 = 'v1 main'
 POST, SAVE, LAST = threading.Lock(), threading.Lock(), []
 
 
@@ -120,7 +122,7 @@ def print_box(im):
     x0, x1, y0, y1 = xs[k], xs[-1 - k], ys[k], ys[-1 - k]
     side = min(max(x1 - x0, y1 - y0, 105) * 1.6, 260); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     x, y = min(max(cx - side / 2, 0), 400 - side), min(max(cy - side / 2, 0), 400 - side)
-    return [x / 400, y / 400, side / 400]
+    return len(hit), [x / 400, y / 400, side / 400]
 
 
 def run_task(body, width=1000):
@@ -136,6 +138,23 @@ def run_task(body, width=1000):
     return [(x['catalog_variant_id'], m['style_id'], m['mockup_url']) for x in task['catalog_variant_mockups'] for m in x['mockups']]
 
 
+def run_v1(pid, ids, url):
+    """Starší generátor: všechny záběry najednou, motiv přes celou tiskovou plochu -> [(varianta, (kategorie, pohled), url)]"""
+    r = api('/mockup-generator/printfiles/%d' % pid)['result']; pl = 'default' if 'default' in r['available_placements'] else 'front'; vp = {x['variant_id']: x['placements'][pl] for x in r['variant_printfiles']}
+    a = next(x for x in r['printfiles'] if x['printfile_id'] == vp[next(iter(ids))]); w, h = a['width'], a['height']
+    body = {'variant_ids': list(ids), 'format': 'png', 'width': 1000, 'option_groups': r['option_groups'], 'options': r['options'],
+            'files': [{'placement': pl, 'image_url': url, 'position': {'area_width': w, 'area_height': h, 'width': w, 'height': h, 'top': 0, 'left': 0}}]}
+    with POST:
+        if len(LAST) == 2: time.sleep(max(0, LAST[-1] + 62 - time.time())); LAST.clear()
+        try: key = api('/mockup-generator/create-task/%d' % pid, body)['result']['task_key']
+        finally: LAST.append(time.time())
+    for _ in range(60):
+        time.sleep(6); t = api('/mockup-generator/task?task_key=' + key)['result']
+        if t['status'] != 'pending': break
+    if t['status'] != 'completed': raise RuntimeError('v1 %s %s' % (t['status'], t.get('error')))
+    return [x for m in t['mockups'] for v in m['variant_ids'] if v in ids for x in [(v, MAINV1, m['mockup_url'])] + [(v, (e['option_group'], e['option']), e['url']) for e in m['extra']]]
+
+
 def retry(f, *a):
     for n in range(4):
         try: return f(*a)
@@ -146,21 +165,32 @@ def retry(f, *a):
 
 def prepare(p, slug):
     """Zadání pro generátor: záběry podle shots.py + plochá fotka pro výřez motivu"""
-    sv = api('/store/products/%d' % p['id'])['result']['sync_variants']
+    sv = [v for v in api('/store/products/%d' % p['id'])['result']['sync_variants'] if (v['color'] or '') not in SKIP.get(p['id'], ())]
     first = {}
     for v in sv: first.setdefault(v['color'] or '', v)
     v0 = sv[0]; pid = v0['product']['product_id']; ids = {v['variant_id']: c for c, v in first.items()}
-    pl = next(x for x in pages('/v2/sync-products/%d/sync-variants' % p['id']) if x['id'] == v0['id'])['placements'][0]
-    technique = 'uv' if pl['technique'].startswith('uv') else 'sublimation' if pl['technique'] == 'mug' else pl['technique']
+    want = {**SHOTS[pid], **OVERRIDE.get(slug, {})}
+    files = {f['type']: f for f in v0['files'] if f['type'] != 'preview'}
+    if pid in (300, 367, 382) and 'printfile-preview' in files['default']['preview_url']:   # vzor přes celý výrobek: umí jen starší generátor (v1)
+        return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, files['default']['preview_url'])}
+    pls = next(x for x in pages('/v2/sync-products/%d/sync-variants' % p['id']) if x['id'] == v0['id'])['placements']
+    tech = lambda pl: 'uv' if pl['technique'].startswith('uv') else 'sublimation' if pl['technique'] == 'mug' else pl['technique']
+    def layers(pl):
+        art, pos = files.get(pl['placement']) or files['default'], [pl['layers'][0]['position']]
+        if (slug, pl['placement']) in ART:
+            src, p2 = ART[slug, pl['placement']]; pos = p2 or pos
+            art = next(f for f in api('/store/products/%d' % src)['result']['sync_variants'][0]['files'] if f['type'] != 'preview')
+        if pid == 1439: pos = [{'left': 0, 'top': 0, 'width': 3.5, 'height': 2.25}]   # soubor nášivky pokrývá celou plochu
+        o = pl['layers'][0]['layer_options']
+        area = next((g for g in groups if g['placement'] == pl['placement']), None)
+        if area:   # zaokrouhlení v editoru: motiv o tisícinu palce přes plochu generátor odmítne
+            pos = [{**x, 'width': x['width'] * k, 'height': x['height'] * k, 'top': max(0, min(x['top'], area['print_area_height'] - x['height'] * k)), 'left': max(0, min(x['left'], area['print_area_width'] - x['width'] * k))} for x in pos for k in [min(1, area['print_area_height'] / x['height'], area['print_area_width'] / x['width'])]]
+        return [{'type': 'file', 'url': art['preview_url'], 'position': x, **({'layer_options': o} if o else {})} for x in pos]
+    pl, technique = pls[0], tech(pls[0])
     groups = [s for s in pages('/v2/catalog-products/%d/mockup-styles' % pid) if s['placement'] == pl['placement'] and s['technique'] == technique]
-    art = next(f for f in v0['files'] if f['type'] != 'preview')
-    layer = {'type': 'file', 'url': art['preview_url'], 'position': pl['layers'][0]['position']}
-    if pid == 300: layer['position'] = {'left': 0, 'top': 0, 'width': groups[0]['print_area_width'], 'height': groups[0]['print_area_height']}  # motiv je už složený přes celou plochu
-    if pl['layers'][0]['layer_options']: layer['layer_options'] = pl['layers'][0]['layer_options']
     rows = [m for s in groups for m in s['mockup_styles']]
     def find(c, w):
         return next((m['id'] for m in rows if m['category_name'] == c and m['view_name'] == w and (not m.get('restricted_to_variants') or set(ids) & set(m['restricted_to_variants']))), None)
-    want = {**SHOTS[pid], **OVERRIDE.get(slug, {})}
     by = {}
     for key, cw in want.items():
         i = cw and find(*cw)
@@ -168,13 +198,13 @@ def prepare(p, slug):
         elif cw: print('  ', slug, 'style not offered:', key, cw, flush=True)
     big = None if pid == 300 else find('Default', 'Handle on Right') if pid == 19 else styles(pid, pl['placement'], technique, ids, False)[0]
     body = lambda st: {'source': 'catalog', 'catalog_product_id': pid, 'catalog_variant_ids': list(ids), 'mockup_style_ids': st,
-                       'placements': [{'placement': pl['placement'], 'technique': technique, 'print_area_type': 'simple', 'layers': [layer]}]}
+                       'placements': [{'placement': x['placement'], 'technique': tech(x), 'print_area_type': 'simple', 'layers': layers(x)} for x in pls]}
     return {'slug': slug, 'first': first, 'ids': ids, 'by': by, 'big': big, 'body': body(list(dict.fromkeys(list(by) + [big] * bool(big))))}
 
 
 def finish(q):
     """Stáhne hotové záběry -> {barva: {klíč: soubor}}"""
-    slug, first, ids, by, big = (q[k] for k in ('slug', 'first', 'ids', 'by', 'big')); out = {}; shots = run_task(q['body'])
+    slug, first, ids, by, big = (q[k] for k in ('slug', 'first', 'ids', 'by', 'big')); out = {}; shots = run_v1(q['v1'][0], ids, q['v1'][1]) if 'v1' in q else run_task(q['body'])
     base = lambda c: '%s-%s' % (slug, slugify(c) or 'x')
     def one(x):
         v, i, u = x; return ids[v], by[i], save(retry(fetch, u), base(ids[v]) + '-' + by[i] + '.webp')
@@ -182,9 +212,12 @@ def finish(q):
         for c, key, f in ex.map(one, [x for x in shots if x[1] in by]): out.setdefault(c, {})[key] = f
     if big:  # detail: výřez motivu z ploché fotky; místo se hledá na barvě, kde je motiv nejlíp vidět
         with ThreadPoolExecutor(4) as ex: ims = dict(ex.map(lambda x: (ids[x[0]], retry(fetch, x[2])), [x for x in shots if x[1] == big]))
-        ref = next((c for c in (('White', 'Black') if 'black' in slug else ('Black', 'Solid Black Blend', 'White')) if c in ims), next(iter(ims)))
-        b = print_box(ims[ref])
-        if not b: print('  ', slug, 'print not found, no detail', flush=True)
+        for c, im in ims.items():   # hlavní fotka samotného výrobku
+            if not os.path.exists(os.path.join(OUT, base(c) + '.webp')): save(im, base(c) + '.webp')
+        ref = [c for c in ims if re.search(r'\b(Black|White|Ivory|Bone)\b', c)] or list(ims)
+        b = max((x for x in (print_box(ims[c]) for c in ref) if x), default=(0, None))[1]
+        if 'v1' in q and q['v1'][0] == 300: pass
+        elif not b: print('  ', slug, 'print not found, no detail', flush=True)
         else:
             for c, im in ims.items():
                 w = im.size[0]; x, y, s = b
@@ -218,7 +251,7 @@ def main():
         print('prepared', len(Q), flush=True)
         def job(q):
             media = guard(q['slug'], finish, q)
-            if media: res[q['slug']] = media
+            if media: res.setdefault(q['slug'], {}).update(media)
             print(time.strftime('%H:%M:%S'), q['slug'], {c: len(m) for c, m in (media or {}).items()} or bad[-1], flush=True)
             if media and '--out' in A:
                 with SAVE: json.dump(res, open(A[A.index('--out') + 1], 'w', encoding='utf-8'), ensure_ascii=False)

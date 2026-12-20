@@ -20,10 +20,15 @@ SHOTS = {
  367: {'model': (W, 'Front'), 'life': ('Flat Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  382: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  19: {'back': ('Default', 'Handle on Left'), 'right': ('Lifestyle 2', 'Handle on Right'), 'life': ('Environment', 'Office environment'), 'life2': ('Lifestyle 3', 'Handle on Right')},   # motiv je jen na straně s uchem vpravo
+ 713: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Back'), 'left': (W, 'Left'), 'right': ('Ghost', 'Right'), 'life': ("Women's Lifestyle", 'Front')},
+ 1686: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front')},
+ 1678: {},
+ 1439: {'back': ('Flat', 'Back')},
  300: {'front': ('Flat', 'Front'), 'right': ('Flat', 'Handle on Right'), 'left': ('Lifestyle 2', 'Handle on Left'), 'life': ('Lifestyle 3', 'Front'), 'life2': ('Lifestyle', 'Handle on Right')},
 }
 # Odchylky: záběr, který by opakoval hlavní fotku, se nahradí jiným (None = vynechat)
 OVERRIDE = {
+ 'tm-wordmark-6400': {'life': ("Women's 3", 'Front')},
  'mr-signature-6400': {'life': ("Women's 3", 'Front')},
  'mr-sunray-1012': {'left': None},
  'mr-signature-white-1012': {'life': None},
@@ -33,4 +38,11 @@ OVERRIDE = {
 }
 # Hlavní fotka podle výběru v Printfulu (záběr s modelem nebo scénou); ostatní mají hlavní fotku samotného výrobku
 STARRED = {'mr-signature-6400', 'mr-sunray-1012', 'mr-signature-white-1012', 'mr-signature-1717', 'mr-signature-satw002',
-           'mr-sunray-pink-emb-polo-sols11362', 'mr-sunray-pink-emb-polo-64800l', 'mr-signature-m2580', 'mr-sunray-side-maroon-emb-cap-6245cm'}
+           'mr-sunray-pink-emb-polo-sols11362', 'mr-sunray-pink-emb-polo-64800l', 'mr-signature-m2580', 'mr-sunray-side-maroon-emb-cap-6245cm',
+           'tm-wordmark-6400', 'tm-logo-6400', 'tm-pick-1717', 'tm-stack-5082', 'tm-logo-5082', 'tm-wordmark-m2580', 'tm-pick-m2580', 'tm-pick-zip-ls14003'}
+# Motiv složený v editoru Printfulu z více vrstev nemá použitelný soubor: vezme se stejný motiv z jiného produktu (id), případně s vlastními polohami vrstev.
+ART = {
+ ('tm-hat-zip-ls14003', 'front'): (510933239, None),
+ ('tm-pick-zip-ls14003', 'front'): (510945050, None),
+ ('tm-hats-1012', 'front'): (510933962, [{'width': 2.3279, 'height': 1.7058, 'top': 1.9472, 'left': x} for x in (0.0111, 2.339, 4.6669)]),
+}
