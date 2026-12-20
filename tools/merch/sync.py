@@ -18,9 +18,18 @@ A = sys.argv
 TOKEN = os.environ['PRINTFUL_API_TOKEN']
 
 
-def api(path):
+def api(path, full=False):
     req = urllib.request.Request('https://api.printful.com' + path, headers={'Authorization': 'Bearer ' + TOKEN, 'X-PF-Store-Id': '19230658'})
-    return json.load(urllib.request.urlopen(req))['result']
+    d = json.load(urllib.request.urlopen(req))
+    return d if full else d['result']
+
+
+def store_list():  # Printful vrací nejvýš 100 produktů na stránku
+    out = []
+    while True:
+        d = api('/store/products?limit=100&offset=%d' % len(out), True)
+        out += d['result']
+        if not d['result'] or len(out) >= d['paging']['total']: return out
 
 
 def web_slugs():
@@ -83,7 +92,7 @@ def derive(sp, sv, art_map):
 def main():
     art_map, have = artists(), web_slugs()
     sys.path.insert(0, HERE); from meta import M, SLUGS
-    store = api('/store/products?limit=100')
+    store = store_list()
     new, skipped = [], []
     for p in store:
         m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])
