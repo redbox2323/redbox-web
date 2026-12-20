@@ -112,6 +112,7 @@ M = {
  "tm-monogram-emb-polo-k500": ("taylor-milles","unisex","Polo","TM Embroidered Polo","Premium polo with the TM monogram embroidered on the left chest in old gold thread."),
  "tm-hat-emb-polo-sols11362": ("taylor-milles","unisex","Polo","Cowboy Hat Embroidered Polo","Premium pique polo with the Taylor Milles cowboy hat embroidered on the left chest in white thread."),
  "tm-pick-emb-polo-64800l": ("taylor-milles","women","Polo","Mountain Pick Embroidered Women's Polo","Women's pique polo with a guitar pick and mountains embroidered on the left chest in flamingo pink thread."),
+ "tm-wordmark-mug": ("taylor-milles","acc","Mug","Wordmark Mug","Glossy black mug with a band of the Taylor Milles name and cowboy hat in warm red."),
  # Ludwig Smith
  "ls-ymw-crew": ("ludwig-smith","unisex","Sweatshirt","YOU ME WE Sweatshirt","Crewneck sweatshirt with the big YOU ME WE type."),
  "ls-ymw-tee": ("ludwig-smith","unisex","Tee","YOU ME WE Tee","Soft cotton tee with the big YOU ME WE type."),
@@ -145,6 +146,7 @@ M = {
  "ls-node-zip-ls14003": ("ludwig-smith","unisex","Hoodie","Node Line Zip Hoodie","Premium zip hoodie with the name and a node line on the chest and a large node line across the back."),
  "ls-badge-zip-ls14003": ("ludwig-smith","unisex","Hoodie","LS Badge Zip Hoodie","Premium zip hoodie with a small LS badge on the left chest."),
  "ls-signal-m2580": ("ludwig-smith","unisex","Hoodie","Signal Hoodie","Premium hoodie with a sound wave on the front and the Signal grid with the Ludwig Smith name across the back."),
+ "ls-signal-framed": ("ludwig-smith","acc","Poster","Signal Framed Poster","Matte paper poster with the Signal wave lines and the Ludwig Smith name, in a black frame."),
  # Red Box Music
  "rbm-logo-tee": ("red-box-music","unisex","Tee","Logo Tee","Red tee with the red box music logo."),
  "rbm-logo-tee-w": ("red-box-music","women","Tee","Logo Women's Tee","Women's tee with the red box music logo."),
