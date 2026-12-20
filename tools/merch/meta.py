@@ -4,6 +4,14 @@ SLUGS = {
  "6b27a01e7a3907": "wcm-classic-orange-emb-3719",
  "6b27a0ef7ed5b7": "wcm-classic-jersey-sols11939",
  "6b27a0979ccde7": "wcm-classic-trucker-6006",
+ "6b27a345339dc3": "wcm-glitch-gold-center-emb-m2580",
+ "6b264ea2059361": "wcm-glitch-gold-chest-emb-m2580",
+ "6b265c100fea37": "wcm-glitch-black-emb-polo-sols11362",
+ "6b2658d2ef1d41": "wcm-classic-gold-emb-trucker-6606",
+ "6b26569e908951": "wcm-glitch-original-emb-trucker-6606",
+ "6b265604b78ac8": "wcm-glitch-amber-emb-trucker-6606",
+ "6b2657d34a4727": "wcm-glitch-original-emb-dad-hat-104-1018",
+ "6b264bee3528e6": "wcm-glitch-original-mug",
 }
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
@@ -107,4 +115,12 @@ M = {
  "wcm-classic-orange-emb-3719": ("west-coast-mess","unisex","Hoodie","WCM Classic Embroidered Hoodie – Orange","Fleece hoodie with the classic West Coast Mess logo embroidered on the left chest in orange thread."),
  "wcm-classic-jersey-sols11939": ("west-coast-mess","unisex","Jersey","WCM Classic Sports Jersey","Lightweight sports jersey with the classic West Coast Mess logo in gold on the front."),
  "wcm-classic-trucker-6006": ("west-coast-mess","acc","Cap","WCM Classic Trucker Cap","Five-panel trucker cap with the classic West Coast Mess logo printed in gold on the front."),
+ "wcm-glitch-gold-center-emb-m2580": ("west-coast-mess","unisex","Hoodie","WCM Glitch Large Embroidered Hoodie – Gold","Premium hoodie with the WCM glitch logo in large gold embroidery across the chest."),
+ "wcm-glitch-gold-chest-emb-m2580": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Hoodie – Gold","Premium hoodie with the WCM glitch logo embroidered on the left chest in gold thread."),
+ "wcm-glitch-black-emb-polo-sols11362": ("west-coast-mess","unisex","Polo","WCM Glitch Embroidered Polo – Black","Premium pique polo shirt with the WCM glitch logo embroidered on the left chest in black thread."),
+ "wcm-classic-gold-emb-trucker-6606": ("west-coast-mess","acc","Cap","WCM Classic Embroidered Trucker Cap – Gold","Retro trucker cap with the classic West Coast Mess logo embroidered on the front in gold thread."),
+ "wcm-glitch-original-emb-trucker-6606": ("west-coast-mess","acc","Cap","WCM Glitch Embroidered Trucker Cap – Red Block","Retro trucker cap with the WCM glitch logo embroidered in gold on a red block."),
+ "wcm-glitch-amber-emb-trucker-6606": ("west-coast-mess","acc","Cap","WCM Glitch Embroidered Trucker Cap – Gold","Retro trucker cap with the WCM glitch logo embroidered on the front in gold thread."),
+ "wcm-glitch-original-emb-dad-hat-104-1018": ("west-coast-mess","acc","Cap","WCM Glitch Embroidered Dad Hat – Red Block","Distressed dad hat with the WCM glitch logo embroidered in gold on a red block."),
+ "wcm-glitch-original-mug": ("west-coast-mess","acc","Mug","WCM Glitch Mug","Glossy white ceramic mug with the WCM glitch logo in amber on a red block."),
 }
