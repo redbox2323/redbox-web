@@ -1,5 +1,6 @@
 # Produkty ze šablon Printfulu („Add to store“) mají místo slugu jen hash: external_id -> slug na webu (klíč v M)
 SLUGS = {
+ "6b27a0dcdf1f55": "wcm-classic-orange-emb-3719",
  "6b27f5aaa99267": "wcm-calm-white-3001",
  "6b27f5dd952984": "wcm-calm-black-3001",
  "6b27f61d274a53": "wcm-glitch-black-emb-dad-hat-6245cm",
@@ -248,5 +249,6 @@ SKIP = {
  510938150: ["Faded Black"],
  510941494: ["Khaki", "Light Pink", "White"],
  511007939: ["Navy Blazer", "Military Green"],
+ 510851603: ["Black", "Black Heather", "Forest", "Lilac", "Maroon", "Team Purple"],
  510942252: ["Black", "Navy Blazer", "Vintage Black", "Forest Green"],
 }

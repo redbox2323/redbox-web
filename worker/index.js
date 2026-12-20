@@ -108,8 +108,8 @@ function cartLines(body) {
 }
 const country = (body) => String((body && body.country) || "").toUpperCase();
 
-// Doprava = sazba Printfulu (STANDARD) do dané země vč. DPH, přepočtená na Kč a zaokrouhlená nahoru na desítky.
-async function shippingCzk(env, lines, cc) {
+// Doprava = sazba Printfulu (STANDARD) do dané země v EUR, beze změny (žádné DPH ani přepočet).
+async function shippingEur(env, lines, cc) {
   const r = await fetch("https://api.printful.com/shipping/rates", {
     method: "POST",
     headers: { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env), "content-type": "application/json" },
@@ -119,8 +119,7 @@ async function shippingCzk(env, lines, cc) {
   const rates = (r.ok && d.result) || [];
   const rate = rates.find((x) => x.id === "STANDARD") || rates[0];
   if (!rate) { console.log("printful shipping error", r.status, JSON.stringify(d.error || d.result)); return null; }
-  const czk = Number(rate.rate) * 1.21 * Number(env.EUR_CZK || 25);
-  return { czk: Math.ceil(czk / 10) * 10, days: rate.minDeliveryDays && rate.maxDeliveryDays ? rate.minDeliveryDays + "–" + rate.maxDeliveryDays : "" };
+  return { eur: Math.round(Number(rate.rate) * 100) / 100, days: rate.minDeliveryDays && rate.maxDeliveryDays ? rate.minDeliveryDays + "–" + rate.maxDeliveryDays : "" };
 }
 
 async function shippingQuote(request, env) {
@@ -129,7 +128,7 @@ async function shippingQuote(request, env) {
   try { body = await request.json(); } catch { return json({ error: "bad request" }, 400); }
   const lines = cartLines(body), cc = country(body);
   if (!lines || !SHIP_COUNTRIES.includes(cc)) return json({ error: "bad cart" }, 400);
-  const s = await shippingCzk(env, lines, cc);
+  const s = await shippingEur(env, lines, cc);
   return s ? json(s) : json({ error: "shipping unavailable" }, 502);
 }
 
@@ -143,7 +142,7 @@ async function checkout(request, env, url) {
   // těsně před platbou ověřit sklad v Printfulu; nic se nezamění, zákazník dostane seznam a rozhodne sám
   const out = await outOfStock(env, lines);
   if (out.length) return json({ error: "out of stock", items: out }, 409);
-  const ship = await shippingCzk(env, lines, cc);
+  const ship = await shippingEur(env, lines, cc);
   if (!ship) return json({ error: "shipping unavailable" }, 502);
 
   const origin = url.origin;
@@ -154,8 +153,8 @@ async function checkout(request, env, url) {
   f.set("cancel_url", origin + "/shop");
   lines.forEach((l, i) => {
     f.set(`line_items[${i}][quantity]`, String(l.qty));
-    f.set(`line_items[${i}][price_data][currency]`, "czk");
-    f.set(`line_items[${i}][price_data][unit_amount]`, String(l.price * 100));
+    f.set(`line_items[${i}][price_data][currency]`, "eur");
+    f.set(`line_items[${i}][price_data][unit_amount]`, String(Math.round(l.price * 100)));
     f.set(`line_items[${i}][price_data][product_data][name]`, l.name);
   });
   // adresa jen v zemi, pro kterou byla spočítaná doprava
@@ -163,8 +162,8 @@ async function checkout(request, env, url) {
   f.set("phone_number_collection[enabled]", "true");
   f.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
   f.set("shipping_options[0][shipping_rate_data][display_name]", "Shipping" + (ship.days ? " (" + ship.days + " business days after production)" : ""));
-  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(ship.czk * 100));
-  f.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "czk");
+  f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(ship.eur * 100)));
+  f.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "eur");
   f.set("metadata[items]", lines.map((l) => l.syncId + ":" + l.qty).join(","));
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {

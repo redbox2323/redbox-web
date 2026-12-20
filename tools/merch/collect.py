@@ -32,7 +32,7 @@ for p in lst:
             print('retry',v['id'],str(c.get('result') or c.get('error'))[:120],flush=True); time.sleep(5)
         if not isinstance(c.get('result'),dict): c={'error':c.get('result') or c.get('error')}
         prev=[f['preview_url'] for f in v['files'] if f['type']=='preview']
-        vs.append({'id':v['id'],'variant_id':v['variant_id'],'name':v['name'],'size':v.get('size'),'color':v.get('color'),'costs':c.get('result',{}).get('costs'),'err':c.get('error'),'preview':prev[0] if prev else None,'product':v.get('product')})
+        vs.append({'id':v['id'],'variant_id':v['variant_id'],'retail':float(v['retail_price'] or 0),'name':v['name'],'size':v.get('size'),'color':v.get('color'),'costs':c.get('result',{}).get('costs'),'err':c.get('error'),'preview':prev[0] if prev else None,'product':v.get('product')})
         time.sleep(0.4)
     out[str(p['id'])]={'id':p['id'],'external_id':p['external_id'],'name':p['name'],'thumb':d['sync_product']['thumbnail_url'],'variants':vs}
     json.dump(out,open(OUT,'w'))

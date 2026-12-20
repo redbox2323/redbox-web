@@ -28,7 +28,8 @@
   const dur = (s) => (s ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "");
   const totalMin = (r) => Math.round(r.tracks.reduce((t, x) => t + (x.duration || 0), 0) / 60);
   const isNew = (r) => (Date.now() - new Date(r.date)) / 864e5 < 60;
-  const price = (v) => (typeof v === "number" ? v.toLocaleString("cs-CZ", { minimumFractionDigits: v % 1 ? 2 : 0 }) : esc(v)) + " " + S.currency;
+  // Ceny merche jsou v EUR (prodejní cena z Printfulu); místní měnu ukáže až Stripe v pokladně
+  const price = (v) => (typeof v === "number" ? "€" + v.toLocaleString("en-US", { minimumFractionDigits: Math.round(v * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) : esc(v));
   const findTrack = (id) => { for (const r of R) { const t = r.tracks.find((t) => t.spotify === id); if (t) return { r, t }; } return null; };
   const q = (s) => encodeURIComponent(s);
 
@@ -1175,7 +1176,7 @@
   const FITS = [["men", "Men"], ["women", "Women"], ["kids", "Kids"]];
   const FIT_AUD = { men: ["men", "unisex"], women: ["women", "unisex"], kids: ["kids"] };
   const fitOk = (p, f) => (FIT_AUD[f] || [f]).includes(p.aud);
-  const PRICES = [["0-499", "Under 500 Kč"], ["500-999", "500–999 Kč"], ["1000-", "1 000 Kč and more"]];
+  const PRICES = [["0-19.99", "Under €20"], ["20-39.99", "€20–40"], ["40-", "€40 and more"]];
   const SORTS = [["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
   const APPAREL = /^(Tee|Polo|Tank|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
   // Barevné rodiny pro filtr podle odstínu vzorku (název barvy zůstává z Printfulu)
@@ -1602,7 +1603,7 @@
     const det = sp ? (sp.model ? '<p class="muted small">' + esc(sp.model) + "</p>" : "") + (details.length ? "<ul>" + details.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") : '<p class="muted">Product details couldn\'t be loaded. <button type="button" class="linkish" data-specs-retry>Try again</button></p>';
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
-      '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.czk) + "." : "") + "</p>" +
+      '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
       '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
       blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false);
@@ -1739,7 +1740,7 @@
     // odhad doručení do země košíku (stejný výpočet jako v košíku, Printful)
     const c0 = pdp.c, z0 = p.sizes.find((z) => vPrice(p, c0, z) != null);
     if (c0 != null && z0) fetch("/api/shipping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: [{ slug: p.slug, color: c0, size: z0, qty: 1 }], country: cart.country }) })
-      .then((r) => (r.ok ? r.json() : null)).then((d) => { pdpShip = d && d.days ? d : null; const el = $("#pdp-ship-est"); if (el && pdpShip) el.textContent = "Delivery to " + countryName(cart.country) + ": usually " + pdpShip.days + " business days after production, shipping from " + price(pdpShip.czk) + "."; }).catch(() => {});
+      .then((r) => (r.ok ? r.json() : null)).then((d) => { pdpShip = d && d.days ? d : null; const el = $("#pdp-ship-est"); if (el && pdpShip) el.textContent = "Delivery to " + countryName(cart.country) + ": usually " + pdpShip.days + " business days after production, shipping from " + price(pdpShip.eur) + "."; }).catch(() => {});
     // mobil: spodní lišta s cenou, když hlavní tlačítko odjede nahoru (nikdy nepřekryje volby – zmizí, jakmile jsou na očích)
     const bar = $(".pdp-bar", root);
     if (bar && "IntersectionObserver" in window) {
@@ -1853,7 +1854,7 @@
           '<div class="cq"><button type="button" data-c="dec" data-k="' + k + '" aria-label="Fewer">−</button><span>' + i.qty + '</span><button type="button" data-c="inc" data-k="' + k + '" aria-label="More">+</button><button type="button" class="rm" data-c="rm" data-k="' + k + '">Remove</button></div></div><div class="cp">' + price(L.unit * i.qty) + "</div></li>";
       }).join("") + "</ul>" +
       '<label class="cart-country">Ship to<select name="country">' + SHIP.slice().sort((x, y) => countryName(x).localeCompare(countryName(y))).map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
-      '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.czk)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.czk) : "…") + "</dd></dl>" +
+      '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.eur)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.eur) : "…") + "</dd></dl>" +
       '<button type="button" class="btn red pay" data-c="pay"' + (ship && !ship.err ? "" : " disabled") + ">Checkout</button>" +
       '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>' + POLICY
       : '<p class="muted">Your cart is empty.</p><a class="btn" href="#/shop" data-c="close">Browse merch</a>') + "</div>";
