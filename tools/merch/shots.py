@@ -24,6 +24,7 @@ SHOTS = {
  1686: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front')},
  1678: {},
  1439: {'back': ('Flat', 'Back')},
+ 340: {'back': ('Ghost', 'Back'), 'model': (M, 'Front'), 'model-back': (M, 'Back'), 'left': (M, 'Left'), 'right': ("Men's 3", 'Right Front'), 'life': ("Men's Lifestyle", 'Front')},
  304: {'model': ('Person', 'Person'), 'life': ('Lifestyle 2', 'Front'), 'life2': ('Lifestyle 4', 'Front'), 'fabric': ('Product details', 'Product details')},
  682: {'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 3', 'Front'), 'fabric': ('Product details', 'Product details')},
  186: {'model': (M, 'Left'), 'left': ('Flat', 'Sock Outside'), 'right': ('Flat', 'Sock Inside'), 'life': ("Women's Lifestyle", 'Left'), 'life2': ('Flat lifestyle', 'Left')},

@@ -109,6 +109,9 @@ M = {
  "tm-logo-mug": ("taylor-milles","acc","Mug","Hat Logo Mug","Glossy black ceramic mug with the Taylor Milles cowboy hat logo in clay red running around it."),
  "tm-hats-mug": ("taylor-milles","acc","Mug","Cowboy Hats Mug","Glossy black ceramic mug with a bold pattern of Taylor Milles cowboy hats in white."),
  "tm-hat-emb-patch-velcro": ("taylor-milles","acc","Patch","Cowboy Hat Tactical Patch","Embroidered hook-and-loop patch with the cowboy hat and the Taylor Milles name, 9 × 5.7 cm."),
+ "tm-monogram-emb-polo-k500": ("taylor-milles","unisex","Polo","TM Embroidered Polo","Premium polo with the TM monogram embroidered on the left chest in old gold thread."),
+ "tm-hat-emb-polo-sols11362": ("taylor-milles","unisex","Polo","Cowboy Hat Embroidered Polo","Premium pique polo with the Taylor Milles cowboy hat embroidered on the left chest in white thread."),
+ "tm-pick-emb-polo-64800l": ("taylor-milles","women","Polo","Mountain Pick Embroidered Women's Polo","Women's pique polo with a guitar pick and mountains embroidered on the left chest in flamingo pink thread."),
  # Ludwig Smith
  "ls-ymw-crew": ("ludwig-smith","unisex","Sweatshirt","YOU ME WE Sweatshirt","Crewneck sweatshirt with the big YOU ME WE type."),
  "ls-ymw-tee": ("ludwig-smith","unisex","Tee","YOU ME WE Tee","Soft cotton tee with the big YOU ME WE type."),
