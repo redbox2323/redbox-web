@@ -1,6 +1,6 @@
 import json, math, os, re, subprocess, io
 from PIL import Image
-from meta import M
+from meta import M, SLUGS, POSITIONED
 RATE = 25.0      # Kč za 1 €
 VAT = 1.21
 MARGIN = 1.30
@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
 os.chdir(HERE)
 H = ['-H', 'Authorization: Bearer ' + os.environ['PRINTFUL_API_TOKEN'], '-H', 'X-PF-Store-Id: 19230658']
-SIZE_ORDER = ['NB','0-3m','3-6m','6-12m','12M','12-18m','18M','18-24m','24M','2T','2','3T','3','4T','5T','4','5','5/6','6','7','8','10','12','14','16','18','20','2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL']
+SIZE_ORDER = ['NB','0-3m','3-6m','6-12m','12M','12-18m','18M','18-24m','24M','2T','2','3T','3','4T','5T','4','5','5/6','6','7','8','10','12','14','16','18','20','4Y','6Y','8Y','10Y','12Y','14Y','2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL']
 ART_ORDER = ['red-box-records','maisha-ray','west-coast-mess','taylor-milles','ludwig-smith','red-box-music']
 AUD_ORDER = ['unisex','women','kids','acc']
 # --add soubor.json: přidá / aktualizuje jen produkty z tohoto souboru (collect.py --only … --out …), ostatní zůstanou z js/merch.js
@@ -29,7 +29,7 @@ products, catalog = [], {}
 for p in data.values():
     ext = p['external_id']
     m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])  # nové produkty: slug je na konci názvu (… #wcm-glitch-original-3001), external_id je hash
-    if m: ext = m.group(1)
+    ext = m.group(1) if m else SLUGS.get(ext, ext)
     key = ext if ext in M else ('BOMBER' if 'bomber' in p['name'].lower() else None)
     if key:
         art, aud, kind, title, desc = M[key]
@@ -47,7 +47,12 @@ for p in data.values():
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:
             img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
-            if not os.path.exists(WEB + '/' + img):
+            # Sync previews ignore the logo placement. Keep the positioned mockups.
+            if slug in POSITIONED:
+                if not os.path.isfile(WEB + '/' + img):
+                    raise FileNotFoundError('Generate a positioned Printful mockup for ' + img)
+                img += '?v=placement1'
+            elif not os.path.exists(WEB + '/' + img):
                 raw = subprocess.run(['curl', '-s', x['preview'] or p['thumb']], capture_output=True).stdout
                 im = Image.open(io.BytesIO(raw)); im.thumbnail((800, 800))
                 im.save(WEB + '/' + img, 'WEBP', quality=82, method=4)

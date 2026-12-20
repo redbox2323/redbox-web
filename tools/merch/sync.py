@@ -82,12 +82,12 @@ def derive(sp, sv, art_map):
 
 def main():
     art_map, have = artists(), web_slugs()
-    sys.path.insert(0, HERE); from meta import M
+    sys.path.insert(0, HERE); from meta import M, SLUGS
     store = api('/store/products?limit=100')
     new, skipped = [], []
     for p in store:
         m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])
-        slug = m.group(1) if m else p['external_id']
+        slug = m.group(1) if m else SLUGS.get(p['external_id'], p['external_id'])
         if slug in have: continue
         if '--only' in A and slug not in A[A.index('--only') + 1].split(','): continue
         d = api('/store/products/%d' % p['id'])

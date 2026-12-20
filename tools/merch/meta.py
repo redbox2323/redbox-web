@@ -1,3 +1,26 @@
+# Produkty ze šablon Printfulu („Add to store“) mají místo slugu jen hash: external_id -> slug na webu (klíč v M)
+SLUGS = {
+ "6b27a1bde89fe5": "wcm-classic-pink-emb-sols03568",
+ "6b27a01e7a3907": "wcm-classic-orange-emb-3719",
+ "6b27a0ef7ed5b7": "wcm-classic-jersey-sols11939",
+ "6b27a0979ccde7": "wcm-classic-trucker-6006",
+}
+# Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
+POSITIONED = {
+ "wcm-glitch-chest-m2580",
+ "wcm-classic-chest-m2580",
+ "wcm-classic-front-m2580",
+ "wcm-glitch-amber-w-sasw035",
+ "wcm-glitch-white-w-sasw035",
+ "wcm-glitch-black-w-sasw035",
+ "wcm-glitch-gold-zip-ls14003",
+ "wcm-glitch-white-zip-ls14003",
+ "wcm-glitch-black-zip-ls14003",
+ "wcm-glitch-red-zip-ls14003",
+ "wcm-classic-chest-zip-ls14003",
+ "wcm-glitch-kids-18500b",
+ "wcm-glitch-kids-sols03576",
+}
 # external_id: (artist, audience, kind, title, description)
 M = {
  # Maisha Ray
@@ -66,4 +89,22 @@ M = {
  "rbm-discography": ("red-box-records","acc","Poster","Discography 2025–2026 Poster","Every Red Box cover from 2025–2026 on one A2 poster."),
  # Red Box Records
  "BOMBER": ("red-box-records","unisex","Jacket","Varsity Bomber Jacket","Black varsity bomber jacket with the Red Box logo on the back."),
+ # auto (sync.py) – zkontroluj název a popis
+ "wcm-glitch-kids-sols03576": ("west-coast-mess","kids","Hoodie","WCM Glitch Little Kids Hoodie","Little kids' hoodie with the WCM glitch logo printed on the front."),
+ "wcm-glitch-kids-18500b": ("west-coast-mess","kids","Hoodie","WCM Glitch Kids Hoodie","Kids' hoodie with the WCM glitch logo printed on the front."),
+ "wcm-classic-chest-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Classic Zip Hoodie","Premium zip hoodie with the classic West Coast Mess logo across the chest."),
+ "wcm-glitch-red-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Red","Zip hoodie with the WCM glitch logo embroidered on the left chest in red thread."),
+ "wcm-glitch-black-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Black","Zip hoodie with the WCM glitch logo embroidered on the left chest in black thread."),
+ "wcm-glitch-white-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – White","Zip hoodie with the WCM glitch logo embroidered on the left chest in white thread."),
+ "wcm-glitch-black-w-sasw035": ("west-coast-mess","women","Hoodie","WCM Glitch Women's Hoodie – Black","Women's hoodie with the WCM glitch logo in black."),
+ "wcm-glitch-white-w-sasw035": ("west-coast-mess","women","Hoodie","WCM Glitch Women's Hoodie – White","Women's hoodie with the WCM glitch logo in white."),
+ "wcm-glitch-amber-w-sasw035": ("west-coast-mess","women","Hoodie","WCM Glitch Women's Hoodie – Amber","Women's hoodie with the WCM glitch logo in amber."),
+ "wcm-classic-front-m2580": ("west-coast-mess","unisex","Hoodie","WCM Classic Hoodie","Premium hoodie with the classic West Coast Mess logo on the front."),
+ "wcm-classic-chest-m2580": ("west-coast-mess","unisex","Hoodie","WCM Classic Chest Hoodie","Premium hoodie with the classic West Coast Mess logo on the chest."),
+ "wcm-glitch-chest-m2580": ("west-coast-mess","unisex","Hoodie","WCM Glitch Hoodie","Premium hoodie with the WCM glitch logo on the chest."),
+ "wcm-glitch-gold-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Gold","Zip hoodie with the WCM glitch logo embroidered on the left chest in gold thread."),
+ "wcm-classic-pink-emb-sols03568": ("west-coast-mess","unisex","Hoodie","WCM Classic Embroidered Eco Hoodie – Pink","Eco raglan hoodie with the classic West Coast Mess logo embroidered on the left chest in pink thread."),
+ "wcm-classic-orange-emb-3719": ("west-coast-mess","unisex","Hoodie","WCM Classic Embroidered Hoodie – Orange","Fleece hoodie with the classic West Coast Mess logo embroidered on the left chest in orange thread."),
+ "wcm-classic-jersey-sols11939": ("west-coast-mess","unisex","Jersey","WCM Classic Sports Jersey","Lightweight sports jersey with the classic West Coast Mess logo in gold on the front."),
+ "wcm-classic-trucker-6006": ("west-coast-mess","acc","Cap","WCM Classic Trucker Cap","Five-panel trucker cap with the classic West Coast Mess logo printed in gold on the front."),
 }
