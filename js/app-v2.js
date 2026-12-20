@@ -1125,6 +1125,8 @@
     return [want, e.defaultColor, e.fallbackColor].find((c) => c && names.includes(c)) ?? names[0] ?? null; // "" = výrobek bez názvu barvy (plakát, ponožky), null = nic k prodeji
   }
   // Fotky dané barvy: redakční galerie, jinak mockup z Printfulu. Nikdy fotka jiné barvy.
+  // „main“ = hlavní fotka vybraná v Printfulu; samotný výrobek (mockup) je pak hned za ní.
+  const SHOTS = ["front", "back", "detail", "model", "model-back", "left", "right", "life", "life2", "fabric"];
   function gallery(p, cn) {
     const e = ed(p), media = { ...(e.media || {}) }, by = (pres(p).byColor || {})[cn] || {};
     const col = p.colors.find((c) => c.n === cn) || p.colors[0];
@@ -1133,17 +1135,17 @@
     const auto = ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
     if (auto) {
       const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug", Polo: "polo", Tank: "tank top", Cap: "cap", Beanie: "beanie", Bag: "bag", Bottle: "bottle" }[p.kind] || "product";
-      const ALT = { back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use" };
-      ["back", "detail", "model", "model-back", "left", "right", "life"].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + ", " + p.title, w: 800, h: 800 }; });
+      const ALT = { main: p.title, front: "Front of the " + noun, fabric: "Detail of the " + noun, back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use", life2: "The " + noun + " in use, another view" };
+      ["main", ...SHOTS].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + (k === "main" ? "" : ", " + p.title), w: 800, h: 800 }; });
     }
-    const autoIds = auto ? ["mockup", ...["back", "detail", "model", "model-back", "left", "right", "life"].filter((k) => auto[k]).map((k) => "auto-" + k)] : null;
+    const autoIds = auto ? [...(auto.main ? ["auto-main"] : []), "mockup", ...SHOTS.filter((k) => auto[k]).map((k) => "auto-" + k)] : null;
     let list = (by.gallery || autoIds || ["mockup"]).map(get).filter(Boolean);
     // redakční galerie + záběry z Printfulu, které v ní ještě nejsou (podle souboru)
     if (by.gallery && autoIds) autoIds.map(get).filter((m) => m && !list.some((x) => x.src === m.src)).forEach((m) => list.push(m));
     if (!list.length) list = [mock];
     const primary = get(by.primary) || list[0];
     list = [primary, ...list.filter((m) => m !== primary && m.id !== primary.id)];
-    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
+    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(auto.main ? "mockup" : auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
     return { list, primary, hover: hover && hover.src !== primary.src ? hover : null };
   }
   const NOIMG = "data:image/svg+xml," + q('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e9e4dc"/></svg>');
