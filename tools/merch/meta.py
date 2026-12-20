@@ -1,5 +1,8 @@
 # Produkty ze šablon Printfulu („Add to store“) mají místo slugu jen hash: external_id -> slug na webu (klíč v M)
 SLUGS = {
+ "6b27f5aaa99267": "wcm-calm-white-3001",
+ "6b27f5dd952984": "wcm-calm-black-3001",
+ "6b27f61d274a53": "wcm-glitch-black-emb-dad-hat-6245cm",
  "6b27c1e9855304": "wcm-classic-back-zip-ls14003",
  "6b27bfdad89298": "wcm-glitch-amber-zip-ls14003",
  "6b27becd60e3a7": "wcm-w-gold-emb-zip-ls14003",
@@ -149,6 +152,9 @@ M = {
  "wcm-glitch-black-emb-beanie-1501kc": ("west-coast-mess","acc","Beanie","WCM Glitch Embroidered Beanie – Black","Cuffed beanie with the WCM glitch logo embroidered on the cuff in black thread."),
  "wcm-w-gold-emb-cap-18-1248": ("west-coast-mess","acc","Cap","WCM W Embroidered Vintage Cap – Gold","Washed cotton twill cap with the ornamental WCM W embroidered on the front in gold thread."),
  "wcm-w-black-emb-cap-18-1248": ("west-coast-mess","acc","Cap","WCM W Embroidered Vintage Cap – Black","Washed cotton twill cap with the ornamental WCM W embroidered on the front in black thread."),
+ "wcm-calm-white-3001": ("west-coast-mess","unisex","Tee","WCM Calm Down Tee – White","Soft jersey tee with “Don't tell me to calm down.” printed in white on the chest."),
+ "wcm-calm-black-3001": ("west-coast-mess","unisex","Tee","WCM Calm Down Tee – Black","Soft jersey tee with “Don't tell me to calm down.” printed in black on the chest."),
+ "wcm-glitch-black-emb-dad-hat-6245cm": ("west-coast-mess","acc","Cap","WCM Glitch Embroidered Dad Hat – Black","Classic dad hat with the WCM glitch logo embroidered on the front in black thread."),
  # Maisha Ray, kolekce Signature / Sunray (2026-12-20)
  "mr-signature-6400": ("maisha-ray","women","Tee","Signature Women's Tee","Relaxed women's tee with the Maisha Ray wordmark and rising sun in a warm gradient across the chest."),
  "mr-signature-chest-6400": ("maisha-ray","women","Tee","Signature Chest Women's Tee","Relaxed women's tee with a small Maisha Ray wordmark and rising sun on the left chest."),

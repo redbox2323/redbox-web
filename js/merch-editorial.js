@@ -86,7 +86,7 @@ window.MERCH_EDITORIAL = {
     ],
     // Merch na úvodní stránce webu (3 kusy; produkt mimo sklad se přeskočí a doplní z Editor's Picks)
     home: ["wcm-pig-tee", "tm-road-tee", "rbm-hearts-crew"],
-    picks: ["wcm-13-jersey", "mr-ticket-sticker", "tm-enamel-mug", "ls-notebook", "rbm-heart-beanie", "wcm-calm-tee"],
+    picks: ["wcm-13-jersey", "mr-ticket-sticker", "tm-enamel-mug", "ls-notebook", "rbm-heart-beanie", "wcm-calm-white-3001"],
     artists: {
       "red-box-records": { title: "Red Box Records", text: "The label's own pieces: the varsity bomber and every cover from 2025–2026 on one poster.", image: "assets/artists/red-box-music-hero.jpg" },
     },
@@ -111,6 +111,12 @@ window.MERCH_EDITORIAL = {
     "wcm-glitch-white-5082": { published: true, presentation: { defaultColor: "Faded Black", fallbackColor: "Faded Coal", visibleColors: ["Faded Black", "Faded Coal", "Faded Indigo", "Faded Grey", "Faded Khaki", "Faded Eucalyptus", "Faded Bone"], colorOrder: ["Faded Black", "Faded Coal", "Faded Indigo", "Faded Grey", "Faded Khaki", "Faded Eucalyptus", "Faded Bone"] } },
     "wcm-glitch-black-emb-beanie-1501kc": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Gold", colorOrder: ["Red", "Gold", "Baby Pink", "Olive", "Dark Grey", "Navy", "Brown", "Black"] } },
     "wcm-w-black-emb-cap-18-1248": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Pink", colorOrder: ["Red", "Pink", "Charcoal Grey", "Navy", "Maroon", "Black"] } },
+    // Čtyřřádkové Calm Down nahradila dvouřádková trička wcm-calm-white-3001 a wcm-calm-black-3001; data zůstávají kvůli starým objednávkám
+    "wcm-calm-tee": { published: false },
+    "wcm-calm-tee-w": { published: false },
+    "wcm-calm-white-3001": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Cardinal", colorOrder: ["Black", "Cardinal", "Vintage Black", "Dark Grey", "Dark Grey Heather", "Navy", "Heather Navy", "Maroon", "Berry", "Military Green", "Aqua", "Pink"] } },
+    "wcm-calm-black-3001": { published: true, presentation: { defaultColor: "White", fallbackColor: "Natural", colorOrder: ["White", "Natural", "Athletic Heather", "Pink", "Aqua", "Military Green", "True Royal", "Forest", "Navy", "Dark Grey Heather", "Black"] } },
+    "wcm-glitch-black-emb-dad-hat-6245cm": { published: true, presentation: { defaultColor: "Cranberry", fallbackColor: "White", colorOrder: ["Cranberry", "White", "Light Blue", "Spruce", "Green Camo", "Dark Grey", "Navy", "Black"] } },
     "wcm-glitch-amber-6400": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Navy", colorOrder: ["Black", "Navy", "Heather Navy", "Dark Grey Heather", "Maroon", "Heather Red", "Mauve", "Heather Mauve", "Forest Green", "Military Green", "Sage", "Heather Deep Teal", "Heather Blue Lagoon", "Heather True Royal"] } },
     // Černé slunce: karta ukazuje nejdřív světlou barvu, na černé je motiv tón v tónu
     "mr-sunray-black-m2480": { published: true, presentation: { defaultColor: "White", fallbackColor: "Dusty Rose", colorOrder: ["White", "Dusty Rose", "Light Pink", "Agave", "Team Red", "Cardinal", "Forest Green", "Navy Blazer", "Black"] } },
@@ -263,6 +269,9 @@ window.MERCH_EDITORIAL.prints = {
   "wcm-glitch-black-emb-beanie-1501kc": { front: "WCM glitch logo embroidered in black thread" },
   "wcm-w-gold-emb-cap-18-1248": { front: "Ornamental WCM W embroidered in gold thread" },
   "wcm-w-black-emb-cap-18-1248": { front: "Ornamental WCM W embroidered in black thread" },
+  "wcm-calm-white-3001": { front: "“DON'T TELL ME TO CALM DOWN.” in white" },
+  "wcm-calm-black-3001": { front: "“DON'T TELL ME TO CALM DOWN.” in black" },
+  "wcm-glitch-black-emb-dad-hat-6245cm": { front: "WCM glitch logo embroidered in black thread" },
   "wcm-glitch-gold-center-emb-m2580": { front: "WCM glitch logo across the chest, large embroidery in gold thread" },
   "wcm-glitch-gold-chest-emb-m2580": { front: "WCM glitch logo on the left chest, embroidered in gold thread" },
   "wcm-glitch-black-emb-polo-sols11362": { front: "WCM glitch logo on the left chest, embroidered in black thread" },
