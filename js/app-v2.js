@@ -1132,6 +1132,8 @@
     return [want, e.defaultColor, e.fallbackColor].find((c) => c && names.includes(c)) ?? names[0] ?? null; // "" = výrobek bez názvu barvy (plakát, ponožky), null = nic k prodeji
   }
   // Fotky dané barvy: redakční galerie, jinak mockup z Printfulu. Nikdy fotka jiné barvy.
+  // „main“ = hlavní fotka vybraná v Printfulu; samotný výrobek (mockup) je pak hned za ní.
+  const SHOTS = ["front", "back", "detail", "model", "model-back", "left", "right", "life", "life2", "fabric"];
   function gallery(p, cn) {
     const e = ed(p), media = { ...(e.media || {}) }, by = (pres(p).byColor || {})[cn] || {};
     const col = p.colors.find((c) => c.n === cn) || p.colors[0];
@@ -1139,18 +1141,18 @@
     const get = (id) => (id === "mockup" ? mock : media[id] && media[id].src && (!media[id].color || media[id].color === cn) ? { id, ...media[id] } : null);
     const auto = ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
     if (auto) {
-      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug" }[p.kind] || "product";
-      const ALT = { back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use" };
-      ["back", "detail", "model", "model-back", "left", "right", "life"].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + ", " + p.title, w: 800, h: 800 }; });
+      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug", Polo: "polo", Tank: "tank top", Cap: "cap", Beanie: "beanie", Bag: "bag", Bottle: "bottle" }[p.kind] || "product";
+      const ALT = { main: p.title, front: "Front of the " + noun, fabric: "Detail of the " + noun, back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use", life2: "The " + noun + " in use, another view" };
+      ["main", ...SHOTS].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + (k === "main" ? "" : ", " + p.title), w: 800, h: 800 }; });
     }
-    const autoIds = auto ? ["mockup", ...["back", "detail", "model", "model-back", "left", "right", "life"].filter((k) => auto[k]).map((k) => "auto-" + k)] : null;
+    const autoIds = auto ? [...(auto.main ? ["auto-main"] : []), "mockup", ...SHOTS.filter((k) => auto[k]).map((k) => "auto-" + k)] : null;
     let list = (by.gallery || autoIds || ["mockup"]).map(get).filter(Boolean);
     // redakční galerie + záběry z Printfulu, které v ní ještě nejsou (podle souboru)
     if (by.gallery && autoIds) autoIds.map(get).filter((m) => m && !list.some((x) => x.src === m.src)).forEach((m) => list.push(m));
     if (!list.length) list = [mock];
     const primary = get(by.primary) || list[0];
     list = [primary, ...list.filter((m) => m !== primary && m.id !== primary.id)];
-    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
+    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(auto.main ? "mockup" : auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
     return { list, primary, hover: hover && hover.src !== primary.src ? hover : null };
   }
   const NOIMG = "data:image/svg+xml," + q('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e9e4dc"/></svg>');
@@ -1164,10 +1166,10 @@
   let COLLS = buildColls();
   const collBy = (s) => COLLS.find((c) => c.slug === s);
   const TYPES = [
-    ["tees", "T-Shirts", (p) => /^(Tee|Polo)$/.test(p.kind)], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
+    ["tees", "T-Shirts", (p) => /^(Tee|Polo|Tank)$/.test(p.kind)], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
     ["jackets", "Jackets", (p) => p.kind === "Jacket"], ["jerseys", "Jerseys", (p) => p.kind === "Jersey"], ["headwear", "Headwear", (p) => /^(Cap|Beanie)$/.test(p.kind)],
     ["accessories", "Accessories", (p) => /^(Bag|Sticker|Patch|Notebook|Socks)$/.test(p.kind)], ["prints", "Art Prints", (p) => p.kind === "Poster"],
-    ["home", "Home", (p) => p.kind === "Mug"], ["kids", "Kids", (p) => p.aud === "kids"],
+    ["home", "Home", (p) => /^(Mug|Bottle)$/.test(p.kind)], ["kids", "Kids", (p) => p.aud === "kids"],
   ];
   // Střih ve filtru: unisex kusy patří k pánským i dámským, samostatná kategorie Unisex není
   const FITS = [["men", "Men"], ["women", "Women"], ["kids", "Kids"]];
@@ -1175,7 +1177,7 @@
   const fitOk = (p, f) => (FIT_AUD[f] || [f]).includes(p.aud);
   const PRICES = [["0-499", "Under 500 Kč"], ["500-999", "500–999 Kč"], ["1000-", "1 000 Kč and more"]];
   const SORTS = [["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
-  const APPAREL = /^(Tee|Polo|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
+  const APPAREL = /^(Tee|Polo|Tank|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
   // Barevné rodiny pro filtr podle odstínu vzorku (název barvy zůstává z Printfulu)
   const FAMILIES = [["black", "Black", "#111"], ["white", "White & cream", "#f3eee6"], ["grey", "Grey", "#8a8a8a"], ["red", "Red & pink", "#d71920"], ["orange", "Orange & yellow", "#e8a33d"], ["green", "Green", "#5f7a4a"], ["blue", "Blue", "#2f4a7a"], ["purple", "Purple", "#8a6bb0"], ["brown", "Brown & beige", "#8a6a4a"]];
   function family(hex) {
@@ -1548,7 +1550,7 @@
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
-  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=6").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=7").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
   let pdpShip = null;
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
   const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };

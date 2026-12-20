@@ -6,6 +6,13 @@
 
 Cena = (výroba + potisk) vč. 21 % DPH × 1,3, kurz 25 Kč/€ (`RATE` v build.py), zaokrouhleno nahoru na desítky. Doprava se počítá zvlášť v košíku.
 
+Produkty v Printfulu se stejným `#slugem` na konci názvu jsou na webu jeden produkt (`merge.py`, test `test_merge.py`). Barva se mezi nimi nesmí opakovat.
+
+## Fotky (mockups.py)
+
+`PRINTFUL_API_TOKEN=… python3 tools/merch/mockups.py --only slug1,slug2` vygeneruje pro každou barvu hlavní fotku s průhledným pozadím
+a záběr na modelu. Polohu motivu bere z Printfulu. Spouští se před `build.py`, ten hotové fotky nepřepíše.
+
 ## Sklad (worker/stock.js)
 
 Web ukazuje jen varianty, které Printful právě vyrobí (`GET /api/stock`), a těsně před platbou to ověří znovu.
