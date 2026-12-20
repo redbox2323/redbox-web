@@ -203,6 +203,7 @@ M = {
  "wcm-glitch-original-emb-beanie-1501kc": ("west-coast-mess","acc","Beanie","WCM Glitch Embroidered Beanie – Red Block","Cuffed beanie with the WCM glitch logo embroidered in gold on a red block."),
  "wcm-glitch-black-emb-beanie-1501kc": ("west-coast-mess","acc","Beanie","WCM Glitch Embroidered Beanie – Black","Cuffed beanie with the WCM glitch logo embroidered on the cuff in black thread."),
  "wcm-w-gold-emb-cap-18-1248": ("west-coast-mess","acc","Cap","WCM W Embroidered Vintage Cap – Gold","Washed cotton twill cap with the ornamental WCM W embroidered on the front in gold thread."),
+ "wcm-w-ornament-gold-emb-cap-18-1248": ("west-coast-mess","acc","Cap","W Ornament Embroidered Cap – Gold","Vintage cotton twill cap with the ornamental West Coast Mess W embroidered on the front in gold thread."),
  "wcm-w-black-emb-cap-18-1248": ("west-coast-mess","acc","Cap","WCM W Embroidered Vintage Cap – Black","Washed cotton twill cap with the ornamental WCM W embroidered on the front in black thread."),
  "wcm-calm-white-3001": ("west-coast-mess","unisex","Tee","WCM Calm Down Tee – White","Soft jersey tee with “Don't tell me to calm down.” printed in white on the chest."),
  "wcm-calm-black-3001": ("west-coast-mess","unisex","Tee","WCM Calm Down Tee – Black","Soft jersey tee with “Don't tell me to calm down.” printed in black on the chest."),
