@@ -5,6 +5,22 @@ SLUGS = {
  "6b27a0ef7ed5b7": "wcm-classic-jersey-sols11939",
  "6b27a0979ccde7": "wcm-classic-trucker-6006",
 }
+# Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
+POSITIONED = {
+ "wcm-glitch-chest-m2580",
+ "wcm-classic-chest-m2580",
+ "wcm-classic-front-m2580",
+ "wcm-glitch-amber-w-sasw035",
+ "wcm-glitch-white-w-sasw035",
+ "wcm-glitch-black-w-sasw035",
+ "wcm-glitch-gold-zip-ls14003",
+ "wcm-glitch-white-zip-ls14003",
+ "wcm-glitch-black-zip-ls14003",
+ "wcm-glitch-red-zip-ls14003",
+ "wcm-classic-chest-zip-ls14003",
+ "wcm-glitch-kids-18500b",
+ "wcm-glitch-kids-sols03576",
+}
 # external_id: (artist, audience, kind, title, description)
 M = {
  # Maisha Ray

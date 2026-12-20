@@ -1,6 +1,6 @@
 import json, math, os, re, subprocess, io
 from PIL import Image
-from meta import M, SLUGS
+from meta import M, SLUGS, POSITIONED
 RATE = 25.0      # Kč za 1 €
 VAT = 1.21
 MARGIN = 1.30
@@ -47,8 +47,8 @@ for p in data.values():
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:
             img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
-            # Sync previews ignore the two distinct placements. Keep the positioned mockups.
-            if slug in ('wcm-classic-front-m2580', 'wcm-classic-chest-m2580'):
+            # Sync previews ignore the logo placement. Keep the positioned mockups.
+            if slug in POSITIONED:
                 if not os.path.isfile(WEB + '/' + img):
                     raise FileNotFoundError('Generate a positioned Printful mockup for ' + img)
                 img += '?v=placement1'
