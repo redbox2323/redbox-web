@@ -24,6 +24,9 @@ SHOTS = {
  1686: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front')},
  1678: {},
  1439: {'back': ('Flat', 'Back')},
+ 304: {'model': ('Person', 'Person'), 'life': ('Lifestyle 2', 'Front'), 'life2': ('Lifestyle 4', 'Front'), 'fabric': ('Product details', 'Product details')},
+ 682: {'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 3', 'Front'), 'fabric': ('Product details', 'Product details')},
+ 186: {'model': (M, 'Left'), 'left': ('Flat', 'Sock Outside'), 'right': ('Flat', 'Sock Inside'), 'life': ("Women's Lifestyle", 'Left'), 'life2': ('Flat lifestyle', 'Left')},
  300: {'front': ('Flat', 'Front'), 'right': ('Flat', 'Handle on Right'), 'left': ('Lifestyle 2', 'Handle on Left'), 'life': ('Lifestyle 3', 'Front'), 'life2': ('Lifestyle', 'Handle on Right')},
 }
 # Odchylky: záběr, který by opakoval hlavní fotku, se nahradí jiným (None = vynechat)
@@ -34,6 +37,8 @@ OVERRIDE = {
  'mr-signature-white-1012': {'life': None},
  'mr-sunray-pink-emb-polo-sols11362': {'life': (M, 'Left Front')},
  'mr-sunray-pink-emb-polo-64800l': {'life': ("Women's Lifestyle 2", 'Front')},
+ 'ls-line-notebook': {'left': ('Lifestyle 2', 'Front'), 'right': ('Lifestyle 4', 'Front')},
+ 'ls-node-m2480': {'left': (W, 'Left'), 'right': (M, 'Left')},   # motiv i na levém rukávu
  'mr-sunray-side-maroon-emb-cap-6245cm': {'model': (W, 'Left Side'), 'right': ('Flat', 'Right Side'), 'life': ("Women's Lifestyle 3", 'Left Side')},
 }
 # Hlavní fotka podle výběru v Printfulu (záběr s modelem nebo scénou); ostatní mají hlavní fotku samotného výrobku

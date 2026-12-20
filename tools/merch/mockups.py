@@ -139,11 +139,17 @@ def run_task(body, width=1000):
 
 
 def run_v1(pid, ids, url):
-    """Starší generátor: všechny záběry najednou, motiv přes celou tiskovou plochu -> [(varianta, (kategorie, pohled), url)]"""
-    r = api('/mockup-generator/printfiles/%d' % pid)['result']; pl = 'default' if 'default' in r['available_placements'] else 'front'; vp = {x['variant_id']: x['placements'][pl] for x in r['variant_printfiles']}
-    a = next(x for x in r['printfiles'] if x['printfile_id'] == vp[next(iter(ids))]); w, h = a['width'], a['height']
-    body = {'variant_ids': list(ids), 'format': 'png', 'width': 1000, 'option_groups': r['option_groups'], 'options': r['options'],
-            'files': [{'placement': pl, 'image_url': url, 'position': {'area_width': w, 'area_height': h, 'width': w, 'height': h, 'top': 0, 'left': 0}}]}
+    """Starší generátor: všechny záběry najednou -> [(varianta, (kategorie, pohled), url)]
+    url: jeden soubor přes celou tiskovou plochu, nebo [(placement, url, poloha v palcích z v2 nebo None = celá plocha)]"""
+    r = api('/mockup-generator/printfiles/%d' % pid)['result']; vp = {x['variant_id']: x['placements'] for x in r['variant_printfiles']}
+    if isinstance(url, str): url = [('default' if 'default' in r['available_placements'] else 'front', url, None)]
+    files = []
+    for pl, u, pos in url:
+        pl = pl if pl in r['available_placements'] else 'front' if pl == 'default' else pl
+        a = next(x for x in r['printfiles'] if x['printfile_id'] == vp[next(iter(ids))][pl]); w, h, d = a['width'], a['height'], a['dpi']
+        box = {'width': w, 'height': h, 'top': 0, 'left': 0} if not pos else {k: round(pos[k] * d) for k in ('width', 'height', 'top', 'left')}
+        files.append({'placement': pl, 'image_url': u, 'position': {'area_width': w, 'area_height': h, **box}})
+    body = {'variant_ids': list(ids), 'format': 'png', 'width': 1000, 'option_groups': r['option_groups'], 'options': r['options'], 'files': files}
     with POST:
         if len(LAST) == 2: time.sleep(max(0, LAST[-1] + 62 - time.time())); LAST.clear()
         try: key = api('/mockup-generator/create-task/%d' % pid, body)['result']['task_key']
@@ -152,7 +158,7 @@ def run_v1(pid, ids, url):
         time.sleep(6); t = api('/mockup-generator/task?task_key=' + key)['result']
         if t['status'] != 'pending': break
     if t['status'] != 'completed': raise RuntimeError('v1 %s %s' % (t['status'], t.get('error')))
-    return [x for m in t['mockups'] for v in m['variant_ids'] if v in ids for x in [(v, MAINV1, m['mockup_url'])] + [(v, (e['option_group'], e['option']), e['url']) for e in m['extra']]]
+    return [x for n, m in enumerate(t['mockups']) for v in m['variant_ids'] if v in ids for x in [(v, MAINV1 if n == 0 or m['placement'] == t['mockups'][0]['placement'] else None, m['mockup_url'])] + [(v, (e['option_group'], e['option']), e['url']) for e in m.get('extra') or []]]
 
 
 def retry(f, *a):
@@ -174,7 +180,14 @@ def prepare(p, slug):
     if pid in (300, 367, 382) and 'printfile-preview' in files['default']['preview_url']:   # vzor přes celý výrobek: umí jen starší generátor (v1)
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, files['default']['preview_url'])}
     pls = next(x for x in pages('/v2/sync-products/%d/sync-variants' % p['id']) if x['id'] == v0['id'])['placements']
-    tech = lambda pl: 'uv' if pl['technique'].startswith('uv') else 'sublimation' if pl['technique'] == 'mug' else pl['technique']
+    pls = list({x['placement']: x for x in reversed(pls)}.values())[::-1]   # hrnek: stejná plocha dvakrát -> první
+    if any('printfile-preview' in f['preview_url'] for f in files.values()):   # motiv složený v editoru: náhled celé plochy, který generátor v2 nepřijme
+        spec = []
+        for x in pls:
+            f = files.get(x['placement']) or files['default']; pf = 'printfile-preview' in f['preview_url']
+            spec.append((x['placement'], f['preview_url'], None if pf else x['layers'][0]['position']))
+        return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, spec)}
+    tech = lambda pl: 'uv' if pl['technique'].startswith('uv') or pl['technique'] == 'phone-case' else 'sublimation' if pl['technique'] == 'mug' else 'digital' if pl['technique'] == 'framed-poster' else pl['technique']
     def layers(pl):
         art, pos = files.get(pl['placement']) or files['default'], [pl['layers'][0]['position']]
         if (slug, pl['placement']) in ART:
@@ -196,7 +209,7 @@ def prepare(p, slug):
         i = cw and find(*cw)
         if i: by.setdefault(i, key)
         elif cw: print('  ', slug, 'style not offered:', key, cw, flush=True)
-    big = None if pid == 300 else find('Default', 'Handle on Right') if pid == 19 else styles(pid, pl['placement'], technique, ids, False)[0]
+    big = None if pid == 300 else find('Default', 'Handle on Right') if pid == 19 else find('Transparent', 'Transparent') if pid == 304 else find('Flat', 'Flat') if pid == 186 else styles(pid, pl['placement'], technique, ids, False)[0]
     body = lambda st: {'source': 'catalog', 'catalog_product_id': pid, 'catalog_variant_ids': list(ids), 'mockup_style_ids': st,
                        'placements': [{'placement': x['placement'], 'technique': tech(x), 'print_area_type': 'simple', 'layers': layers(x)} for x in pls]}
     return {'slug': slug, 'first': first, 'ids': ids, 'by': by, 'big': big, 'body': body(list(dict.fromkeys(list(by) + [big] * bool(big))))}
