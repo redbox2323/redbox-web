@@ -1129,7 +1129,7 @@
   // Výchozí barva: platná volba z odkazu > redakční výchozí > záložní > první podle pořadí
   function startColor(p, want) {
     const names = colorList(p).map((c) => c.n), e = pres(p);
-    return [want, e.defaultColor, e.fallbackColor].find((c) => c && names.includes(c)) || names[0] || null;
+    return [want, e.defaultColor, e.fallbackColor].find((c) => c && names.includes(c)) ?? names[0] ?? null; // "" = výrobek bez názvu barvy (plakát, ponožky), null = nic k prodeji
   }
   // Fotky dané barvy: redakční galerie, jinak mockup z Printfulu. Nikdy fotka jiné barvy.
   function gallery(p, cn) {
@@ -1164,7 +1164,7 @@
   let COLLS = buildColls();
   const collBy = (s) => COLLS.find((c) => c.slug === s);
   const TYPES = [
-    ["tees", "T-Shirts", (p) => p.kind === "Tee"], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
+    ["tees", "T-Shirts", (p) => /^(Tee|Polo)$/.test(p.kind)], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
     ["jackets", "Jackets", (p) => p.kind === "Jacket"], ["jerseys", "Jerseys", (p) => p.kind === "Jersey"], ["headwear", "Headwear", (p) => /^(Cap|Beanie)$/.test(p.kind)],
     ["accessories", "Accessories", (p) => /^(Bag|Sticker|Patch|Notebook|Socks)$/.test(p.kind)], ["prints", "Art Prints", (p) => p.kind === "Poster"],
     ["home", "Home", (p) => p.kind === "Mug"], ["kids", "Kids", (p) => p.aud === "kids"],
@@ -1175,7 +1175,7 @@
   const fitOk = (p, f) => (FIT_AUD[f] || [f]).includes(p.aud);
   const PRICES = [["0-499", "Under 500 Kč"], ["500-999", "500–999 Kč"], ["1000-", "1 000 Kč and more"]];
   const SORTS = [["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
-  const APPAREL = /^(Tee|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
+  const APPAREL = /^(Tee|Polo|Hoodie|Sweatshirt|Jacket|Jersey|Bodysuit)$/;
   // Barevné rodiny pro filtr podle odstínu vzorku (název barvy zůstává z Printfulu)
   const FAMILIES = [["black", "Black", "#111"], ["white", "White & cream", "#f3eee6"], ["grey", "Grey", "#8a8a8a"], ["red", "Red & pink", "#d71920"], ["orange", "Orange & yellow", "#e8a33d"], ["green", "Green", "#5f7a4a"], ["blue", "Blue", "#2f4a7a"], ["purple", "Purple", "#8a6bb0"], ["brown", "Brown & beige", "#8a6a4a"]];
   function family(hex) {
@@ -1548,7 +1548,7 @@
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
-  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=4").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=6").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
   let pdpShip = null;
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
   const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };
@@ -1562,7 +1562,7 @@
     SHOP_KEYS.forEach((k) => { shopQ[k] = k === "sort" ? "featured" : ""; }); // karty doporučení bez filtrů výlohy
     pdpShip = null;
     const c = startColor(p, want);
-    pdp.p = p; pdp.c = c; pdp.z = p.sizes.length === 1 && c && vPrice(p, c, p.sizes[0]) != null ? p.sizes[0] : null; pdp.qty = 1; pdp.i = 0; pdp.busy = false;
+    pdp.p = p; pdp.c = c; pdp.z = p.sizes.length === 1 && c != null && vPrice(p, c, p.sizes[0]) != null ? p.sizes[0] : null; pdp.qty = 1; pdp.i = 0; pdp.busy = false;
     pdp.note = want && want !== c ? "The colour “" + want + "” isn't available" + (c ? ", showing " + c + " instead." : ".") : "";
     const e = ed(p), cl = prodColl(p), aHref = shopHref({ a: p.artist }), cHref = cl && shopHref({ a: p.artist, coll: cl.slug });
     // Cesta zpět: Merch / interpret / kolekce (alba). Ze stránky obchodu vede „Back“ na stejné místo výpisu.
@@ -1627,28 +1627,28 @@
   // Vykreslí galerii a nákupní volby podle stavu pdp (volá se po každé změně)
   function drawPdp(focusSel) {
     const root = $(".pdp"); if (!root || !pdp.p) return;
-    const p = pdp.p, c = pdp.c, list = colorList(p), g = c ? gallery(p, c) : { list: [{ src: NOIMG, alt: "Photo not available" }] };
+    const p = pdp.p, c = pdp.c, list = colorList(p), g = c != null ? gallery(p, c) : { list: [{ src: NOIMG, alt: "Photo not available" }] };
     pdp.i = Math.min(pdp.i, g.list.length - 1);
     const m = g.list[pdp.i], many = g.list.length > 1;
     $(".pdp-gal", root).innerHTML = '<div class="pdp-main"><button type="button" class="pdp-zoom" data-pdp="zoom" aria-label="Enlarge photo ' + (pdp.i + 1) + " of " + g.list.length + '"><img src="' + m.src + '" alt="' + esc(m.alt || "") + '" width="' + (m.w || 800) + '" height="' + (m.h || 800) + '" fetchpriority="high"></button>' +
       (many ? '<button type="button" class="pdp-arr prev" data-pdp="prev" aria-label="Previous photo">‹</button><button type="button" class="pdp-arr next" data-pdp="next" aria-label="Next photo">›</button><span class="pdp-count" aria-hidden="true">' + (pdp.i + 1) + " / " + g.list.length + "</span>" : "") + "</div>" +
       (many ? '<ul class="pdp-thumbs" aria-label="Choose photo">' + g.list.map((x, k) => '<li><button type="button" data-pdp="pic" data-k="' + k + '" aria-label="Photo ' + (k + 1) + (x.role ? ": " + x.role : "") + '" aria-current="' + (k === pdp.i) + '"><img loading="lazy" src="' + x.src + '" alt="" width="120" height="120"></button></li>').join("") + "</ul>" : "");
-    const exact = c && pdp.z != null ? vPrice(p, c, pdp.z) : null;
-    const pb = $(".pdp-bar .pb-p", root); if (pb) pb.textContent = exact != null ? price(exact * pdp.qty) : c ? priceLabel(colorPrices(p, c)) : "";
-    $(".pdp-price", root).innerHTML = exact != null ? price(exact) + (pdp.qty > 1 ? ' <small class="muted">× ' + pdp.qty + " = " + price(exact * pdp.qty) + "</small>" : "") : c ? priceLabel(colorPrices(p, c)) : "";
+    const exact = c != null && pdp.z != null ? vPrice(p, c, pdp.z) : null;
+    const pb = $(".pdp-bar .pb-p", root); if (pb) pb.textContent = exact != null ? price(exact * pdp.qty) : c != null ? priceLabel(colorPrices(p, c)) : "";
+    $(".pdp-price", root).innerHTML = exact != null ? price(exact) + (pdp.qty > 1 ? ' <small class="muted">× ' + pdp.qty + " = " + price(exact * pdp.qty) + "</small>" : "") : c != null ? priceLabel(colorPrices(p, c)) : "";
     const oneSize = p.sizes.length === 1;
-    const avail = !!c && S.checkout;
+    const avail = c != null && S.checkout;
     $(".pdp-opts", root).innerHTML =
       (pdp.note ? '<p class="pdp-note" role="status">' + esc(pdp.note) + "</p>" : "") +
       styleBlock(p) +
       (list.length > 1 ? '<fieldset class="pdp-f"><legend>Colour: <b>' + esc(c) + '</b></legend><div class="swatches big">' + swatchBtns(p, list, c) + "</div></fieldset>" : list.length === 1 && c ? '<p class="pdp-f">Colour: <b>' + esc(c) + "</b></p>" : "") +
-      (!c ? '<p class="pdp-note">This product is currently unavailable.</p>' : "") +
+      (c == null ? '<p class="pdp-note">This product is currently unavailable.</p>' : "") +
       (oneSize ? (p.sizes[0] && p.sizes[0] !== "One size" ? '<p class="pdp-f">Size: <b>' + esc(p.sizes[0]) + "</b></p>" : "") :
-        '<fieldset class="pdp-f" id="pdp-size"><legend>Size' + (pdp.z ? ": <b>" + esc(pdp.z) + "</b>" : "") + '</legend><div class="sizes">' + p.sizes.map((z) => { const off = !c || vPrice(p, c, z) == null; return '<button type="button" data-z="' + esc(z) + '" aria-pressed="' + (z === pdp.z) + '"' + (off ? ' disabled title="Not available in ' + esc(c || "this colour") + '"' : "") + (z === pdp.z ? ' class="on"' : "") + ">" + esc(z) + "</button>"; }).join("") + "</div>" +
-        (c && p.sizes.some((z) => vPrice(p, c, z) == null) ? '<p class="muted small pdp-off">' + offNote(p, c) + "</p>" : "") +
+        '<fieldset class="pdp-f" id="pdp-size"><legend>Size' + (pdp.z ? ": <b>" + esc(pdp.z) + "</b>" : "") + '</legend><div class="sizes">' + p.sizes.map((z) => { const off = c == null || vPrice(p, c, z) == null; return '<button type="button" data-z="' + esc(z) + '" aria-pressed="' + (z === pdp.z) + '"' + (off ? ' disabled title="Not available in ' + esc(c || "this colour") + '"' : "") + (z === pdp.z ? ' class="on"' : "") + ">" + esc(z) + "</button>"; }).join("") + "</div>" +
+        (c != null && p.sizes.some((z) => vPrice(p, c, z) == null) ? '<p class="muted small pdp-off">' + offNote(p, c) + "</p>" : "") +
         '<a class="linkish small" href="#size-fit" data-pdp="guide">Size guide</a></fieldset>') +
       '<div class="pdp-cta"><div class="qty" role="group" aria-label="Quantity"><button type="button" data-pdp="dec" aria-label="Fewer"' + (pdp.qty <= 1 ? " disabled" : "") + '>−</button><span aria-live="polite">' + pdp.qty + '</span><button type="button" data-pdp="inc" aria-label="More"' + (pdp.qty >= 10 ? " disabled" : "") + ">+</button></div>" +
-      (avail ? '<button type="button" class="btn red pdp-add" data-pdp="add"' + (pdp.busy ? " disabled" : "") + ">" + (pdp.busy ? "Adding…" : "Add to cart") + "</button>" : '<button class="btn" disabled>' + (c ? "Coming soon" : "Unavailable") + "</button>") + "</div>" +
+      (avail ? '<button type="button" class="btn red pdp-add" data-pdp="add"' + (pdp.busy ? " disabled" : "") + ">" + (pdp.busy ? "Adding…" : "Add to cart") + "</button>" : '<button class="btn" disabled>' + (c != null ? "Coming soon" : "Unavailable") + "</button>") + "</div>" +
       '<p class="muted small">Printed on demand for you. Shipping is calculated in the cart.</p>';
     if (focusSel) { const f = root.querySelector(focusSel); if (f) f.focus(); }
   }
@@ -1736,12 +1736,12 @@
     root.querySelectorAll(".pdp-rel .prod").forEach(bindCard);
     // odhad doručení do země košíku (stejný výpočet jako v košíku, Printful)
     const c0 = pdp.c, z0 = p.sizes.find((z) => vPrice(p, c0, z) != null);
-    if (c0 && z0) fetch("/api/shipping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: [{ slug: p.slug, color: c0, size: z0, qty: 1 }], country: cart.country }) })
+    if (c0 != null && z0) fetch("/api/shipping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: [{ slug: p.slug, color: c0, size: z0, qty: 1 }], country: cart.country }) })
       .then((r) => (r.ok ? r.json() : null)).then((d) => { pdpShip = d && d.days ? d : null; const el = $("#pdp-ship-est"); if (el && pdpShip) el.textContent = "Delivery to " + countryName(cart.country) + ": usually " + pdpShip.days + " business days after production, shipping from " + price(pdpShip.czk) + "."; }).catch(() => {});
     // mobil: spodní lišta s cenou, když hlavní tlačítko odjede nahoru (nikdy nepřekryje volby – zmizí, jakmile jsou na očích)
     const bar = $(".pdp-bar", root);
     if (bar && "IntersectionObserver" in window) {
-      let seen = true; const io = new IntersectionObserver((en) => { en.forEach((x) => { seen = x.isIntersecting || x.boundingClientRect.top > 0; }); bar.hidden = seen || !S.checkout || !pdp.c; document.body.classList.toggle("has-bar", !bar.hidden); }, { threshold: 0 });
+      let seen = true; const io = new IntersectionObserver((en) => { en.forEach((x) => { seen = x.isIntersecting || x.boundingClientRect.top > 0; }); bar.hidden = seen || !S.checkout || pdp.c == null; document.body.classList.toggle("has-bar", !bar.hidden); }, { threshold: 0 });
       const watch = () => { const t = $(".pdp-opts", root); if (t) io.observe(t); };
       watch();
       const stop = () => { io.disconnect(); document.body.classList.remove("has-bar"); window.removeEventListener("rb:route", stop); }; window.addEventListener("rb:route", stop);

@@ -12,7 +12,10 @@ def post(u,b):
         d=json.loads(subprocess.run(['curl','-s','-X','POST',u,'-H','Content-Type: application/json','-d',json.dumps(b)]+H,capture_output=True,text=True).stdout)
         if d.get('code')==429: time.sleep(15); continue
         return d
-lst=get('https://api.printful.com/store/products?limit=100')['result']
+lst=[]
+while True:  # nejvýš 100 produktů na stránku
+    d=get('https://api.printful.com/store/products?limit=100&offset=%d'%len(lst)); lst+=d['result']
+    if not d['result'] or len(lst)>=d['paging']['total']: break
 # --only ext1,ext2 --out soubor.json: stáhne jen vybrané produkty (přidání nových kusů bez celého importu, viz build.py --add)
 A=os.sys.argv; ONLY=A[A.index('--only')+1].split(',') if '--only' in A else None; OUT=A[A.index('--out')+1] if '--out' in A else 'data.json'
 if ONLY: lst=[p for p in lst if p['external_id'] in ONLY]
