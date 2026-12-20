@@ -140,10 +140,10 @@ def run_task(body, width=1000):
 
 def run_v1(pid, ids, url):
     """Starší generátor: všechny záběry najednou, motiv přes celou tiskovou plochu -> [(varianta, (kategorie, pohled), url)]"""
-    r = api('/mockup-generator/printfiles/%d' % pid)['result']; vp = {x['variant_id']: x['placements']['default'] for x in r['variant_printfiles']}
+    r = api('/mockup-generator/printfiles/%d' % pid)['result']; pl = 'default' if 'default' in r['available_placements'] else 'front'; vp = {x['variant_id']: x['placements'][pl] for x in r['variant_printfiles']}
     a = next(x for x in r['printfiles'] if x['printfile_id'] == vp[next(iter(ids))]); w, h = a['width'], a['height']
     body = {'variant_ids': list(ids), 'format': 'png', 'width': 1000, 'option_groups': r['option_groups'], 'options': r['options'],
-            'files': [{'placement': 'default', 'image_url': url, 'position': {'area_width': w, 'area_height': h, 'width': w, 'height': h, 'top': 0, 'left': 0}}]}
+            'files': [{'placement': pl, 'image_url': url, 'position': {'area_width': w, 'area_height': h, 'width': w, 'height': h, 'top': 0, 'left': 0}}]}
     with POST:
         if len(LAST) == 2: time.sleep(max(0, LAST[-1] + 62 - time.time())); LAST.clear()
         try: key = api('/mockup-generator/create-task/%d' % pid, body)['result']['task_key']
@@ -171,7 +171,7 @@ def prepare(p, slug):
     v0 = sv[0]; pid = v0['product']['product_id']; ids = {v['variant_id']: c for c, v in first.items()}
     want = {**SHOTS[pid], **OVERRIDE.get(slug, {})}
     files = {f['type']: f for f in v0['files'] if f['type'] != 'preview'}
-    if pid in (300, 382) and 'printfile-preview' in files['default']['preview_url']:   # vzor přes celý výrobek: umí jen starší generátor (v1)
+    if pid in (300, 367, 382) and 'printfile-preview' in files['default']['preview_url']:   # vzor přes celý výrobek: umí jen starší generátor (v1)
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, files['default']['preview_url'])}
     pls = next(x for x in pages('/v2/sync-products/%d/sync-variants' % p['id']) if x['id'] == v0['id'])['placements']
     tech = lambda pl: 'uv' if pl['technique'].startswith('uv') else 'sublimation' if pl['technique'] == 'mug' else pl['technique']

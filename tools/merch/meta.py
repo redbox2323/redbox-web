@@ -204,6 +204,7 @@ M = {
  "mr-sunray-side-maroon-emb-cap-6245cm": ("maisha-ray","acc","Cap","Sunray Side Embroidered Cap – Maroon","Classic dad cap with a small Maisha Ray sun embroidered on the left side in maroon thread."),
  "mr-sunray-orange-emb-beanie-nelson": ("maisha-ray","acc","Beanie","Sunray Embroidered Beanie – Orange","Organic ribbed beanie with the Maisha Ray sun embroidered on the cuff in orange thread."),
  "mr-sunray-orange-emb-tote-w101": ("maisha-ray","acc","Bag","Sunray Embroidered Tote – Orange","Cotton tote bag with long handles and the Maisha Ray sun embroidered in orange thread."),
+ "mr-sunray-tote-ec8000": ("maisha-ray","acc","Bag","Sunray Pattern Tote","Organic cotton tote bag with a three-by-three pattern of Maisha Ray suns in an orange gradient."),
  "mr-signature-tote-ec8000": ("maisha-ray","acc","Bag","Signature Tote","Organic cotton tote bag with the Maisha Ray wordmark and rising sun in a warm gradient."),
  "mr-signature-bottle": ("maisha-ray","acc","Bottle","Signature Water Bottle","Stainless steel water bottle with the Maisha Ray wordmark and rising sun in a warm gradient."),
  "mr-signature-mug": ("maisha-ray","acc","Mug","Signature Mug","Glossy white ceramic mug with the Maisha Ray wordmark and rising sun in a warm gradient."),
