@@ -1,6 +1,6 @@
 import json, math, os, re, subprocess, io
 from PIL import Image
-from meta import M
+from meta import M, SLUGS
 RATE = 25.0      # Kč za 1 €
 VAT = 1.21
 MARGIN = 1.30
@@ -29,7 +29,7 @@ products, catalog = [], {}
 for p in data.values():
     ext = p['external_id']
     m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])  # nové produkty: slug je na konci názvu (… #wcm-glitch-original-3001), external_id je hash
-    if m: ext = m.group(1)
+    ext = m.group(1) if m else SLUGS.get(ext, ext)
     key = ext if ext in M else ('BOMBER' if 'bomber' in p['name'].lower() else None)
     if key:
         art, aud, kind, title, desc = M[key]

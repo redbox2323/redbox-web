@@ -1,3 +1,10 @@
+# Produkty ze šablon Printfulu („Add to store“) mají místo slugu jen hash: external_id -> slug na webu (klíč v M)
+SLUGS = {
+ "6b27a1bde89fe5": "wcm-classic-pink-emb-sols03568",
+ "6b27a01e7a3907": "wcm-classic-orange-emb-3719",
+ "6b27a0ef7ed5b7": "wcm-classic-jersey-sols11939",
+ "6b27a0979ccde7": "wcm-classic-trucker-6006",
+}
 # external_id: (artist, audience, kind, title, description)
 M = {
  # Maisha Ray
@@ -80,4 +87,8 @@ M = {
  "wcm-classic-chest-m2580": ("west-coast-mess","unisex","Hoodie","WCM Classic Chest Hoodie","Premium hoodie with the classic West Coast Mess logo on the chest."),
  "wcm-glitch-chest-m2580": ("west-coast-mess","unisex","Hoodie","WCM Glitch Hoodie","Premium hoodie with the WCM glitch logo on the chest."),
  "wcm-glitch-gold-zip-ls14003": ("west-coast-mess","unisex","Hoodie","WCM Glitch Embroidered Zip Hoodie – Gold","Zip hoodie with the WCM glitch logo embroidered on the left chest in gold thread."),
+ "wcm-classic-pink-emb-sols03568": ("west-coast-mess","unisex","Hoodie","WCM Classic Embroidered Eco Hoodie – Pink","Eco raglan hoodie with the classic West Coast Mess logo embroidered on the left chest in pink thread."),
+ "wcm-classic-orange-emb-3719": ("west-coast-mess","unisex","Hoodie","WCM Classic Embroidered Hoodie – Orange","Fleece hoodie with the classic West Coast Mess logo embroidered on the left chest in orange thread."),
+ "wcm-classic-jersey-sols11939": ("west-coast-mess","unisex","Jersey","WCM Classic Sports Jersey","Lightweight sports jersey with the classic West Coast Mess logo in gold on the front."),
+ "wcm-classic-trucker-6006": ("west-coast-mess","acc","Cap","WCM Classic Trucker Cap","Five-panel trucker cap with the classic West Coast Mess logo printed in gold on the front."),
 }
