@@ -43,6 +43,7 @@ OVERRIDE = {
  'mr-sunray-pink-emb-polo-64800l': {'life': ("Women's Lifestyle 2", 'Front')},
  'ls-line-notebook': {'left': ('Lifestyle 2', 'Front'), 'right': ('Lifestyle 4', 'Front')},
  'ls-node-m2480': {'left': (W, 'Left'), 'right': (M, 'Left')},   # motiv i na levém rukávu
+ 'rbm-vu-mug': {'front': None, 'left': None, 'life': ('Lifestyle 3', 'Handle on Right')},   # motiv jen na straně s uchem vpravo
  'mr-sunray-side-maroon-emb-cap-6245cm': {'model': (W, 'Left Side'), 'right': ('Flat', 'Right Side'), 'life': ("Women's Lifestyle 3", 'Left Side')},
 }
 # Hlavní fotka podle výběru v Printfulu (záběr s modelem nebo scénou); ostatní mají hlavní fotku samotného výrobku
