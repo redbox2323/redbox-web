@@ -1486,7 +1486,13 @@
       // Clear all: všechny produkty bez filtrů, panel zůstane otevřený, pohled na začátek výpisu (All Products)
       fp.querySelectorAll(".fp-clear").forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); shopTop = true; if (H() === "#/shop?view=all") { shopTop = false; const all = $("#all"); if (all) all.scrollIntoView({ block: "start" }); } else go("#/shop?view=all"); }));
       // mobil: „Show N products“ zavře panel a sjede k produktům
-      fp.querySelector(".fp-show").addEventListener("click", () => { openFp(false); const l = root.querySelector(".shop-list"); if (l) l.scrollIntoView({ block: "start" }); });
+      // (začátek výpisu až pod lepící hlavičku a lištu Filter/Sort, jinak by zakryly první řadu)
+      fp.querySelector(".fp-show").addEventListener("click", () => {
+        openFp(false); const l = root.querySelector(".shop-list"); if (!l) return;
+        const tb = root.querySelector(".toolbar"), hd = $(".top"), cs = tb && getComputedStyle(tb);
+        const off = cs && cs.position === "sticky" ? (parseFloat(cs.top) || 0) + tb.offsetHeight : hd ? hd.offsetHeight : 0;
+        window.scrollTo(0, Math.max(0, l.getBoundingClientRect().top + window.scrollY - off - 12));
+      });
       fp.addEventListener("keydown", (e) => { if (e.key === "Escape") openFp(false, true); });
       const keep = sessionStorage.getItem("rb-fp");
       if (keep !== null) {
