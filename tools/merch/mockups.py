@@ -140,13 +140,15 @@ def run_task(body, width=1000):
 
 def run_v1(pid, ids, url):
     """Starší generátor: všechny záběry najednou -> [(varianta, (kategorie, pohled), url)]
-    url: jeden soubor přes celou tiskovou plochu, nebo [(placement, url, poloha v palcích z v2 nebo None = celá plocha)]"""
+    url: jeden soubor přes celou tiskovou plochu, nebo [(placement, url, poloha v palcích z v2 nebo None = celá plocha[, (šířka, výška) souboru])]
+    Plakáty: v1 uvádí tiskovou plochu naležato (např. 3544×2480, can_rotate). Soubor na výšku by do ní roztáhl, proto se plocha otočí podle souboru."""
     r = api('/mockup-generator/printfiles/%d' % pid)['result']; vp = {x['variant_id']: x['placements'] for x in r['variant_printfiles']}
     if isinstance(url, str): url = [('default' if 'default' in r['available_placements'] else 'front', url, None)]
     files = []
-    for pl, u, pos in url:
+    for pl, u, pos, *size in url:
         pl = pl if pl in r['available_placements'] else 'front' if pl == 'default' else pl
         a = next(x for x in r['printfiles'] if x['printfile_id'] == vp[next(iter(ids))][pl]); w, h, d = a['width'], a['height'], a['dpi']
+        if size and all(size[0] or ()) and a.get('can_rotate') and (size[0][0] < size[0][1]) != (w < h): w, h = h, w
         box = {'width': w, 'height': h, 'top': 0, 'left': 0} if not pos else {k: round(pos[k] * d) for k in ('width', 'height', 'top', 'left')}
         files.append({'placement': pl, 'image_url': u, 'position': {'area_width': w, 'area_height': h, **box}})
     body = {'variant_ids': list(ids), 'format': 'png', 'width': 1000, 'option_groups': r['option_groups'], 'options': r['options'], 'files': files}
@@ -185,7 +187,7 @@ def prepare(p, slug):
         spec = []
         for x in pls:
             f = files.get(x['placement']) or files['default']; pf = 'printfile-preview' in f['preview_url']
-            spec.append((x['placement'], f['preview_url'], None if pf else x['layers'][0]['position']))
+            spec.append((x['placement'], f['preview_url'], None if pf else x['layers'][0]['position'], (f.get('width'), f.get('height'))))
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, spec)}
     tech = lambda pl: 'uv' if pl['technique'].startswith('uv') or pl['technique'] == 'phone-case' else 'sublimation' if pl['technique'] == 'mug' else 'digital' if pl['technique'] == 'framed-poster' else pl['technique']
     def layers(pl):
