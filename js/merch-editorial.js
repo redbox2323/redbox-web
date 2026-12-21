@@ -65,8 +65,6 @@ window.MERCH_EDITORIAL = {
         text: "Three words, big type.", products: ["ls-ymw-crew", "ls-ymw-tee", "ls-ymw-tee-w", "ls-ymw-tee-y"] },
       { slug: "13-deadly-sins", title: "13 Deadly Sins", artist: "west-coast-mess", release: "13-deadly-sins",
         text: "Number 13, front and back.", products: ["wcm-13-jersey", "wcm-13-jersey-y"] },
-      { slug: "grandpas-songs", title: "Grandpa's Songs", artist: "red-box-music", release: "grandpa-s-songs-for-kids",
-        text: "For the smallest listeners.", products: ["rbm-grandpa-tee-y", "rbm-grandpa-tee-t", "rbm-grandpa-baby"] },
       { slug: "open-land", title: "Open Land, Wide Sky", artist: "taylor-milles", release: "open-land-wide-sky",
         text: "Album art for the wall.", products: ["tm-openland-framed", "tm-openland-poster"] },
       // Alba s jedním–dvěma kusy: volba „podle alba“ na stránce interpreta (nejsou ve Featured)
@@ -97,6 +95,15 @@ window.MERCH_EDITORIAL = {
     "rbm-discography": { published: false },
     // Red Box Music – Brand + Decibel: černá výšivka dB je nejlíp vidět na bílé
     "rbm-db-polo-w": { published: true, presentation: { defaultColor: "White", colorOrder: ["White", "Sport Grey"] } },
+    "rbm-vu-mug": { published: true, presentation: { byColor: { "Black": { hover: "auto-life2" } } } },
+    // Red Box Music: staré logo „red box music“ a sada Grandpa's Songs z webu staženy (12/2026), v Printfulu zůstávají
+    "rbm-logo-tee": { published: false },
+    "rbm-logo-tee-w": { published: false },
+    "rbm-logo-tee-y": { published: false },
+    "rbm-logo-hoodie": { published: false },
+    "rbm-grandpa-tee-y": { published: false },
+    "rbm-grandpa-tee-t": { published: false },
+    "rbm-grandpa-baby": { published: false },
     // ---- West Coast Mess: logo trička (přidaná v Printfulu 2026-12-19), bez alba → WCM Essentials ----
     "wcm-classic-gold-1717": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Pepper", colorOrder: ["Black", "Pepper", "True Navy", "Moss"] } },
     "wcm-classic-gold-1717-ii": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Crimson", colorOrder: ["Red", "Crimson", "Brick", "Berry", "Wine", "Grape", "Espresso", "Hemp", "Blue Spruce", "Denim", "Navy", "Graphite"] } },
