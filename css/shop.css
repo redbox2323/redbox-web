@@ -92,7 +92,7 @@
 .lbox-hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font:500 12px/1 var(--mono);color:var(--mute);margin:0}
 
 @media (max-width:860px){
-  .pdp-grid{grid-template-columns:1fr}
+  .pdp-grid{grid-template-columns:minmax(0,1fr)}
   .pdp-gal{position:static}
   .pdp-thumbs button{width:64px;height:64px}
 }
