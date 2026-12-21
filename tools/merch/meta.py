@@ -46,7 +46,7 @@ SLUGS = {
  "6b2917e85a0261": "rbm-db-zip",
  "6b29192bd559d5": "rbm-db-polo-w",
  "6b29189a778014": "rbm-square-polo",
- "6b292e7a94d753": "rbm-vu-mug",   # nový návrh 21. 12. (511219627); starší kopie 511203562 na web nejde
+ "6b292f56d50e38": "rbm-vu-mug",   # nový návrh 21. 12. (511221525); kopie 511219627 (nízká cena) a 511203562 (logo z jedné strany) na web nejdou
 }
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
