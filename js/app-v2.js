@@ -1153,7 +1153,10 @@
     if (!list.length) list = [mock];
     const primary = get(by.primary) || list[0];
     list = [primary, ...list.filter((m) => m !== primary && m.id !== primary.id)];
-    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(auto.main ? "mockup" : auto.back ? "auto-back" : auto.model ? "auto-model" : "") || list[1] || null : list[1] || null;
+    // Druhá fotka při najetí myší: záda jen u motivu na zádech, jinak detail motivu nebo záběr na modelu (prázdná záda nic neukážou)
+    const backPrint = /\bback\b/i.test(p.description || "");
+    const hoverAuto = auto && (auto.main ? "mockup" : backPrint && auto.back ? "auto-back" : auto.detail ? "auto-detail" : auto.model ? "auto-model" : auto.back ? "auto-back" : "");
+    const hover = by.hover ? get(by.hover) : auto && !by.gallery ? get(hoverAuto) || list[1] || null : list[1] || null;
     return { list, primary, hover: hover && hover.src !== primary.src ? hover : null };
   }
   const NOIMG = "data:image/svg+xml," + q('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#e9e4dc"/></svg>');
