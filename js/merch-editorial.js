@@ -95,6 +95,8 @@ window.MERCH_EDITORIAL = {
     // Red Box Records (label) zatím v obchodě nenabízíme
     "varsity-bomber-jacket": { published: false },
     "rbm-discography": { published: false },
+    // Red Box Music – Brand + Decibel: černá výšivka dB je nejlíp vidět na bílé
+    "rbm-db-polo-w": { published: true, presentation: { defaultColor: "White", colorOrder: ["White", "Sport Grey"] } },
     // ---- West Coast Mess: logo trička (přidaná v Printfulu 2026-12-19), bez alba → WCM Essentials ----
     "wcm-classic-gold-1717": { published: true, presentation: { defaultColor: "Black", fallbackColor: "Pepper", colorOrder: ["Black", "Pepper", "True Navy", "Moss"] } },
     "wcm-classic-gold-1717-ii": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Crimson", colorOrder: ["Red", "Crimson", "Brick", "Berry", "Wine", "Grape", "Espresso", "Hemp", "Blue Spruce", "Denim", "Navy", "Graphite"] } },
