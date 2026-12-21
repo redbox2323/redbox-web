@@ -29,6 +29,24 @@ SLUGS = {
  "6b265604b78ac8": "wcm-glitch-amber-emb-trucker-6606",
  "6b2657d34a4727": "wcm-glitch-original-emb-dad-hat-104-1018",
  "6b264bee3528e6": "wcm-glitch-original-mug",
+ # Red Box Music – Brand + Decibel (12/2026); zdvojené kopie v Printfulu (511182841, 511198907, 511202571, 511203384, 511203470) na web nejdou
+ "6b290a52ec6d72": "rbm-square-hoodie",
+ "6b2909f34f6058": "rbm-vinyl-hoodie",
+ "6b290e8d0dd8e2": "rbm-redbox-tee",
+ "6b290f20976544": "rbm-block-cap",
+ "6b290f8020bd46": "rbm-db-cap",
+ "6b29106b02fe66": "rbm-redbox-tee-w",
+ "6b2910e09d30e4": "rbm-square-tote",
+ "6b29121fa0f381": "rbm-square-mug",
+ "6b29129f842bb9": "rbm-decibel-tee",
+ "6b2914c4bc0db7": "rbm-vu-crew",
+ "6b29155cbee435": "rbm-level-beanie",
+ "6b2915c2748e09": "rbm-decibel-bottle",
+ "6b29170fe91c49": "rbm-square-zip",
+ "6b2917e85a0261": "rbm-db-zip",
+ "6b29192bd559d5": "rbm-db-polo-w",
+ "6b29189a778014": "rbm-square-polo",
+ "6b291abf034a35": "rbm-vu-mug",
 }
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
@@ -164,6 +182,24 @@ M = {
  "rbm-grandpa-tee-t": ("red-box-music","kids","Tee","Grandpa's Songs Toddler Tee","Toddler tee with Grandpa and his guitar."),
  "rbm-grandpa-baby": ("red-box-music","kids","Bodysuit","Grandpa's Songs Baby Bodysuit","Soft baby bodysuit with Grandpa and his guitar."),
  "rbm-discography": ("red-box-records","acc","Poster","Discography 2025–2026 Poster","Every Red Box cover from 2025–2026 on one A2 poster."),
+ # Red Box Music – Brand + Decibel
+ "rbm-square-hoodie": ("red-box-music","unisex","Hoodie","Red Box Square Hoodie","Premium pullover hoodie with the red box square logo printed on the front."),
+ "rbm-vinyl-hoodie": ("red-box-music","unisex","Hoodie","Vinyl dB Hoodie","Premium pullover hoodie with the red dB vinyl mark printed on the front."),
+ "rbm-redbox-tee": ("red-box-music","unisex","Tee","Red Box Tee","Garment-dyed heavyweight tee with the red box wordmark across the chest."),
+ "rbm-redbox-tee-w": ("red-box-music","women","Tee","Red Box Women's Tee","Relaxed women's tee with a small red box wordmark printed on the left chest."),
+ "rbm-decibel-tee": ("red-box-music","unisex","Tee","Decibel Oversized Tee","Heavy faded oversized tee with the Decibel vinyl artwork printed on the front."),
+ "rbm-vu-crew": ("red-box-music","unisex","Sweatshirt","+3 dB Sweatshirt","Premium crewneck with the +3 dB VU meter printed on the front."),
+ "rbm-square-zip": ("red-box-music","unisex","Hoodie","Red Box Square Zip Hoodie","Premium zip hoodie with the red box square logo printed on the left chest."),
+ "rbm-db-zip": ("red-box-music","unisex","Hoodie","dB Zip Hoodie","Heavy blend zip hoodie with a small red dB mark printed on the left chest."),
+ "rbm-square-polo": ("red-box-music","unisex","Polo","Red Box Embroidered Polo","Premium pique polo with the red box square logo embroidered on the left chest."),
+ "rbm-db-polo-w": ("red-box-music","women","Polo","dB Embroidered Women's Polo","Women's pique polo with the dB mark embroidered on the left chest in black thread."),
+ "rbm-block-cap": ("red-box-music","acc","Cap","Red Block Embroidered Cap","Classic dad cap with a red box block embroidered on the front."),
+ "rbm-db-cap": ("red-box-music","acc","Cap","dB Embroidered Cap","Classic dad cap with the dB mark embroidered on the front in red thread."),
+ "rbm-level-beanie": ("red-box-music","acc","Beanie","Level Embroidered Beanie","Organic ribbed beanie with the rising level meter embroidered on the cuff in red and white."),
+ "rbm-square-tote": ("red-box-music","acc","Bag","Red Box Square Tote","Organic cotton tote bag with the big red box square logo."),
+ "rbm-square-mug": ("red-box-music","acc","Mug","Red Box Square Mug","Glossy white ceramic mug with the red box square logo."),
+ "rbm-vu-mug": ("red-box-music","acc","Mug","+3 dB Mug","Glossy black ceramic mug with the +3 dB VU meter."),
+ "rbm-decibel-bottle": ("red-box-music","acc","Bottle","Decibel Water Bottle","Black stainless steel water bottle with the Decibel vinyl artwork."),
  # Red Box Records
  "BOMBER": ("red-box-records","unisex","Jacket","Varsity Bomber Jacket","Black varsity bomber jacket with the Red Box logo on the back."),
  # auto (sync.py) – zkontroluj název a popis
@@ -251,4 +287,8 @@ SKIP = {
  511007939: ["Navy Blazer", "Military Green"],
  510851603: ["Black", "Black Heather", "Forest", "Lilac", "Maroon", "Team Purple"],
  510942252: ["Black", "Navy Blazer", "Vintage Black", "Forest Green"],
+ 511203157: ["Black", "Navy"],  # rbm-db-polo-w: černá výšivka na černé / tmavě modré není vidět
+ 511191947: ["Midnight"],       # rbm-redbox-tee: černý nápis na tmavě modré
+ 511202651: ["Cardinal Red"],   # rbm-db-zip: červený potisk na červené
+ 511201739: ["Red"],            # rbm-square-zip: červený čtverec na červené
 }

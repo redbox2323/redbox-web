@@ -9,7 +9,7 @@ import io, json, os, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 from shots import SHOTS, OVERRIDE, STARRED, ART
-from meta import SKIP
+from meta import SKIP, SLUGS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -250,7 +250,8 @@ def main():
     todo = []
     for p in pages('/store/products'):
         m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])
-        if m and m.group(1) in only: todo.append((p, m.group(1)))
+        slug = m.group(1) if m else SLUGS.get(p.get('external_id'))   # produkty ze šablon: slug přes SLUGS v meta.py
+        if slug in only: todo.append((p, slug))
     missing = set(only) - {s for _, s in todo}
     if missing: raise SystemExit('not in the store: ' + ', '.join(sorted(missing)))
     src = open(MEDIA, encoding='utf-8').read()

@@ -20,6 +20,7 @@ SHOTS = {
  367: {'model': (W, 'Front'), 'life': ('Flat Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  382: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  19: {'back': ('Default', 'Handle on Left'), 'right': ('Lifestyle 2', 'Handle on Right'), 'life': ('Environment', 'Office environment'), 'life2': ('Lifestyle 3', 'Handle on Right')},   # motiv je jen na straně s uchem vpravo
+ 692: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': (M, 'Left Front'), 'right': ('Ghost', 'Right'), 'life': ("Women's Lifestyle", 'Front')},
  713: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Back'), 'left': (W, 'Left'), 'right': ('Ghost', 'Right'), 'life': ("Women's Lifestyle", 'Front')},
  1686: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front')},
  1678: {},
