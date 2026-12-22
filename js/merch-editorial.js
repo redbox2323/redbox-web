@@ -89,6 +89,22 @@ window.MERCH_EDITORIAL = {
       "red-box-records": { title: "Red Box Records", text: "The label's own pieces: the varsity bomber and every cover from 2025–2026 on one poster.", image: "assets/artists/red-box-music-hero.jpg" },
     },
   },
+  // ---- STEJNÝ KUS, JINÁ BARVA POTISKU / NITĚ → jedna karta s výběrem ----
+  // Pravidlo (Ludek 22. 12. 2026): stejný výrobek, motiv, umístění i barvy látky a liší se jen barva potisku nebo nitě = jedna skupina.
+  // Produkty zůstávají samostatné (vlastní slug, ceny, sklad, Printful); spojuje se jen zobrazení. První položka = výchozí.
+  // title = společný název bez barvy, label = "Thread" (výšivka) / "Print" (potisk). Kontrola a hledání nových dvojic: node tools/merch/check-print-colors.mjs
+  printColors: [
+    { title: "LS 01 Embroidered Cap", label: "Thread", items: [
+      { slug: "ls-box-white-emb-cap-6245cm", name: "White", hex: "#ffffff" }, { slug: "ls-box-grey-emb-cap-6245cm", name: "Grey", hex: "#7d8790" }] },
+    { title: "WCM W Embroidered Vintage Cap", label: "Thread", items: [
+      { slug: "wcm-w-gold-emb-cap-18-1248", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-w-black-emb-cap-18-1248", name: "Black", hex: "#111111" }] },
+    { title: "WCM Glitch Embroidered Tee", label: "Thread", items: [
+      { slug: "wcm-glitch-gold-emb-5082", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-black-emb-5082", name: "Black", hex: "#111111" }] },
+    { title: "WCM Glitch Embroidered Zip Hoodie", label: "Thread", items: [
+      { slug: "wcm-glitch-gold-zip-ls14003", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-white-zip-ls14003", name: "White", hex: "#ffffff" }] },
+    { title: "WCM Glitch Embroidered Trucker Cap", label: "Thread", items: [
+      { slug: "wcm-glitch-amber-emb-trucker-6606", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-original-emb-trucker-6606", name: "Red Block", hex: "linear-gradient(135deg,#e3b51c 50%,#d71920 50%)" }] },
+  ],
   products: {
     // Red Box Records (label) zatím v obchodě nenabízíme
     "varsity-bomber-jacket": { published: false },

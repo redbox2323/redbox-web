@@ -8,6 +8,9 @@ Cena = náklad varianty v Printfulu bez DPH × 1,21 (DPH) × 1,30 (30 %), nahoru
 
 Produkty v Printfulu se stejným `#slugem` na konci názvu jsou na webu jeden produkt (`merge.py`, test `test_merge.py`). Barva se mezi nimi nesmí opakovat.
 
+Stejný kus a motiv v jiné barvě potisku nebo nitě má vlastní slug; na webu se spojí do jedné karty s výběrem přes `printColors` v `js/merch-editorial.js`.
+Kontrola a hledání dalších dvojic: `node tools/merch/check-print-colors.mjs`.
+
 ## Fotky (mockups.py)
 
 `PRINTFUL_API_TOKEN=… python3 tools/merch/mockups.py --only slug1,slug2` vygeneruje pro každou barvu hlavní fotku s průhledným pozadím

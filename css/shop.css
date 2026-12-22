@@ -333,3 +333,7 @@ body.fp-open{overflow:hidden}
   .fside .fp-show{display:inline-flex}
   .fside .fp-ft{position:sticky;bottom:0;z-index:4}
 }
+/* výběr barvy potisku / nitě */
+.prod .pcr{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 12px/1.2 var(--mono);color:var(--mute)}
+.prod .pcr b{color:var(--paper);font-weight:500}
+.prod .pcr .swatches{flex:none}
