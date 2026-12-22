@@ -101,9 +101,17 @@ window.MERCH_EDITORIAL = {
     { title: "WCM Glitch Embroidered Tee", label: "Thread", items: [
       { slug: "wcm-glitch-gold-emb-5082", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-black-emb-5082", name: "Black", hex: "#111111" }] },
     { title: "WCM Glitch Embroidered Zip Hoodie", label: "Thread", items: [
-      { slug: "wcm-glitch-gold-zip-ls14003", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-white-zip-ls14003", name: "White", hex: "#ffffff" }] },
+      { slug: "wcm-glitch-gold-zip-ls14003", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-white-zip-ls14003", name: "White", hex: "#ffffff" },
+      { slug: "wcm-glitch-red-zip-ls14003", name: "Red", hex: "#c8202a" }, { slug: "wcm-glitch-black-zip-ls14003", name: "Black", hex: "#111111" }] },
     { title: "WCM Glitch Embroidered Trucker Cap", label: "Thread", items: [
       { slug: "wcm-glitch-amber-emb-trucker-6606", name: "Gold", hex: "#e3b51c" }, { slug: "wcm-glitch-original-emb-trucker-6606", name: "Red Block", hex: "linear-gradient(135deg,#e3b51c 50%,#d71920 50%)" }] },
+    // Barvy látky se shodují jen zčásti (Ludek 22. 12. 2026: spojit taky); po změně barvy potisku se nabídnou jen barvy, které k ní existují
+    { title: "WCM Glitch Women's Hoodie", label: "Print", items: [
+      { slug: "wcm-glitch-black-w-sasw035", name: "Black", hex: "#111111" }, { slug: "wcm-glitch-white-w-sasw035", name: "White", hex: "#ffffff" }, { slug: "wcm-glitch-amber-w-sasw035", name: "Amber", hex: "linear-gradient(135deg,#f0a63a,#f6dc3c)" }] },
+    { title: "WCM Calm Down Tee", label: "Print", items: [
+      { slug: "wcm-calm-white-3001", name: "White", hex: "#ffffff" }, { slug: "wcm-calm-black-3001", name: "Black", hex: "#111111" }] },
+    { title: "WCM Glitch Embroidered Beanie", label: "Thread", items: [
+      { slug: "wcm-glitch-original-emb-beanie-1501kc", name: "Red Block", hex: "linear-gradient(135deg,#e3b51c 50%,#d71920 50%)" }, { slug: "wcm-glitch-black-emb-beanie-1501kc", name: "Black", hex: "#111111" }] },
   ],
   products: {
     // Red Box Records (label) zatím v obchodě nenabízíme
