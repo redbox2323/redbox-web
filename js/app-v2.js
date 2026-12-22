@@ -692,7 +692,7 @@
       '<div class="tt">' + esc(t.title) + "</div>" +
       (t.lyrics ? '<button class="cz-lyr" type="button" aria-expanded="false">Text</button>' : "<span></span>") + '<div class="d">' + dur(t.duration) + "</div>" +
       (t.lyrics ? '<div class="cz-text" hidden>' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") +
-        '<a class="more" href="#/lyrics/album/' + r.slug + "?t=" + id + '">Celý zpěvník alba →</a></div>' : "") + "</li>";
+        '<a class="more" href="#/lyrics/album/' + r.slug + '">Celý zpěvník alba →</a></div>' : "") + "</li>";
   };
   const czAlbum = (r, i) => {
     const d = (CZ.albums || {})[r.slug] || ["", ""], SHOW = 5, tr = r.tracks;
@@ -942,7 +942,8 @@
   const lyrCount = (r) => r.tracks.filter((t) => t.lyrics).length;
   let lyrIndex = null;
   const buildLyrIndex = () => (lyrIndex = lyrIndex || R.flatMap((r) => r.tracks.filter((t) => t.lyrics).map((t) => ({ r, t, ft: fold(t.title), fl: fold(t.lyrics) }))));
-  const lyrUrl = (r, t) => "#/lyrics/album/" + r.slug + (t ? "?t=" + t.spotify : "");
+  // píseň s textem má vlastní stránku; skladba bez textu (instrumentálka) vede na texty celé desky
+  const lyrUrl = (r, t) => "#/lyrics/album/" + r.slug + (t && t.lyrics ? "?t=" + t.spotify : "");
   const mark = (text, ftext, q) => {
     const i = ftext.indexOf(q); if (i < 0) return esc(text);
     return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
@@ -972,14 +973,14 @@
     if (!ids.length) { const lists = A.map((a) => a.popular.slice()); for (let i = 0; i < 10 && ids.length < 30; i++) lists.forEach((l) => l[i] && ids.push(l[i])); }
     return ids.map(findTrack).filter((f) => f && f.t.lyrics).slice(0, 10);
   };
-  // levé menu: umělec > alba > skladby; klik na album rovnou otevře jeho texty, u otevřeného alba je seznam skladeb
-  const lyrSide = (cur) => '<details class="lyr-side" open><summary>Artists & albums</summary><nav>' + A.map((a) => {
+  // levé menu: umělec > alba > skladby; klik na album otevře texty celé desky, klik na skladbu její stránku (song = otevřená píseň)
+  const lyrSide = (cur, song) => '<details class="lyr-side" open><summary>Artists & albums</summary><nav>' + A.map((a) => {
     const albums = lyrAlbums().filter((r) => r.artist === a.slug); if (!albums.length) return "";
     const open = cur && cur.artist === a.slug;
     return '<details class="ls-a"' + (open ? " open" : "") + "><summary>" + esc(a.name) + "<small>" + albums.length + "</small></summary><ul>" + albums.map((r) => {
       const on = cur && cur.slug === r.slug;
-      return '<li class="ls-al' + (on ? " open on" : "") + '"><a class="ls-tog" href="' + lyrUrl(r) + '"' + (on ? ' aria-current="page"' : "") + ">" + esc(r.title) + "<small>" + relYear(r) + "</small></a>" +
-        (on ? '<ol class="ls-t">' + r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '"' + (on ? ' data-jump="' + t.spotify + '"' : "") + (t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol>" : "") + "</li>";
+      return '<li class="ls-al' + (on ? " open on" : "") + '"><a class="ls-tog" href="' + lyrUrl(r) + '"' + (on && !song ? ' aria-current="page"' : "") + ">" + esc(r.title) + "<small>" + relYear(r) + "</small></a>" +
+        (on ? '<ol class="ls-t">' + r.tracks.map((t) => '<li><a href="' + lyrUrl(r, t) + '" data-song="' + t.spotify + '"' + (t === song ? ' class="cur" aria-current="page"' : t.lyrics ? "" : ' class="no"') + ">" + esc(t.title) + "</a></li>").join("") + "</ol>" : "") + "</li>";
     }).join("") + "</ul></details>";
   }).join("") + "</nav></details>";
 
@@ -1002,8 +1003,33 @@
       '<div style="height:100px"></div></div>';
   };
 
+  const lyrText = (t) => '<div class="lyrics-text">' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") + "</div>";
+  // plovoucí lišta (po odscrollování hlavičky): název, výběr písně, předchozí / další, velikost písma
+  const lyrBar = (r, a, tracks) => '<div class="nowbar" id="nowbar" aria-hidden="true"><div class="wrap nb-in"><img src="' + r.cover + '" alt=""><span class="nb-t"><b id="nbTitle"></b><i>' + esc(r.title) + " · " + esc(a.name) + "</i></span>" +
+    '<label class="nb-sel"><span class="sr">Go to song</span><select id="nbSel">' + tracks.map((t) => '<option value="' + t.spotify + '">' + (r.tracks.indexOf(t) + 1) + ". " + esc(t.title) + "</option>").join("") + "</select></label>" +
+    '<button class="ib" id="nbPrev" aria-label="Previous song">↑</button><button class="ib" id="nbNext" aria-label="Next song">↓</button>' +
+    '<button class="ib" id="fsDown" aria-label="Smaller text">A−</button><button class="ib" id="fsUp" aria-label="Larger text">A+</button></div></div>';
+
+  // jedna píseň = jedna stránka (/lyrics/album/<deska>/<píseň>), stejný obsah jako P.song ve worker/seo.js
+  pages.song = (r, t) => {
+    const a = artist(r.artist), l = r.tracks.filter((x) => x.lyrics), k = l.indexOf(t), p = l[k - 1], n = l[k + 1], cs = isCz(r);
+    return '<div class="wrap"><header class="lyr-album-head song-head"><a href="' + lyrUrl(r) + '" class="lah-cover"><img src="' + r.cover + '" alt="' + esc(r.title) + '"></a><div>' +
+      '<span class="kicker red"><a href="#/lyrics">Lyrics</a> · <a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></span>" +
+      '<h1 class="display h2"' + (cs ? ' lang="cs"' : "") + ">" + esc(t.title) + "</h1>" +
+      '<p class="muted">Track ' + (r.tracks.indexOf(t) + 1) + ' on <a href="#/release/' + r.slug + '">' + esc(r.title) + "</a> (" + relYear(r) + ")" + (t.duration ? " · " + dur(t.duration) : "") + (feats(t).length ? " · feat. " + esc(feats(t).join(", ")) : "") + "</p>" +
+      '<div class="row"><button class="btn red small" data-play-track="' + t.spotify + '"><span class="tri"></span>Play</button>' +
+      '<button class="btn small" data-link="' + t.spotify + '">Copy link</button><button class="btn small" data-copy="' + t.spotify + '">Copy text</button></div></div></header>' +
+      '<div class="lyr-layout">' + lyrSide(r, t) + '<div class="lyr-main">' + lyrBar(r, a, l) +
+      '<article class="song solo" id="t-' + t.spotify + '"' + (cs ? ' lang="cs"' : "") + ">" + lyrText(t) + "</article>" +
+      '<nav class="lyr-pn" aria-label="Songs">' + (p ? '<a href="' + lyrUrl(r, p) + '"><small>← Previous song</small><b>' + esc(p.title) + "</b></a>" : "<span></span>") +
+      (n ? '<a class="nx" href="' + lyrUrl(r, n) + '"><small>Next song →</small><b>' + esc(n.title) + "</b></a>" : "") + "</nav>" +
+      (l.length > 1 ? '<p class="lyr-all"><a class="btn small" href="' + lyrUrl(r) + '">All lyrics from ' + esc(r.title) + "</a></p>" : "") +
+      '</div></div><div style="height:100px"></div></div>';
+  };
+
   pages.lyricsAlbum = (slug, params) => {
     const r = release(slug); if (!r) return pages.notfound();
+    const one = params.get("t") && r.tracks.find((t) => t.spotify === params.get("t") && t.lyrics); if (one) return pages.song(r, one);
     const a = artist(r.artist), fts = [...new Set(r.tracks.flatMap(feats))];
     return '<div class="wrap"><header class="lyr-album-head"><a href="#/release/' + r.slug + '" class="lah-cover"><img src="' + r.cover + '" alt=""></a><div>' +
       '<span class="kicker red"><a href="#/lyrics">Lyrics</a> · <a href="#/lyrics?artist=' + a.slug + '">' + esc(a.name) + "</a></span>" +
@@ -1011,16 +1037,12 @@
       '<p class="muted">' + r.type + " · " + relYear(r) + " · " + lyrCount(r) + " of " + r.tracks.length + " lyrics" + (fts.length ? " · feat. " + esc(fts.join(", ")) : "") + "</p>" +
       '<div class="row"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Play album</button><a class="btn small" href="#/release/' + r.slug + '">Release page</a></div></div></header>' +
       '<div class="lyr-layout">' + lyrSide(r) + '<div class="lyr-main">' +
-      '<nav class="lyr-tnav" aria-label="Tracks">' + r.tracks.map((t, i) => '<a href="' + lyrUrl(r, t) + '" data-jump="' + t.spotify + '"' + (t.lyrics ? "" : ' class="no"') + ">" + (i + 1) + ". " + esc(t.title) + "</a>").join("") + "</nav>" +
-      '<div class="nowbar" id="nowbar" aria-hidden="true"><div class="wrap nb-in"><img src="' + r.cover + '" alt=""><span class="nb-t"><b id="nbTitle"></b><i>' + esc(r.title) + " · " + esc(a.name) + "</i></span>" +
-        '<label class="nb-sel"><span class="sr">Jump to song</span><select id="nbSel">' + r.tracks.map((t, i) => '<option value="' + t.spotify + '">' + (i + 1) + ". " + esc(t.title) + "</option>").join("") + "</select></label>" +
-        '<button class="ib" id="nbPrev" aria-label="Previous song">↑</button><button class="ib" id="nbNext" aria-label="Next song">↓</button>' +
-        '<button class="ib" id="fsDown" aria-label="Smaller text">A−</button><button class="ib" id="fsUp" aria-label="Larger text">A+</button></div></div>' +
-      r.tracks.map((t, i) => '<article class="song" id="t-' + t.spotify + '"><header><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div><h2>" + esc(t.title) + "</h2>" +
+      lyrBar(r, a, r.tracks) +
+      r.tracks.map((t, i) => '<article class="song" id="t-' + t.spotify + '"><header><span class="sn">' + String(i + 1).padStart(2, "0") + "</span><div><h2>" + (t.lyrics ? '<a href="' + lyrUrl(r, t) + '">' + esc(t.title) + "</a>" : esc(t.title)) + "</h2>" +
         (feats(t).length ? '<small class="muted">feat. ' + esc(feats(t).join(", ")) + "</small>" : "") + "</div>" +
         '<div class="sa"><button class="ib play" data-play-track="' + t.spotify + '" aria-label="Play ' + esc(t.title) + '">▶</button>' +
         (t.lyrics ? '<button class="ib" data-copy="' + t.spotify + '">Copy text</button><button class="ib" data-link="' + t.spotify + '">Copy link</button>' : "") + "</div></header>" +
-        (t.lyrics ? '<div class="lyrics-text">' + t.lyrics.split(/\n\s*\n/).map((s) => "<p>" + esc(s.trim()) + "</p>").join("") + "</div>" : '<p class="soon">' + (r.instrumental || t.instrumental || /instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
+        (t.lyrics ? lyrText(t) : '<p class="soon">' + (r.instrumental || t.instrumental || /instrumental/i.test(t.title) ? "Instrumental" : "Lyrics coming soon.") + "</p>") + "</article>").join("") +
       (() => { const list = lyrAlbums(), k = list.indexOf(r), p = list[k - 1], n = list[k + 1];
         return '<nav class="lyr-pn">' + (p ? '<a href="' + lyrUrl(p) + '"><small>← Previous album</small><b>' + esc(p.title) + "</b></a>" : "<span></span>") +
           (n ? '<a class="nx" href="' + lyrUrl(n) + '"><small>Next album →</small><b>' + esc(n.title) + "</b></a>" : "") + "</nav>"; })() +
@@ -1028,8 +1050,17 @@
   };
 
   // chování stránek s texty
+  // levé menu drží při přechodu mezi písněmi pozici i rozbalené umělce
+  let sideKeep = null;
+  const keepSide = () => { const s = $(".lyr-side"); sideKeep = s && { top: s.scrollTop, open: [...s.querySelectorAll(".ls-a")].map((d) => d.open) }; };
   function bindLyrics(params) {
-    const side = $(".lyr-side"); if (side && matchMedia("(max-width:900px)").matches) side.open = false;
+    const side = $(".lyr-side");
+    if (side && matchMedia("(max-width:900px)").matches) side.open = false;
+    else if (side) {
+      if (sideKeep) { side.querySelectorAll(".ls-a").forEach((d, i) => { if (sideKeep.open[i]) d.open = true; }); side.scrollTop = sideKeep.top; }
+      const c = side.querySelector(".ls-t .cur") || side.querySelector(".ls-al.on");
+      if (c) { const b = c.getBoundingClientRect(), s = side.getBoundingClientRect(); if (b.top < s.top || b.bottom > s.bottom) side.scrollTop += b.top - s.top - s.height / 3; }
+    }
     const qi = $("#lyrQ");
     if (qi) {
       let tm;
@@ -1057,21 +1088,23 @@
     let curI = 0;
     const setCur = (i) => {
       curI = i; const s = songs[i]; if (!s) return;
-      $("#nbTitle").textContent = String(i + 1).padStart(2, "0") + "  " + s.querySelector("h2").textContent;
-      sel.value = s.id.slice(2);
+      const f = findTrack(s.id.slice(2)), r = release(H().split("?")[0].split("/")[3]) || f.r, n = r.tracks.findIndex((t) => t.spotify === f.t.spotify);
+      $("#nbTitle").textContent = String(n + 1).padStart(2, "0") + "  " + f.t.title;
+      sel.value = f.t.spotify;
     };
-    const go = (i) => { if (songs[i]) { songs[i].scrollIntoView({ behavior: "smooth", block: "start" }); setUrl(H().split("?")[0] + "?t=" + songs[i].id.slice(2)); } };
-    $("#nbPrev").addEventListener("click", () => go(curI - 1));
-    $("#nbNext").addEventListener("click", () => go(curI + 1));
-    sel.addEventListener("change", () => go(songs.findIndex((s) => s.id === "t-" + sel.value)));
+    // na stránce písně lišta přepíná stránky, na stránce alba posouvá
+    const solo = songs[0].classList.contains("solo"), opts = [...sel.options].map((o) => o.value);
+    const open = (id) => { if (id) go(H().split("?")[0] + "?t=" + id); };
+    const jumpTo = (i) => { if (songs[i]) songs[i].scrollIntoView({ behavior: "smooth", block: "start" }); };
+    const step = (d) => (solo ? open(opts[sel.selectedIndex + d]) : jumpTo(curI + d));
+    $("#nbPrev").addEventListener("click", () => step(-1));
+    $("#nbNext").addEventListener("click", () => step(1));
+    if (solo) { $("#nbPrev").textContent = "←"; $("#nbNext").textContent = "→"; $("#nbPrev").disabled = opts[0] === songs[0].id.slice(2); $("#nbNext").disabled = opts[opts.length - 1] === songs[0].id.slice(2); }
+    sel.addEventListener("change", () => (solo ? open(sel.value) : jumpTo(songs.findIndex((s) => s.id === "t-" + sel.value))));
     const onBar = () => { const show = head.getBoundingClientRect().bottom < 70; bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); };
     window.addEventListener("scroll", onBar, { passive: true }); onBar(); setCur(0);
-    const jump = (id, smooth) => { const el = document.getElementById("t-" + id); if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); };
-    document.querySelectorAll("[data-jump]").forEach((l) => l.addEventListener("click", (e) => {
-      e.preventDefault(); jump(l.dataset.jump, true);
-      setUrl(H().split("?")[0] + "?t=" + l.dataset.jump);
-    }));
-    const tid = params.get("t"); if (tid) setTimeout(() => jump(tid, false), 30);
+    // skladba bez textu nemá stránku: na stránce alba se k ní jen posune
+    if (!solo) document.querySelectorAll(".ls-t a.no").forEach((l) => l.addEventListener("click", (e) => { const el = document.getElementById("t-" + l.dataset.song); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); } }));
     const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTimeout(() => (b.textContent = o), 1400); };
     document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
       const f = findTrack(b.dataset.copy);
@@ -1082,14 +1115,13 @@
       try { await navigator.clipboard.writeText(url); flash(b, "Link copied ✓"); } catch (_) { flash(b, "Copy failed"); }
     }));
     // zvýraznění aktuální skladby v menu
-    if ("IntersectionObserver" in window) {
-      const navs = [...document.querySelectorAll("[data-jump]")];
+    if (!solo && "IntersectionObserver" in window) {
+      const navs = [...document.querySelectorAll("[data-song]")];
       const spy = new IntersectionObserver((es) => es.forEach((e) => {
         if (!e.isIntersecting) return;
         const id = e.target.id.slice(2);
-        navs.forEach((n) => n.classList.toggle("cur", n.dataset.jump === id));
+        navs.forEach((n) => n.classList.toggle("cur", n.dataset.song === id));
         setCur(songs.indexOf(e.target));
-        const c = document.querySelector(".lyr-tnav .cur"); if (c && c.parentElement.scrollWidth > c.parentElement.clientWidth) c.parentElement.scrollTo({ left: c.offsetLeft - 16, behavior: "smooth" });
       }), { rootMargin: "-30% 0px -60% 0px" });
       songs.forEach((s) => spy.observe(s));
     }
@@ -2061,6 +2093,25 @@
 
   // ---------- router ----------
   let lastPage = null, lastFrom = null;
+  // titulky jsou v js/titles.js, stejné používá i server (worker/seo.js)
+  function pageTitle(name, id, sub, params) {
+    const T = window.RB_TITLES; if (!T) return "Red Box Records"; // staré náhledy designu titles.js nenačítají
+    const r = name === "release" ? release(id) : name === "lyrics" && id === "album" ? release(sub) : null, a = r ? artist(r.artist) : name === "artist" ? artist(id) : null;
+    if (name === "release") return r ? T.release(r, a) : T.notfound();
+    if (name === "artist") return a ? T.artist(a) : T.notfound();
+    if (name === "releases") return T.releases(artist(params.get("artist") || ""), params.get("type") || "all");
+    if (name === "lyrics") {
+      if (id !== "album") return T.lyrics();
+      if (!r) return T.notfound();
+      const t = r.tracks.find((x) => x.lyrics && x.spotify === params.get("t"));
+      return t ? T.song(t, r, a) : T.lyricsAlbum(r, a);
+    }
+    if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
+    if (name === "contact") return id === "about" ? T.about() : T.contact();
+    if (name === "cz") return T.cz(window.CZ);
+    if (name === "product") return T.product(pdp.p && pdp.p.slug === sub ? pdp.p.title : "");
+    return T[name] ? T[name]() : T.notfound();
+  }
   function route() {
     const raw = H().replace(/^#\/?/, "");
     const [path, qs] = raw.split("?");
@@ -2075,17 +2126,19 @@
     clearInterval(heroTimer); document.onkeydown = null;
     document.body.classList.toggle("is-home", name === "home");
     document.body.classList.toggle("is-cz", name === "cz");
+    keepSide();
     main.innerHTML = pages[name](arg, params, sub);
     if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     const navKey = { release: "releases", artist: "artists", post: "home", news: "home", product: "shop" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
-    const t = { home: "", releases: "Releases", release: id && release(id) ? release(id).title : "", artists: "Artists", artist: id && artist(id) ? artist(id).name : "", news: "News", post: "News", lyrics: "Lyrics", shop: "Merch", product: pdp.p && pdp.p.slug === sub ? pdp.p.title + " — Merch" : "Merch", contact: "Contact", cz: (window.CZ && CZ.title) || "Česky" }[name];
-    document.title = (t ? t + " — " : "") + "Red Box Records";
+    document.title = pageTitle(name, id, sub, params);
+    // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
+    if (lastPage) { const c = document.querySelector('link[rel="canonical"]'); if (c) c.remove(); }
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
     if (window.gtag) gtag("event", "page_view", { page_location: location.origin + toUrl(raw), page_title: document.title });
     // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
-    if (!qs || name !== lastPage || name === "home" || name === "product" || (name === "lyrics" && params.get("t"))) window.scrollTo(0, 0);
+    if (!qs || name !== lastPage || name === "home" || name === "product" || (name === "lyrics" && params.get("t"))) window.scrollTo({ top: 0, behavior: name === "lyrics" ? "instant" : "auto" }); // mezi písněmi hned nahoru, bez plynulého posunu
     lastFrom = lastPage; lastPage = name;
     if (name === "contact" && id) { const el = document.getElementById(id === "about" ? "about" : "ab-team"); if (el) el.scrollIntoView({ block: "start" }); }
     if (photoObs) document.querySelectorAll(".ab-photo").forEach((el) => photoObs.observe(el));
