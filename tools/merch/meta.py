@@ -48,6 +48,8 @@ SLUGS = {
  "6b29189a778014": "rbm-square-polo",
  "6b292f56d50e38": "rbm-vu-mug",   # nový návrh 21. 12. (511221525); kopie 511219627 (nízká cena) a 511203562 (logo z jedné strany) na web nejdou
 }
+# Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM); přehled skladu je nehlásí jako nové
+IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627]
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
  "wcm-glitch-chest-m2580",

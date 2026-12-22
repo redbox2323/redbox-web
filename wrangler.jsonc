@@ -8,8 +8,8 @@
     // "/" jde přes worker kvůli textům pro vyhledávače (worker/seo.js); ostatní soubory se servírují rovnou
     "run_worker_first": ["/api/*", "/"]
   },
-  // Sklad merche (worker/stock.js): každou hodinu další dávka produktů z Printfulu, v pondělí v 6:00 UTC přehled e-mailem
-  "triggers": { "crons": ["15 * * * *", "0 6 * * 1"] },
+  // Sklad merche (worker/stock.js): každých 10 minut další dávka produktů z Printfulu; "* * 1" je v Cloudflare neděle: 6:00 UTC e-mail, když je o čem rozhodnout
+  "triggers": { "crons": ["5-55/10 * * * *", "0 6 * * 1"] },
   "kv_namespaces": [{ "binding": "MERCH_STOCK", "id": "93b39533fc584c86a2ab453648fe1ac1" }],
   // Kontaktní formulář: posílá přes Cloudflare Email Routing na ověřenou adresu (Email Routing > Destination addresses)
   "send_email": [

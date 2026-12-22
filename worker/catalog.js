@@ -21,7 +21,7 @@ export const SHIP_COUNTRIES = [
 export const DEFAULT_STATE = { US: "NY", CA: "ON", AU: "NSW" };
 // Sklad (worker/stock.js): produkty, u kterých web hlídá stav skladu v Printfulu: "all" = všechny, nebo seznam slugů.
 export const STOCK_WATCH = "all";
-// Kolik produktů se zkontroluje při jednom spuštění (limit dotazů workeru); cron běží každou hodinu.
+// Kolik produktů se zkontroluje při jednom spuštění (limit dotazů workeru); cron běží každých 10 minut (celé kolo asi 3 hodiny).
 export const STOCK_CHUNK = 12;
 // Region výroby, podle kterého se bere stav skladu v katalogu Printfulu (EU = výroba pro Evropu).
 export const STOCK_REGION = "EU";

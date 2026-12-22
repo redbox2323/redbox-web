@@ -17,8 +17,11 @@ a záběr na modelu. Polohu motivu bere z Printfulu. Spouští se před `build.p
 
 Web ukazuje jen varianty, které Printful právě vyrobí (`GET /api/stock`), a těsně před platbou to ověří znovu.
 Hlídá všechny produkty (`STOCK_WATCH = "all"` v `worker/catalog.js`), region `STOCK_REGION`, hranice „dlouho mimo sklad“ `LONG_OUT_DAYS`.
-Cron (wrangler.jsonc): každou hodinu zkontroluje dalších `STOCK_CHUNK` produktů (limit dotazů workeru, celé kolo ~5 h),
-v pondělí v 6:00 UTC pošle přehled na `CONTACT_TO`. Náhled přehledu: `/api/stock-report`. Snímek je v KV `MERCH_STOCK`.
+Cron (wrangler.jsonc): každých 10 minut zkontroluje dalších `STOCK_CHUNK` produktů (limit dotazů workeru, celé kolo ~3 h),
+v neděli v 6:00 UTC pošle na `CONTACT_TO` e-mail, jen když je o čem rozhodnout. Celý přehled: `/api/stock-report`. Snímek je v KV `MERCH_STOCK`.
+
+Produkty se s Printfulem párují přes ID ve `worker/printful-ids.js` (píše `build.py`), ne podle external_id: ručně založené tam mají náhodný kód.
+Kopie, které na web nejdou, patří do `IGNORE` v `meta.py`.
 
 ## Nové produkty jedním příkazem (sync.py)
 

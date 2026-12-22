@@ -1,7 +1,7 @@
 // Cloudflare Worker: statický web (ASSETS) + /api/checkout (Stripe) + /api/stripe-webhook (-> Printful).
 // Tajné proměnné (wrangler secret / dashboard > Settings > Variables):
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PRINTFUL_API_TOKEN, PRINTFUL_STORE_ID
-// KV MERCH_STOCK (snímek skladu, worker/stock.js). Cron: každou hodinu další dávka produktů, v pondělí přehled e-mailem.
+// KV MERCH_STOCK (snímek skladu, worker/stock.js). Cron: každých 10 minut další dávka produktů, jednou týdně e-mail, když je o čem rozhodnout.
 // Běžné proměnné (wrangler.jsonc "vars"): EUR_CZK (kurz pro dopravu), PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
 import { SHIP_COUNTRIES, DEFAULT_STATE } from "./catalog.js";
@@ -224,7 +224,7 @@ const orderItems = (m) => m.items
 
 const pfStore = (env) => (env.PRINTFUL_STORE_ID ? { "X-PF-Store-Id": String(env.PRINTFUL_STORE_ID) } : {});
 
-// Náhled týdenního přehledu skladu (stejný text jako e-mail; jen veřejné informace o merchi)
+// Celý přehled skladu (e-mailem chodí jen část k rozhodnutí; jen veřejné informace o merchi)
 async function stockReportPage(env) {
   if (!env.PRINTFUL_API_TOKEN) return json({ error: "PRINTFUL_API_TOKEN not set" }, 503);
   const snap = (await loadSnap(env)) || (await updateStock(env));
