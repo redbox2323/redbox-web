@@ -19,7 +19,7 @@ for (const u of urls) { const [s, t] = await get(u); if (s !== 200 || !t.include
 const d = {}; new Function("window", fs.readFileSync(path.join(root, "js/data.js"), "utf8"))(d);
 const bad = (...x) => { fail++; console.log("CHYBA deska", ...x); };
 for (const r of d.RELEASES) {
-  for (const x of [r, r.cs].filter(Boolean)) { if ((x.about || "").length > 160) bad(r.slug, "about přes 160 znaků"); if ((x.metaDesc || "").length > 158) bad(r.slug, "metaDesc přes 158 znaků"); }
+  for (const x of [r, r.cs].filter(Boolean)) { if ((x.about || "").length > 240) bad(r.slug, "about přes 240 znaků"); if ((x.about || "").length > 160 && !x.metaDesc) bad(r.slug, "delší about potřebuje metaDesc"); if ((x.metaDesc || "").length > 158) bad(r.slug, "metaDesc přes 158 znaků"); }
   const en = (await get("/release/" + r.slug))[1], [cst, cs] = await get("/cs/release/" + r.slug);
   if ((cst === 200) !== !!(r.lang === "cs" && r.cs)) bad(r.slug, "česká verze", cst);
   if (cst === 200) for (const h of [en, cs]) if (!h.includes('hreflang="cs" href="https://redboxrecords.com/cs/release/' + r.slug + '"') || !h.includes('hreflang="en" href="https://redboxrecords.com/release/' + r.slug + '"')) bad(r.slug, "hreflang");

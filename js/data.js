@@ -1366,12 +1366,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "Small encounters, unexpected connections and everything left unsaid. Intimate alternative pop about the ordinary moments that bring us closer.",
-    "aboutLong": "Connections is a 2026 alternative pop album by Ludwig Smith. On the surface, its twelve songs are simple love stories: two people on the last train, a call to make when you get home, windows lighting up across the city. Underneath runs one of the most basic human needs, the longing to connect. The album moves from chance meetings, attraction and intimacy towards a deeper connection with ourselves, with others, with the world and with something larger than us.",
-    "metaDesc": "Connections by Ludwig Smith: twelve intimate alternative pop songs about chance encounters, attraction and the human need to feel close to someone.",
-    "genres": [
-      "Alternative Pop"
-    ],
+    "about": "Melodic alternative indie rock with an intimate acoustic sound. Twelve stories of love and intimacy exploring the universal human desire for connection.",
+    "aboutLong": "Connections is a 2026 alternative indie rock album by Ludwig Smith. On the surface, its twelve songs are simple love stories: two people on the last train, a call to make when you get home, windows lighting up across the city. Underneath runs one of the most basic human needs, the longing to connect. The album moves from chance meetings, attraction and intimacy towards a deeper connection with ourselves, with others, with the world and with something larger than us.",
+    "genres": ["Alternative", "Indie Rock"],
     "tracks": [
       {
         "title": "Same Time",
@@ -1495,13 +1492,10 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "West Coast hip-hop meets heavy bass and raw emotion. Sharp words, restless beats and the soulful voice of Maisha Ray. Anger with a human heart.",
+    "about": "A collage of live DJ sessions with Malik Reed and Maisha Ray, blending experimental hip-hop, dub and industrial electronics. Minimal, punchy lyrics confront greed, digital manipulation, hypocrisy and collective responsibility.",
+    "metaDesc": "Live DJ sessions with Malik Reed and Maisha Ray: experimental hip-hop, dub and industrial electronics confronting greed, manipulation and hypocrisy.",
     "aboutLong": "I'm Angry is a raw DJ set by Malik Reed and Maisha Ray of West Coast Mess, built as a collage of live performances, heavy beats and short, hard-hitting lyrics. Its twelve tracks push back against hypocrisy, manipulation, double standards, consumerism and human indifference. The anger is never there for its own sake. It comes from frustration with today's world, and from knowing that we all share the responsibility for how it looks.",
-    "metaDesc": "I'm Angry by West Coast Mess feat. Maisha Ray: a raw West Coast hip-hop album against hypocrisy, manipulation, double standards and indifference.",
-    "genres": [
-      "Hip-Hop",
-      "Rap"
-    ],
+    "genres": ["Experimental Hip-Hop", "Dub", "Industrial"],
     "tracks": [
       {
         "title": "I'm Angry",
@@ -1779,7 +1773,7 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "Intimate Americana and guitar-driven storytelling from the Pacific Northwest. Songs about the things we carry and the people we hold close.",
+    "about": "Raw, emotionally charged Americana exploring the human cost of war, the wounds soldiers bring home and the pain passed from fathers to sons. A reflection on loyalty, conscience and the true meaning of courage.",
     "aboutLong": "Friendly fire is a military term for being hit by your own side. Taylor Milles takes it home, to the pain we cause each other in the name of love, duty or higher ideals. The thirteen songs on this 2026 album deal with war and coming home, fathers and sons, trauma handed down through generations and what courage really means. The sound is raw Americana between country, folk and rock. The focus stays on people, not on politics.",
     "metaDesc": "Friendly Fire by Taylor Milles: thirteen raw Americana songs about war, coming home, fathers and sons, and the wounds we cause the people we love.",
     "genres": [
@@ -1919,8 +1913,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Alternative"],
-    "about": "Moody alternative songs for late nights and quiet mornings. Twelve honest tracks about distance, routine and the silence after love fades.",
+    "genres": ["Alternative Rock", "Indie Rock"],
+    "about": "Guitar-driven alternative rock with retro indie and punk influences. A raw, melancholic exploration of disillusionment, burnout, depression and the search for human connection.",
+    "metaDesc": "Guitar-driven alternative rock with retro indie and punk influences. Raw, melancholic songs about burnout, depression and the search for human connection.",
     "tracks": [
       {
         "title": "Signal Lost",
@@ -2082,7 +2077,8 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Hip-Hop", "Rap"],
-    "about": "Dark hip-hop inspired by Orwell's 1984. Telescreens, Newspeak and Room 101 in fourteen tracks about surveillance, propaganda and control.",
+    "about": "Dark, dystopian hip-hop inspired by George Orwell's 1984. Fourteen tracks exploring surveillance, propaganda, manufactured truth, obedience and the erosion of individual freedom.",
+    "metaDesc": "Dark, dystopian hip-hop inspired by George Orwell's 1984. Fourteen tracks about surveillance, propaganda, obedience and the loss of individual freedom.",
     "tracks": [
       {
         "title": "1984 Again",
@@ -2347,8 +2343,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Breakbeat", "Electronic"],
-    "about": "Dreamy breakbeat electronica for night drives and headphones. Weightless moods, few words and love somewhere between waking and dreaming.",
+    "genres": ["Electronica", "Breakbeat", "Trip-Hop"],
+    "about": "Atmospheric electronica blending breakbeat, trip-hop and hypnotic textures. A journey beyond the visible world, exploring consciousness, dreams and the unknown.",
+    "metaDesc": "Atmospheric electronica blending breakbeat, trip-hop and hypnotic textures. A journey beyond the visible world, into consciousness, dreams and the unknown.",
     "tracks": [
       {
         "title": "Unseen Worlds",
@@ -2474,8 +2471,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Country", "Americana"],
-    "about": "Peaceful country and Americana for long drives and open skies. Gravel roads, small towns and the quiet pride of belonging.",
+    "genres": ["Americana", "Country"],
+    "about": "Expansive Americana celebrating the American landscape, freedom and belonging. Songs about the land that shapes us, the places we call home and the quiet dignity of everyday life.",
+    "metaDesc": "Expansive Americana celebrating the American landscape, freedom and belonging. Songs about the land that shapes us and the places we call home.",
     "tracks": [
       {
         "title": "Open Land Wide Sky",
@@ -2601,8 +2599,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Hip-Hop", "Rap"],
-    "about": "Sharp hip-hop for an age of algorithms, panic and empty notifications. Dark humour, social commentary and a reason to keep dancing.",
+    "genres": ["Alternative Hip-Hop", "Electronic"],
+    "about": "Alternative hip-hop and experimental electronics exploring anxiety, information overload, fragmented attention and human disconnection. Heavy beats, dark humour and moments of unexpected tenderness.",
+    "metaDesc": "Alternative hip-hop and experimental electronics about anxiety, information overload and disconnection. Heavy beats, dark humour and unexpected tenderness.",
     "tracks": [
       {
         "title": "Don't Shoot the Messenger",
@@ -3321,8 +3320,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Dance", "Pop"],
-    "about": "Dance-pop for neon cities and late nights. Fireworks, silent discos and coffee at midnight, with a bittersweet glow under the beat.",
+    "genres": ["Dream Pop", "Indie Electronic", "House"],
+    "about": "A vibrant fusion of dream pop, indie electronic, soft house and acoustic folk. Playful, romantic and euphoric, with a touch of melancholy beneath the rhythm.",
     "tracks": [
       {
         "title": "Turn the Lights On",
@@ -3464,8 +3463,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Country", "Americana"],
-    "about": "Warm country songs about family, faith and hard work. A father's hands, a Bible on the table and grandma's pie that never lasts the night.",
+    "genres": ["Americana", "Country"],
+    "about": "Warm, heartfelt Americana about family in its broadest sense. Songs of love, faith, friendship, shared work and the bonds that connect generations and communities.",
+    "metaDesc": "Warm, heartfelt Americana about family in its broadest sense. Songs of love, faith, friendship, shared work and the bonds that connect generations.",
     "tracks": [
       {
         "title": "With My Family",
@@ -3731,7 +3731,8 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Hip-Hop", "Rap"],
-    "about": "Hard-hitting protest rap about broken systems, borders and burning cities. Anger that slowly turns into focus, courage and love.",
+    "about": "Hard-hitting protest rap combining rock energy, heavy bass and electronic beats. A confrontation with war, violence, abuse of power and social division, driven by anger, courage and humanity.",
+    "metaDesc": "Hard-hitting protest rap with rock energy, heavy bass and electronic beats. A confrontation with war, violence, abuse of power and social division.",
     "tracks": [
       {
         "title": "This Is War",
@@ -3895,8 +3896,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Pop"],
-    "about": "Warm, poetic pop about love in all its forms. Summer light, small fairy tales and a gentle reminder: whatever you do, let it be love.",
+    "genres": ["Indie Pop", "Folk"],
+    "about": "Poetic indie pop blending acoustic folk, warm electronics and expressive melodies. Stories of love, imagination and the extraordinary beauty of ordinary moments.",
+    "metaDesc": "Poetic indie pop blending acoustic folk, warm electronics and expressive melodies. Stories of love, imagination and the beauty of ordinary moments.",
     "tracks": [
       {
         "title": "Golden Girl",
@@ -4036,8 +4038,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Country", "Folk"],
-    "about": "Honest country and folk about work, fatherhood and the things men rarely say out loud. Black coffee, old tools, half a tank and a full heart.",
+    "genres": ["Folk Rock", "Americana"],
+    "about": "Earthy folk rock and Americana exploring what it means to be a man, a father and a partner. Songs about responsibility, vulnerability, integrity and the quiet strength found in everyday life.",
+    "metaDesc": "Earthy folk rock and Americana about what it means to be a man, a father and a partner. Songs of responsibility, vulnerability and quiet strength.",
     "tracks": [
       {
         "title": "Back to the Man",
@@ -4319,7 +4322,8 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Hip-Hop", "Rap"],
-    "about": "Raw street rap without metaphors. Overdue rent, anxiety, sleepless nights and survival, told straight with nothing cleaned up.",
+    "about": "Raw, uncompromising hip-hop about everyday survival, financial pressure, anxiety, sleepless nights and personal struggles. Real stories without filters, romanticisation or easy answers.",
+    "metaDesc": "Raw, uncompromising hip-hop about everyday survival, money, anxiety and sleepless nights. Real stories without filters, romanticisation or easy answers.",
     "tracks": [
       {
         "title": "No Metaphors",
@@ -4609,7 +4613,7 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Neo-Soul", "Hip-Hop"],
-    "about": "A late-night neo-soul mix celebrating loud, powerful and unapologetic women.",
+    "about": "A nocturnal blend of neo-soul and hip-hop celebrating female strength, independence, confidence and freedom of expression.",
     "tracks": [
       {
         "title": "Queens of the Night - Neo-Soul Mix",
@@ -4646,7 +4650,8 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Deep House", "Hip-Hop"],
-    "about": "Playful deep house with a hip-hop wink. A dance-floor celebration of big, confident women.",
+    "about": "Playful deep house with a hip-hop attitude. A humorous, unapologetic dance-floor celebration of curvy women, body confidence and attraction beyond conventional beauty standards.",
+    "metaDesc": "Playful deep house with a hip-hop attitude. A humorous, unapologetic dance-floor celebration of curvy women and body confidence.",
     "tracks": [
       {
         "title": "I Like ‘Em Big - Deep House Mix",
@@ -4682,8 +4687,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Country", "Americana"],
-    "about": "Soul-searching Americana about faith, doubt and old ghosts. A long walk through dust and shadows towards the light.",
+    "genres": ["Folk Rock", "Blues", "Americana"],
+    "about": "An introspective concept album blending atmospheric folk rock, blues and Americana. A spiritual journey through solitude, doubt, guilt and forgiveness towards self-discovery, hope and inner peace.",
+    "metaDesc": "An introspective concept album blending folk rock, blues and Americana. A spiritual journey through solitude, doubt and forgiveness towards inner peace.",
     "tracks": [
       {
         "title": "Revelation",
@@ -4842,7 +4848,8 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Hip-Hop", "Rap"],
-    "about": "A West Coast hip-hop ode to strong women who never back down. Two versions: Extended and Man's View.",
+    "about": "A West Coast hip-hop tribute to strong, independent women who refuse to back down. Two versions, Extended and Man's View, offer different perspectives on the same theme.",
+    "metaDesc": "A West Coast hip-hop tribute to strong, independent women who refuse to back down. In two versions, Extended and Man's View.",
     "tracks": [
       {
         "title": "Finest on Pine - Extended",
@@ -5035,8 +5042,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Pop"],
-    "about": "Romantic pop for new beginnings. Open-hearted love songs about finally arriving after a long road, with a little rain on the way.",
+    "genres": ["Dream Pop", "Electronic", "Ballads"],
+    "about": "Melodic dream pop and electronic ballads exploring love as a transformative force. A journey through longing, vulnerability, healing and emotional awakening.",
     "tracks": [
       {
         "title": "Getting Better",
@@ -5293,8 +5300,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Hip-Hop", "Rap"],
-    "about": "Thirteen modern sins, thirteen hip-hop tracks. Greed, envy, vanity and fake filters, served with attitude, bite and a mirror.",
+    "genres": ["Hip-Hop", "Funk", "Electronic"],
+    "about": "Thirteen tracks exploring the modern faces of human weakness. Hip-hop, funk and electronic beats meet biting satire about greed, envy, vanity, hypocrisy and moral corruption.",
+    "metaDesc": "Hip-hop, funk and electronic beats meet biting satire. Thirteen tracks about modern human weakness: greed, envy, vanity, hypocrisy and moral corruption.",
     "tracks": [
       {
         "title": "Less is More (Greed)",
@@ -5575,7 +5583,7 @@ window.RELEASES = [
       "url": ""
     },
     "genres": ["Hip-Hop", "Rap"],
-    "about": "Hip-hop about fame, pride and a fallen hero. The radio edit of a track from the album 13 Deadly Sins.",
+    "about": "Sharp, satirical hip-hop exploring fame, ego, power and the downfall of a public idol. A radio edit of the track from 13 Deadly Sins.",
     "tracks": [
       {
         "title": "Don't Puff, Daddy - Radio Edit",
@@ -5611,8 +5619,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Hip-Hop", "Electronic"],
-    "about": "One strange prescription, five remixes. Trippy hip-hop drifting through dark, ambient, trip-hop and house versions.",
+    "genres": ["Hip-Hop", "Trip-Hop", "House"],
+    "about": "One strange prescription, five remixes. Psychedelic hip-hop reimagined through dark electronic textures, ambient soundscapes, trip-hop rhythms and house grooves.",
+    "metaDesc": "One strange prescription, five remixes. Psychedelic hip-hop reimagined through dark electronics, ambient soundscapes, trip-hop rhythms and house grooves.",
     "tracks": [
       {
         "title": "Take Half Twice a Day! - Explicit Remix",
@@ -5680,8 +5689,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Pop", "Ballads"],
-    "about": "Heartfelt pop love songs and ballads, from the first smile to the last goodbye. For anyone in love, missing someone or starting over.",
+    "genres": ["Pop", "Rock", "Electronic"],
+    "about": "Heartfelt pop, melodic rock and atmospheric electronics. Twelve songs exploring the many faces of love, from first encounters and desire to separation, hope and devotion.",
+    "metaDesc": "Heartfelt pop, melodic rock and atmospheric electronics. Twelve songs about the many faces of love, from first encounters to separation, hope and devotion.",
     "tracks": [
       {
         "title": "Strange Little Bugs",
@@ -5805,8 +5815,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Country", "Americana"],
-    "about": "Rough-edged country for highways, small-town nights and tired hands. Songs about love, loss, open roads and the way back home.",
+    "genres": ["Country", "Folk", "Blues", "Roots Rock"],
+    "about": "A vibrant blend of country, folk, blues and roots rock inspired by the landscapes and people of America. Stories of love, loss, freedom, hard work and the enduring search for home.",
+    "metaDesc": "Country, folk, blues and roots rock inspired by the landscapes and people of America. Stories of love, loss, freedom, hard work and the search for home.",
     "tracks": [
       {
         "title": "Lost Girl",
@@ -5944,8 +5955,9 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "genres": ["Hip-Hop", "Blues"],
-    "about": "Laid-back hip-hop with the blues, straight from Long Beach. Cheap sunglasses, bar stools, bad decisions and a beer with the moon.",
+    "genres": ["Hip-Hop", "Blues", "Funk", "Soul"],
+    "about": "Laid-back West Coast hip-hop infused with blues, funk and soul. Stories of friendship, street life, bad decisions, restless dreams and the bittersweet absurdity of everyday life in Long Beach.",
+    "metaDesc": "Laid-back West Coast hip-hop infused with blues, funk and soul. Stories of friendship, street life, bad decisions and restless dreams in Long Beach.",
     "tracks": [
       {
         "title": "Heaven Ain’t for Quitters",
