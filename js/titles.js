@@ -14,7 +14,14 @@
       if (!a) return "Releases — discography" + end;
       return a.name + " — " + (type === "albums" ? "albums" : type === "singles" ? "singles & eps" : "releases") + " (discography)" + end;
     },
-    release: function (r, a) { return r.title + " — " + a.name + " (" + r.type + ", " + year(r) + ")" + end; },
+    // lang "cs" = česká verze české desky (/cs/release/x), r.cs.tag = čím ji lidé hledají („české písničky pro děti“)
+    release: function (r, a, lang) {
+      if (lang === "cs") return r.title + " – " + ((r.cs && r.cs.tag) || "texty a hudba") + " | " + a.name;
+      return r.title + " — " + a.name + " (" + r.type + ", " + year(r) + ")" + end;
+    },
+    // jedna věta o desce bez popisu (automatická novinka, úvodní stránka)
+    releaseLine: function (r, a) { return r.type + " by " + a.name + ", " + r.tracks.length + (r.tracks.length === 1 ? " track." : " tracks."); },
+    newsTitle: function (r) { return r.title + " – Out Now"; },
     lyrics: function () { return "Lyrics — all songs" + end; },
     // texty celé desky: „album“ v titulku ji odliší od titulní písně se stejným názvem
     lyricsAlbum: function (r, a) {

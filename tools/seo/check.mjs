@@ -15,6 +15,17 @@ const env = { ASSETS: { fetch: async (req) => { let p = new URL(req.url).pathnam
 const get = async (u) => { const r = await seo(new Request("https://redboxrecords.com" + u), env); return r ? [r.status, await r.text()] : [0, ""]; };
 const urls = [...(await get("/sitemap.xml"))[1].matchAll(/<loc>https:\/\/redboxrecords.com([^<]*)<\/loc>/g)].map((m) => m[1]);
 for (const u of urls) { const [s, t] = await get(u); if (s !== 200 || !t.includes('class="seo-static"')) { fail++; console.log("CHYBA", u, s); } }
+// desky: popisy se vejdou do výsledku hledání, česká a anglická verze na sebe odkazují
+const d = {}; new Function("window", fs.readFileSync(path.join(root, "js/data.js"), "utf8"))(d);
+const bad = (...x) => { fail++; console.log("CHYBA deska", ...x); };
+for (const r of d.RELEASES) {
+  for (const x of [r, r.cs].filter(Boolean)) { if ((x.about || "").length > 160) bad(r.slug, "about přes 160 znaků"); if ((x.metaDesc || "").length > 158) bad(r.slug, "metaDesc přes 158 znaků"); }
+  const en = (await get("/release/" + r.slug))[1], [cst, cs] = await get("/cs/release/" + r.slug);
+  if ((cst === 200) !== !!(r.lang === "cs" && r.cs)) bad(r.slug, "česká verze", cst);
+  if (cst === 200) for (const h of [en, cs]) if (!h.includes('hreflang="cs" href="https://redboxrecords.com/cs/release/' + r.slug + '"') || !h.includes('hreflang="en" href="https://redboxrecords.com/release/' + r.slug + '"')) bad(r.slug, "hreflang");
+}
+for (const n of d.NEWS) if (n.release && !d.RELEASES.some((r) => r.slug === n.release)) bad("novinka", n.slug, "neznámá deska");
+if ((await get("/news/r-connections"))[0] !== 301) bad("/news/r-… nepřesměruje");
 const { PRODUCTS } = await import(pathToFileURL(path.join(root, "worker/products.js")).href);
 const w = {}; for (const f of ["merch", "merch-editorial"]) new Function("window", fs.readFileSync(path.join(root, "js", f + ".js"), "utf8"))(w);
 let offers = 0;

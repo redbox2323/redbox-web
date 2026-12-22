@@ -22,7 +22,7 @@ assets/           obaly desek, fotky umělců, merch
 | `#/releases` | celá diskografie, filtr podle umělce a typu (alba / singly & EP) |
 | `#/release/<slug>` | detail desky: tracklist s přehráváním, odkazy na služby, nákup downloadu |
 | `#/artists`, `#/artist/<slug>` | profil: bio, populární skladby, diskografie, „Appears on“ (featy) |
-| `#/news` | novinky – ruční posty + **automaticky každé nové vydání** („Out now…“) |
+| `#/news` | novinky – ruční posty + **automaticky každé nové vydání** („Název – Out Now“, odkaz vede rovnou na desku) |
 | `#/lyrics` | texty písní, filtr podle umělce; z profilu umělce vede odkaz |
 | `#/shop` | merch s výběrem velikosti a tlačítkem Koupit |
 | `#/links` | rozcestník na sociální sítě labelu i umělců |
@@ -39,7 +39,8 @@ Do `RELEASES` v `js/data.js` přidej položku (stačí zkopírovat existující)
 - `tracks` – skladby: `title`, `spotify` (ID skladby), `duration` (sekundy), `feat`, `lyrics`, `preview`
 - `links` – přímé odkazy na Apple Music, Amazon, YouTube, Bandcamp, Tidal, Deezer. **Když je pole prázdné**, tlačítko vede na vyhledávání dané služby, takže nic není rozbité. Ikona „+“ (všechny obchody) se zobrazí, jen když vyplníš `links.all` – odkaz z DistroKidu (HyperFollow) pro dané album.
 - `buy` – `price` a `url` pro prodej downloadu (když `url` chybí, box se nezobrazí)
-- `about` – volitelný text o desce
+- `about` – krátký popis pod tlačítky (120–160 znaků), `aboutLong` – delší text „About the album“ pod seznamem skladeb (350–600 znaků), `metaDesc` – popis do vyhledávačů (do 158 znaků), `genres` – žánry
+- česká deska (`"lang": "cs"`): totéž česky v `cs` (`about`, `aboutLong`, `metaDesc`, `tag` = konec českého titulku). Deska pak má dvě adresy: `/release/<slug>` anglicky a `/cs/release/<slug>` česky, s přepínačem na stránce
 
 Deska se sama objeví v Releases, na profilu umělce, na úvodu (pokud je nejnovější) i v News.
 
@@ -93,7 +94,7 @@ Web je SPA s hash adresami (`#/artist/...`), které roboti bez JavaScriptu nevid
 | Adresa | Obsah v HTML |
 |---|---|
 | `/`, `/artists`, `/artist/<slug>`, `/releases?artist=<slug>` | úvod, umělci, celé bio (intro, story, backstage), diskografie |
-| `/releases`, `/release/<slug>` | deska, popis, tracklist |
+| `/releases`, `/release/<slug>`, `/cs/release/<slug>` | deska, popis, tracklist; české desky i česky |
 | `/lyrics`, `/lyrics/album/<slug>`, `/lyrics/album/<slug>/<píseň>` | texty písní (celé album i každá píseň zvlášť) |
 | `/news`, `/news/<slug>`, `/contact`, `/about`, `/cz` | novinky, About Us, česká stránka |
 | `/sitemap.xml`, `/robots.txt` | seznam všech adres pro Google/Bing |

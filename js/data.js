@@ -453,7 +453,15 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "Red Box Music returns to the dance floor with Love in Loops, a new album exploring the many forms of love, desire and human connection. Created in collaboration with Malik Reed of West Coast Mess, the album blends alternative dance, UK house and melodic techno with deep basslines, hypnotic rhythms, unexpected electronic textures and soaring melodies.",
+    "about": "Twelve tracks. One continuous pulse. Alternative dance, UK house and melodic techno exploring love and desire, with Malik Reed of West Coast Mess.",
+    "aboutLong": "Love in Loops is a 2026 electronic dance album by Red Box Music, created with Malik Reed of the Los Angeles collective West Coast Mess. Its twelve interconnected tracks blend alternative dance, UK house, indie electronic and melodic techno. Deep basslines, minimalist arrangements and contrasting male and female voices explore attraction, intimacy, vulnerability and human connection. The album unfolds like a continuous DJ mix and ends with its hypnotic title track.",
+    "metaDesc": "Love in Loops by Red Box Music: a 12-track alternative dance album blending UK house and melodic techno, made with Malik Reed of West Coast Mess.",
+    "genres": [
+      "Alternative Dance",
+      "UK House",
+      "Melodic Techno",
+      "Electronic"
+    ],
     "tracks": [
       {
         "title": "Shake Shake",
@@ -578,7 +586,18 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "Czech alternative songs for grown-ups. Absurd humour, uncomfortable truths and the little tragedies of everyday life, played by a small, spirited band.",
+    "aboutLong": "Jak se mi to mohlo stát?! (How Could This Happen to Me?!) is a 2026 album by Red Box Music, sung in Czech. Its twelve songs look at adult life from its most absurd side. A rider can't believe his horse won't get up. A Wild West train ambush turns out to be a dream on a slow local train. The jokes are dry, the truths underneath are less comfortable, and the music is played by a small, real band with big musical ideas.",
+    "metaDesc": "Jak se mi to mohlo stát?! by Red Box Music: twelve alternative songs in Czech for grown-ups, full of absurd humour and the small tragedies of everyday life.",
+    "genres": [
+      "Alternative"
+    ],
+    "cs": {
+      "about": "Písně pro starší a pokročilé. Absurdní humor, nepohodlné pravdy a malé životní tragédie. Velké hudební nápady, malá skutečná kapela.",
+      "aboutLong": "Album Jak se mi to mohlo stát?! vydala Red Box Music v roce 2026. Dvanáct českých písní se dívá na dospělý život z té absurdnější strany. Jezdec nechce uvěřit, že jeho kůň už nevstane. Přepadení vlaku na Divokém západě se rozplyne v obyčejném českém couráku. Humor je suchý, pravdy pod ním občas nepohodlné a hraje malá skutečná kapela, která se nebojí velkých hudebních nápadů.",
+      "metaDesc": "Jak se mi to mohlo stát?! od Red Box Music: dvanáct českých písní pro starší a pokročilé. Absurdní humor, nepohodlné pravdy a malé životní tragédie.",
+      "tag": "české písně pro dospělé"
+    },
     "tracks": [
       {
         "title": "Jak se mi to mohlo stát?",
@@ -703,7 +722,13 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "An instrumental playground of electronic beats, eccentric melodies and mischievous machines. A little Berlin, a little madness, a lot of fun.",
+    "aboutLong": "Sex with the Machine is a 2026 instrumental electronic album by Red Box Music. Across thirteen tracks, humans and machines flirt, argue and play together. Titles such as Technik, Junge, komm and Ich liebe dich nod to Berlin, while Electric Habibi and Lazy Monster wander off in directions of their own. There are no lyrics to explain the joke. The beats, the eccentric melodies and the machines tell the story themselves.",
+    "metaDesc": "Sex with the Machine by Red Box Music: thirteen instrumental electronic tracks full of playful beats, eccentric melodies and a little Berlin madness.",
+    "genres": [
+      "Electronic",
+      "Instrumental"
+    ],
     "tracks": [
       {
         "title": "Let's Have Some",
@@ -836,7 +861,18 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "A Czech children's album celebrating the changing seasons, curious animals and the extraordinary adventures hiding in ordinary things.",
+    "aboutLong": "Ta jarní obloha (That Spring Sky) is an album of Czech children's songs by Red Box Music, first released in 2017 and remastered in 2026. Sixteen songs and one instrumental lead from the spring sky all the way to the winter one. On the way, children meet a sparrow, a fox and a greedy frog, watch tractors, combine harvesters and firefighters at work, jump in puddles and look for a little star called Nanao.",
+    "metaDesc": "Ta jarní obloha by Red Box Music: Czech children's songs about the seasons, animals and big machines. First released in 2017, remastered in 2026.",
+    "genres": [
+      "Children's Music"
+    ],
+    "cs": {
+      "about": "Od jarní oblohy až k té zimní. Písničky o zvířatech, lidech, strojích a malých dobrodružstvích, která se vejdou do jednoho roku.",
+      "aboutLong": "Ta jarní obloha je album českých písniček pro děti od Red Box Music. Poprvé vyšlo v roce 2017, v roce 2026 dostalo nový remaster. Šestnáct písniček a jedna instrumentální skladba vedou od jarní oblohy až k té zimní. Děti cestou potkají vrabčáka, lišku i chamtivou žábu, uvidí při práci traktor, kombajny a hasiče, vyzkoušejí kaluže a najdou hvězdičku Nanao.",
+      "metaDesc": "Ta jarní obloha od Red Box Music: české písničky pro děti o ročních obdobích, zvířatech, traktoru, kombajnech a hasičích. Album z roku 2017, remaster 2026.",
+      "tag": "české písničky pro děti"
+    },
     "tracks": [
       {
         "title": "Ta jarní obloha",
@@ -1001,7 +1037,18 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "A little boy, a big world and twelve Czech songs filled with imagination, gentle humour and the unexpected logic of childhood.",
+    "aboutLong": "Zatoulal se chlapeček (A Little Boy Wandered Off) is an album of Czech children's songs by Red Box Music, first released in 2014 and remastered in 2026. Its twelve songs and one instrumental see the world the way a small child does. There is a little drummer, a bear, a cockatoo and a whale, bread and butter, popcorn, a Lotus Seven and a tablet that is very hard to put down. Parents get a song of their own too.",
+    "metaDesc": "Zatoulal se chlapeček by Red Box Music: twelve Czech children's songs full of imagination and gentle humour. First released in 2014, remastered in 2026.",
+    "genres": [
+      "Children's Music"
+    ],
+    "cs": {
+      "about": "Jeden malý kluk, jeden velký svět a dvanáct písniček plných fantazie, laskavého humoru a překvapivé dětské logiky.",
+      "aboutLong": "Zatoulal se chlapeček je album českých písniček pro děti od Red Box Music. Poprvé vyšlo v roce 2014, v roce 2026 dostalo nový remaster. Dvanáct písniček a jedna instrumentální skladba se dívají na svět očima malého kluka. Potkáte bubeníčka, medvěda, kakadu i velrybu, dojde na chleba s máslem, popcorn, Lotus Seven a tablet, který se tak těžko odkládá. Vlastní písničku mají i rodiče.",
+      "metaDesc": "Zatoulal se chlapeček od Red Box Music: dvanáct českých písniček pro děti plných fantazie a laskavého humoru. Album z roku 2014, remaster 2026.",
+      "tag": "české písničky pro děti"
+    },
     "tracks": [
       {
         "title": "Zatoulal se chlapeček",
@@ -1134,7 +1181,18 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "A wind-up toy, a little green hippo and a music box. Real toys from a child's bedroom come to life in sixteen original Czech tracks.",
+    "aboutLong": "Hudba hraček (The Music of Toys) is a collection of Czech children's songs by Red Box Music, inspired by real toys from one child's bedroom. A wind-up toy waits for somebody to turn its key, a little green hippo rattles for the youngest listeners and a music box thinks very highly of itself. A hedgehog, an earthworm, building blocks and a lullaby join them. First released in 2015, the album has sixteen tracks and was remastered in 2026.",
+    "metaDesc": "Hudba hraček (The Music of Toys) by Red Box Music: Czech children's songs inspired by real toys, from a wind-up toy to a little green hippo rattle.",
+    "genres": [
+      "Children's Music"
+    ],
+    "cs": {
+      "about": "Hračka na klíček, zelený hrošík nebo hrací skříňka. Šestnáct skladeb inspirovaných skutečnými hračkami z jednoho dětského pokoje.",
+      "aboutLong": "Všechno začalo u skutečných hraček z jednoho dětského pokoje. Hračka na klíček čeká, až ji někdo natáhne, zelený hrošík chrastí nejmenším pro radost a hrací skříňka si o sobě myslí, že je ze všech nejchytřejší. Přidá se ježek se žížalou, kostičky i uspávanka. Hudba hraček je album českých písniček pro děti od Red Box Music. Poprvé vyšlo v roce 2015, má šestnáct skladeb a v roce 2026 dostalo nový remaster.",
+      "metaDesc": "Hudba hraček od Red Box Music: české písničky o hračkách pro děti. Hračka na klíček, zelený hrošík i hrací skříňka. Album z roku 2015, remaster 2026.",
+      "tag": "české písničky o hračkách"
+    },
     "tracks": [
       {
         "title": "Klíček",
@@ -1291,7 +1349,12 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "Small encounters, unexpected connections and everything left unsaid. Intimate alternative pop about the ordinary moments that bring us closer.",
+    "aboutLong": "Connections is a 2026 alternative pop album by Ludwig Smith. On the surface, its twelve songs are simple love stories: two people on the last train, a call to make when you get home, windows lighting up across the city. Underneath runs one of the most basic human needs, the longing to connect. The album moves from chance meetings, attraction and intimacy towards a deeper connection with ourselves, with others, with the world and with something larger than us.",
+    "metaDesc": "Connections by Ludwig Smith: twelve intimate alternative pop songs about chance encounters, attraction and the human need to feel close to someone.",
+    "genres": [
+      "Alternative Pop"
+    ],
     "tracks": [
       {
         "title": "Same Time",
@@ -1415,7 +1478,13 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "West Coast hip-hop meets heavy bass and raw emotion. Sharp words, restless beats and the soulful voice of Maisha Ray. Anger with a human heart.",
+    "aboutLong": "I'm Angry is a raw DJ set by Malik Reed and Maisha Ray of West Coast Mess, built as a collage of live performances, heavy beats and short, hard-hitting lyrics. Its twelve tracks push back against hypocrisy, manipulation, double standards, consumerism and human indifference. The anger is never there for its own sake. It comes from frustration with today's world, and from knowing that we all share the responsibility for how it looks.",
+    "metaDesc": "I'm Angry by West Coast Mess feat. Maisha Ray: a raw West Coast hip-hop album against hypocrisy, manipulation, double standards and indifference.",
+    "genres": [
+      "Hip-Hop",
+      "Rap"
+    ],
     "tracks": [
       {
         "title": "I'm Angry",
@@ -1563,7 +1632,13 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "A delicate meeting of soul and electronica. Maisha Ray captures fleeting moments, quiet emotions and the elusive magic of everyday life.",
+    "aboutLong": "Magic Fragments is a 2026 album by Maisha Ray: twelve musical snapshots inspired by her time in Paris. Chance meetings, scents, light and small city details stay with you long after they are gone, from a coffee ring on the table to the last metro and five minutes of rain. Intimate, feminine songwriting meets French musical elegance and contemporary alternative electronica. Maisha calls this new style Soft Electric Poetry.",
+    "metaDesc": "Magic Fragments by Maisha Ray: twelve soul and electronica snapshots inspired by Paris, chance encounters and the quiet magic of everyday life.",
+    "genres": [
+      "Soul",
+      "Electronica"
+    ],
     "tracks": [
       {
         "title": "Morning Sign",
@@ -1687,7 +1762,15 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "Intimate Americana and guitar-driven storytelling from the Pacific Northwest. Songs about the things we carry and the people we hold close.",
+    "aboutLong": "Friendly fire is a military term for being hit by your own side. Taylor Milles takes it home, to the pain we cause each other in the name of love, duty or higher ideals. The thirteen songs on this 2026 album deal with war and coming home, fathers and sons, trauma handed down through generations and what courage really means. The sound is raw Americana between country, folk and rock. The focus stays on people, not on politics.",
+    "metaDesc": "Friendly Fire by Taylor Milles: thirteen raw Americana songs about war, coming home, fathers and sons, and the wounds we cause the people we love.",
+    "genres": [
+      "Americana",
+      "Folk",
+      "Country",
+      "Rock"
+    ],
     "tracks": [
       {
         "title": "Raised on a Flag",
@@ -1944,7 +2027,13 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "A Czech song about finding what matters most in everything around us: in the scent of summer, in falling snow and in every flower.",
+    "metaDesc": "V květině (In a Flower) by Red Box Music: a 2026 single sung in Czech about finding what matters most in everything around us, even in a single flower.",
+    "cs": {
+      "about": "Jedna píseň o tom, že to nejdůležitější je všude kolem nás. Ve vůni léta, ve sněhové vločce i v každé květině.",
+      "metaDesc": "V květině od Red Box Music: český singl z roku 2026 o tom, že to nejdůležitější je všude kolem nás. Ve vůni léta, ve sněhové vločce i v každé květině.",
+      "tag": "česká píseň"
+    },
     "tracks": [
       {
         "title": "V květině",
@@ -2889,7 +2978,18 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "about": "A tired crab, an angry fish and a very slow snail. Czech children's songs from the deep sea, the shallows and a little way beyond.",
+    "aboutLong": "Moře dětských písniček (A Sea of Children's Songs) is a 2025 album of Czech children's songs by Red Box Music. It opens by saying hello to the sea and closes by wishing it good night. In between, children meet a tired crab, an octopus, an angry fish, a boneless jellyfish, a slow turtle and a quiet whale. Sixteen songs and one bonus track mix sea creatures, humour and the odd parkour king.",
+    "metaDesc": "Moře dětských písniček by Red Box Music: Czech children's songs about the sea, a tired crab, an angry fish, an octopus and a quiet whale. Album, 2025.",
+    "genres": [
+      "Children's Music"
+    ],
+    "cs": {
+      "about": "Unavený krab, naštvaná ryba a zpomalený šnek. České písničky pro děti z hlubin, z mělčin a občas i odjinud.",
+      "aboutLong": "Moře dětských písniček je album českých písniček pro děti, které Red Box Music vydala v roce 2025. Začíná pozdravem Dobrý den, moře a končí přáním Dobrou noc, moře. Mezi tím děti potkají unaveného kraba, chobotničáka, naštvanou rybu, medúzu bez kostí, pomalou želvu i tichou velrybu. Šestnáct písniček a jeden bonus spojuje mořský svět, humor a chuť si zazpívat.",
+      "metaDesc": "Moře dětských písniček od Red Box Music: české písničky pro děti o moři, unaveném krabovi, naštvané rybě, chobotničákovi a tiché velrybě. Album z roku 2025.",
+      "tag": "české písničky pro děti o moři"
+    },
     "tracks": [
       {
         "title": "Dobrý den, moře",
@@ -6053,9 +6153,117 @@ window.NEWS = [
     "release": "love-in-loops",
     "image": "",
     "text": [
-      "Twelve tracks. One continuous pulse.",
-      "Red Box Music returns to the dance floor with Love in Loops, a new album exploring the many forms of love, desire and human connection.",
+      "Twelve tracks. One continuous pulse. Red Box Music returns to the dance floor.",
+      "Love in Loops is a new album exploring the many forms of love, desire and human connection.",
       "Created in collaboration with Malik Reed of West Coast Mess, the album blends alternative dance, UK house and melodic techno with deep basslines, hypnotic rhythms, unexpected electronic textures and soaring melodies. From me to you. From you to me. Love in loops."
+    ]
+  },
+  {
+    "slug": "jak-se-mi-to-mohlo-stat-out-now",
+    "date": "2026-12-07",
+    "title": "Jak se mi to mohlo stát?! – Out Now",
+    "release": "jak-se-mi-to-mohlo-stat",
+    "image": "",
+    "text": [
+      "Red Box Music takes a humorous look at the unexpected absurdities of adult life.",
+      "The title asks a question most grown-ups know well: how could this happen to me? The new album answers it twelve times, in Czech and with a straight face. Its heroes are not heroes at all. They make excuses, lose their nerve, dream of the Wild West and wake up when the conductor asks for their ticket.",
+      "After several records for children, this one is for their parents and everybody else who has been an adult for a while. It was made by a small band of real players. If you don't speak Czech, start with the music. The lyrics to all twelve songs are on this site."
+    ]
+  },
+  {
+    "slug": "sex-with-the-machine-out-now",
+    "date": "2026-11-17",
+    "title": "Sex with the Machine – Out Now",
+    "release": "sex-with-the-machine",
+    "image": "",
+    "text": [
+      "Red Box Music explores the playful relationship between humans and machines.",
+      "What happens when you stop telling the machines what to do and start playing with them? The new Red Box Music album is thirteen instrumental answers to that question. Some of them dance, some of them sulk, and at least one is called Lazy Monster.",
+      "It is electronic music with a sense of humour and a soft spot for Berlin. The album opens with Let's Have Some and ends, rather romantically, with Ich liebe dich. No vocals, no message, no instructions. Just press play and see who is in charge."
+    ]
+  },
+  {
+    "slug": "ta-jarni-obloha-remastered",
+    "date": "2026-11-13",
+    "title": "Ta jarní obloha – Remastered",
+    "release": "ta-jarni-obloha",
+    "image": "",
+    "text": [
+      "A new digital edition of Red Box Music's playful Czech songs for children.",
+      "Children who first heard these songs in 2017 are probably at school by now. The songs have stayed the same age. Ta jarní obloha returns in a remastered digital edition, so a new round of small listeners can find out what the beetle's house looks like and where the helicopters go on a trip.",
+      "The title song is one of the most popular on this site, together with Balóny from the same album. The lyrics to all sixteen songs are here too, ready for singing along in the car, in the kitchen or before bed."
+    ]
+  },
+  {
+    "slug": "zatoulal-se-chlapecek-remastered",
+    "date": "2026-11-01",
+    "title": "Zatoulal se chlapeček – Remastered",
+    "release": "zatoulal-se-chlapecek",
+    "image": "",
+    "text": [
+      "A little boy and a big world of imagination. A Czech children's album by Red Box Music.",
+      "First released in 2014, this is the oldest of the Czech children's albums in our catalogue. We went back to it in 2026 and gave it a new master and a new digital release.",
+      "The songs start with things every family knows: bread and butter, counting, a tablet nobody wants to switch off. Then childhood logic takes over and things get more interesting. There is also Rodič tvrdej chleba má, a song about how hard it is to be a parent, and an instrumental version of Na písku for those who want to sing it themselves."
+    ]
+  },
+  {
+    "slug": "hudba-hracek-remastered",
+    "date": "2026-10-23",
+    "title": "Hudba hraček – Remastered",
+    "release": "hudba-hracek",
+    "image": "",
+    "text": [
+      "What happens when the toys in a child's bedroom start making music?",
+      "Every family has them: the toy that needs winding up, the rattle that has survived three moves, the music box that will not stop talking. Hudba hraček, The Music of Toys, gives them a voice. The toys were real and they all lived in one child's bedroom.",
+      "The album first came out in 2015 and now returns in a remastered digital edition. The songs are in Czech, the toys are understood everywhere. It ends quietly, with a lullaby, a pipe of peace and an instrumental, which makes the last part of the record a good choice for bedtime."
+    ]
+  },
+  {
+    "slug": "connections-out-now",
+    "date": "2026-10-07",
+    "title": "Connections – Out Now",
+    "release": "connections",
+    "image": "",
+    "text": [
+      "Ludwig Smith finds extraordinary stories in ordinary encounters.",
+      "Two people get off one stop later than they planned. Somebody asks for a call when you get home. Nothing much happens in these songs, and that is exactly where Ludwig Smith likes to look. His new album collects twelve small moments in which two lives touch, sometimes for years and sometimes only for a minute.",
+      "The stories are romantic, the question behind them is bigger: why do we need each other so much? Connections doesn't answer it directly. It leaves room for your own story instead. Start with Easy, one of the most popular songs on this site."
+    ]
+  },
+  {
+    "slug": "im-angry-out-now",
+    "date": "2026-07-21",
+    "title": "I'm Angry – Out Now",
+    "release": "im-angry",
+    "image": "",
+    "text": [
+      "West Coast Mess and Maisha Ray turn frustration into beats, words and raw emotion.",
+      "This is not a polite record. Malik Reed and Maisha Ray put it together like a live set, with big beats, short lyrics and lines that get to the point. The targets are in the titles: False Prophets, Double Standards, The Price of Attention, Human Trash.",
+      "But the finger doesn't only point outwards. We Chose This and No Excuses turn it back at all of us. That is what makes the album more than a rant: behind the noise there are two people who still care how things turn out. Play it loud, then read the lyrics."
+    ]
+  },
+  {
+    "slug": "magic-fragments-out-now",
+    "date": "2026-07-01",
+    "title": "Magic Fragments – Out Now",
+    "release": "magic-fragments",
+    "image": "",
+    "text": [
+      "Maisha Ray finds a little magic in the moments most of us overlook.",
+      "Fans who know Maisha Ray from West Coast Mess will meet a quieter side of her here. The new album was inspired by Paris, though not by the postcard version. Maisha looks at the ring a coffee cup leaves behind, white curtains in an open window and strangers on the last metro.",
+      "She has a name for the sound she found there: Soft Electric Poetry. It is soul at heart, wrapped in light electronics, and it rarely raises its voice. Twelve short pictures, best heard on headphones, on the way home, when there is no need to hurry."
+    ]
+  },
+  {
+    "slug": "friendly-fire-out-now",
+    "date": "2026-06-01",
+    "title": "Friendly Fire – Out Now",
+    "release": "friendly-fire",
+    "image": "",
+    "text": [
+      "Taylor Milles returns with intimate Americana and stories from the Pacific Northwest.",
+      "Taylor Milles borrowed the title of his new album from the army, but most of these battles take place at home. An old friend whose calls go unanswered. A woman sleeping next to a man who never quite came back. A soldier who gets no parade.",
+      "Milles tells these stories without taking political sides and without easy comfort. Guitars and a weathered voice do most of the work. No Parade for This is one of the most popular songs on this site, and it is a good place to start."
     ]
   },
   {

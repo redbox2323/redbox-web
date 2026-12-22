@@ -251,3 +251,9 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 .pl-wake:hover,.pl-wake:focus-visible{opacity:.8}
 .pl-wake[aria-pressed="true"]{color:var(--red);opacity:1}
 .pl-wake[aria-pressed="true"] svg circle{fill:currentColor}
+
+/* detail desky: krátký popis, přepínač jazyka, delší text pod skladbami */
+.rel-about{margin-top:28px}
+.rel-lang{display:flex;gap:8px;margin-top:18px}
+.rel-story{padding-bottom:80px;max-width:760px}
+.rel-story p{margin:18px 0 0;font-size:18px;line-height:1.7}
