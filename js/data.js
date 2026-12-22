@@ -59,6 +59,8 @@ window.SITE = {
 window.ARTISTS = [
   {
     "slug": "maisha-ray",
+    // profiles = další oficiální profily jen pro vyhledávače (JSON-LD sameAs), na stránce se nezobrazují; ikony na stránce jsou v socials
+    "profiles": ["https://music.apple.com/artist/maisha-ray/1789527306", "https://music.youtube.com/channel/UCR6Zz32QdaxS3bRkvdXCFWw"],
     "name": "Maisha Ray",
     "activeSince": 2015,
     "tagline": "Soul voice from Los Angeles — R&B, trip hop, jazz.",
@@ -132,6 +134,7 @@ window.ARTISTS = [
   },
   {
     "slug": "west-coast-mess",
+    "profiles": ["https://music.apple.com/artist/west-coast-mess/1790834434", "https://music.youtube.com/channel/UC5smRK181tCO8BBeLeFBIDw"],
     "name": "West Coast Mess",
     "activeSince": 2013,
     "short": "WCM",
@@ -202,6 +205,7 @@ window.ARTISTS = [
   },
   {
     "slug": "taylor-milles",
+    "profiles": ["https://music.apple.com/artist/taylor-milles-friends/1792338803", "https://music.youtube.com/channel/UCWfHVd-V-o7FI_M35hSS6PQ"],
     "name": "Taylor Milles",
     "activeSince": 2011,
     "tagline": "Americana folk-rock with worn guitars and honest words.",
@@ -269,6 +273,7 @@ window.ARTISTS = [
   },
   {
     "slug": "ludwig-smith",
+    "profiles": ["https://music.apple.com/artist/ludwig-smith/1793107546", "https://music.youtube.com/channel/UCUp5uZ2sQOzZHU1wbi6-K3w"],
     "name": "Ludwig Smith",
     "activeSince": 2010,
     "tagline": "Songwriter and storyteller between folk, pop and electro.",
@@ -360,6 +365,7 @@ window.ARTISTS = [
   },
   {
     "slug": "red-box-music",
+    "profiles": ["https://music.apple.com/artist/red-box-music/1795464008", "https://music.youtube.com/channel/UCseP8WkU1XFC9CpogQCin9w"],
     "name": "Red Box Music",
     "activeSince": 2014,
     "tagline": "A creative music project: children's songs, meditation, electronic and world music.",

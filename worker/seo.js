@@ -152,11 +152,12 @@ function pages(D, base) {
   const team = (D.ABOUT && D.ABOUT.people) || [];
   // Autor je všude jedna a tatáž osoba (stejné @id): kdo má na webu profil umělce, má @id svého profilu
   const personId = (name) => { const a = A.find((x) => x.name === name); return a ? base + "/artist/" + a.slug + "#artist" : base + "/#" + slugify(name); };
+  const sameAs = (a) => { const l = [...Object.values(a.socials || {}), ...(a.profiles || [])].filter(Boolean); return l.length ? l : undefined; };
   const isAuthor = (name) => !!name && (name === D.C.music || name === D.C.lyrics);
   const personLd = (name) => {
     const a = A.find((x) => x.name === name), author = isAuthor(name);
     return { "@type": a ? ["Person", "MusicGroup"] : "Person", "@id": personId(name), name, url: a ? base + "/artist/" + a.slug : undefined,
-      jobTitle: author ? ["Composer", "Lyricist", "Songwriter", "Producer"] : "Lyricist", sameAs: a ? Object.values(a.socials || {}).filter(Boolean) : undefined };
+      jobTitle: author ? ["Composer", "Lyricist", "Songwriter", "Producer"] : "Lyricist", sameAs: a ? sameAs(a) : undefined };
   };
   const artistLd = (a) => ({ "@type": isAuthor(a.name) ? ["Person", "MusicGroup"] : "MusicGroup", "@id": base + "/artist/" + a.slug + "#artist", name: a.name, url: base + "/artist/" + a.slug });
   const songId = (r, t) => base + (workPath(r, t) || "/release/" + r.slug) + (t.canon ? "#composition" : "#composition-" + t.slug);
@@ -221,7 +222,7 @@ function pages(D, base) {
         ...artistLd(a), ...(isAuthor(a.name) ? { jobTitle: personLd(a.name).jobTitle, worksFor: { "@id": base + "/#label" }, knowsAbout: ["Music composition", "Songwriting", "Lyrics", "Music production"] } : {}),
         description: a.intro || a.tagline, genre: a.genres, image: abs(a.photo || a.hero), foundingDate: a.activeSince ? String(a.activeSince) : undefined,
         foundingLocation: a.origin ? { "@type": "Place", name: a.origin } : undefined,
-        sameAs: socials.length ? socials : undefined, recordLabel: { "@id": base + "/#label" },
+        sameAs: sameAs(a), recordLabel: { "@id": base + "/#label" },
         album: own.map((r) => ({ "@type": "MusicAlbum", name: r.title, url: base + "/release/" + r.slug })),
       }, crumbs([["Home", "/"], ["Artists", "/artists"], [a.name, "/artist/" + slug]])],
       html: "<article><h1>" + esc(a.profileName || a.name) + "</h1>" + img(a.photo || a.hero, a.name + " — " + a.genres.slice(0, 3).join(", ") + " artist on " + LABEL, 480, "seo-hero") + (a.claim ? "<p><strong>" + esc(a.claim) + "</strong></p>" : "") +
