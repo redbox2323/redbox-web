@@ -1598,6 +1598,9 @@
   pages.product = (slug, params) => {
     const p = prodBy(slug);
     const preview = params && params.get("preview") === "1";
+    // nahrazený produkt (merch-editorial.js → replacedBy): starý odkaz otevře nástupce ve stejné barvě
+    const next = p && !preview && prodBy(ed(p).replacedBy);
+    if (next) { const c = params && params.get("c"); go("#/shop/product/" + next.slug + (c ? "?c=" + q(c) : ""), true); return ""; }
     if (!p || (!isPublished(p) && !preview)) {
       return '<div class="wrap"><header class="page-head"><span class="kicker red">Merch</span><h1 class="display h1">Not here</h1><p class="lead muted" style="margin-top:20px">This product isn\'t available any more.</p><p><a class="btn red" href="#/shop">Browse the shop</a></p></header></div>';
     }

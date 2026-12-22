@@ -8,6 +8,7 @@
 
    Pole (všechna volitelná):
      published      false = produkt se v katalogu nezobrazí (detail funguje jen s ?preview=1)
+     replacedBy     slug nástupce: odkaz na tento (nezveřejněný) produkt otevře nástupce
      featured, sortOrder   zařazení do výběru a místní pořadí (zatím jen evidence, použije etapa 2)
      collections    ["magic-fragments"] – slug kolekce / alba
      description    krátký text na kartě místo textu z build.py
@@ -143,6 +144,8 @@ window.MERCH_EDITORIAL = {
     // Faded White skrytá: bílý potisk na ní není vidět
     "wcm-glitch-white-5082": { published: true, presentation: { defaultColor: "Faded Black", fallbackColor: "Faded Coal", visibleColors: ["Faded Black", "Faded Coal", "Faded Indigo", "Faded Grey", "Faded Khaki", "Faded Eucalyptus", "Faded Bone"], colorOrder: ["Faded Black", "Faded Coal", "Faded Indigo", "Faded Grey", "Faded Khaki", "Faded Eucalyptus", "Faded Bone"] } },
     "wcm-glitch-black-emb-beanie-1501kc": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Gold", colorOrder: ["Red", "Gold", "Baby Pink", "Olive", "Dark Grey", "Navy", "Brown", "Black"] } },
+    // Tatáž kšiltovka a motiv ve zlaté, jen nepatrně užší W: nechána jedna (wcm-w-gold-emb-cap-18-1248)
+    "wcm-w-ornament-gold-emb-cap-18-1248": { published: false, replacedBy: "wcm-w-gold-emb-cap-18-1248" },
     "wcm-w-black-emb-cap-18-1248": { published: true, presentation: { defaultColor: "Red", fallbackColor: "Pink", colorOrder: ["Red", "Pink", "Charcoal Grey", "Navy", "Maroon", "Black"] } },
     // Čtyřřádkové Calm Down nahradila dvouřádková trička wcm-calm-white-3001 a wcm-calm-black-3001; data zůstávají kvůli starým objednávkám
     "wcm-calm-tee": { published: false },
