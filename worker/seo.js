@@ -129,7 +129,12 @@ function summary(D) {
 // Autoři skladby podle window.CREDITS v js/data.js. Text se uvádí jen u skladeb s textem a s potvrzeným autorem.
 function credits(D, r, t) {
   const C = D.C, own = ((C.lyricsByTrack || {})[r.slug] || {})[t.title], rel = (C.lyricsByRelease || {})[r.slug];
-  return { music: C.music || "", lyrics: t.lyrics ? own ?? rel ?? C.lyrics ?? "" : "" };
+  return { music: C.music || "", lyrics: t.lyrics ? [].concat(own ?? rel ?? C.lyrics ?? []).filter(Boolean) : [] };
+}
+// Stejná skladba na víc deskách (singl, remix) = jedno dílo. Stejný text s jiným názvem na téže desce = jiná melodie, tedy jiné dílo (Veselá rybička / Smutná rybka).
+function workPath(r, t) {
+  const own = "/lyrics/album/" + r.slug + "/", c = (t.canon || "").startsWith(own) ? t.canon.slice(own.length) : "";
+  return c && !t.slug.startsWith(c) && !c.startsWith(t.slug) ? own + t.slug : t.canon;
 }
 
 // ---------- stránky ----------
@@ -154,13 +159,13 @@ function pages(D, base) {
       jobTitle: author ? ["Composer", "Lyricist", "Songwriter", "Producer"] : "Lyricist", sameAs: a ? Object.values(a.socials || {}).filter(Boolean) : undefined };
   };
   const artistLd = (a) => ({ "@type": isAuthor(a.name) ? ["Person", "MusicGroup"] : "MusicGroup", "@id": base + "/artist/" + a.slug + "#artist", name: a.name, url: base + "/artist/" + a.slug });
-  const songId = (r, t) => base + (t.canon || "/release/" + r.slug) + (t.canon ? "#composition" : "#composition-" + t.slug);
+  const songId = (r, t) => base + (workPath(r, t) || "/release/" + r.slug) + (t.canon ? "#composition" : "#composition-" + t.slug);
   const compLd = (r, t) => {
     const c = credits(D, r, t);
     return { "@type": "MusicComposition", "@id": songId(r, t), name: t.title, inLanguage: t.lyrics ? r.lang || "en" : undefined,
-      composer: c.music ? { "@type": "Person", "@id": personId(c.music), name: c.music } : undefined, lyricist: c.lyrics ? { "@type": "Person", "@id": personId(c.lyrics), name: c.lyrics } : undefined };
+      composer: c.music ? { "@type": "Person", "@id": personId(c.music), name: c.music } : undefined, lyricist: c.lyrics.length ? ((l) => (l.length > 1 ? l : l[0]))(c.lyrics.map((x) => ({ "@type": "Person", "@id": personId(x), name: x }))) : undefined };
   };
-  const authorsLd = (list) => [...new Set(list.flatMap(([r, t]) => Object.values(credits(D, r, t))).filter(Boolean))].map(personLd);
+  const authorsLd = (list) => [...new Set(list.flatMap(([r, t]) => ((c) => [c.music, ...c.lyrics])(credits(D, r, t))).filter(Boolean))].map(personLd);
   const orgLd = {
     "@type": ["Organization", "MusicGroup"], "@id": base + "/#label", name: LABEL, alternateName: ["Red Box", "Red Box Music"], url: base + "/",
     logo: base + "/assets/artists/red-box-music-avatar.jpg", slogan: D.S.claim || undefined,
@@ -499,9 +504,9 @@ function robots(base) {
 function songwriting(D, base) {
   const C = D.C, music = new Set(), words = new Set(), others = {};
   D.R.forEach((r) => r.tracks.forEach((t) => {
-    const c = credits(D, r, t), k = t.canon || r.slug + "/" + t.slug;
+    const c = credits(D, r, t), k = workPath(r, t) || r.slug + "/" + t.slug;
     if (c.music === C.music) music.add(k);
-    if (c.lyrics === C.lyrics) words.add(k); else if (c.lyrics) (others[c.lyrics] = others[c.lyrics] || []).push(t.title);
+    c.lyrics.forEach((x) => { if (x === C.lyrics) words.add(k); else (others[x] = others[x] || []).push(t.title + (c.lyrics.length > 1 ? " (co-written with " + c.lyrics.filter((y) => y !== x).join(", ") + ")" : "")); });
   }));
   const a = D.A.find((x) => x.name === C.music);
   return "Songwriting: " + (a ? "[" + a.name + "](" + base + "/artist/" + a.slug + ")" : C.music) + " is the composer of " + music.size + " tracks in this catalogue, performed by " + D.A.map((x) => x.name).join(", ") + ", and the lyricist of " + words.size + " of them." +
@@ -539,7 +544,7 @@ function llms(D, base, full, shop) {
   R.forEach((r) => {
     const a = A.find((x) => x.slug === r.artist) || {};
     o += "\n## " + r.title + " — " + (a.name || "") + "\n\nURL: " + base + "/release/" + r.slug + "\nCover: " + base + "/" + r.cover + "\n" + r.type + ", released " + r.date + (r.lang ? ", language: " + r.lang : "") + "\n\n" + [r.about, r.aboutLong, r.cs && r.cs.about, r.cs && r.cs.aboutLong].filter(Boolean).map((x) => md(x) + "\n\n").join("") +
-      r.tracks.map((t, i) => "### " + (i + 1) + ". " + t.title + (t.feat.length ? " (feat. " + t.feat.join(", ") + ")" : "") + "\n\n" + ((c) => (c.music ? "Music: " + c.music + (c.lyrics ? ". Lyrics: " + c.lyrics : "") + "\n\n" : ""))(credits(D, r, t)) + (t.lyrics ? md(t.lyrics) : "(no lyrics published)")).join("\n\n") + "\n";
+      r.tracks.map((t, i) => "### " + (i + 1) + ". " + t.title + (t.feat.length ? " (feat. " + t.feat.join(", ") + ")" : "") + "\n\n" + ((c) => (c.music ? "Music: " + c.music + (c.lyrics.length ? ". Lyrics: " + c.lyrics.join(", ") : "") + "\n\n" : ""))(credits(D, r, t)) + (t.lyrics ? md(t.lyrics) : "(no lyrics published)")).join("\n\n") + "\n";
   });
   if (shop) o += "\n\n# Merch\n\n" + shop.llms() + "\n";
   return o;

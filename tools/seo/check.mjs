@@ -33,7 +33,7 @@ for (const slug of Object.keys(d.CREDITS.lyricsByRelease || {})) if (!d.RELEASES
 const sum = {};
 for (const r of d.RELEASES) {
   const g = graph((await get("/release/" + r.slug))[1]), ids = new Set(g.map((x) => x["@id"]).filter(Boolean));
-  for (const t of g[0].track) { const c = t.recordingOf, k = c.composer?.name + " / " + (c.lyricist?.name || (t.url ? "text neuveden" : "bez textu")); sum[k] = (sum[k] || 0) + 1; if (!c.composer || [c.composer, c.lyricist].some((p) => p && !ids.has(p["@id"]))) bad(r.slug, t.name, "autor"); }
+  for (const t of g[0].track) { const c = t.recordingOf, k = c.composer?.name + " / " + ([].concat(c.lyricist || []).map((p) => p.name).join(" + ") || (t.url ? "text neuveden" : "bez textu")); sum[k] = (sum[k] || 0) + 1; if (!c.composer || [c.composer].concat(c.lyricist || []).some((p) => p && !ids.has(p["@id"]))) bad(r.slug, t.name, "autor"); }
 }
 for (const u of urls.filter((u) => /^\/lyrics\/album\/[^/]+\/./.test(u))) { const c = graph((await get(u))[1])[0]; if (c["@type"] !== "MusicComposition" || !c.composer || c["@id"] !== "https://redboxrecords.com" + u + "#composition") bad(u, "autor písně"); }
 console.log("autoři (hudba / text):", sum);
