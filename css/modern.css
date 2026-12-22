@@ -254,6 +254,11 @@ body.is-home .top .brand-sub{color:rgba(255,255,255,.7)}
 
 /* detail desky: krátký popis, přepínač jazyka, delší text pod skladbami */
 .rel-about{margin-top:28px}
-.rel-lang{display:flex;gap:8px;margin-top:18px}
+.rel-lang{align-self:center;margin:-12px 0;display:inline-flex;align-items:center;font:500 13px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
+.rel-lang a,.rel-lang b{padding:12px 6px;font-weight:500;color:var(--mute);text-decoration:none}
+.rel-lang b{color:var(--paper)}
+.rel-lang a:hover{color:var(--red)}
+.rel-lang i{font-style:normal;opacity:.5}
+
 .rel-story{padding-bottom:80px;max-width:760px}
 .rel-story p{margin:18px 0 0;font-size:18px;line-height:1.7}

@@ -1181,16 +1181,16 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "A wind-up toy, a little green hippo and a music box. Real toys from a child's bedroom come to life in sixteen original Czech tracks.",
-    "aboutLong": "Hudba hraček (The Music of Toys) is a collection of Czech children's songs by Red Box Music, inspired by real toys from one child's bedroom. A wind-up toy waits for somebody to turn its key, a little green hippo rattles for the youngest listeners and a music box thinks very highly of itself. A hedgehog, an earthworm, building blocks and a lullaby join them. First released in 2015, the album has sixteen tracks and was remastered in 2026.",
-    "metaDesc": "Hudba hraček (The Music of Toys) by Red Box Music: Czech children's songs inspired by real toys, from a wind-up toy to a little green hippo rattle.",
+    "about": "A wind-up toy, a little blue hippo and a music box. Real toys from a child's bedroom come to life in sixteen original Czech tracks.",
+    "aboutLong": "Hudba hraček (The Music of Toys) is a collection of Czech children's songs by Red Box Music, inspired by real toys from one child's bedroom. A wind-up toy waits for somebody to turn its key, a little blue hippo rattles for the youngest listeners and a music box thinks very highly of itself. A hedgehog, an earthworm, building blocks and a lullaby join them. First released in 2015, the album has sixteen tracks and was remastered in 2026.",
+    "metaDesc": "Hudba hraček (The Music of Toys) by Red Box Music: Czech children's songs inspired by real toys, from a wind-up toy to a little blue hippo rattle.",
     "genres": [
       "Children's Music"
     ],
     "cs": {
-      "about": "Hračka na klíček, zelený hrošík nebo hrací skříňka. Šestnáct skladeb inspirovaných skutečnými hračkami z jednoho dětského pokoje.",
-      "aboutLong": "Všechno začalo u skutečných hraček z jednoho dětského pokoje. Hračka na klíček čeká, až ji někdo natáhne, zelený hrošík chrastí nejmenším pro radost a hrací skříňka si o sobě myslí, že je ze všech nejchytřejší. Přidá se ježek se žížalou, kostičky i uspávanka. Hudba hraček je album českých písniček pro děti od Red Box Music. Poprvé vyšlo v roce 2015, má šestnáct skladeb a v roce 2026 dostalo nový remaster.",
-      "metaDesc": "Hudba hraček od Red Box Music: české písničky o hračkách pro děti. Hračka na klíček, zelený hrošík i hrací skříňka. Album z roku 2015, remaster 2026.",
+      "about": "Hračka na klíček, modrý hrošík nebo hrací skříňka. Šestnáct skladeb inspirovaných skutečnými hračkami z jednoho dětského pokoje.",
+      "aboutLong": "Všechno začalo u skutečných hraček z jednoho dětského pokoje. Hračka na klíček čeká, až ji někdo natáhne, modrý hrošík chrastí nejmenším pro radost a hrací skříňka si o sobě myslí, že je ze všech nejchytřejší. Přidá se ježek se žížalou, kostičky i uspávanka. Hudba hraček je album českých písniček pro děti od Red Box Music. Poprvé vyšlo v roce 2015, má šestnáct skladeb a v roce 2026 dostalo nový remaster.",
+      "metaDesc": "Hudba hraček od Red Box Music: české písničky o hračkách pro děti. Hračka na klíček, modrý hrošík i hrací skříňka. Album z roku 2015, remaster 2026.",
       "tag": "české písničky o hračkách"
     },
     "tracks": [
@@ -2027,13 +2027,7 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "A Czech song about finding what matters most in everything around us: in the scent of summer, in falling snow and in every flower.",
-    "metaDesc": "V květině (In a Flower) by Red Box Music: a 2026 single sung in Czech about finding what matters most in everything around us, even in a single flower.",
-    "cs": {
-      "about": "Jedna píseň o tom, že to nejdůležitější je všude kolem nás. Ve vůni léta, ve sněhové vločce i v každé květině.",
-      "metaDesc": "V květině od Red Box Music: český singl z roku 2026 o tom, že to nejdůležitější je všude kolem nás. Ve vůni léta, ve sněhové vločce i v každé květině.",
-      "tag": "česká píseň"
-    },
+    "about": "",
     "tracks": [
       {
         "title": "V květině",

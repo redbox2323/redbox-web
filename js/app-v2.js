@@ -20,7 +20,7 @@
   const isCz = (r) => r && r.lang === "cs";
   const homeRel = () => releases().filter((r) => !isCz(r));
   // detail desky: anglicky /release/x, české desky mají navíc českou verzi /cs/release/x (vede na ni stránka CZ a české texty)
-  const relHref = (r, cs) => (cs && isCz(r) ? "#/cs/release/" : "#/release/") + r.slug;
+  const relHref = (r, cs) => (cs && isCz(r) && r.cs ? "#/cs/release/" : "#/release/") + r.slug;
   const TYPE_CS = { Album: "Album", EP: "EP", Single: "Singl" };
   const csCount = (n, one, few, many) => n + " " + (n === 1 ? one : n < 5 ? few : many);
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -815,7 +815,9 @@
     const a = artist(r.artist), cs = lang === "cs", tx = cs ? r.cs || {} : r, tl = (en, cz) => (cs ? cz : en);
     const typ = cs ? TYPE_CS[r.type] : r.type, inCz = isCz(r) && !cs ? ' lang="cs"' : "";
     const when = !cs ? relWhen(r) : relYear(r) === year(r.date) ? r.date.split("-").reverse().map(Number).join(". ") : relYear(r);
-    const langs = isCz(r) && r.cs ? '<div class="rel-lang" role="group" aria-label="' + tl("Language", "Jazyk") + '"><a class="chip' + (cs ? " on" : "") + '" href="' + relHref(r, true) + '" lang="cs" hreflang="cs"' + (cs ? ' aria-current="true"' : "") + '>Česky</a><a class="chip' + (cs ? "" : " on") + '" href="' + relHref(r) + '" lang="en" hreflang="en"' + (cs ? "" : ' aria-current="true"') + ">English</a></div>" : "";
+    // malý přepínač jazyka v řádku s počtem skladeb a délkou, nezabírá místo navíc
+    const lng = (l, on, name) => (on ? '<b aria-current="true">' : '<a href="' + relHref(r, l === "cs") + '" lang="' + l + '" hreflang="' + l + '" title="' + name + '" aria-label="' + name + '">') + (l === "cs" ? "CZ" : "EN") + (on ? "</b>" : "</a>");
+    const langs = isCz(r) && r.cs ? '<span class="rel-lang" role="group" aria-label="' + tl("Language", "Jazyk") + '">' + lng("cs", cs, "Česky") + "<i>/</i>" + lng("en", !cs, "English") + "</span>" : "";
     // deska jen na webu (zatím bez Spotify ID a odkazů): sekce „Also streaming on“ a Buy on Amazon se skryjí
     const inStores = !!r.spotify || Object.values(r.links || {}).some(Boolean);
     const svc = SERVICES.map(([k, label, col, fb]) => {
@@ -830,10 +832,10 @@
       '<h1 class="display h2" style="margin:16px 0 10px"' + inCz + ">" + esc(r.title) + "</h1>" +
       '<a class="hero-artist" style="margin:0" href="#/artist/' + a.slug + '">' + esc(a.name) + "</a>" +
       (fts.length ? '<div class="muted" style="margin-top:6px">feat. ' + fts.map((f) => { const fa = A.find((x) => x.name === f); return fa ? '<a href="#/artist/' + fa.slug + '">' + esc(f) + "</a>" : esc(f); }).join(", ") + "</div>" : "") +
-      '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + (cs ? csCount(r.tracks.length, "skladba", "skladby", "skladeb") : r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks")) + '</span><span class="tag">' + totalMin(r) + ' min</span></div>' +
+      '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + (cs ? csCount(r.tracks.length, "skladba", "skladby", "skladeb") : r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks")) + '</span><span class="tag">' + totalMin(r) + ' min</span>' + langs + "</div>" +
       '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>' + tl("Play ", "Přehrát ") + typ.toLowerCase() + "</button>" +
       (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">' + tl("Lyrics", "Texty") + "</a>" : "") + "</div>" +
-      (tx.about ? '<p class="lead rel-about">' + (cs ? nbsp(esc(tx.about)) : esc(tx.about)) + "</p>" : "") + langs +
+      (tx.about ? '<p class="lead rel-about">' + (cs ? nbsp(esc(tx.about)) : esc(tx.about)) + "</p>" : "") +
       (inStores ? '<div class="listen"><span class="kicker">' + tl("Also streaming on", "Poslechnete si i na") + '</span><div class="svc">' + svc +
       // „+“ = všechny obchody: odkaz z DistroKidu (HyperFollow) v release.links.all; bez něj se nezobrazí
       (r.links && r.links.all ? '<a href="' + esc(r.links.all) + '" target="_blank" rel="noopener" title="All platforms" aria-label="All platforms">' + SVC_ICON.more + "</a>" : "") + "</div></div>" +
