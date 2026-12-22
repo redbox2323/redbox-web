@@ -1919,7 +1919,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Alternative"],
+    "about": "Moody alternative songs for late nights and quiet mornings. Twelve honest tracks about distance, routine and the silence after love fades.",
     "tracks": [
       {
         "title": "Signal Lost",
@@ -2080,7 +2081,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "Dark hip-hop inspired by Orwell's 1984. Telescreens, Newspeak and Room 101 in fourteen tracks about surveillance, propaganda and control.",
     "tracks": [
       {
         "title": "1984 Again",
@@ -2220,7 +2222,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Electronica", "Soul"],
+    "about": "Sensual electronica and soul for slow evenings. Twelve songs about attraction, closeness and the quiet force that pulls two people together.",
     "tracks": [
       {
         "title": "Power of Gravity",
@@ -2344,7 +2347,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Breakbeat", "Electronic"],
+    "about": "Dreamy breakbeat electronica for night drives and headphones. Weightless moods, few words and love somewhere between waking and dreaming.",
     "tracks": [
       {
         "title": "Unseen Worlds",
@@ -2470,7 +2474,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Country", "Americana"],
+    "about": "Peaceful country and Americana for long drives and open skies. Gravel roads, small towns and the quiet pride of belonging.",
     "tracks": [
       {
         "title": "Open Land Wide Sky",
@@ -2596,7 +2601,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "Sharp hip-hop for an age of algorithms, panic and empty notifications. Dark humour, social commentary and a reason to keep dancing.",
     "tracks": [
       {
         "title": "Don't Shoot the Messenger",
@@ -2732,7 +2738,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Meditation", "New Age"],
+    "about": "Calm music for meditation, yoga and quiet moments. Twelve mantras and sacred chants from around the world, from Om Shanti to Ho'oponopono.",
     "tracks": [
       {
         "title": "So Ham",
@@ -2856,7 +2863,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Christmas", "Holiday"],
+    "about": "Quiet Christmas songs in English and Latin. Snow, candlelight and a silent star for calm winter evenings and peaceful holidays.",
     "tracks": [
       {
         "title": "He Came in Quiet Snow",
@@ -3164,7 +3172,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["New Age", "World"],
+    "about": "Peaceful songs inspired by classical Chinese poetry. Moonlight, misty mountains and falling blossoms for quiet evenings and slow moments.",
     "tracks": [
       {
         "title": "Empty Mountains",
@@ -3312,7 +3321,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Dance", "Pop"],
+    "about": "Dance-pop for neon cities and late nights. Fireworks, silent discos and coffee at midnight, with a bittersweet glow under the beat.",
     "tracks": [
       {
         "title": "Turn the Lights On",
@@ -3454,7 +3464,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Country", "Americana"],
+    "about": "Warm country songs about family, faith and hard work. A father's hands, a Bible on the table and grandma's pie that never lasts the night.",
     "tracks": [
       {
         "title": "With My Family",
@@ -3594,7 +3605,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Electronica", "Soul"],
+    "about": "Electronica with a suitcase. Barcelona, Rome, Prague, Berlin and Amsterdam in twelve travel songs about getting lost and finding something.",
     "tracks": [
       {
         "title": "I'm Just A Tourist",
@@ -3718,7 +3730,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "Hard-hitting protest rap about broken systems, borders and burning cities. Anger that slowly turns into focus, courage and love.",
     "tracks": [
       {
         "title": "This Is War",
@@ -3882,7 +3895,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Pop"],
+    "about": "Warm, poetic pop about love in all its forms. Summer light, small fairy tales and a gentle reminder: whatever you do, let it be love.",
     "tracks": [
       {
         "title": "Golden Girl",
@@ -4022,7 +4036,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Country", "Folk"],
+    "about": "Honest country and folk about work, fatherhood and the things men rarely say out loud. Black coffee, old tools, half a tank and a full heart.",
     "tracks": [
       {
         "title": "Back to the Man",
@@ -4162,7 +4177,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["R&B", "Soul"],
+    "about": "Intimate soul and R&B about womanhood, boundaries and inner strength. Tender, unapologetic music for coming back to yourself.",
     "tracks": [
       {
         "title": "The Gate",
@@ -4302,7 +4318,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "Raw street rap without metaphors. Overdue rent, anxiety, sleepless nights and survival, told straight with nothing cleaned up.",
     "tracks": [
       {
         "title": "No Metaphors",
@@ -4450,7 +4467,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Electronica", "Soul"],
+    "about": "Atmospheric electronica with a soul heart. From loneliness and broken mirrors to self-love, sunlight and letting go.",
     "tracks": [
       {
         "title": "Nobody Loves Me",
@@ -4590,7 +4608,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Neo-Soul", "Hip-Hop"],
+    "about": "A late-night neo-soul mix celebrating loud, powerful and unapologetic women.",
     "tracks": [
       {
         "title": "Queens of the Night - Neo-Soul Mix",
@@ -4626,7 +4645,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Deep House", "Hip-Hop"],
+    "about": "Playful deep house with a hip-hop wink. A dance-floor celebration of big, confident women.",
     "tracks": [
       {
         "title": "I Like ‘Em Big - Deep House Mix",
@@ -4662,7 +4682,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Country", "Americana"],
+    "about": "Soul-searching Americana about faith, doubt and old ghosts. A long walk through dust and shadows towards the light.",
     "tracks": [
       {
         "title": "Revelation",
@@ -4820,7 +4841,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "A West Coast hip-hop ode to strong women who never back down. Two versions: Extended and Man's View.",
     "tracks": [
       {
         "title": "Finest on Pine - Extended",
@@ -4864,7 +4886,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Children's Music"],
+    "about": "Playful English songs for little kids. A sick elephant, a happy fox, a big tractor and plenty of puddles to jump in.",
     "tracks": [
       {
         "title": "Little Singing Sprite",
@@ -5012,7 +5035,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Pop"],
+    "about": "Romantic pop for new beginnings. Open-hearted love songs about finally arriving after a long road, with a little rain on the way.",
     "tracks": [
       {
         "title": "Getting Better",
@@ -5136,7 +5160,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Children's Music", "Lullabies"],
+    "about": "Gentle bedtime songs inspired by nine countries. Lullabies for babies and children in English, Spanish, Portuguese, Japanese and Czech.",
     "tracks": [
       {
         "title": "My Little Monkey (China)",
@@ -5268,7 +5293,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "Thirteen modern sins, thirteen hip-hop tracks. Greed, envy, vanity and fake filters, served with attitude, bite and a mirror.",
     "tracks": [
       {
         "title": "Less is More (Greed)",
@@ -5401,7 +5427,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Meditation", "New Age", "Instrumental"],
+    "about": "Deep instrumental music for meditation and relaxation. Four long, slow journeys through will, love, faith and salvation.",
     "tracks": [
       {
         "title": "Power of Will",
@@ -5462,7 +5489,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Meditation", "New Age", "Instrumental"],
+    "about": "Instrumental music for chakra meditation. Seven long tracks, one for each chakra, for yoga, slow breathing and deep relaxation.",
     "tracks": [
       {
         "title": "Muladhara",
@@ -5546,7 +5574,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Rap"],
+    "about": "Hip-hop about fame, pride and a fallen hero. The radio edit of a track from the album 13 Deadly Sins.",
     "tracks": [
       {
         "title": "Don't Puff, Daddy - Radio Edit",
@@ -5582,7 +5611,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Electronic"],
+    "about": "One strange prescription, five remixes. Trippy hip-hop drifting through dark, ambient, trip-hop and house versions.",
     "tracks": [
       {
         "title": "Take Half Twice a Day! - Explicit Remix",
@@ -5650,7 +5680,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Pop", "Ballads"],
+    "about": "Heartfelt pop love songs and ballads, from the first smile to the last goodbye. For anyone in love, missing someone or starting over.",
     "tracks": [
       {
         "title": "Strange Little Bugs",
@@ -5774,7 +5805,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Country", "Americana"],
+    "about": "Rough-edged country for highways, small-town nights and tired hands. Songs about love, loss, open roads and the way back home.",
     "tracks": [
       {
         "title": "Lost Girl",
@@ -5912,7 +5944,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Blues"],
+    "about": "Laid-back hip-hop with the blues, straight from Long Beach. Cheap sunglasses, bar stools, bad decisions and a beer with the moon.",
     "tracks": [
       {
         "title": "Heaven Ain’t for Quitters",
@@ -6054,7 +6087,8 @@ window.RELEASES = [
       "price": "",
       "url": ""
     },
-    "about": "",
+    "genres": ["Hip-Hop", "Soul"],
+    "about": "Feel-good soul with a hip-hop groove. City lights, summer nights and tender love songs for a world that could use some softness.",
     "tracks": [
       {
         "title": "Love on the street",
