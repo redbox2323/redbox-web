@@ -31,7 +31,11 @@
     about: function () { return "About us — " + LABEL; },
     cz: function (C) { return ((C && C.title) || "Texty, hudba a produkce") + " — " + LABEL; },
     shop: function () { return "Merch — " + LABEL; },
-    product: function (title) { return (title ? title + " — Merch" : "Merch") + " — " + LABEL; },
+    // artist = jméno interpreta; vlastní kusy labelu mají jen „Red Box Records merch“
+    product: function (title, artist) {
+      if (!title) return "Merch — " + LABEL;
+      return title + " — " + (artist && artist !== LABEL ? artist + " merch" + end : LABEL + " merch");
+    },
     notfound: function () { return LABEL; },
   };
 })();

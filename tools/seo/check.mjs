@@ -1,10 +1,11 @@
 // Kontrola stránek pro vyhledávače (worker/seo.js) bez nasazení: node tools/seo/check.mjs
+// 3) obchod: ceny v JSON-LD sedí s pokladnou (worker/products.js), nezveřejněné produkty = 404, nahrazené = přesměrování.
 // 1) data z js/*.js se načtou stejně jako v prohlížeči, 2) každá adresa ze sitemap.xml vrátí stránku s textem.
 import fs from "fs"; import vm from "vm"; import path from "path"; import { fileURLToPath, pathToFileURL } from "url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const { seo, parseGlobals } = await import(pathToFileURL(path.join(root, "worker/seo.js")).href);
 let fail = 0;
-for (const f of ["data", "lyrics", "about", "cz"]) {
+for (const f of ["data", "lyrics", "about", "cz", "merch-editorial"]) {
   const src = fs.readFileSync(path.join(root, "js", f + ".js"), "utf8");
   const c = { window: {} }; vm.createContext(c); vm.runInContext(src, c);
   const got = parseGlobals(src);
@@ -14,5 +15,19 @@ const env = { ASSETS: { fetch: async (req) => { let p = new URL(req.url).pathnam
 const get = async (u) => { const r = await seo(new Request("https://redboxrecords.com" + u), env); return r ? [r.status, await r.text()] : [0, ""]; };
 const urls = [...(await get("/sitemap.xml"))[1].matchAll(/<loc>https:\/\/redboxrecords.com([^<]*)<\/loc>/g)].map((m) => m[1]);
 for (const u of urls) { const [s, t] = await get(u); if (s !== 200 || !t.includes('class="seo-static"')) { fail++; console.log("CHYBA", u, s); } }
+const { PRODUCTS } = await import(pathToFileURL(path.join(root, "worker/products.js")).href);
+const w = {}; for (const f of ["merch", "merch-editorial"]) new Function("window", fs.readFileSync(path.join(root, "js", f + ".js"), "utf8"))(w);
+let offers = 0;
+for (const p of w.PRODUCTS) {
+  const e = w.MERCH_EDITORIAL.products[p.slug] || {}, u = "/shop/product/" + p.slug, want = e.replacedBy ? 301 : e.published === false ? 404 : 200;
+  const [s, t] = await get(u);
+  if (s !== want || urls.includes(u) !== (want === 200)) { fail++; console.log("CHYBA produkt", p.slug, s, "má být", want); }
+  if (want !== 200 || s !== 200) continue;
+  const ld = JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"][0];
+  const cents = new Map(Object.values(PRODUCTS[p.slug].v).map((v) => [String(v[0]), v[1].toFixed(2)]));
+  for (const v of ld.hasVariant || [ld]) { offers++; if (cents.get(v.sku) !== v.offers.price) { fail++; console.log("CENA NESEDÍ", p.slug, v.name, v.offers.price); } }
+}
+if ((await get("/shop/product/neexistuje"))[0] !== 404) { fail++; console.log("CHYBA: neznámý produkt nevrací 404"); }
+console.log(w.PRODUCTS.length + " produktů, " + offers + " cen porovnáno s pokladnou");
 console.log(urls.length + " adres v sitemap.xml, chyb: " + fail);
 process.exit(fail ? 1 : 0);

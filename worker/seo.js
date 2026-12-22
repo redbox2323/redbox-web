@@ -7,6 +7,7 @@
 // Navíc: /sitemap.xml, /robots.txt, /llms.txt (přehled pro AI) a /llms-full.txt (všechny texty v jednom).
 
 import "../js/titles.js"; // titulky společné s webem (globalThis.RB_TITLES)
+import { loadMerch, merchPages, outSet } from "./merch-seo.js"; // obchod: /shop a /shop/product/<slug>
 const TITLES = globalThis.RB_TITLES;
 
 const SITE_HOST = "redboxrecords.com";
@@ -46,12 +47,12 @@ function toJson(src) {
 }
 
 export function parseGlobals(src) {
-  const s = toJson(src), out = {}, re = /window\.([A-Z_]+)\s*=\s*/g, marks = [];
+  const s = toJson(src), out = {}, re = /window\.([A-Z_]+)(?:\.(\w+))?\s*=\s*/g, marks = []; // i doplněk window.X.část = {…}
   let m;
-  while ((m = re.exec(s))) marks.push([m[1], m.index, re.lastIndex]);
-  marks.forEach(([k, , body], ix) => {
+  while ((m = re.exec(s))) marks.push([m[1], m.index, re.lastIndex, m[2]]);
+  marks.forEach(([k, , body, sub], ix) => {
     const end = ix + 1 < marks.length ? marks[ix + 1][1] : s.length;
-    try { out[k] = JSON.parse(s.slice(body, end).trim().replace(/;\s*$/, "")); } catch (_) { /* část se přeskočí */ }
+    try { const v = JSON.parse(s.slice(body, end).trim().replace(/;\s*$/, "")); if (sub) out[k][sub] = v; else out[k] = v; } catch (_) { /* část se přeskočí */ }
   });
   return out;
 }
@@ -149,7 +150,7 @@ function pages(D, base) {
     sameAs: Object.values(D.S.socials || {}).filter(Boolean),
   };
   const crumbs = (list) => ({ "@type": "BreadcrumbList", itemListElement: list.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: base + p })) });
-  const nav = '<nav aria-label="Site"><a href="/">Home</a> · <a href="/releases">Releases</a> · <a href="/artists">Artists</a> · <a href="/lyrics">Lyrics</a> · <a href="/news">News</a> · <a href="/contact">Contact</a> · <a href="/about">About us</a> · <a href="/cz" hreflang="cs">Česky</a></nav>';
+  const nav = '<nav aria-label="Site"><a href="/">Home</a> · <a href="/releases">Releases</a> · <a href="/artists">Artists</a> · <a href="/lyrics">Lyrics</a> · <a href="/news">News</a> · <a href="/shop">Merch</a> · <a href="/contact">Contact</a> · <a href="/about">About us</a> · <a href="/cz" hreflang="cs">Česky</a></nav>';
 
   const P = {};
 
@@ -381,8 +382,9 @@ function pages(D, base) {
     };
   };
 
-  return { P, nav };
+  return { P, nav, crumbs };
 }
+const merchFor = (M, OUT, D, base) => merchPages(M, OUT, base, D.A, { esc, clip, TITLES, LABEL, crumbs: pages(D, base).crumbs });
 
 // adresa -> stránka
 function pageFor(D, base, path, query = new URLSearchParams()) {
@@ -423,7 +425,7 @@ function inject(shell, pg, D, base, path) {
     (pg.alt ? '<link rel="alternate" hreflang="en" href="' + base + '/">\n<link rel="alternate" hreflang="cs" href="' + base + '/cz">\n<link rel="alternate" hreflang="x-default" href="' + base + '/">\n' : "") +
     '<link rel="alternate" type="text/markdown" title="LLM-friendly overview" href="/llms.txt">\n' + ld + "\n" +
     // s JavaScriptem se statický text schová hned (SPA ho vzápětí nahradí stejným obsahem); bez JS zůstane vidět
-    '<script>document.documentElement.classList.add("js")</script><style>.js .seo-static{display:none}.seo-static{max-width:760px;margin:0 auto;padding:110px 20px 80px;line-height:1.6}.seo-static img{max-width:100%;height:auto;display:block;margin:12px 0}.seo-rel img{width:60px;height:60px;display:inline-block;vertical-align:middle;margin:4px 12px 4px 0;object-fit:cover}.seo-static ul{list-style:none;padding:0}</style>\n';
+    '<script>document.documentElement.classList.add("js")</script><style>.js .seo-static{display:none}.seo-static{max-width:760px;margin:0 auto;padding:110px 20px 80px;line-height:1.6}.seo-static img{max-width:100%;height:auto;display:block;margin:12px 0}.seo-rel img{width:60px;height:60px;display:inline-block;vertical-align:middle;margin:4px 12px 4px 0;object-fit:cover}.seo-static ul{list-style:none;padding:0}.seo-static th,.seo-static td{padding:4px 10px 4px 0;text-align:left}</style>\n';
   const body = '<div class="seo-static"' + (pg.lang ? ' lang="' + pg.lang + '"' : "") + ">" + nav + pg.html + "</div>";
   let out = shell
     .replace(/<title>[\s\S]*?<\/title>/, "<title>" + esc(pg.title) + "</title>")
@@ -436,7 +438,7 @@ function inject(shell, pg, D, base, path) {
 }
 
 // ---------- sitemap, robots, llms ----------
-function allPaths(D) {
+function allPaths(D, shop) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
   // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky desek s jediným textem ne
@@ -449,19 +451,20 @@ function allPaths(D) {
     }
   });
   D.N.forEach((n) => out.push(["/news/" + n.slug, n.date]));
+  if (shop) ["/shop", ...shop.paths()].forEach((p) => out.push([p]));
   return out;
 }
 
-function sitemap(D, base) {
+function sitemap(D, base, shop) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    allPaths(D).map(([p, d]) => "<url><loc>" + esc(base + p) + "</loc>" + (d ? "<lastmod>" + d + "</lastmod>" : "") + "</url>").join("\n") + "\n</urlset>\n";
+    allPaths(D, shop).map(([p, d]) => "<url><loc>" + esc(base + p) + "</loc>" + (d ? "<lastmod>" + d + "</lastmod>" : "") + "</url>").join("\n") + "\n</urlset>\n";
 }
 
 function robots(base) {
   return "User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + base + "/sitemap.xml\n";
 }
 
-function llms(D, base, full) {
+function llms(D, base, full, shop) {
   const md = (s) => String(s || "").trim();
   const A = D.A, R = D.R;
   const team = (D.ABOUT && D.ABOUT.people) || [];
@@ -479,7 +482,7 @@ function llms(D, base, full) {
     "Every page below is plain HTML and readable without JavaScript. When citing, please link the page the information comes from.\n\n";
   o += "## Artists\n\n" + A.map((a) => "- [" + a.name + "](" + base + "/artist/" + a.slug + "): " + md(a.tagline) + " Genres: " + a.genres.join(", ") + ".").join("\n") + "\n\n";
   o += "## Releases\n\n" + R.map((r) => "- [" + r.title + "](" + base + "/release/" + r.slug + ") — " + ((A.find((a) => a.slug === r.artist) || {}).name || "") + ", " + r.type + ", " + relYear(r) + (hasLyr(r) ? " · [lyrics](" + base + "/lyrics/album/" + r.slug + ")" : "")).join("\n") + "\n\n";
-  o += "## More\n\n- [All lyrics](" + base + "/lyrics)\n- [News](" + base + "/news)\n- [About us](" + base + "/about)\n- [Contact](" + base + "/contact)\n" + (D.CZ ? "- [Česky: texty, hudba a produkce](" + base + "/cz)\n" : "") + "- [Full text of all bios and lyrics](" + base + "/llms-full.txt)\n";
+  o += "## More\n\n- [All lyrics](" + base + "/lyrics)\n- [News](" + base + "/news)\n- [About us](" + base + "/about)\n- [Merch](" + base + "/shop): clothing, accessories and posters, prices in EUR\n- [Contact](" + base + "/contact)\n" + (D.CZ ? "- [Česky: texty, hudba a produkce](" + base + "/cz)\n" : "") + "- [Full text of all bios and lyrics](" + base + "/llms-full.txt)\n";
   if (!full) return o;
   o += "\n\n# Artist biographies\n";
   A.forEach((a) => {
@@ -493,6 +496,7 @@ function llms(D, base, full) {
     o += "\n## " + r.title + " — " + (a.name || "") + "\n\nURL: " + base + "/release/" + r.slug + "\nCover: " + base + "/" + r.cover + "\n" + r.type + ", released " + r.date + (r.lang ? ", language: " + r.lang : "") + "\n\n" + (r.about ? md(r.about) + "\n\n" : "") +
       r.tracks.map((t, i) => "### " + (i + 1) + ". " + t.title + (t.feat.length ? " (feat. " + t.feat.join(", ") + ")" : "") + "\n\n" + (t.lyrics ? md(t.lyrics) : "(no lyrics published)")).join("\n\n") + "\n";
   });
+  if (shop) o += "\n\n# Merch\n\n" + shop.llms() + "\n";
   return o;
 }
 
@@ -518,20 +522,32 @@ export async function seo(request, env) {
   const D = await loadData(env, url.origin);
   if (!D) return null;
 
+  // Obchod se načítá jen tam, kde je potřeba (stovky kB dat); když se data nepodaří přečíst, zůstane obchod bez předrenderovaného textu
+  const isShop = /^\/(shop|merch)(\/|$)/.test(path);
+  const M = isShop || path === "/sitemap.xml" || path === "/llms-full.txt" ? await loadMerch(env, url.origin, parseGlobals) : null;
+  const shop = M && merchFor(M, path === "/sitemap.xml" ? new Set() : await outSet(env), D, base);
+
   if (path === "/robots.txt") return new Response(prod ? robots(base) : "User-agent: *\nDisallow: /\n", { headers: headers("text/plain; charset=utf-8") });
-  if (path === "/sitemap.xml") return new Response(sitemap(D, base), { headers: headers("application/xml; charset=utf-8") });
-  if (path === "/llms.txt" || path === "/llms-full.txt") return new Response(llms(D, base, path === "/llms-full.txt"), { headers: headers("text/markdown; charset=utf-8") });
+  if (path === "/sitemap.xml") return new Response(sitemap(D, base, shop), { headers: headers("application/xml; charset=utf-8") });
+  if (path === "/llms.txt" || path === "/llms-full.txt") return new Response(llms(D, base, path === "/llms-full.txt", shop), { headers: headers("text/markdown; charset=utf-8") });
 
   if (path === "/index.html") path = "/";
-  const pg = pageFor(D, base, path, url.searchParams);
+  let pg = null;
+  const s = path.split("/").filter(Boolean), slug = s[0] === "shop" && s[1] === "product" && s.length === 3 ? s[2] : "";
+  const preview = !!slug && url.searchParams.get("preview") === "1"; // náhled pro redakci, viz js/app-v2.js
+  if (shop && !preview) {
+    const next = slug && shop.replaced(slug, url.searchParams.get("c"));
+    if (next) return Response.redirect(url.origin + next, 301);
+    pg = slug ? shop.product(slug) : s.length === 1 ? shop.shop() : null;
+  } else if (!isShop) pg = pageFor(D, base, path, url.searchParams);
   const shellRes = await env.ASSETS.fetch(new Request(url.origin + "/"));
   if (!shellRes.ok) return null;
   const shell = await shellRes.text();
   if (!pg) {
-    // ostatní stránky webu (merch, neznámý umělec …): jen web bez předrenderovaného textu; neznámé desky/umělci = 404
-    const known = /^\/(shop|merch|links|team)(\/|$)/.test(path) || /^\/contact\//.test(path);
+    // ostatní stránky webu: jen web bez předrenderovaného textu; neznámé desky, umělci a produkty = 404
+    const known = (isShop && (!shop || preview)) || /^\/(links|team)(\/|$)/.test(path) || /^\/contact\//.test(path);
     const h = headers("text/html; charset=utf-8");
-    if (!known) h.set("x-robots-tag", "noindex");
+    if (!known || preview) h.set("x-robots-tag", "noindex");
     return new Response(request.method === "HEAD" ? null : shell, { status: known ? 200 : 404, headers: h });
   }
   const html = inject(shell, pg, D, base, path);

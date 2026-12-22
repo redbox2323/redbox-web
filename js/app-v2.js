@@ -2112,7 +2112,7 @@
     if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
     if (name === "contact") return id === "about" ? T.about() : T.contact();
     if (name === "cz") return T.cz(window.CZ);
-    if (name === "product") return T.product(pdp.p && pdp.p.slug === sub ? pdp.p.title : "");
+    if (name === "product") return pdp.p && pdp.p.slug === sub ? T.product(pdp.p.title, artName(pdp.p.artist)) : T.product();
     return T[name] ? T[name]() : T.notfound();
   }
   function route() {

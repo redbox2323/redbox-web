@@ -102,6 +102,8 @@ Web je SPA s hash adresami (`#/artist/...`), které roboti bez JavaScriptu nevid
 Obsah se bere přímo z `js/data.js`, `js/lyrics.js`, `js/about.js` a `js/cz.js` – **nic se negeneruje ručně**, nová deska nebo text se objeví samo. Každá stránka má titulek, popis, canonical, Open Graph a JSON-LD (MusicGroup, MusicAlbum, MusicComposition s textem).
 Web používá jen čisté adresy bez `#` (History API): v adresním řádku je `/artist/x`, `/releases?artist=x`, `/lyrics/album/x/pisen`, takže každý zkopírovaný odkaz vede na stránku s textem. Staré odkazy `#/…` se samy přepnou na novou adresu. V kódu mohou odkazy dál být `#/…` (`js/app-v2.js` je přepíše). Obaly, fotky umělců a obrázky mají v HTML `<img>` s popisem (alt).
 Titulky stránek jsou jen v `js/titles.js`, používá je server i web (Google tak vidí stejný titulek před i po spuštění JavaScriptu). Každá píseň s textem má vlastní stránku `/lyrics/album/<slug>/<píseň>`, skladba bez textu vede na texty celé desky.
+Obchod (`/shop`, `/shop/product/<slug>`) skládá `worker/merch-seo.js` ze stejných dat jako web a ze snímku skladu; nezveřejněný produkt vrací 404, nahrazený přesměruje. Pravidla pro barvy a první fotku jsou i v `js/app-v2.js`, měnit na obou místech.
+
 Datové soubory musí zůstat „objekty“ (texty, čísla, pole) – bez funkcí a výpočtů. Kontrola: `node tools/seo/check.mjs`.
 Na náhledech (workers.dev) mají stránky `noindex`, aby nevznikaly duplicity.
 
