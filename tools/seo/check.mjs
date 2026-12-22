@@ -26,6 +26,17 @@ for (const r of d.RELEASES) {
 }
 for (const n of d.NEWS) if (n.release && !d.RELEASES.some((r) => r.slug === n.release)) bad("novinka", n.slug, "neznámá deska");
 if ((await get("/news/r-connections"))[0] !== 301) bad("/news/r-… nepřesměruje");
+// autoři skladeb: výjimky z CREDITS musí odpovídat skutečným skladbám a každá píseň má skladatele
+const graph = (t) => JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+for (const [slug, m] of Object.entries(d.CREDITS.lyricsByTrack)) for (const t of Object.keys(m)) if (!d.RELEASES.some((r) => r.slug === slug && r.tracks.some((x) => x.title === t))) bad("CREDITS neznámá skladba", slug, t);
+for (const slug of Object.keys(d.CREDITS.lyricsByRelease)) if (!d.RELEASES.some((r) => r.slug === slug)) bad("CREDITS neznámá deska", slug);
+const sum = {};
+for (const r of d.RELEASES) {
+  const g = graph((await get("/release/" + r.slug))[1]), ids = new Set(g.map((x) => x["@id"]).filter(Boolean));
+  for (const t of g[0].track) { const c = t.recordingOf, k = c.composer?.name + " / " + (c.lyricist?.name || (t.url ? "text neuveden" : "bez textu")); sum[k] = (sum[k] || 0) + 1; if (!c.composer || [c.composer, c.lyricist].some((p) => p && !ids.has(p["@id"]))) bad(r.slug, t.name, "autor"); }
+}
+for (const u of urls.filter((u) => /^\/lyrics\/album\/[^/]+\/./.test(u))) { const c = graph((await get(u))[1])[0]; if (c["@type"] !== "MusicComposition" || !c.composer || c["@id"] !== "https://redboxrecords.com" + u + "#composition") bad(u, "autor písně"); }
+console.log("autoři (hudba / text):", sum);
 const { PRODUCTS } = await import(pathToFileURL(path.join(root, "worker/products.js")).href);
 const w = {}; for (const f of ["merch", "merch-editorial"]) new Function("window", fs.readFileSync(path.join(root, "js", f + ".js"), "utf8"))(w);
 let offers = 0;
