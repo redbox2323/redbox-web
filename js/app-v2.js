@@ -725,9 +725,10 @@
   const meziLink = (r) => mrAll.filter((c) => c.release === r.slug).map((c) => '<p class="mr-link">Mezi řádky → <a href="' + meziHref(c) + '">' + nbsp(esc(c.title)) + "</a></p>").join("");
   const meziTeaser = () => (mrAll.length ? '<section class="section" id="cz-mezi-radky"><div class="wrap mr-teaser"><div><h2 class="mr-h">' + esc(MR.title) + '</h2><p class="mr-sub">' + nbsp(esc(MR.sub)) + "</p>" +
     (mrAll.length > 1 ? '<a class="mr-all" href="' + meziHref() + '">Všechny články →</a>' : "") + '</div><div class="mr-list">' + mrAll.slice(0, 3).map(meziItem).join("") + "</div></div></section>" : "");
-  const meziQuote = (x) => {
-    const f = findTrack(x[2]);
-    return '<figure class="mr-q"><blockquote>' + x[1].split("\n").map((l) => nbsp(esc(l))).join("<br>") + "</blockquote>" + (f ? '<figcaption><button class="mr-pl" type="button" data-play-track="' + x[2] + '" aria-label="Přehrát ' + esc(f.t.title) + '"></button>' +
+  // přehrání a odkaz na text jen u prvního citátu z každé písně
+  const meziQuote = (x, first) => {
+    const f = first && findTrack(x[2]);
+    return '<figure class="mr-q"><blockquote>„' + x[1].split("\n").map((l) => nbsp(esc(l))).join("<br>") + "“</blockquote>" + (f ? '<figcaption><button class="mr-pl" type="button" data-play-track="' + x[2] + '" aria-label="Přehrát ' + esc(f.t.title) + '"></button>' +
       '<a href="#/lyrics/album/' + f.r.slug + "?t=" + x[2] + '" title="Celý text písně">' + esc(f.t.title) + "</a></figcaption>" : "") + "</figure>";
   };
   pages.mezi = (_, params, slug) => {
@@ -736,16 +737,24 @@
     const c = meziBy(slug); if (!c) return pages.notfound();
     const r = release(c.release), a = r && artist(r.artist), heads = c.text.filter((x) => x[0] === "h" && typeof x !== "string"), more = mrAll.filter((x) => x !== c).slice(0, 3);
     const url = "https://redboxrecords.com" + toUrl(meziHref(c)), u = encodeURIComponent(url), tt = encodeURIComponent(c.title);
-    return '<div class="wrap mr" lang="cs"><div class="mr-in">' + crumbs(true) +
-      '<header class="mr-head"><div><div class="mr-meta">' + (r ? esc(a.name) + " · " + esc(r.title) + " (" + relYear(r) + ") · " : "") + meziMin(c) + '</div><h1 class="mr-h">' + nbsp(esc(c.title)) + '</h1><p class="mr-perex">' + nbsp(esc(c.perex)) + "</p>" +
-      '<p class="mr-by"><a href="#/artist/' + c.authorSlug + '">' + esc(c.author) + "</a></p></div>" + (r ? '<div class="mr-cover"><a href="' + relHref(r, true) + '"><img src="' + r.cover + '" alt="Obal alba ' + esc(r.title) + '"></a></div>' : "") + "</header>" +
-      '<div class="mr-body">' + (heads.length > 1 ? '<nav class="mr-toc" aria-label="V tomto článku"><b>V tomto článku</b><ul>' + heads.map((x) => '<li><a href="#' + x[1] + '">' + nbsp(esc(x[2])) + "</a></li>").join("") + "</ul></nav>" : "") +
-      '<article class="mr-text">' + (c.zkratka ? '<section class="mr-short" aria-label="Ve zkratce"><b>Ve zkratce</b><ul>' + c.zkratka.map((x) => "<li>" + nbsp(esc(x)) + "</li>").join("") + "</ul></section>" : "") +
-      c.text.map((x) => (typeof x === "string" ? "<p>" + nbsp(esc(x)) + "</p>" : x[0] === "h" ? '<h2 id="' + x[1] + '">' + nbsp(esc(x[2])) + "</h2>" : meziQuote(x))).join("") +
+    // shrnutí je na počítači vpravo pod obalem, na mobilu za druhým odstavcem
+    const short = (cls) => (c.zkratka ? '<section class="mr-short ' + cls + '" aria-label="Ve zkratce"><b>Ve zkratce</b><ul>' + c.zkratka.map((x) => "<li>" + nbsp(esc(x)) + "</li>").join("") + "</ul></section>" : "");
+    const cover = (cls) => (r ? '<a class="mr-cover ' + cls + '" href="' + relHref(r, true) + '"><img src="' + r.cover + '" alt="Obal alba ' + esc(r.title) + '"></a>' : "");
+    const seen = new Set(); let paras = 0;
+    const block = (x) => {
+      if (typeof x === "string") return "<p>" + nbsp(esc(x)) + "</p>" + (++paras === 2 ? short("mr-narrow") : "");
+      if (x[0] === "h") return '<h2 id="' + x[1] + '">' + nbsp(esc(x[2])) + "</h2>";
+      const first = !seen.has(x[2]); seen.add(x[2]); return meziQuote(x, first);
+    };
+    return '<div class="wrap mr" lang="cs"><div class="mr-in">' + crumbs(true) + '<div class="mr-body"><div class="mr-main">' +
+      '<header class="mr-head"><div class="mr-meta">' + (r ? esc(a.name) + " · " + esc(r.title) + " (" + relYear(r) + ") · " : "") + meziMin(c) + '</div><h1 class="mr-h">' + nbsp(esc(c.title)) + '</h1><div class="mr-lead"><p class="mr-perex">' + nbsp(esc(c.perex)) + "</p>" + cover("mr-narrow") + "</div>" +
+      '<div class="mr-by"><a href="#/artist/' + c.authorSlug + '">' + esc(c.author) + "</a>" + (r ? '<span class="mr-act"><button class="btn red small" type="button" data-play-release="' + r.slug + '"><span class="tri"></span>Přehrát album</button>' + (lyrCount(r) ? '<a class="btn small" href="#/lyrics/album/' + r.slug + '">Texty</a>' : "") + "</span>" : "") + "</div></header>" +
+      '<article class="mr-text">' + c.text.map(block).join("") +
       '<p class="mr-sign">' + esc(c.sign) + "</p>" +
       (r ? '<div class="mr-listen"><button class="btn red" type="button" data-play-release="' + r.slug + '"><span class="tri"></span>Poslechnout album ' + esc(r.title) + '</button><p><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a> · " + relYear(r) + ' · <a href="#/lyrics/album/' + r.slug + '">Texty písní</a> · <a href="#/releases?artist=' + a.slug + '">Diskografie</a></p></div>' : "") +
       '<div class="mr-share"><b>Poslat dál</b><a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=' + tt + "%20" + u + '" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=' + tt + "&amp;body=" + u + '">E-mailem</a><button type="button" data-mr-copy="' + url + '" aria-live="polite">Kopírovat odkaz</button></div>' +
       '<section class="mr-reply"><h2>Napadlo vás k tomu něco?</h2><p>Napište mi. Zpráva přijde rovnou do mailu, veřejně se nic nezobrazí.</p><a class="btn" href="#/cz?napsat=1">Napsat autorovi →</a></section></article></div>' +
+      '<aside class="mr-side">' + cover("") + short("") + (heads.length > 1 ? '<nav class="mr-toc" aria-label="V tomto článku"><b>V tomto článku</b><ul>' + heads.map((x) => '<li><a href="#' + x[1] + '">' + nbsp(esc(x[2])) + "</a></li>").join("") + "</ul></nav>" : "") + "</aside></div>" +
       (more.length ? '<section class="mr-more"><h2>Další články</h2><div class="mr-list">' + more.map(meziItem).join("") + '</div><a class="mr-all" href="' + meziHref() + '">Všechny články →</a></section>' : "") + "</div></div>";
   };
   let mrObs = null;
