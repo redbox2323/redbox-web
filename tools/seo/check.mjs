@@ -29,7 +29,7 @@ if ((await get("/news/r-connections"))[0] !== 301) bad("/news/r-… nepřesměru
 // autoři skladeb: výjimky z CREDITS musí odpovídat skutečným skladbám a každá píseň má skladatele
 const graph = (t) => JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
 for (const [slug, m] of Object.entries(d.CREDITS.lyricsByTrack)) for (const t of Object.keys(m)) if (!d.RELEASES.some((r) => r.slug === slug && r.tracks.some((x) => x.title === t))) bad("CREDITS neznámá skladba", slug, t);
-for (const slug of Object.keys(d.CREDITS.lyricsByRelease)) if (!d.RELEASES.some((r) => r.slug === slug)) bad("CREDITS neznámá deska", slug);
+for (const slug of Object.keys(d.CREDITS.lyricsByRelease || {})) if (!d.RELEASES.some((r) => r.slug === slug)) bad("CREDITS neznámá deska", slug);
 const sum = {};
 for (const r of d.RELEASES) {
   const g = graph((await get("/release/" + r.slug))[1]), ids = new Set(g.map((x) => x["@id"]).filter(Boolean));

@@ -429,15 +429,13 @@ window.ARTISTS = [
 ];
 
 // Autoři skladeb. Jen pro vyhledávače a AI (JSON-LD a llms.txt z worker/seo.js), na stránkách se nevypisují.
-// Hudba i text = music / lyrics, výjimky podle desky a názvu skladby. "" = autor textu není potvrzený, neuvádí se.
+// Hudba i text = music / lyrics, výjimky podle desky a názvu skladby.
 window.CREDITS = {
   "music": "Ludwig Smith",
   "lyrics": "Ludwig Smith",
   "lyricsByTrack": {
-    "ta-jarni-obloha": { "Kaluže": "Jiří Žáček", "Vrtulníky na výletě": "Jiří Žáček", "Tulákovy Vánoce": "Jiří Žáček", "Doma": "Jiří Žáček" },
-    "grandpa-s-songs-for-kids": { "Mud and Puddles": "" }
-  },
-  "lyricsByRelease": { "songs-of-ancient-china": "", "steps-to-peace": "" }
+    "ta-jarni-obloha": { "Kaluže": "Jiří Žáček", "Vrtulníky na výletě": "Jiří Žáček", "Tulákovy Vánoce": "Jiří Žáček", "Doma": "Jiří Žáček" }
+  }
 };
 
 window.RELEASES = [
