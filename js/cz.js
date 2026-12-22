@@ -84,7 +84,7 @@ window.CZ = {
       "Ozvěte se. Nemusíte mít připravené zadání ani vědět, jak má výsledek znít."
     ],
     "punch": "Od toho jsme tu taky.",
-    "topics": ["Text na míru", "Songwriting", "Hudební produkce", "Hudba pro značku", "Hudba pro děti", "Něco jiného"],
+    "topics": ["Text na míru", "Songwriting", "Hudební produkce", "Hudba pro značku", "Hudba pro děti", "Ohlas na článek", "Něco jiného"],
     // kam formulář odesílá (s přílohou, do 15 MB). Prázdné = otevře e-mail (příloha se pak přidá ručně).
     "endpoint": "/api/contact"
   }

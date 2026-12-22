@@ -37,6 +37,8 @@
     contact: function () { return "Contact — " + LABEL; },
     about: function () { return "About us — " + LABEL; },
     cz: function (C) { return ((C && C.title) || "Texty, hudba a produkce") + " — " + LABEL; },
+    // české články Mezi řádky (js/mezi-radky.js); bez článku = seznam
+    mezi: function (c) { return c ? c.title + " – Mezi řádky | " + c.author : "Mezi řádky – články Ludwiga Smithe" + end; },
     shop: function () { return "Merch — " + LABEL; },
     // artist = jméno interpreta; vlastní kusy labelu mají jen „Red Box Records merch“
     product: function (title, artist) {

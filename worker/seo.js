@@ -63,9 +63,9 @@ async function loadData(env, origin) {
   const get = async (p) => {
     try { const r = await env.ASSETS.fetch(new Request(origin + p)); return r.ok ? parseGlobals(await r.text()) : {}; } catch (_) { return {}; }
   };
-  const [d, l, ab, cz] = await Promise.all(["/js/data.js", "/js/lyrics.js", "/js/about.js", "/js/cz.js"].map(get));
+  const [d, l, ab, cz, mr] = await Promise.all(["/js/data.js", "/js/lyrics.js", "/js/about.js", "/js/cz.js", "/js/mezi-radky.js"].map(get));
   if (!Array.isArray(d.ARTISTS) || !Array.isArray(d.RELEASES)) return null;
-  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: ab.ABOUT || null, CZ: cz.CZ || null, C: d.CREDITS || {} };
+  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: ab.ABOUT || null, CZ: cz.CZ || null, MR: (mr.MEZI && mr.MEZI.clanky) || [], MEZI: mr.MEZI || null, C: d.CREDITS || {} };
   const L = l.LYRICS || {};
   data.R.forEach((r) => (r.tracks || []).forEach((t) => {
     t.feat = t.feat || [];
@@ -292,6 +292,7 @@ function pages(D, base) {
         (isCz(r) && r.cs ? '<p><a href="/cs/release/' + slug + '" hreflang="cs" lang="cs">Česky</a> · <a href="/release/' + slug + '" hreflang="en" lang="en">English</a></p>' : "") +
         "<h2>" + tl("Tracklist", "Skladby") + "</h2><ol>" + r.tracks.map((t) => "<li>" + (t.lyrics ? '<a href="/lyrics/album/' + slug + "/" + t.slug + '">' + esc(t.title) + "</a>" : esc(t.title)) +
           (t.feat.length ? " (feat. " + esc(t.feat.join(", ")) + ")" : "") + (t.duration ? " — " + dur(t.duration) : "") + "</li>").join("") + "</ol>" +
+        (cs ? D.MR.filter((c) => c.release === r.slug).map((c) => "<p>" + esc(D.MEZI.title) + ': <a href="/cz/mezi-radky/' + c.slug + '">' + esc(c.title) + "</a></p>").join("") : "") +
         (tx.aboutLong ? "<h2>" + tl("About the " + r.type.toLowerCase(), r.type === "Album" ? "O albu" : "O desce") + "</h2><p>" + esc(tx.aboutLong) + "</p>" : "") +
         (lyr ? '<p><a href="/lyrics/album/' + slug + '">' + tl("All lyrics from ", "Texty písní: ") + esc(r.title) + "</a></p>" : "") +
         (r.spotify ? '<p><a href="https://open.spotify.com/album/' + esc(r.spotify) + '" rel="noopener">' + tl("Listen on Spotify", "Poslechnout na Spotify") + '</a></p>' : "") + "</article>",
@@ -412,7 +413,43 @@ function pages(D, base) {
         (C.services ? "<h2>" + esc(C.services.title) + "</h2>" + pairs(C.services.items) : "") +
         (C.samples ? "<h2>" + esc(C.samples.title) + "</h2>" + paras([C.samples.text]) : "") +
         (cs.length ? "<h2>Česká alba</h2><ul>" + cs.map((r) => { const x = (C.albums || {})[r.slug]; return '<li><a href="' + relUrl(r) + '">' + esc(r.title) + "</a> (" + relYear(r) + ")" + (x ? " — " + esc(x.join(": ")) : "") + (hasLyr(r) ? ' · <a href="/lyrics/album/' + r.slug + '">texty</a>' : "") + "</li>"; }).join("") + "</ul>" : "") +
+        (D.MR.length ? "<h2>" + esc(D.MEZI.title) + "</h2><ul>" + D.MR.slice(0, 3).map(meziLi).join("") + "</ul>" : "") +
         (C.about ? "<h2>" + esc(C.about.title) + "</h2>" + paras(C.about.text) : ""),
+    };
+  };
+
+  // Mezi řádky: české články (js/mezi-radky.js)
+  const meziLi = (c) => '<li><a href="/cz/mezi-radky/' + c.slug + '">' + esc(c.title) + "</a> — " + esc(c.perex) + " " + esc(c.author) + "</li>";
+  P.meziList = () => (!D.MR.length ? null : {
+    title: TITLES.mezi(),
+    desc: clip(D.MEZI.title + ". " + D.MEZI.sub + " " + D.MR.map((c) => c.title + " " + c.perex).join(" ")),
+    hash: "#/cz/mezi-radky",
+    lang: "cs",
+    ld: [{ "@type": "Blog", "@id": base + "/cz/mezi-radky#blog", name: D.MEZI.title, description: D.MEZI.sub, url: base + "/cz/mezi-radky", inLanguage: "cs", publisher: { "@id": base + "/#label" } }, crumbs([["Česky", "/cz"], [D.MEZI.title, "/cz/mezi-radky"]])],
+    html: "<h1>" + esc(D.MEZI.title) + "</h1>" + paras([D.MEZI.sub]) + "<ul>" + D.MR.map(meziLi).join("") + "</ul>",
+  });
+  P.mezi = (slug) => {
+    const c = D.MR.find((x) => x.slug === slug); if (!c) return null;
+    const r = release(c.release), self = "/cz/mezi-radky/" + slug;
+    const find = (id) => { for (const x of R) { const t = x.tracks.find((y) => y.spotify === id); if (t) return { r: x, t }; } return null; };
+    const quote = (x) => { const f = find(x[2]); return "<blockquote><p>" + esc(x[1]).replace(/\n/g, "<br>") + "</p>" + (f ? '<p>— <a href="/lyrics/album/' + f.r.slug + "/" + f.t.slug + '">' + esc(f.t.title) + "</a></p>" : "") + "</blockquote>"; };
+    return {
+      title: TITLES.mezi(c),
+      desc: clip(c.perex + (r ? " " + c.author + " o albu " + r.title + " (" + relYear(r) + ")." : "")),
+      hash: "#" + self,
+      image: abs(r && r.cover),
+      type: "article",
+      lang: "cs",
+      ld: [{
+        "@type": "BlogPosting", "@id": base + self + "#article", headline: c.title, description: c.perex, abstract: (c.zkratka || []).join(" ") || undefined, datePublished: c.date, inLanguage: "cs", url: base + self, mainEntityOfPage: base + self,
+        image: abs(r && r.cover), author: { "@id": personId(c.author) }, publisher: { "@id": base + "/#label" }, isPartOf: { "@id": base + "/cz/mezi-radky#blog" },
+        about: r ? { "@type": "MusicAlbum", "@id": base + "/release/" + r.slug + "#album", name: r.title, url: base + relUrl(r) } : undefined,
+        articleBody: c.text.map((x) => (typeof x === "string" ? x : x[0] === "q" ? x[1] : x[2])).join("\n\n"),
+      }, personLd(c.author), crumbs([["Česky", "/cz"], [D.MEZI.title, "/cz/mezi-radky"], [c.title, self]])],
+      html: "<article><h1>" + esc(c.title) + "</h1>" + paras([c.perex]) + '<p><a href="/artist/' + c.authorSlug + '">' + esc(c.author) + "</a>" + (r ? ' · <a href="' + relUrl(r) + '">' + esc(r.title) + "</a> (" + relYear(r) + ")" : "") + "</p>" +
+        (r ? img(r.cover, "Obal alba " + r.title, 480, "seo-hero") : "") + (c.zkratka ? "<h2>Ve zkratce</h2><ul>" + c.zkratka.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
+        c.text.map((x) => (typeof x === "string" ? "<p>" + esc(x) + "</p>" : x[0] === "h" ? "<h2>" + esc(x[2]) + "</h2>" : quote(x))).join("") + "<p>" + esc(c.sign) + "</p>" +
+        (r ? '<p><a href="/lyrics/album/' + r.slug + '">Texty písní z alba ' + esc(r.title) + "</a></p>" : "") + '<p><a href="/cz/mezi-radky">' + esc(D.MEZI.title) + "</a></p></article>",
     };
   };
 
@@ -440,6 +477,8 @@ function pageFor(D, base, path, query = new URLSearchParams()) {
   if (p === "contact" && a === "about" && !b) return Object.assign(P.about(false), { canonical: "/about" });
   if (p === "about" && !a) return P.about(false);
   if (p === "cz" && !a) return P.cz();
+  if (p === "cz" && a === "mezi-radky" && !b) return P.meziList();
+  if (p === "cz" && a === "mezi-radky" && b && !c) return P.mezi(b);
   return null;
 }
 
@@ -476,6 +515,7 @@ function inject(shell, pg, D, base, path) {
 function allPaths(D, shop) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
+  if (D.MR.length) { out.push(["/cz/mezi-radky", D.MR[0].date]); D.MR.forEach((c) => out.push(["/cz/mezi-radky/" + c.slug, c.date])); }
   // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky desek s jediným textem ne
   D.A.forEach((a) => out.push(["/artist/" + a.slug]));
   D.R.forEach((r) => {
@@ -533,6 +573,7 @@ function llms(D, base, full, shop) {
   o += "## Artists\n\n" + A.map((a) => "- [" + a.name + "](" + base + "/artist/" + a.slug + "): " + md(a.tagline) + " Genres: " + a.genres.join(", ") + ".").join("\n") + "\n\n";
   o += "## Releases\n\n" + R.map((r) => "- [" + r.title + "](" + base + "/release/" + r.slug + ") — " + ((A.find((a) => a.slug === r.artist) || {}).name || "") + ", " + r.type + ", " + relYear(r) + (isCz(r) ? ", in Czech" : "") + (r.about ? ". " + md(r.about) : "") + (isCz(r) && r.cs ? " · [česky](" + base + "/cs/release/" + r.slug + ")" : "") + (hasLyr(r) ? " · [lyrics](" + base + "/lyrics/album/" + r.slug + ")" : "")).join("\n") + "\n\n";
   o += "## More\n\n- [All lyrics](" + base + "/lyrics)\n- [News](" + base + "/news)\n- [About us](" + base + "/about)\n- [Merch](" + base + "/shop): clothing, accessories and posters, prices in EUR\n- [Contact](" + base + "/contact)\n" + (D.CZ ? "- [Česky: texty, hudba a produkce](" + base + "/cz)\n" : "") + "- [Full text of all bios and lyrics](" + base + "/llms-full.txt)\n";
+  if (D.MR.length) o += "\n## " + D.MEZI.title + " (essays in Czech)\n\n" + D.MR.map((c) => "- [" + c.title + "](" + base + "/cz/mezi-radky/" + c.slug + "): " + c.perex + " " + c.author).join("\n") + "\n";
   if (!full) return o;
   o += "\n\n# Artist biographies\n";
   A.forEach((a) => {

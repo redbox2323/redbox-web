@@ -1,0 +1,96 @@
+/* ==========================================================
+   RED BOX — MEZI ŘÁDKY: české články Ludwiga Smithe
+   Adresy: /cz/mezi-radky (seznam) a /cz/mezi-radky/<slug>. Není v menu, odkazuje se z /cz a z české stránky alba.
+   Nový článek = nová položka na začátek "clanky"; objeví se na /cz (poslední tři), v seznamu, u alba i v sitemap.xml.
+   "text": "odstavec" · ["h", "id", "Mezititulek"] · ["q", "verš\nverš", "<spotify id skladby>"] (citát s přehráním a odkazem na text)
+   "zkratka" = tři body Ve zkratce. Obsah a doba čtení se počítají samy.
+   ========================================================== */
+window.MEZI = {
+  "title": "Mezi řádky",
+  "sub": "Co se do písniček nevešlo.",
+  "clanky": [
+    {
+      "slug": "kam-az-se-zatoulal-chlapecek",
+      "title": "Kam až se zatoulal chlapeček?",
+      "perex": "O odvaze, chlebu s máslem, tajemství nuly a velrybě, která potkala absolutno.",
+      "author": "Ludwig Smith",
+      "authorSlug": "ludwig-smith",
+      "sign": "LS",
+      "date": "2026-12-22",
+      "release": "zatoulal-se-chlapecek",
+      "zkratka": [
+        "Zatoulal se chlapeček je album Red Box Music z roku 2014. Vypadá jako písničky pro děti a celé je o odvaze.",
+        "Na začátku je potřeba postavit se vlkovi, ke konci pustit kormidlo. Mezi tím čeká chleba s máslem, nula a nabourané auto.",
+        "Cesta končí na písku, u odpuštění a nového začátku teď a tady."
+      ],
+      "text": [
+        "Když napíšete písničku o chlapečkovi, který se zatoulal v lese a má v gatích bobeček, máte poměrně slušnou šanci, že ji někdo zařadí mezi písničky pro děti. Když se o pár slok dál začne mluvit o strachu ze smrti, ze života a z prázdnoty, už to s tím věkovým určením začíná být trochu složitější.",
+        "Chlapeček se totiž zatoulal hned dvakrát. V první sloce v lese, ve druhé ve vlastních myšlenkách. Z toho prvního se s trochou štěstí dostanete ještě před večeří. V tom druhém můžete strávit podstatnou část života.",
+        ["q", "Čím větší máš z vlka strach, tím dřív tě sežere", "18ua9geFf0YQRr7PKUkpmA"],
+        "S vlky máme v pohádkách poměrně bohaté zkušenosti. Víme, co žerou, jak se převlékají i co jim případně zašít do břicha. S těmi vlastními si obvykle tak dobře neporadíme.",
+        "Ten náš má navíc jednu nepříjemnou vlastnost. Živí se naším strachem. Čím víc se ho bojíme, tím je silnější.",
+        "Kde ale vzít odvahu, když se člověk bojí?",
+        ["q", "Měj se rád, měj lidi, co máš rád, a nebudeš se bát", "18ua9geFf0YQRr7PKUkpmA"],
+        "A tak se na začátku desky trochu bojíme. Dokonce se bojíme tak důkladně, že jednomu docela zdravému medvědovi vystrojíme kompletní pohřeb i se žalmy, rakví a následnou hostinou. Medvěd se na jaře probudí a má hlad.",
+        ["q", "Co vypadá jako smrt, byl zimní spánek\nCo vypadá jako život, je pouhý klam", "2yBNgNbN1HvFoHeWU3MV2g"],
+        "Ta druhá věta mi připadá o poznání znepokojivější. Možná bychom se měli podívat, kdo všechno na tom pohřbu vlastně spal.",
+        ["h", "chleba", "O chlebu vezdejším"],
+        "Kdysi jsem slyšel Jarka Nohavicu říkat o Karlu Plíhalovi, že by dokázal napsat písničku i o chlebu s máslem. Hledal jsem ji, ale nenašel. Tak tady jednu máme.",
+        "Robinson se přejí ananasu, Jeníček perníku a ruský car kaviáru. Každý z nich se přitom zpočátku považuje za mimořádného šťastlivce.",
+        "Na chlebu s máslem mě fascinuje jedna jeho vlastnost. Můžete ho jíst celý život a nepřejí se vám. Zkuste to s dortem.",
+        "Je to prostě boží dar.",
+        "A písnička je malou oslavou střídmosti a obyčejných věcí, jejichž cenu si zpravidla uvědomíme, až když nám začnou chybět.",
+        "Chlebu se ostatně na téhle desce věnujeme poměrně důkladně. O několik písniček později nám poněkud ztvrdne.",
+        "V písni Rodič ten tvrdej chleba má se po vyčerpávajícím výčtu dětských dobrot, čokolád, bonbonů, přesnídávek a dalších vymožeností naší civilizace dozvídáme, jak to s tím božím darem dopadlo.",
+        ["q", "Chleba s máslem u nás nikdo nejídá", "7npCJm6HuwbmJdKcUsjpgF"],
+        "A tak má rodič tvrdej chleba, protože jeho děti už ten obyčejný nejedí.",
+        "Přes všechny útrapy rodičovství nakonec stačí, aby se všech pět dětí seběhlo kolem táty, a ke štěstí jim vystačí jedno společné objetí.",
+        "Člověk se občas dost naběhá, než se dostane k tomu, co měl celou dobu doma.",
+        "Mimochodem, nejpopulárnější písničkou z celého alba je u nás Tablet. Mám takové podezření, že děti v ní nacházejí něco úplně jiného než jejich maminky.",
+        "A obě skupiny si ji s chutí zazpívají.",
+        ["h", "nula", "Kolik se toho vejde do nuly?"],
+        "V Počítání si můžete s dětmi vzít papír a pastelky a zkusit si čísla namalovat. Ze čtyřky udělat plachetnici, z trojky kočičku, z dvojky labuť. V šestce objevit tatínka, který usnul u fotbalu, a v pětce maminku, která nosí brášku v břiše.",
+        "Vlastně by z toho mohl být docela krásný animovaný klip.",
+        "Čím déle si s čísly hrajete, tím víc věcí v nich začínáte vidět. Až nakonec dojdete k tomu nejjednoduššímu obrázku ze všech.",
+        ["q", "A co tohle kolečko, co o nule říct\nSchová se v ní celý svět, nebo taky nic", "4vVlAI2J4JWJwuken6LhN0"],
+        "V sanskrtu znamená slovo šúnja prázdný a označuje také nulu. Příbuzný buddhistický pojem šúnjatá, překládaný jako prázdnota, zaměstnává filozofy už pěkných pár staletí.",
+        "My jsme mu věnovali dva verše.",
+        "Vzpomínáte si ještě, čeho se chlapeček na začátku desky bál? Mimo jiné právě prázdnoty.",
+        "Teď už si s ní docela spokojeně hraje.",
+        ["h", "rizeni", "Kdo to vlastně řídí?"],
+        "Rychlá jízda je jednou z mých vášní. V písničce Lotus 7 dosahuji jejím prostřednictvím několika stavů náboženského vytržení, dokonce v různých světových jazycích.",
+        "Radost ze života je tu přímo úměrná otáčkám motoru. Nakonec se ale dostane i na jednu otcovskou radu.",
+        ["q", "Až se ti jednou stane, že život tě dostane\nZahoď auto nabourané a znovu obrať se na start", "0TsxvprWy7e5vSsqL44ubU"],
+        "Nebát se začínat znovu. To je jeden z mých nejdůležitějších vzkazů dětem. A nejen jim.",
+        "K tomuhle tématu se ještě na dalších deskách několikrát vrátíme. Jen postupně vyměníme dopravní prostředky. Jednou dojde i na koně.",
+        "Zatím nás ale čeká setkání s velrybou.",
+        "Velryba je patrně duchovně nejvyspělejší bytostí na celé desce. Nemá starosti s tím, co bude zítra, důvěřuje Pánu moře a k některým zásadním otázkám lidské existence zaujímá pozoruhodně klidné stanovisko.",
+        ["q", "Když v moři potká absolutno\nJenom ploutví zavrtí", "4bWgN0kPHZky1TpGsUcxEZ"],
+        "O podobném setkání napsali někteří mystici celé knihy.",
+        "Velryba má ovšem jednu radu i pro nás, kteří se po moři pohybujeme na palubách vlastních, často velmi nákladně vybudovaných parníků.",
+        ["q", "Když cítíš, že tvůj parník pluje\nJinam než bys chtěl sám jet\nTak raději vyskoč z lodě\nNech se proudem unášet", "4bWgN0kPHZky1TpGsUcxEZ"],
+        "Dlouho se učíme rozhodovat o svém životě, určovat směr, překonávat překážky a držet pevně kormidlo v rukou. A pak může přijít chvíle, kdy je tím nejrozumnějším, co můžeme udělat, kormidlo pustit.",
+        "Na začátku desky potřebuje chlapeček odvahu postavit se vlkovi. Tady potřebuje odvahu důvěřovat něčemu, co ho daleko přesahuje.",
+        "A o odvaze je vlastně celá tahle deska.",
+        ["h", "ted-a-tady", "Teď a tady"],
+        "V závěrečné písni Na písku si děti stavějí města a hrady. Dospělí mezitím bloudí pouští.",
+        "Obě skupiny mají k dispozici stejný stavební materiál.",
+        "Děti dokážou celé odpoledne s naprostým zaujetím stavět hrad z písku, přestože ho večer možná odnese voda. Druhý den přijdou a začnou stavět znovu.",
+        "My dospělí bychom rádi postavili něco trvalejšího. Něco, co nás ochrání, zajistí nám bezpečí a dá našemu životu pevný řád. A čím víc úsilí nás to stojí, tím víc na tom lpíme.",
+        "Jen občas zapomínáme, že i náš hrad je z písku.",
+        ["q", "Na písku, na písku, na písku\nStavíme pevnosti, barikády\nTy, co jsme chtěli mít nablízku\nMarně je hledáme teď a tady", "22sEaB6MipwML9w4o45hl7"],
+        "Kolik času dokážeme věnovat budování budoucnosti pro lidi, na které v přítomnosti nemáme čas?",
+        "A právě tady se nám vrací ona tajemná nula z dětského počítání.",
+        ["q", "Lidé se omylů dopouští\nZačněme od nuly teď a tady\nLidem se omyly odpouští\nZačněme od nuly teď a tady!", "22sEaB6MipwML9w4o45hl7"],
+        "Mezi slovy dopouští a odpouští stačí vyměnit pořadí dvou písmen. V životě mezi tím někdy uplynou celá léta.",
+        "A přitom jediný okamžik, kdy můžeme někomu odpustit, někoho obejmout nebo začít znovu, máme pořád k dispozici.",
+        "Teď a tady.",
+        "Když jsem psal Zatoulal se chlapeček, chtěl jsem dodat trochu odvahy dětem. A taky těm, kteří už dávno vyrostli a občas se pořád ještě někde v tom lese hledají.",
+        "Nakonec jsem jí trochu dodal i sám sobě.",
+        "Odvahy dál psát, skládat a zpívat o věcech, ve kterých vidím smysl.",
+        "A tak vznikla další deska. O té ale zase až příště.",
+        "Teď je čas poslechnout si Chlapečka."
+      ]
+    }
+  ]
+};

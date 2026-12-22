@@ -706,11 +706,60 @@
       '<div class="cz-al-body"><span class="kicker red">' + esc(d[0] || r.type) + " · " + relYear(r) + "</span>" +
       '<h3 class="display"><a href="' + relHref(r, true) + '">' + esc(r.title) + "</a></h3>" + (d[1] ? '<p class="cz-al-desc">' + esc(d[1]) + "</p>" : "") +
       '<div class="cz-al-act"><button class="btn red small" data-play-release="' + r.slug + '"><span class="tri"></span>Přehrát album</button>' +
-      (lyrCount(r) ? '<a class="btn small" href="#/lyrics/album/' + r.slug + '">Texty (' + lyrCount(r) + ")</a>" : "") + '<a class="btn small" href="' + relHref(r, true) + '">O albu</a></div>' +
+      (lyrCount(r) ? '<a class="btn small" href="#/lyrics/album/' + r.slug + '">Texty (' + lyrCount(r) + ")</a>" : "") + '<a class="btn small" href="' + relHref(r, true) + '">O albu</a></div>' + meziLink(r) +
       '<ol class="tracks cz-tracks">' + tr.slice(0, SHOW).map((t, k) => czTrack(r, t, k + 1)).join("") + "</ol>" +
       (tr.length > SHOW ? '<details class="cz-more"><summary>Další skladby (' + (tr.length - SHOW) + ')</summary><ol class="tracks cz-tracks" start="' + (SHOW + 1) + '">' +
         tr.slice(SHOW).map((t, k) => czTrack(r, t, SHOW + k + 1)).join("") + "</ol></details>" : "") + "</div></article>";
   };
+
+  // ---------- Mezi řádky: české články (#/cz/mezi-radky, #/cz/mezi-radky/<slug>), texty v js/mezi-radky.js ----------
+  const MR = window.MEZI || {}, mrAll = MR.clanky || [];
+  const meziBy = (slug) => mrAll.find((c) => c.slug === slug);
+  const meziHref = (c) => "#/cz/mezi-radky" + (c ? "/" + c.slug : "");
+  const meziMin = (c) => {
+    const n = Math.max(1, Math.round(c.text.map((x) => (typeof x === "string" ? x : x[0] === "q" ? x[1] : x[2])).join(" ").split(/\s+/).length / 200));
+    return n + (n === 1 ? " minuta" : n < 5 ? " minuty" : " minut") + " čtení";
+  };
+  const meziItem = (c) => { const r = release(c.release); return '<a class="mr-item" href="' + meziHref(c) + '"><span><b>' + nbsp(esc(c.title)) + "</b><p>" + nbsp(esc(c.perex)) + "</p><small>" + esc(c.author) + " · " + meziMin(c) + "</small></span>" + (r ? '<img loading="lazy" src="' + r.cover + '" alt="">' : "") + "</a>"; };
+  // nenápadný odkaz u alba, ke kterému je článek
+  const meziLink = (r) => mrAll.filter((c) => c.release === r.slug).map((c) => '<p class="mr-link">Mezi řádky → <a href="' + meziHref(c) + '">' + nbsp(esc(c.title)) + "</a></p>").join("");
+  const meziTeaser = () => (mrAll.length ? '<section class="section" id="cz-mezi-radky"><div class="wrap mr-teaser"><div><h2 class="mr-h">' + esc(MR.title) + '</h2><p class="mr-sub">' + nbsp(esc(MR.sub)) + "</p>" +
+    (mrAll.length > 1 ? '<a class="mr-all" href="' + meziHref() + '">Všechny články →</a>' : "") + '</div><div class="mr-list">' + mrAll.slice(0, 3).map(meziItem).join("") + "</div></div></section>" : "");
+  const meziQuote = (x) => {
+    const f = findTrack(x[2]);
+    return '<figure class="mr-q"><blockquote>' + x[1].split("\n").map((l) => nbsp(esc(l))).join("<br>") + "</blockquote>" + (f ? '<figcaption><button class="mr-pl" type="button" data-play-track="' + x[2] + '" aria-label="Přehrát ' + esc(f.t.title) + '"></button>' +
+      '<a href="#/lyrics/album/' + f.r.slug + "?t=" + x[2] + '" title="Celý text písně">' + esc(f.t.title) + "</a></figcaption>" : "") + "</figure>";
+  };
+  pages.mezi = (_, params, slug) => {
+    const crumbs = (last) => '<nav class="mr-crumbs" aria-label="Kde jste"><a href="#/cz">Česky</a>' + (last ? '<span aria-hidden="true">/</span><a href="' + meziHref() + '">' + esc(MR.title) + "</a>" : "") + "</nav>";
+    if (!slug) return '<div class="wrap mr mr-index" lang="cs"><div class="mr-in">' + crumbs() + '<h1 class="mr-h">' + esc(MR.title) + '</h1><p class="mr-sub">' + nbsp(esc(MR.sub)) + '</p><div class="mr-list">' + mrAll.map(meziItem).join("") + "</div></div></div>";
+    const c = meziBy(slug); if (!c) return pages.notfound();
+    const r = release(c.release), a = r && artist(r.artist), heads = c.text.filter((x) => x[0] === "h" && typeof x !== "string"), more = mrAll.filter((x) => x !== c).slice(0, 3);
+    const url = "https://redboxrecords.com" + toUrl(meziHref(c)), u = encodeURIComponent(url), tt = encodeURIComponent(c.title);
+    return '<div class="wrap mr" lang="cs"><div class="mr-in">' + crumbs(true) +
+      '<header class="mr-head"><div><div class="mr-meta">' + (r ? esc(a.name) + " · " + esc(r.title) + " (" + relYear(r) + ") · " : "") + meziMin(c) + '</div><h1 class="mr-h">' + nbsp(esc(c.title)) + '</h1><p class="mr-perex">' + nbsp(esc(c.perex)) + "</p>" +
+      '<p class="mr-by"><a href="#/artist/' + c.authorSlug + '">' + esc(c.author) + "</a></p></div>" + (r ? '<div class="mr-cover"><a href="' + relHref(r, true) + '"><img src="' + r.cover + '" alt="Obal alba ' + esc(r.title) + '"></a></div>' : "") + "</header>" +
+      '<div class="mr-body">' + (heads.length > 1 ? '<nav class="mr-toc" aria-label="V tomto článku"><b>V tomto článku</b><ul>' + heads.map((x) => '<li><a href="#' + x[1] + '">' + nbsp(esc(x[2])) + "</a></li>").join("") + "</ul></nav>" : "") +
+      '<article class="mr-text">' + (c.zkratka ? '<section class="mr-short" aria-label="Ve zkratce"><b>Ve zkratce</b><ul>' + c.zkratka.map((x) => "<li>" + nbsp(esc(x)) + "</li>").join("") + "</ul></section>" : "") +
+      c.text.map((x) => (typeof x === "string" ? "<p>" + nbsp(esc(x)) + "</p>" : x[0] === "h" ? '<h2 id="' + x[1] + '">' + nbsp(esc(x[2])) + "</h2>" : meziQuote(x))).join("") +
+      '<p class="mr-sign">' + esc(c.sign) + "</p>" +
+      (r ? '<div class="mr-listen"><button class="btn red" type="button" data-play-release="' + r.slug + '"><span class="tri"></span>Poslechnout album ' + esc(r.title) + '</button><p><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a> · " + relYear(r) + ' · <a href="#/lyrics/album/' + r.slug + '">Texty písní</a> · <a href="#/releases?artist=' + a.slug + '">Diskografie</a></p></div>' : "") +
+      '<div class="mr-share"><b>Poslat dál</b><a href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text=' + tt + "%20" + u + '" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=' + tt + "&amp;body=" + u + '">E-mailem</a><button type="button" data-mr-copy="' + url + '" aria-live="polite">Kopírovat odkaz</button></div>' +
+      '<section class="mr-reply"><h2>Napadlo vás k tomu něco?</h2><p>Napište mi. Zpráva přijde rovnou do mailu, veřejně se nic nezobrazí.</p><a class="btn" href="#/cz?napsat=1">Napsat autorovi →</a></section></article></div>' +
+      (more.length ? '<section class="mr-more"><h2>Další články</h2><div class="mr-list">' + more.map(meziItem).join("") + '</div><a class="mr-all" href="' + meziHref() + '">Všechny články →</a></section>' : "") + "</div></div>";
+  };
+  let mrObs = null;
+  function bindMezi() {
+    const b = $("[data-mr-copy]");
+    if (b) b.addEventListener("click", async () => {
+      const ok = await copyText(b.dataset.mrCopy); b.textContent = ok ? "Zkopírováno ✓" : "Nepodařilo se"; setTimeout(() => (b.textContent = "Kopírovat odkaz"), 1600);
+    });
+    // zvýraznění části, kterou člověk právě čte
+    if (mrObs) mrObs.disconnect();
+    const links = [...document.querySelectorAll(".mr-toc a")]; if (!links.length || !("IntersectionObserver" in window)) return;
+    mrObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-10% 0px -65% 0px" });
+    document.querySelectorAll(".mr-text h2[id]").forEach((h) => mrObs.observe(h));
+  }
   // zeď obalů napříč umělci a jazyky (střídavě po umělcích, nejnovější první)
   const czWall = (n = 9) => {
     const by = {}; releases().filter((r) => r.type === "Album").forEach((r) => (by[r.artist] = by[r.artist] || []).push(r));
@@ -749,6 +798,8 @@
         picks.map(({ r, t, g }) => '<li class="tr" data-id="' + t.spotify + '"><button class="cz-pick" data-play-track="' + t.spotify + '" aria-label="Přehrát ' + esc(t.title) + '"><img loading="lazy" src="' + r.cover + '" alt=""><span class="pbtn" aria-hidden="true"></span></button>' +
           '<div><b>' + esc(t.title) + '</b><i>' + esc(artist(r.artist).name) + "</i><small>" + esc(g) + "</small></div></li>").join("") + "</ol></div>" : "") +
       '<div class="cz-all"><a class="btn" href="#/lyrics?artist=red-box-music">Všechny české texty →</a><a class="btn" href="#/releases">Celý katalog Red Box Records →</a></div></div></section>' +
+      // Mezi řádky: poslední články
+      meziTeaser() +
       // kdo za tím stojí
       '<section class="section cz-about"><div class="wrap cz-two"><div class="cz-wall" data-reveal>' + czWall().map((r) => '<a href="' + relHref(r, true) + '" title="' + esc(artist(r.artist).name + " — " + r.title) + '"><img loading="lazy" src="' + r.cover + '" alt="' + esc(r.title) + '"></a>').join("") + '</div><div data-reveal>' +
       '<h2 class="display h2">' + hl(CZ.about.title) + "</h2>" + CZ.about.text.map((p, i) => '<p class="' + (i ? "" : "lead") + '">' + esc(p) + "</p>").join("") +
@@ -835,7 +886,7 @@
       '<div class="meta" style="display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px"><span class="tag">' + (cs ? csCount(r.tracks.length, "skladba", "skladby", "skladeb") : r.tracks.length + (r.tracks.length === 1 ? " track" : " tracks")) + '</span><span class="tag">' + totalMin(r) + ' min</span>' + langs + "</div>" +
       '<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn red" data-play-release="' + r.slug + '"><span class="tri"></span>' + tl("Play ", "Přehrát ") + typ.toLowerCase() + "</button>" +
       (lyrCount(r) ? '<a class="btn" href="#/lyrics/album/' + r.slug + '">' + tl("Lyrics", "Texty") + "</a>" : "") + "</div>" +
-      (tx.about ? '<p class="lead rel-about">' + (cs ? nbsp(esc(tx.about)) : esc(tx.about)) + "</p>" : "") +
+      (tx.about ? '<p class="lead rel-about">' + (cs ? nbsp(esc(tx.about)) : esc(tx.about)) + "</p>" : "") + (cs ? meziLink(r) : "") +
       (inStores ? '<div class="listen"><span class="kicker">' + tl("Also streaming on", "Poslechnete si i na") + '</span><div class="svc">' + svc +
       // „+“ = všechny obchody: odkaz z DistroKidu (HyperFollow) v release.links.all; bez něj se nezobrazí
       (r.links && r.links.all ? '<a href="' + esc(r.links.all) + '" target="_blank" rel="noopener" title="All platforms" aria-label="All platforms">' + SVC_ICON.more + "</a>" : "") + "</div></div>" +
@@ -2125,6 +2176,7 @@
     if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
     if (name === "contact") return id === "about" ? T.about() : T.contact();
     if (name === "cz") return T.cz(window.CZ);
+    if (name === "mezi") return sub && !meziBy(sub) ? T.notfound() : T.mezi(meziBy(sub));
     if (name === "product") return pdp.p && pdp.p.slug === sub ? T.product(pdp.p.title, artName(pdp.p.artist)) : T.product();
     return T[name] ? T[name]() : T.notfound();
   }
@@ -2142,7 +2194,7 @@
     if (p === "links") { go("#/contact", true); return; }
     if (p === "about" || p === "team") { go("#/contact/about", true); return; }
     window.dispatchEvent(new Event("rb:route"));
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: ["cz"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
@@ -2152,11 +2204,11 @@
     main.innerHTML = pages[name](arg, params, sub, lang);
     if (!main.innerHTML) return;
     main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
-    const navKey = { release: "releases", artist: "artists", post: "home", news: "home", product: "shop" }[name] || name;
+    const navKey = { release: "releases", artist: "artists", post: "home", news: "home", product: "shop", mezi: "cz" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     document.title = pageTitle(name, id, sub, params, lang);
     // jazyk stránky stejně jako v HTML ze serveru: česká stránka, český detail desky a české texty
-    document.documentElement.lang = name === "cz" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
+    document.documentElement.lang = name === "cz" || name === "mezi" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
     // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
     if (lastPage) document.querySelectorAll('link[rel="canonical"],link[rel="alternate"][hreflang]').forEach((c) => c.remove());
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
@@ -2169,6 +2221,8 @@
     closeNav(); markPlaying(); bind(); onScroll();
     if (name === "lyrics") bindLyrics(params);
     if (name === "cz") bindCz();
+    if (name === "cz" && params.has("napsat")) { const k = $("#cz-kontakt"); if (k) k.scrollIntoView({ behavior: "instant" }); const s = $("#czform select"); if (s) s.value = "Ohlas na článek"; }
+    if (name === "mezi") bindMezi();
     if (name === "product") bindPdp();
     if (name === "shop") bindShop();
     if (name === "release" || name === "artist") document.querySelectorAll(".merch-row .prod").forEach(bindCard);
