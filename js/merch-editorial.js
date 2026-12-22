@@ -297,6 +297,7 @@ window.MERCH_EDITORIAL.prints = {
   "mr-signature-chest-6400": { front: "Maisha Ray wordmark under a rising sun, in a warm gradient on the left chest" },
   "mr-sunray-chest-6400": { front: "The Maisha Ray sun in an orange gradient on the left chest" },
   "mr-sunray-1012": { front: "A large Maisha Ray sun in an orange gradient" },
+   "mr-sunray-chest-1012": { front: "A small Maisha Ray sun in an orange gradient" },
   "mr-signature-white-1012": { front: "Maisha Ray wordmark under a rising sun, in white" },
   "mr-sunray-1717": { front: "The Maisha Ray sun in an orange gradient on the left chest" },
   "mr-signature-1717": { front: "Maisha Ray wordmark under a rising sun, in a warm gradient on the left chest" },

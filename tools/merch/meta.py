@@ -29,6 +29,7 @@ SLUGS = {
  "6b265604b78ac8": "wcm-glitch-amber-emb-trucker-6606",
  "6b2657d34a4727": "wcm-glitch-original-emb-dad-hat-104-1018",
  "6b264bee3528e6": "wcm-glitch-original-mug",
+ "6b27cab69051f4": "mr-sunray-chest-1012",
  # Red Box Music – Brand + Decibel (12/2026); zdvojené kopie v Printfulu (511182841, 511198907, 511202571, 511203384, 511203470) na web nejdou
  "6b290a52ec6d72": "rbm-square-hoodie",
  "6b2909f34f6058": "rbm-vinyl-hoodie",
@@ -48,8 +49,9 @@ SLUGS = {
  "6b29189a778014": "rbm-square-polo",
  "6b292f56d50e38": "rbm-vu-mug",   # nový návrh 21. 12. (511221525); kopie 511219627 (nízká cena) a 511203562 (logo z jedné strany) na web nejdou
 }
-# Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM); přehled skladu je nehlásí jako nové
-IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627]
+# Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM; přesné kopie tm-hats-bottle, 2× wcm-w-black-emb-cap-18-1248, wcm-classic-jersey-sols11939); přehled skladu je nehlásí jako nové
+IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627,
+          510949849, 510856972, 510856851, 510851216]
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
  "wcm-glitch-chest-m2580",
@@ -252,6 +254,7 @@ M = {
  "mr-signature-chest-6400": ("maisha-ray","women","Tee","Signature Chest Women's Tee","Relaxed women's tee with a small Maisha Ray wordmark and rising sun on the left chest."),
  "mr-sunray-chest-6400": ("maisha-ray","women","Tee","Sunray Women's Tee","Relaxed women's tee with the Maisha Ray sun in an orange gradient on the left chest."),
  "mr-sunray-1012": ("maisha-ray","women","Tank","Sunray Women's Tank","Micro-rib women's tank top with a large Maisha Ray sun in an orange gradient on the front."),
+ "mr-sunray-chest-1012": ("maisha-ray","women","Tank","Sunray Small Print Women's Tank","Micro-rib women's tank top with a small Maisha Ray sun in an orange gradient on the chest."),
  "mr-signature-white-1012": ("maisha-ray","women","Tank","Signature Women's Tank – White","Micro-rib women's tank top with a small Maisha Ray wordmark and rising sun in white."),
  "mr-sunray-1717": ("maisha-ray","unisex","Tee","Sunray Tee","Garment-dyed heavyweight tee with the Maisha Ray sun in an orange gradient on the left chest."),
  "mr-signature-1717": ("maisha-ray","unisex","Tee","Signature Tee","Garment-dyed heavyweight tee with a small Maisha Ray wordmark and rising sun on the left chest."),
