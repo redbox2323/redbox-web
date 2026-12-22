@@ -2,7 +2,8 @@ import json, math, os, re, subprocess, io, tempfile
 from PIL import Image
 from meta import M, SLUGS, POSITIONED, SKIP
 from merge import merge
-# Cena na webu = prodejní cena varianty v Printful obchodě (retail_price, EUR), beze změny: marži nastavuje uživatel v Printfulu.
+from pricing import price
+# Cena na webu: nová varianta = pricing.price(náklad Printfulu). Varianta, která už na webu je, si svou cenu nechá (mění ji jen prices.py --apply).
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
 os.chdir(HERE)
@@ -24,6 +25,7 @@ def color_code(pid, vid):
 slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 os.makedirs(WEB + '/assets/merch', exist_ok=True)
 products, catalog = [], {}
+LIVE = {a[0]: a[1] for c in json.loads(open(WEB + '/worker/products.js', encoding='utf-8').read().split('export const PRODUCTS = ', 1)[1].rstrip().rstrip(';')).values() for a in c['v'].values()}
 for p in data.values():
     ext = p['external_id']
     m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])  # nové produkty: slug je na konci názvu (… #wcm-glitch-original-3001), external_id je hash
@@ -57,7 +59,7 @@ for p in data.values():
                 im.save(WEB + '/' + img, 'WEBP', quality=82, method=4)
             colors.append({'n': col, 'hex': color_code(x['product']['product_id'], x['variant_id']), 'img': img})
         if sz not in sizes: sizes.append(sz)
-        v[col + '|' + sz] = [x['id'], x['retail'], x['variant_id']]
+        v[col + '|' + sz] = [x['id'], LIVE.get(x['id']) or price(x['costs']['subtotal']), x['variant_id']]
     merge(products, catalog, {'slug': slug, 'artist': art, 'aud': aud, 'kind': kind, 'title': title, 'description': desc,
                      'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}}, v)
 for q in products: q['sizes'].sort(key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 100)
@@ -68,8 +70,8 @@ if ADD:  # ponech dosavadní produkty, nahraď jen ty se stejným slugem
     products = keep + products
 order = list(M.keys())
 products.sort(key=lambda q: (ART_ORDER.index(q['artist']), AUD_ORDER.index(q['aud']), order.index(q['slug']) if q['slug'] in M else (order.index('BOMBER') if q['slug'] == 'varsity-bomber-jacket' else 999)))
-hdr = '/* Merch – generuje tools/merch/build.py z Printful API store (ceny v EUR = retail price z Printfulu). Ručně needitovat. */\n'
+hdr = '/* Merch – generuje tools/merch/build.py z Printful API store (ceny v EUR podle tools/merch/pricing.py). Ručně needitovat. */\n'
 open(WEB + '/js/merch.js', 'w', encoding='utf-8', newline='\n').write(hdr + 'window.PRODUCTS = ' + json.dumps(products, ensure_ascii=False, separators=(',', ':')) + ';\n')
-open(WEB + '/worker/products.js', 'w', encoding='utf-8', newline='\n').write('// Merch katalog: slug -> { name, v: { "Barva|Velikost": [sync_variant_id, cena EUR, catalog variant_id] } }\n// Generováno z Printful API (build.py). Ceny = retail price z Printfulu (EUR).\nexport const PRODUCTS = ' + json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + ';\n')
+open(WEB + '/worker/products.js', 'w', encoding='utf-8', newline='\n').write('// Merch katalog: slug -> { name, v: { "Barva|Velikost": [sync_variant_id, cena EUR, catalog variant_id] } }\n// Generováno z Printful API (build.py). Ceny v EUR podle tools/merch/pricing.py.\nexport const PRODUCTS = ' + json.dumps(catalog, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(len(products), 'products', sum(len(c['v']) for c in catalog.values()), 'variants')
 for q in products: print(q['slug'], q['kind'], min(q['prices'].values()), max(q['prices'].values()), [c['n'] for c in q['colors']][:6], q['sizes'])

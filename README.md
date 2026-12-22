@@ -63,7 +63,7 @@ Apple Music / Amazon / YouTube: stačí odkazy, vlastní přehrávač pro ně ne
 
 Produkty jsou v `js/merch.js` (web) a `worker/products.js` (ceny a ID variant pro pokladnu). Oba soubory se generují z Printful API store skriptem `build.py` (mimo repo): stáhne produkty, náklady Printfulu pro každou variantu a mockupy v každé barvě (`assets/merch/*.webp`).
 
-**Ceny:** v EUR, prodejní cena (retail price) varianty v Printful obchodě beze změny (marži nastavuje uživatel v Printfulu). Aktualizace: `tools/merch/prices.py`. Platba přes Stripe v EUR; místní měnu může zákazníkovi ukázat Stripe (Adaptive Pricing).
+**Ceny:** v EUR, náklad Printfulu bez DPH × 1,21 × 1,30, nahoru na 0,50 €, pro každou barvu a velikost zvlášť (`tools/merch/pricing.py`). Retail price z Printfulu se na web nekopíruje. Cenu, která už na webu je, změní jen `tools/merch/prices.py --apply` se souhlasem majitele; bez `--apply` jen vypíše rozdíly. Platba přes Stripe v EUR; místní měnu může zákazníkovi ukázat Stripe (Adaptive Pricing).
 **Doprava** se platí zvlášť: Worker se při otevření košíku zeptá Printfulu na sazbu STANDARD do vybrané země (v EUR, beze změny), stejná částka jde do Stripe.
 
 Shop má filtry podle umělce a typu (Unisex, Women, Kids, Accessories), výběr barvy a velikosti a košík (localStorage, max. 20 kusů).

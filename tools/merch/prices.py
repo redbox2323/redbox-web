@@ -1,53 +1,58 @@
-﻿# Ceny na webu podle Printfulu: pro každou variantu ve worker/products.js načte prodejní cenu (retail_price, EUR)
-# sync varianty a přepíše ji ve worker/products.js i js/merch.js. Spusť po změně cen v Printfulu:
-#   PRINTFUL_API_TOKEN=… python3 tools/merch/prices.py
-import json, os, time, urllib.request, urllib.error
+# Kontrola cen na webu podle pravidla v pricing.py: každé variantě (barva + velikost) zjistí v Printfulu její náklad.
+#   python tools/merch/prices.py                  # jen vypíše rozdíly, nic nemění
+#   python tools/merch/prices.py --only slug1,slug2
+#   python tools/merch/prices.py --apply          # zapíše jen zvýšení cen, které jsou pod pravidlem (jen se souhlasem majitele)
+#   python tools/merch/prices.py --apply --lower  # zapíše i snížení cen, které jsou nad pravidlem
+# Potřebuje PRINTFUL_API_TOKEN. Nic neobjednává ani v Printfulu nemění. Celý web trvá i přes hodinu (limit Printfulu).
+# Retail price z Printfulu se na web nekopíruje.
+import json, os, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
+from pricing import price
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
+WEB = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+HEAD = {'Authorization': 'Bearer ' + os.environ['PRINTFUL_API_TOKEN'], 'X-PF-Store-Id': '19230658', 'Content-Type': 'application/json'}
 
 
-def api(p):
-    for _ in range(20):
-        req = urllib.request.Request('https://api.printful.com' + p, headers={'Authorization': 'Bearer ' + os.environ['PRINTFUL_API_TOKEN'], 'X-PF-Store-Id': '19230658'})
-        try: return json.load(urllib.request.urlopen(req, timeout=60))
+def cost(vid):
+    """náklad varianty bez DPH a dopravy; None = Printful ho teď nespočítá (vyprodáno)"""
+    body = json.dumps({'recipient': {'country_code': 'CZ', 'zip': '11000', 'city': 'Praha', 'address1': 'Test 1'}, 'items': [{'sync_variant_id': vid, 'quantity': 1}]}).encode()
+    for _ in range(60):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request('https://api.printful.com/orders/estimate-costs', data=body, headers=HEAD), timeout=60))['result']['costs']['subtotal']
         except urllib.error.HTTPError as e:
-            if e.code != 429: raise
-            time.sleep(20)
-    raise RuntimeError('rate limited ' + p)
+            if e.code == 400: return None
+            if e.code != 429 and e.code < 500: raise
+            time.sleep(10)
+    raise RuntimeError('rate limited %d' % vid)
 
 
 def load(f, k):
     h, d = open(WEB + f, encoding='utf-8').read().split(k, 1)
-    return h, json.loads(d.rstrip().rstrip(';'))
+    return h + k, json.loads(d.rstrip().rstrip(';'))
 
 
-def variants(pid):
-    return [(v['id'], float(v['retail_price'] or 0), v['currency']) for v in api('/store/products/%d' % pid)['result']['sync_variants']]
+def save(f, h, d):
+    open(WEB + f, 'w', encoding='utf-8', newline='\n').write(h + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
-ph, cat = load('/worker/products.js', 'export const PRODUCTS = ')
-mh, web = load('/js/merch.js', 'window.PRODUCTS = ')
-ids = [a[0] for c in cat.values() for a in c['v'].values()]
-retail, cur, done = {}, set(), set()
-while True:   # produkty najde přes jejich varianty; jeden slug může mít víc produktů
-    miss = [i for i in ids if i not in retail]
-    if not miss: break
-    with ThreadPoolExecutor(3) as ex:
-        pid = api('/store/variants/%d' % miss[0])['result']['sync_product_id']
-        if pid in done: raise SystemExit('variant %d not in its product' % miss[0])
-        done.add(pid)
-        for i, r, c in variants(pid): retail[i] = r; cur.add(c)
-assert cur == {'EUR'}, cur
-bad = [(s, k) for s, c in cat.items() for k, a in c['v'].items() if not retail[a[0]]]
-if bad: raise SystemExit('no retail price: %s' % bad[:10])
-n = 0
-for s, c in cat.items():
-    for k, a in c['v'].items():
-        n += a[1] != retail[a[0]]
-        a[1] = retail[a[0]]
-for p in web: p['prices'] = {k: cat[p['slug']]['v'][k][1] for k in p['prices']}
-open(WEB + '/worker/products.js', 'w', encoding='utf-8', newline='\n').write(ph + 'export const PRODUCTS = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';\n')
-open(WEB + '/js/merch.js', 'w', encoding='utf-8', newline='\n').write(mh + 'window.PRODUCTS = ' + json.dumps(web, ensure_ascii=False, separators=(',', ':')) + ';\n')
-print(len(ids), 'variants from', len(done), 'products,', n, 'prices changed')
+def main():
+    A = sys.argv
+    only = set(A[A.index('--only') + 1].split(',')) if '--only' in A else None
+    ph, cat = load('/worker/products.js', 'export const PRODUCTS = ')
+    mh, web = load('/js/merch.js', 'window.PRODUCTS = ')
+    todo = [(s, k, a) for s, c in cat.items() if not only or s in only for k, a in c['v'].items()]
+    with ThreadPoolExecutor(5) as ex: costs = list(ex.map(lambda t: cost(t[2][0]), todo))
+    n = 0
+    for (s, k, a), c in zip(todo, costs):
+        if c is None: print('NEOVĚŘENO', s, k, 'web', a[1]); continue
+        if a[1] != price(c):
+            print(s, k, 'náklad', c, 'web', a[1], '->', price(c), 'POD PRAVIDLEM' if a[1] < price(c) else 'nad pravidlem')
+            if a[1] < price(c) or '--lower' in A: a[1] = price(c); n += 1
+    print(len(todo), 'variant,', n, 'ke změně')
+    if '--apply' in A and n:
+        for p in web: p['prices'] = {k: cat[p['slug']]['v'][k][1] for k in p['prices']}
+        save('/worker/products.js', ph, cat); save('/js/merch.js', mh, web); print('zapsáno; zvedni ?v= u js/merch.js v index.html')
+
+
+if __name__ == '__main__':
+    main()
