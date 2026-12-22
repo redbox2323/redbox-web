@@ -111,6 +111,7 @@ mark{background:var(--red);color:#fff;padding:0 2px}
 .song-head{padding:clamp(28px,4vw,56px) 0 clamp(24px,3vw,40px)}
 .song-head .muted a{color:var(--paper)}
 @media (max-width:900px){.song-head{align-items:start}}
+.song-step{display:inline-flex;gap:10px}
 .lyr-all{margin:28px 0 0}
 .ib:disabled{opacity:.35;cursor:default}
 /* šipka nahoru */

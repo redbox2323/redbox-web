@@ -1013,16 +1013,19 @@
   // jedna píseň = jedna stránka (/lyrics/album/<deska>/<píseň>), stejný obsah jako P.song ve worker/seo.js
   pages.song = (r, t) => {
     const a = artist(r.artist), l = r.tracks.filter((x) => x.lyrics), k = l.indexOf(t), p = l[k - 1], n = l[k + 1], cs = isCz(r);
+    const al = lyrAlbums(), ai = al.indexOf(r), pa = al[ai - 1], na = al[ai + 1]; // na kraji alba vede šipka na sousední album
     return '<div class="wrap"><header class="lyr-album-head song-head"><a href="' + lyrUrl(r) + '" class="lah-cover"><img src="' + r.cover + '" alt="' + esc(r.title) + '"></a><div>' +
       '<span class="kicker red"><a href="#/lyrics">Lyrics</a> · <a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></span>" +
       '<h1 class="display h2"' + (cs ? ' lang="cs"' : "") + ">" + esc(t.title) + "</h1>" +
       '<p class="muted">Track ' + (r.tracks.indexOf(t) + 1) + ' on <a href="#/release/' + r.slug + '">' + esc(r.title) + "</a> (" + relYear(r) + ")" + (t.duration ? " · " + dur(t.duration) : "") + (feats(t).length ? " · feat. " + esc(feats(t).join(", ")) : "") + "</p>" +
       '<div class="row"><button class="btn red small" data-play-track="' + t.spotify + '"><span class="tri"></span>Play</button>' +
-      '<button class="btn small" data-link="' + t.spotify + '">Copy link</button><button class="btn small" data-copy="' + t.spotify + '">Copy text</button></div></div></header>' +
+      '<button class="btn small" data-link="' + t.spotify + '">Copy link</button><button class="btn small" data-copy="' + t.spotify + '">Copy text</button>' +
+      '<span class="song-step">' + (p ? '<a class="btn small" href="' + lyrUrl(r, p) + '" aria-label="Previous song: ' + esc(p.title) + '" title="' + esc(p.title) + '">←</a>' : "") +
+      (n ? '<a class="btn small" href="' + lyrUrl(r, n) + '" aria-label="Next song: ' + esc(n.title) + '" title="' + esc(n.title) + '">→</a>' : "") + "</span></div></div></header>" +
       '<div class="lyr-layout">' + lyrSide(r, t) + '<div class="lyr-main">' + lyrBar(r, a, l) +
       '<article class="song solo" id="t-' + t.spotify + '"' + (cs ? ' lang="cs"' : "") + ">" + lyrText(t) + "</article>" +
-      '<nav class="lyr-pn" aria-label="Songs">' + (p ? '<a href="' + lyrUrl(r, p) + '"><small>← Previous song</small><b>' + esc(p.title) + "</b></a>" : "<span></span>") +
-      (n ? '<a class="nx" href="' + lyrUrl(r, n) + '"><small>Next song →</small><b>' + esc(n.title) + "</b></a>" : "") + "</nav>" +
+      '<nav class="lyr-pn" aria-label="Songs">' + (p ? '<a href="' + lyrUrl(r, p) + '"><small>← Previous song</small><b>' + esc(p.title) + "</b></a>" : pa ? '<a href="' + lyrUrl(pa) + '"><small>← Previous album</small><b>' + esc(pa.title) + "</b></a>" : "<span></span>") +
+      (n ? '<a class="nx" href="' + lyrUrl(r, n) + '"><small>Next song →</small><b>' + esc(n.title) + "</b></a>" : na ? '<a class="nx" href="' + lyrUrl(na) + '"><small>Next album →</small><b>' + esc(na.title) + "</b></a>" : "") + "</nav>" +
       (l.length > 1 ? '<p class="lyr-all"><a class="btn small" href="' + lyrUrl(r) + '">All lyrics from ' + esc(r.title) + "</a></p>" : "") +
       '</div></div><div style="height:100px"></div></div>';
   };
@@ -2077,7 +2080,7 @@
   toTop.className = "to-top"; toTop.type = "button"; toTop.setAttribute("aria-label", "Back to top"); toTop.textContent = "↑";
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.body.appendChild(toTop);
-  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 900), { passive: true });
+  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > ($(".song.solo") ? 350 : 900)), { passive: true });
   // „/“ skočí do hledání textů, Esc ho vymaže
   document.addEventListener("keydown", (e) => {
     const qi = $("#lyrQ"); if (!qi) return;
