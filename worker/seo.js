@@ -97,11 +97,6 @@ async function loadData(env, origin) {
     const main = songPath(g[0].r, g[0].t);
     g.forEach((x) => { x.t.canon = main; });
   });
-  // Deska s jediným textem: stránka „všechny texty z desky“ = totéž co stránka písně, hlavní je stránka písně
-  data.R.forEach((r) => {
-    const l = (r.tracks || []).filter((t) => t.lyrics);
-    if (l.length === 1) r.lyricsCanon = l[0].canon;
-  });
   cache = data;
   return data;
 }
@@ -319,7 +314,9 @@ function pages(D, base) {
       title: TITLES.lyricsAlbum(r, a),
       desc: clip(isCz(r) ? "Texty písní z desky " + r.title + " (" + a.name + ", " + relYear(r) + "): " + r.tracks.filter((t) => t.lyrics).map((t) => t.title).join(", ") + "." : "Lyrics to all songs from " + r.title + " by " + a.name + ": " + r.tracks.map((t) => t.title).join(", ") + "."),
       hash: "#/lyrics/album/" + slug,
-      canonical: r.lyricsCanon,
+      // Stránka obsahuje celé texty všech písní, takže každá stránka písně je jen její výřez. Google proto bral za hlavní
+      // album a písně vyřazoval jako duplicity. Indexují se stránky písní; tahle zůstává ke čtení a jako rozcestník.
+      noindex: true,
       image: abs(r.cover),
       lang: isCz(r) ? "cs" : undefined,
       ld: [crumbs([["Home", "/"], ["Lyrics", "/lyrics"], [r.title, "/lyrics/album/" + slug]])],
@@ -496,7 +493,7 @@ function inject(shell, pg, D, base, path) {
     '<meta property="og:title" content="' + esc(pg.title) + '">\n<meta property="og:description" content="' + esc(pg.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">\n' +
     (pg.image ? '<meta property="og:image" content="' + esc(pg.image) + '">\n<meta name="twitter:card" content="summary_large_image">\n' : "") +
     '<meta property="og:locale" content="' + (pg.lang === "cs" ? "cs_CZ" : "en_US") + '">\n' +
-    '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">\n' +
+    '<meta name="robots" content="' + (pg.noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large") + '">\n' +
     (pg.alt ? '<link rel="alternate" hreflang="en" href="' + base + pg.alt.en + '">\n<link rel="alternate" hreflang="cs" href="' + base + pg.alt.cs + '">\n<link rel="alternate" hreflang="x-default" href="' + base + pg.alt.en + '">\n' : "") +
     '<link rel="alternate" type="text/markdown" title="LLM-friendly overview" href="/llms.txt">\n' + ld + "\n" +
     // s JavaScriptem se statický text schová hned (SPA ho vzápětí nahradí stejným obsahem); bez JS zůstane vidět
@@ -517,13 +514,12 @@ function allPaths(D, shop) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
   if (D.MR.length) { out.push(["/cz/mezi-radky", D.MR[0].date]); D.MR.forEach((c) => out.push(["/cz/mezi-radky/" + c.slug, c.date])); }
-  // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky desek s jediným textem ne
+  // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky „všechny texty z desky“ (noindex) ne
   D.A.forEach((a) => out.push(["/artist/" + a.slug]));
   D.R.forEach((r) => {
     out.push(["/release/" + r.slug, r.date]);
     if (isCz(r) && r.cs) out.push(["/cs/release/" + r.slug, r.date]);
     if (hasLyr(r)) {
-      if (!r.lyricsCanon) out.push(["/lyrics/album/" + r.slug, r.date]);
       r.tracks.filter((t) => t.lyrics).forEach((t) => { const p = "/lyrics/album/" + r.slug + "/" + t.slug; if (!t.canon || t.canon === p) out.push([p, r.date]); });
     }
   });
