@@ -27,6 +27,9 @@ const money = (v) => {
 };
 const each = (v, f) => String(v).split("–").map((x) => (isFinite(x) ? f(Number(x)) : x)).join("–");
 
+// Neměnné části obchodu, naplní se při startu workeru (viz konec worker/seo.js)
+const ALL = new Map(), LINES = new Map();
+
 // h = pomocné funkce ze seo.js, artists = js/data.js ARTISTS
 export function merchPages(M, OUT, base, artists, h) {
   const { esc, clip, TITLES, crumbs, LABEL } = h;
@@ -41,18 +44,29 @@ export function merchPages(M, OUT, base, artists, h) {
   const desc = (p) => ed(p).description || p.description || "";
 
   // Barvy povolené redakcí ve správném pořadí a jejich velikosti s cenou; all = i to, co je právě mimo sklad
+  // Celá nabídka se počítá jednou (ALL), v požadavku se jen vynechá, co je právě mimo sklad
+  const outSlugs = new Set([...OUT].map((k) => k.slice(0, k.indexOf("|"))));
   const memo = new Map(); // na jedné stránce se ptáme na stejný produkt víckrát
   function colors(p, all) {
-    const key = p.slug + (all ? "|all" : "");
-    if (!memo.has(key)) memo.set(key, colorList(p, all));
-    return memo.get(key);
+    if (!ALL.has(p.slug)) ALL.set(p.slug, colorList(p));
+    const list = ALL.get(p.slug);
+    if (all || !outSlugs.has(p.slug)) return list;
+    if (!memo.has(p.slug)) memo.set(p.slug, list.map((c) => ({ ...c, sizes: c.sizes.filter((x) => !OUT.has(p.slug + "|" + x.k)) })).filter((c) => c.sizes.length));
+    return memo.get(p.slug);
   }
-  function colorList(p, all) {
+  // Text produktu v seznamu; dokud je všechno skladem, je pořád stejný
+  function line(kind, p, make) {
+    if (outSlugs.has(p.slug)) return make();
+    const key = kind + "|" + base + "|" + p.slug;
+    if (!LINES.has(key)) LINES.set(key, make());
+    return LINES.get(key);
+  }
+  function colorList(p) {
     const e = pres(p), order = e.colorOrder || [];
     const rank = (c) => { const i = order.indexOf(c.n); return i < 0 ? 1000 + p.colors.indexOf(c) : i; };
     return p.colors
       .filter((c) => !Array.isArray(e.visibleColors) || e.visibleColors.includes(c.n))
-      .map((c) => ({ ...c, sizes: p.sizes.map((z) => ({ z, k: c.n + "|" + z, v: p.prices[c.n + "|" + z] })).filter((x) => x.v != null && (all || !OUT.has(p.slug + "|" + x.k))) }))
+      .map((c) => ({ ...c, sizes: p.sizes.map((z) => ({ z, k: c.n + "|" + z, v: p.prices[c.n + "|" + z] })).filter((x) => x.v != null) }))
       .filter((c) => c.sizes.length).sort((a, b) => rank(a) - rank(b));
   }
   const start = (p, list) => [pres(p).defaultColor, pres(p).fallbackColor].map((n) => list.find((c) => n && c.n === n)).find(Boolean) || list[0];
@@ -74,10 +88,10 @@ export function merchPages(M, OUT, base, artists, h) {
       hash: "#/shop", canonical: "/shop",
       image: l[0] && abs(photo(l[0], start(l[0], colors(l[0])))),
       ld: [{ "@type": "ItemList", name: "Merch — " + LABEL, numberOfItems: l.length, itemListElement: l.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: base + url(p), name: p.title })) }, crumbs([["Home", "/"], ["Merch", "/shop"]])],
-      html: "<h1>Merch</h1><p>" + esc(sub) + "</p>" + groups(l).map(([a, x]) => "<h2>" + esc(a === "red-box-records" ? LABEL : artName(a)) + "</h2><ul>" + x.map((p) => {
+      html: "<h1>Merch</h1><p>" + esc(sub) + "</p>" + groups(l).map(([a, x]) => "<h2>" + esc(a === "red-box-records" ? LABEL : artName(a)) + "</h2><ul>" + x.map((p) => line("li", p, () => {
         const cs = colors(p), c = start(p, cs);
         return '<li class="seo-rel"><a href="' + url(p) + '">' + img(photo(p, c), p.title + (c.n ? " in " + c.n : ""), 120) + esc(p.title) + "</a> — " + range(cs) + "</li>";
-      }).join("") + "</ul>").join(""),
+      })).join("") + "</ul>").join(""),
     };
   }
 
@@ -138,6 +152,6 @@ export function merchPages(M, OUT, base, artists, h) {
     replaced: (slug, c) => { const p = by(slug), n = p && by(ed(p).replacedBy); return n ? "/shop/product/" + n.slug + (c ? "?c=" + encodeURIComponent(c) : "") : null; },
     // zveřejněné produkty do sitemap.xml (i dočasně vyprodané, ať adresa z vyhledávače nemizí)
     paths: () => P.filter((p) => published(p) && colors(p, true).length).map((p) => url(p)),
-    llms: () => groups(listed()).map(([a, x]) => "### " + (a === "red-box-records" ? LABEL : artName(a)) + "\n\n" + x.map((p) => "- [" + p.title + "](" + base + url(p) + "): " + desc(p) + " " + range(colors(p)) + ".").join("\n")).join("\n\n"),
+    llms: () => groups(listed()).map(([a, x]) => "### " + (a === "red-box-records" ? LABEL : artName(a)) + "\n\n" + x.map((p) => line("md", p, () => "- [" + p.title + "](" + base + url(p) + "): " + desc(p) + " " + range(colors(p)) + ".")).join("\n")).join("\n\n"),
   };
 }
