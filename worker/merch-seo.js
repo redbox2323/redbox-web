@@ -2,22 +2,13 @@
 // Data jsou stejná jako na webu: js/merch.js (varianty, ceny), js/merch-editorial.js (texty, barvy, zveřejnění),
 // js/merch-media.js (fotky), assets/merch/specs.json (parametry) a snímek skladu z worker/stock.js.
 // Výběr barev, první fotka a ceny se řídí stejnými pravidly jako js/app-v2.js (colorList, startColor, gallery) – měnit na obou místech.
+import { DATA, SPECS } from "./site-data.js";
 import { PRODUCTS as CHECKOUT } from "./products.js";
 import { loadSnap, publicStock } from "./stock.js";
 
-let cache = null;
-export async function loadMerch(env, origin, parseGlobals) {
-  if (cache) return cache;
-  const text = async (p) => { const r = await env.ASSETS.fetch(new Request(origin + p)); if (!r.ok) throw new Error(p + " " + r.status); return r.text(); };
-  // generované soubory jsou čisté JSON za „window.X = “, proto rovnou JSON.parse (rychlejší než parseGlobals)
-  const gen = (s, name) => JSON.parse(s.split("window." + name + " = ")[1].trim().replace(/;$/, ""));
-  try {
-    const [m, e, md, sp] = await Promise.all(["/js/merch.js", "/js/merch-editorial.js", "/js/merch-media.js", "/assets/merch/specs.json"].map(text));
-    const E = parseGlobals(e).MERCH_EDITORIAL;
-    if (!E || !E.products) throw new Error("merch-editorial.js nejde přečíst"); // bez něj by se ukázaly i nezveřejněné produkty
-    return (cache = { P: gen(m, "PRODUCTS"), E, MEDIA: gen(md, "MERCH_MEDIA"), SPECS: JSON.parse(sp) });
-  } catch (err) { console.error("merch seo", err.message); return null; }
-}
+// Bez redakční vrstvy by se ukázaly i nezveřejněné produkty, proto pak obchod zůstane bez předrenderovaného textu.
+const E = DATA.MERCH_EDITORIAL;
+export const MERCH = DATA.PRODUCTS && E && E.products ? { P: DATA.PRODUCTS, E, MEDIA: DATA.MERCH_MEDIA || {}, SPECS } : null;
 
 // Varianty mimo sklad: Set "slug|Barva|Velikost". Když sklad není k dispozici, platí celá nabídka (stejně jako na webu).
 export async function outSet(env) {
@@ -29,7 +20,11 @@ export async function outSet(env) {
   return out;
 }
 
-const money = (v) => "€" + v.toLocaleString("en-US", { minimumFractionDigits: Math.round(v * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
+// €1,234.50; ručně místo toLocaleString, které je na stovky cen v jedné stránce moc pomalé (limit CPU workeru)
+const money = (v) => {
+  const c = Math.round(v * 100), e = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, ",");
+  return "€" + e + (c % 100 ? "." + String(c % 100).padStart(2, "0") : "");
+};
 const each = (v, f) => String(v).split("–").map((x) => (isFinite(x) ? f(Number(x)) : x)).join("–");
 
 // h = pomocné funkce ze seo.js, artists = js/data.js ARTISTS
@@ -46,7 +41,13 @@ export function merchPages(M, OUT, base, artists, h) {
   const desc = (p) => ed(p).description || p.description || "";
 
   // Barvy povolené redakcí ve správném pořadí a jejich velikosti s cenou; all = i to, co je právě mimo sklad
+  const memo = new Map(); // na jedné stránce se ptáme na stejný produkt víckrát
   function colors(p, all) {
+    const key = p.slug + (all ? "|all" : "");
+    if (!memo.has(key)) memo.set(key, colorList(p, all));
+    return memo.get(key);
+  }
+  function colorList(p, all) {
     const e = pres(p), order = e.colorOrder || [];
     const rank = (c) => { const i = order.indexOf(c.n); return i < 0 ? 1000 + p.colors.indexOf(c) : i; };
     return p.colors

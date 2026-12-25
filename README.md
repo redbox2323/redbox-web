@@ -105,6 +105,7 @@ Web používá jen čisté adresy bez `#` (History API): v adresním řádku je 
 Titulky stránek jsou jen v `js/titles.js`, používá je server i web (Google tak vidí stejný titulek před i po spuštění JavaScriptu). Každá píseň s textem má vlastní stránku `/lyrics/album/<slug>/<píseň>`, skladba bez textu vede na texty celé desky.
 Obchod (`/shop`, `/shop/product/<slug>`) skládá `worker/merch-seo.js` ze stejných dat jako web a ze snímku skladu; nezveřejněný produkt vrací 404, nahrazený přesměruje. Pravidla pro barvy a první fotku jsou i v `js/app-v2.js`, měnit na obou místech.
 
+Datové soubory se do workeru přibalí při nasazení (`worker/site-data.js`) a načtou se jednou při jeho startu, ne v každém požadavku: Cloudflare Free dovolí jen 10 ms CPU na požadavek.
 Datové soubory musí zůstat „objekty“ (texty, čísla, pole) – bez funkcí a výpočtů. Kontrola: `node tools/seo/check.mjs`.
 Na náhledech (workers.dev) mají stránky `noindex`, aby nevznikaly duplicity.
 
