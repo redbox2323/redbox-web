@@ -501,7 +501,17 @@ function songwriting(D, base) {
     Object.entries(others).map(([n, l]) => " " + n + " wrote the lyrics to " + l.join(", ") + ".").join("");
 }
 
+// Přehled bez obchodu se mění jen s nasazením, proto se skládá jednou; obchod závisí na skladu
+const llmsMemo = new Map();
 function llms(D, base, full, shop) {
+  const key = base + "|" + !!full;
+  if (!llmsMemo.has(key)) {
+    if (llmsMemo.size > 3) llmsMemo.clear();
+    llmsMemo.set(key, llmsText(D, base, full));
+  }
+  return llmsMemo.get(key) + (full && shop ? "\n\n# Merch\n\n" + shop.llms() + "\n" : "");
+}
+function llmsText(D, base, full) {
   const md = (s) => String(s || "").trim();
   const A = D.A, R = D.R;
   const team = (D.ABOUT && D.ABOUT.people) || [];
@@ -535,11 +545,16 @@ function llms(D, base, full, shop) {
     o += "\n## " + r.title + " — " + (a.name || "") + "\n\nURL: " + base + "/release/" + r.slug + "\nCover: " + base + "/" + r.cover + "\n" + r.type + ", released " + r.date + (r.lang ? ", language: " + r.lang : "") + "\n\n" + [r.about, r.aboutLong, r.cs && r.cs.about, r.cs && r.cs.aboutLong].filter(Boolean).map((x) => md(x) + "\n\n").join("") +
       r.tracks.map((t, i) => "### " + (i + 1) + ". " + t.title + (t.feat.length ? " (feat. " + t.feat.join(", ") + ")" : "") + "\n\n" + ((c) => (c.music ? "Music: " + c.music + (c.lyrics.length ? ". Lyrics: " + c.lyrics.join(", ") : "") + "\n\n" : ""))(credits(D, r, t)) + (t.lyrics ? md(t.lyrics) : "(no lyrics published)")).join("\n\n") + "\n";
   });
-  if (shop) o += "\n\n# Merch\n\n" + shop.llms() + "\n";
   return o;
 }
 
 const D = loadData(DATA); // při startu workeru, ne v požadavku
+// Nejtěžší stránky (obchod, llms-full.txt) připravit také při startu, ať se první požadavek vejde do CPU limitu
+if (D) {
+  const base = "https://" + SITE_HOST;
+  llms(D, base, true, null);
+  if (MERCH) { const shop = merchFor(MERCH, new Set(), D, base); shop.shop(); shop.llms(); }
+}
 
 // ---------- vstup z worker/index.js ----------
 // Vrací Response, nebo null (pak worker pošle požadavek dál na statické soubory).
