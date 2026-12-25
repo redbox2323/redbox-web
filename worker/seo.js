@@ -7,66 +7,18 @@
 // Navíc: /sitemap.xml, /robots.txt, /llms.txt (přehled pro AI) a /llms-full.txt (všechny texty v jednom).
 
 import "../js/titles.js"; // titulky společné s webem (globalThis.RB_TITLES)
-import { loadMerch, merchPages, outSet } from "./merch-seo.js"; // obchod: /shop a /shop/product/<slug>
+import { DATA } from "./site-data.js";
+import { MERCH, merchPages, outSet } from "./merch-seo.js"; // obchod: /shop a /shop/product/<slug>
 const TITLES = globalThis.RB_TITLES;
 
 const SITE_HOST = "redboxrecords.com";
 const LABEL = "Red Box Records";
 
-// ---------- načtení dat z js/*.js (bez eval: JS objekty s komentáři -> JSON) ----------
-// Zvládne komentáře // a /* */, klíče bez uvozovek, řetězce v '…' a čárky na konci. Když soubor obsahuje
-// něco jiného (funkce, výpočty), parse selže a daná část se jen přeskočí – web dál funguje jako dřív.
-function toJson(src) {
-  let o = "", i = 0, last = "";
-  const n = src.length;
-  while (i < n) {
-    const c = src[i];
-    if (c === '"' || c === "'") {
-      let j = i + 1, s = "";
-      while (j < n && src[j] !== c) {
-        if (src[j] === "\\") { s += src[j] + src[j + 1]; j += 2; continue; }
-        s += c === "'" && src[j] === '"' ? '\\"' : src[j];
-        j++;
-      }
-      if (c === "'") s = s.replace(/\\'/g, "'");
-      o += '"' + s + '"'; i = j + 1; last = '"';
-      continue;
-    }
-    if (c === "/" && src[i + 1] === "/") { while (i < n && src[i] !== "\n") i++; continue; }
-    if (c === "/" && src[i + 1] === "*") { const e = src.indexOf("*/", i + 2); i = e < 0 ? n : e + 2; continue; }
-    if (/[A-Za-z_$]/.test(c) && (last === "{" || last === ",")) {
-      let j = i; while (j < n && /[\w$]/.test(src[j])) j++;
-      let k = j; while (k < n && /\s/.test(src[k])) k++;
-      if (src[k] === ":") { o += '"' + src.slice(i, j) + '"'; i = j; last = '"'; continue; }
-    }
-    o += c;
-    if (!/\s/.test(c)) last = c;
-    i++;
-  }
-  return o.replace(/,(\s*[\]}])/g, "$1");
-}
-
-export function parseGlobals(src) {
-  const s = toJson(src), out = {}, re = /window\.([A-Z_]+)(?:\.(\w+))?\s*=\s*/g, marks = []; // i doplněk window.X.část = {…}
-  let m;
-  while ((m = re.exec(s))) marks.push([m[1], m.index, re.lastIndex, m[2]]);
-  marks.forEach(([k, , body, sub], ix) => {
-    const end = ix + 1 < marks.length ? marks[ix + 1][1] : s.length;
-    try { const v = JSON.parse(s.slice(body, end).trim().replace(/;\s*$/, "")); if (sub) out[k][sub] = v; else out[k] = v; } catch (_) { /* část se přeskočí */ }
-  });
-  return out;
-}
-
-let cache = null;
-async function loadData(env, origin) {
-  if (cache) return cache;
-  const get = async (p) => {
-    try { const r = await env.ASSETS.fetch(new Request(origin + p)); return r.ok ? parseGlobals(await r.text()) : {}; } catch (_) { return {}; }
-  };
-  const [d, l, ab, cz, mr] = await Promise.all(["/js/data.js", "/js/lyrics.js", "/js/about.js", "/js/cz.js", "/js/mezi-radky.js"].map(get));
+// ---------- data z js/*.js (worker/site-data.js) ----------
+function loadData(d) {
   if (!Array.isArray(d.ARTISTS) || !Array.isArray(d.RELEASES)) return null;
-  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: ab.ABOUT || null, CZ: cz.CZ || null, MR: (mr.MEZI && mr.MEZI.clanky) || [], MEZI: mr.MEZI || null, C: d.CREDITS || {} };
-  const L = l.LYRICS || {};
+  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
+  const L = d.LYRICS || {};
   data.R.forEach((r) => (r.tracks || []).forEach((t) => {
     t.feat = t.feat || [];
     if (!t.lyrics && L[t.spotify]) t.lyrics = L[t.spotify];
@@ -97,7 +49,6 @@ async function loadData(env, origin) {
     const main = songPath(g[0].r, g[0].t);
     g.forEach((x) => { x.t.canon = main; });
   });
-  cache = data;
   return data;
 }
 
@@ -588,6 +539,8 @@ function llms(D, base, full, shop) {
   return o;
 }
 
+const D = loadData(DATA); // při startu workeru, ne v požadavku
+
 // ---------- vstup z worker/index.js ----------
 // Vrací Response, nebo null (pak worker pošle požadavek dál na statické soubory).
 export async function seo(request, env) {
@@ -611,12 +564,11 @@ export async function seo(request, env) {
     if (!prod) h.set("x-robots-tag", "noindex"); // náhledy (workers.dev) neindexovat, ať nevznikají duplicity
     return h;
   };
-  const D = await loadData(env, url.origin);
   if (!D) return null;
 
-  // Obchod se načítá jen tam, kde je potřeba (stovky kB dat); když se data nepodaří přečíst, zůstane obchod bez předrenderovaného textu
+  // Obchod se skládá jen tam, kde je potřeba
   const isShop = /^\/(shop|merch)(\/|$)/.test(path);
-  const M = isShop || path === "/sitemap.xml" || path === "/llms-full.txt" ? await loadMerch(env, url.origin, parseGlobals) : null;
+  const M = isShop || path === "/sitemap.xml" || path === "/llms-full.txt" ? MERCH : null;
   const shop = M && merchFor(M, path === "/sitemap.xml" ? new Set() : await outSet(env), D, base);
 
   if (path === "/robots.txt") return new Response(prod ? robots(base) : "User-agent: *\nDisallow: /\n", { headers: headers("text/plain; charset=utf-8") });
@@ -646,4 +598,4 @@ export async function seo(request, env) {
   return new Response(request.method === "HEAD" ? null : html, { headers: headers("text/html; charset=utf-8") });
 }
 
-export const _test = { pageFor, allPaths, sitemap, llms, inject, toJson };
+export const _test = { pageFor, allPaths, sitemap, llms, inject };
