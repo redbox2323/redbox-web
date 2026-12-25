@@ -14,7 +14,7 @@ window.SITE = {
   // e-mail je schovaný před roboty: base64 z adresy pozpátku. Nový kód: btoa("adresa".split("").reverse().join(""))
   "emailCode": "bW9jLmxpYW1nQHNkbnVvcy54b2JkZXI=",
   "socials": {
-    "instagram": "https://www.instagram.com/redboxmusicpro/",
+    "instagram": "https://www.instagram.com/redboxrecords.music/",
     "facebook": "",
     "youtube": "",
     "tiktok": "",
