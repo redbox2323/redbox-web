@@ -337,3 +337,14 @@ body.fp-open{overflow:hidden}
 .prod .pcr{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 12px/1.2 var(--mono);color:var(--mute)}
 .prod .pcr b{color:var(--paper);font-weight:500}
 .prod .pcr .swatches{flex:none}
+/* odstoupení od smlouvy (#/withdraw, #/cz/odstoupeni) a tlačítka v patičce */
+.wd{max-width:640px;display:grid;gap:28px;padding-bottom:80px}
+.wd p{margin:0}
+.wd-h{overflow-wrap:break-word;hyphens:auto;font-size:clamp(38px,8vw,96px);line-height:1.08}
+.wd #wdhint{margin-top:-8px}
+.wd .ok{display:grid;gap:16px;justify-items:start}
+.wd-text{white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.5 var(--mono);margin:0;padding:14px;border:1px solid var(--line);width:100%;box-sizing:border-box}
+#wdmsg{scroll-margin-top:90px}
+#wdmsg:focus{outline:none}
+.foot-wd{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+@media print{.foot,.nav,.to-top,.wd-other,[data-print]{display:none!important}.wd,.wd *,.wd-h{color:#000!important;background:none!important}}

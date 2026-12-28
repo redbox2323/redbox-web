@@ -4,6 +4,7 @@
 // KV MERCH_STOCK (snímek skladu, worker/stock.js). Cron: každých 10 minut další dávka produktů, jednou týdně e-mail, když je o čem rozhodnout.
 // Běžné proměnné (wrangler.jsonc "vars"): EUR_CZK (kurz pro dopravu), PRINTFUL_AUTO_CONFIRM ("true" = rovnou do výroby),
 //   CONTACT_TO, CONTACT_FROM (kontaktní formulář /api/contact, binding send_email CONTACT_MAIL)
+import { withdraw } from "./withdraw.js";
 import { SHIP_COUNTRIES, DEFAULT_STATE } from "./catalog.js";
 import { PRODUCTS } from "./products.js";
 import { seo } from "./seo.js";
@@ -29,6 +30,7 @@ export default {
     if (url.pathname === "/api/stock-report" && request.method === "GET") return stockReportPage(env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
     if (url.pathname === "/api/contact" && request.method === "POST") return contact(request, env, url);
+    if (url.pathname === "/api/withdraw" && request.method === "POST") return withdraw(request, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     // Stránky s textem pro vyhledávače a AI (/artist/x, /release/x, /lyrics/…, sitemap.xml, llms.txt), viz worker/seo.js
     try { const page = await seo(request, env); if (page) return page; } catch (e) { console.error("seo", e); }

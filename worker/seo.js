@@ -17,7 +17,7 @@ const LABEL = "Red Box Records";
 // ---------- data z js/*.js (worker/site-data.js) ----------
 function loadData(d) {
   if (!Array.isArray(d.ARTISTS) || !Array.isArray(d.RELEASES)) return null;
-  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
+  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, WD: d.WITHDRAW || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
   const L = d.LYRICS || {};
   data.R.forEach((r) => (r.tracks || []).forEach((t) => {
     t.feat = t.feat || [];
@@ -367,6 +367,17 @@ function pages(D, base) {
     };
   };
 
+  // Odstoupení od smlouvy (js/withdraw.js); samotný formulář potřebuje JavaScript, bez něj zůstává kontakt
+  P.withdraw = (lang) => {
+    const L = D.WD && D.WD[lang]; if (!L) return null;
+    const self = lang === "cs" ? "/cz/odstoupeni" : "/withdraw";
+    return {
+      title: TITLES.withdraw(D.WD, lang), desc: clip(L.desc), hash: "#" + self, canonical: self, lang: lang === "cs" ? "cs" : undefined,
+      alt: { en: "/withdraw", cs: "/cz/odstoupeni" },
+      html: "<h1>" + esc(L.title) + "</h1>" + paras([L.lead, L.orderHint]) + '<p><a href="/contact">' + (lang === "cs" ? "Kontakt" : "Contact") + "</a></p>",
+    };
+  };
+
   // Mezi řádky: české články (js/mezi-radky.js)
   const meziLi = (c) => '<li><a href="/cz/mezi-radky/' + c.slug + '">' + esc(c.title) + "</a> — " + esc(c.perex) + " " + esc(c.author) + "</li>";
   P.meziList = () => (!D.MR.length ? null : {
@@ -426,12 +437,14 @@ function pageFor(D, base, path, query = new URLSearchParams()) {
   if (p === "contact" && a === "about" && !b) return Object.assign(P.about(false), { canonical: "/about" });
   if (p === "about" && !a) return P.about(false);
   if (p === "cz" && !a) return P.cz();
+  if (p === "withdraw" && !a) return P.withdraw("en");
+  if (p === "cz" && a === "odstoupeni" && !b) return P.withdraw("cs");
   if (p === "cz" && a === "mezi-radky" && !b) return P.meziList();
   if (p === "cz" && a === "mezi-radky" && b && !c) return P.mezi(b);
   return null;
 }
 
-const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|links|team)(\/|$)/;
+const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|withdraw|links|team)(\/|$)/;
 
 // ---------- vložení do index.html ----------
 function inject(shell, pg, D, base, path) {
@@ -464,6 +477,7 @@ function inject(shell, pg, D, base, path) {
 function allPaths(D, shop) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
+  if (D.WD) out.push(["/withdraw"], ["/cz/odstoupeni"]);
   if (D.MR.length) { out.push(["/cz/mezi-radky", D.MR[0].date]); D.MR.forEach((c) => out.push(["/cz/mezi-radky/" + c.slug, c.date])); }
   // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky „všechny texty z desky“ (noindex) ne
   D.A.forEach((a) => out.push(["/artist/" + a.slug]));

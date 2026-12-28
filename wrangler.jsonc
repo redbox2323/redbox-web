@@ -13,9 +13,14 @@
   "kv_namespaces": [{ "binding": "MERCH_STOCK", "id": "93b39533fc584c86a2ab453648fe1ac1" }],
   // Kontaktní formulář: posílá přes Cloudflare Email Routing na ověřenou adresu (Email Routing > Destination addresses)
   "send_email": [
-    { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
+    { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" },
+    // Potvrzení odstoupení od smlouvy zákazníkům (worker/withdraw.js). Funguje až s Workers Paid a doménou v Email Sending; v náhledech schválně chybí
+    { "name": "CUSTOMER_MAIL", "allowed_sender_addresses": ["web@redboxrecords.com"] }
   ],
+  "ratelimits": [{ "name": "WITHDRAW_LIMIT", "namespace_id": "1830", "simple": { "limit": 5, "period": 60 } }],
   "vars": {
+    // "true" = web posílá zákazníkům potvrzení odstoupení sám; "false" = potvrzení posíláme ručně odpovědí na oznámení
+    "WITHDRAW_CONFIRM": "false",
     "EUR_CZK": "25",
     "PRINTFUL_AUTO_CONFIRM": "false",
     "CONTACT_TO": "redbox.sounds@gmail.com",
@@ -27,6 +32,7 @@
       { "name": "CONTACT_MAIL", "destination_address": "redbox.sounds@gmail.com" }
     ],
     "vars": {
+      "WITHDRAW_CONFIRM": "false",
       "EUR_CZK": "25",
       "PRINTFUL_AUTO_CONFIRM": "false",
       "CONTACT_TO": "redbox.sounds@gmail.com",

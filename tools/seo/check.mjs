@@ -5,7 +5,7 @@ import fs from "fs"; import vm from "vm"; import path from "path"; import { file
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const { seo } = await import(pathToFileURL(path.join(root, "worker/seo.js")).href);
 let fail = 0;
-for (const f of ["data", "lyrics", "about", "cz", "mezi-radky", "merch", "merch-editorial", "merch-media"]) {
+for (const f of ["data", "lyrics", "about", "cz", "withdraw", "mezi-radky", "merch", "merch-editorial", "merch-media"]) {
   const src = fs.readFileSync(path.join(root, "js", f + ".js"), "utf8");
   const c = { window: {} }; vm.createContext(c); vm.runInContext(src, c);
   const pure = (v) => v === null || ["string", "number", "boolean"].includes(typeof v) || (typeof v === "object" && Object.values(v).every(pure));
