@@ -2181,7 +2181,7 @@
     return '<div class="wrap"><header class="page-head"><span class="kicker red">' + esc(L.kicker) + '</span><h1 class="display h1 wd-h">' + esc(L.title) + "</h1></header>" +
       '<div class="wd"><p class="lead">' + esc(L.lead) + '</p><form class="form" id="wdform"><div class="row2"><label>' + esc(L.name) + '<input name="name" required maxlength="120" autocomplete="name"></label>' +
       "<label>" + esc(L.email) + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
-      "<label>" + esc(L.order) + '<textarea name="order" required maxlength="2000" aria-describedby="wdhint"></textarea></label><p class="muted small" id="wdhint">' + esc(L.orderHint) + "</p>" +
+      "<label>" + esc(L.order) + '<input name="order" required maxlength="500" aria-describedby="wdhint"></label><p class="muted small" id="wdhint">' + esc(L.orderHint) + "</p>" +
       trap() + '<p>' + esc(L.statement) + '</p><div><button class="btn red" type="submit">' + esc(L.confirm) + "</button></div>" + privacyLink() + '</form><div id="wdmsg" role="status" tabindex="-1"></div></div></div>';
   };
   function bindWithdraw() {

@@ -11,7 +11,7 @@ window.WITHDRAW = {
   name: "Your name",
   email: "E-mail for the confirmation",
   order: "Which order are you withdrawing from?",
-  orderHint: "Items, approximate order date, and the e-mail used for the order if it is different. To return only some of the items, list only those.",
+  orderHint: "Item and approximate order date. Returning only part of the order? List just those items.",
   statement: "By pressing the button you tell us that you withdraw from the contract for the goods listed above.",
   sending: "Sending…",
   doneTitle: "We have received your withdrawal.",
