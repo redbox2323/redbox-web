@@ -2145,7 +2145,7 @@
       "<label>" + esc(L.email) + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
       "<label>" + esc(L.order) + '<textarea name="order" required maxlength="2000" aria-describedby="wdhint"></textarea></label><p class="muted small" id="wdhint">' + esc(L.orderHint) + "</p>" +
       trap() + '<input type="hidden" name="lang" value="' + lang + '"><p>' + esc(L.statement) + '</p><div><button class="btn red" type="submit">' + esc(L.confirm) + '</button></div></form><div id="wdmsg" role="status" tabindex="-1"></div>' +
-      '<p class="wd-other"><a href="' + wdHref(lang === "cs" ? "en" : "cs") + '">' + esc(L.other) + "</a></p></div></div>";
+      '<p class="wd-other muted small"><a href="' + wdHref(lang === "cs" ? "en" : "cs") + '">' + esc(L.other) + "</a></p></div></div>";
   };
   function bindWithdraw(lang) {
     const f = $("#wdform"), msg = $("#wdmsg"), L = window.WITHDRAW && WITHDRAW[lang]; if (!f) return;
@@ -2180,8 +2180,8 @@
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
-    // Zákon chce tlačítko nápadné a trvale dostupné, proto je na každé stránce, v obou jazycích
-    (window.WITHDRAW ? '<div class="foot-wd"><a class="btn small" href="#/withdraw">' + esc(WITHDRAW.en.button) + '</a><a class="btn small" href="#/cz/odstoupeni" lang="cs">' + esc(WITHDRAW.cs.button) + "</a></div>" : "") +
+    // Zákon chce tlačítko nápadné a trvale dostupné, proto je na každé stránce. Web je anglicky, česká verze je jen za odkazem na stránce formuláře
+    (window.WITHDRAW ? '<div class="foot-wd"><a class="btn small" href="#/withdraw">' + esc(WITHDRAW.en.button) + "</a></div>" : "") +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span></div></div>";
 
   // ---------- šipka nahoru ----------
