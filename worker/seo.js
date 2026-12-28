@@ -567,6 +567,10 @@ export async function seo(request, env) {
   if (path.length > 1 && path.endsWith("/")) return Response.redirect(url.origin + path.replace(/\/+$/, "") + url.search, 301);
   // stará adresa About us -> /about natrvalo (dřív vracela kopii stránky s canonical, Google ji hlásil jako alternativní stránku)
   if (/^\/contact\/about$/.test(path)) return Response.redirect(url.origin + "/about", 301);
+  // staré adresy bez vlastní stránky (web na nich ukazoval jen úvod): natrvalo na stránku se stejným obsahem.
+  // Dřív vracely kopii úvodu bez canonical a Google je hlásil jako „Duplicitní stránka bez kanonické verze“.
+  if (/^\/team(\/|$)/.test(path)) return Response.redirect(url.origin + "/about", 301);
+  if (/^\/links(\/|$)/.test(path) || /^\/contact\/./.test(path)) return Response.redirect(url.origin + "/contact", 301);
 
   if (path === "/cs") return Response.redirect(url.origin + "/cz", 301);
   // automatické novinky (/news/r-<deska>) nemají vlastní článek, patří na stránku desky
@@ -604,7 +608,7 @@ export async function seo(request, env) {
   const shell = await shellRes.text();
   if (!pg) {
     // ostatní stránky webu: jen web bez předrenderovaného textu; neznámé desky, umělci a produkty = 404
-    const known = (isShop && (!shop || preview)) || /^\/(links|team)(\/|$)/.test(path) || /^\/contact\//.test(path);
+    const known = isShop && (!shop || preview);
     const h = headers("text/html; charset=utf-8");
     if (!known || preview) h.set("x-robots-tag", "noindex");
     return new Response(request.method === "HEAD" ? null : shell, { status: known ? 200 : 404, headers: h });
