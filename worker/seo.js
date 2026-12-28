@@ -17,7 +17,7 @@ const LABEL = "Red Box Records";
 // ---------- data z js/*.js (worker/site-data.js) ----------
 function loadData(d) {
   if (!Array.isArray(d.ARTISTS) || !Array.isArray(d.RELEASES)) return null;
-  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, WD: d.WITHDRAW || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
+  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, WD: d.WITHDRAW || null, PV: d.PRIVACY || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
   const L = d.LYRICS || {};
   data.R.forEach((r) => (r.tracks || []).forEach((t) => {
     t.feat = t.feat || [];
@@ -82,6 +82,8 @@ function workPath(r, t) {
   const own = "/lyrics/album/" + r.slug + "/", c = (t.canon || "").startsWith(own) ? t.canon.slice(own.length) : "";
   return c && !t.slug.startsWith(c) && !c.startsWith(t.slug) ? own + t.slug : t.canon;
 }
+
+const privacyReady = (V) => !!V && ["name", "id", "address"].every((k) => V.seller[k]);
 
 // ---------- stránky ----------
 // Každá stránka vrací { title, desc, html, hash (adresa v SPA), image?, lang?, ld? (JSON-LD), type? }
@@ -367,6 +369,17 @@ function pages(D, base) {
     };
   };
 
+  // Osobní údaje (js/privacy.js); bez vyplněného správce noindex
+  P.privacy = () => {
+    const V = D.PV; if (!V) return null;
+    const v = V.seller, val = (x) => (x ? esc(x) : "<mark>" + esc(V.todo) + "</mark>");
+    return {
+      title: TITLES.privacy(), desc: clip(V.desc), hash: "#/privacy", noindex: !privacyReady(V),
+      html: "<h1>" + esc(V.title) + "</h1>" + paras([V.lead]) + "<h2>" + esc(V.sellerTitle) + "</h2>" + paras([V.sellerText]) + "<p>" + val(v.name) + "<br>" + esc(V.idLabel) + ": " + val(v.id) + "<br>" + val(v.address) + '</p><p><a href="/contact">' + esc(V.contactLabel) + "</a></p>" +
+        V.sections.map((x) => "<h2>" + esc(x.h) + "</h2>" + paras(x.p) + (x.links ? "<ul>" + x.links.map(([n, t, u]) => '<li><a href="' + esc(u) + '">' + esc(n) + "</a>: " + esc(t) + "</li>").join("") + "</ul>" : "") + paras(x.after)).join("") + paras([V.updated]),
+    };
+  };
+
   // Odstoupení od smlouvy (js/withdraw.js); samotný formulář potřebuje JavaScript, bez něj zůstává kontakt
   P.withdraw = () => {
     const L = D.WD; if (!L) return null;
@@ -432,13 +445,14 @@ function pageFor(D, base, path, query = new URLSearchParams()) {
   if (p === "contact" && a === "about" && !b) return Object.assign(P.about(false), { canonical: "/about" });
   if (p === "about" && !a) return P.about(false);
   if (p === "cz" && !a) return P.cz();
+  if (p === "privacy" && !a) return P.privacy();
   if (p === "withdraw" && !a) return P.withdraw();
   if (p === "cz" && a === "mezi-radky" && !b) return P.meziList();
   if (p === "cz" && a === "mezi-radky" && b && !c) return P.mezi(b);
   return null;
 }
 
-const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|withdraw|links|team)(\/|$)/;
+const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|withdraw|privacy|links|team)(\/|$)/;
 
 // ---------- vložení do index.html ----------
 function inject(shell, pg, D, base, path) {
@@ -472,6 +486,7 @@ function allPaths(D, shop) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
   if (D.WD) out.push(["/withdraw"]);
+  if (privacyReady(D.PV)) out.push(["/privacy"]);
   if (D.MR.length) { out.push(["/cz/mezi-radky", D.MR[0].date]); D.MR.forEach((c) => out.push(["/cz/mezi-radky/" + c.slug, c.date])); }
   // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky „všechny texty z desky“ (noindex) ne
   D.A.forEach((a) => out.push(["/artist/" + a.slug]));

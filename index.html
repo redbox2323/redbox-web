@@ -8,18 +8,23 @@
 <title>Red Box Records</title>
 <meta name="description" content="Red Box Records — independent record label &amp; music production. Production, songwriting, lyrics, arrangement, dramaturgy, remastering.">
 <!-- Google Analytics 4: ID měření (G-…) z analytics.google.com. Měří jen na redboxrecords.com, náhledy a lokální kopie ne.
+     Spouští se až se souhlasem návštěvníka (rb-analytics v localStorage, lišta a volba na /privacy v js/app-v2.js), § 89 odst. 3 zákona č. 127/2005 Sb.
      Zobrazení stránek posílá router v js/app-v2.js (každá podstránka zvlášť, i bez # v adrese). -->
 <script>
 window.GA_ID = "G-H579SRKBMM";
 (function () {
   var id = window.GA_ID;
   if (!/^G-[A-Z0-9]+$/.test(id) || !/(^|\.)redboxrecords\.com$/.test(location.hostname)) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag("js", new Date());
-  gtag("config", id, { send_page_view: false });
-  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-  document.head.appendChild(s);
+  window.startAnalytics = function () {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", id, { send_page_view: false });
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(s);
+  };
+  try { if (localStorage.getItem("rb-analytics") === "1") startAnalytics(); } catch (e) {}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +93,7 @@ window.GA_ID = "G-H579SRKBMM";
 <script src="js/lyrics.js?v=15"></script>
 <script src="js/cz.js?v=5"></script>
 <script src="js/withdraw.js?v=1"></script>
+<script src="js/privacy.js?v=1"></script>
 <script src="js/mezi-radky.js?v=4"></script>
 <script src="js/about.js?v=4"></script>
 <script src="js/titles.js?v=5"></script>

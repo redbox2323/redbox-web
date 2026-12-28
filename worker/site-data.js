@@ -8,6 +8,7 @@ import "../js/lyrics.js";
 import "../js/about.js";
 import "../js/cz.js";
 import "../js/withdraw.js";
+import "../js/privacy.js";
 import "../js/mezi-radky.js";
 import "../js/merch.js";
 import "../js/merch-editorial.js";

@@ -43,7 +43,7 @@
   // odkazy v HTML mohou zůstat "#/…" – klik se zachytí a do adresního řádku jde čistá adresa (pushState).
   const slugify = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
   const trackSlugs = (r) => { const seen = {}; return r.tracks.map((x) => { const k = slugify(x.title); seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? k + "-" + seen[k] : k; }); };
-  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|withdraw|links|team)(\/|$)/;
+  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|withdraw|privacy|links|team)(\/|$)/;
   // "#/x?y" -> "/x?y"
   const toUrl = (h) => {
     const [path, qs] = String(h).replace(/^#?\/?/, "").split("?");
@@ -822,7 +822,7 @@
       '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
       '<div class="row2"><label>Demo nebo text <small>(MP3, WAV, PDF, DOC… do 15 MB)</small><input name="file" type="file" accept="audio/*,.pdf,.doc,.docx,.txt,.rtf,.odt"></label>' +
       '<label>Nebo odkaz <small>(YouTube, Spotify, úložiště…)</small><input name="link" type="url" placeholder="https://"></label></div>' +
-      trap() + '<input type="hidden" name="lang" value="cs"><div><button class="btn red" type="submit">Odeslat</button></div><div id="czmsg" role="status"></div></form></div></section>' +
+      trap() + '<input type="hidden" name="lang" value="cs"><div><button class="btn red" type="submit">Odeslat</button></div>' + privacyLink("Jak pracujeme s vašimi údaji (anglicky)") + '<div id="czmsg" role="status"></div></form></div></section>' +
       "</div>";
   };
   function bindCz() {
@@ -2032,7 +2032,7 @@
       '<label class="cart-country">Ship to<select name="country">' + SHIP.slice().sort((x, y) => countryName(x).localeCompare(countryName(y))).map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
       '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.eur)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.eur) : "…") + "</dd></dl>" +
       '<button type="button" class="btn red pay" data-c="pay"' + (ship && !ship.err ? "" : " disabled") + ">Checkout</button>" +
-      '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>' + POLICY
+      '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>' + POLICY + privacyLink()
       : '<p class="muted">Your cart is empty.</p><a class="btn" href="#/shop" data-c="close">Browse merch</a>') + "</div>";
   }
   let quoteSeq = 0;
@@ -2126,7 +2126,7 @@
     '<label>Topic<select name="topic"><option>Collaboration</option><option>Production &amp; songwriting</option><option>Remastering</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
     '<label>Link (demo, profile…)<input name="link" type="url" placeholder="https://"></label>' +
     '<label>Message<textarea name="message" required></textarea></label>' +
-    trap() + '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg" role="status"></div></form></div>' +
+    trap() + '<div><button class="btn red" type="submit">Send</button></div>' + privacyLink() + '<div id="cmsg" role="status"></div></form></div>' +
     '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><div class="mail-row">' + mailLink("big-mail") + copyBtn() + "</div>" +
     '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div>" +
     (about ? '<a class="ab-link ab-meet" href="#/contact/about" data-jump="ab-team">Meet the people behind Red Box <span aria-hidden="true">→</span></a>' : "") + "</aside></div></div>" +
@@ -2136,6 +2136,45 @@
     (B.studio ? '<figure class="ab-end"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' : "");
   };
 
+  // ---------- osobní údaje (#/privacy), texty v js/privacy.js; stejný obsah vrací worker/seo.js ----------
+  const privacyLink = (label) => (window.PRIVACY ? '<p class="muted small"><a href="#/privacy">' + esc(label || PRIVACY.small) + "</a></p>" : "");
+  const consent = () => { try { return localStorage.getItem("rb-analytics"); } catch (_) { return "0"; } };
+  function setConsent(on) {
+    const was = consent();
+    try { localStorage.setItem("rb-analytics", on ? "1" : "0"); } catch (_) {}
+    const bar = $("#consent"); if (bar) bar.remove();
+    if (on && window.startAnalytics) { startAnalytics(); pageView(); }
+    if (!on && was === "1") {
+      // odvolaný souhlas: smazat cookies _ga a načíst stránku znovu, už bez měření
+      document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((c) => /^_ga/.test(c)).forEach((c) => ["", "; domain=.redboxrecords.com"].forEach((d) => { document.cookie = c + "=; path=/; max-age=0" + d; }));
+      location.reload(); return;
+    }
+    drawConsent();
+  }
+  function drawConsent() {
+    const box = $("#pv-consent"), P = window.PRIVACY; if (!box) return;
+    const on = consent() === "1";
+    box.innerHTML = "<p>" + esc(on ? P.consentOn : P.consentOff) + '</p><button type="button" class="btn small">' + esc(on ? P.turnOff : P.allow) + "</button>";
+    box.querySelector("button").addEventListener("click", () => setConsent(!on));
+  }
+  // Lišta jen tam, kde se měří (redboxrecords.com), a jen dokud si návštěvník nevybere
+  function consentBar() {
+    const P = window.PRIVACY; if (!P || !window.startAnalytics || consent() !== null) return;
+    const bar = document.createElement("div"); bar.id = "consent"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", P.more);
+    bar.innerHTML = "<p>" + esc(P.bar) + ' <a href="#/privacy">' + esc(P.more) + '</a></p><div><button type="button" class="btn small">' + esc(P.deny) + '</button><button type="button" class="btn small">' + esc(P.allow) + "</button></div>";
+    const [no, yes] = bar.querySelectorAll("button");
+    no.addEventListener("click", () => setConsent(false)); yes.addEventListener("click", () => setConsent(true));
+    document.body.appendChild(bar);
+  }
+  pages.privacy = () => {
+    const P = window.PRIVACY; if (!P) return pages.notfound();
+    const v = P.seller, val = (x) => (x ? esc(x) : "<mark>" + esc(P.todo) + "</mark>"), ps = (l) => (l || []).map((t) => "<p>" + esc(t) + "</p>").join("");
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">' + esc(P.kicker) + '</span><h1 class="display h1">' + esc(P.title) + "</h1></header>" +
+      '<div class="pv"><p class="lead">' + esc(P.lead) + "</p><section><h2>" + esc(P.sellerTitle) + "</h2><p>" + esc(P.sellerText) + "</p><p>" + val(v.name) + "<br>" + esc(P.idLabel) + ": " + val(v.id) + "<br>" + val(v.address) + "<br>" + mailLink() + "</p></section>" +
+      P.sections.map((x) => "<section><h2>" + esc(x.h) + "</h2>" + ps(x.p) + (x.links ? "<ul>" + x.links.map(([n, t, u]) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(n) + "</a>: " + esc(t) + "</li>").join("") + "</ul>" : "") + ps(x.after) + (x.consent ? '<div id="pv-consent"></div>' : "") + "</section>").join("") +
+      '<p class="muted small">' + esc(P.updated) + "</p></div></div>";
+  };
+
   // ---------- odstoupení od smlouvy (#/withdraw), texty v js/withdraw.js, odesílá worker/withdraw.js ----------
   pages.withdraw = () => {
     const L = window.WITHDRAW; if (!L) return pages.notfound();
@@ -2143,7 +2182,7 @@
       '<div class="wd"><p class="lead">' + esc(L.lead) + '</p><form class="form" id="wdform"><div class="row2"><label>' + esc(L.name) + '<input name="name" required maxlength="120" autocomplete="name"></label>' +
       "<label>" + esc(L.email) + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
       "<label>" + esc(L.order) + '<textarea name="order" required maxlength="2000" aria-describedby="wdhint"></textarea></label><p class="muted small" id="wdhint">' + esc(L.orderHint) + "</p>" +
-      trap() + '<p>' + esc(L.statement) + '</p><div><button class="btn red" type="submit">' + esc(L.confirm) + '</button></div></form><div id="wdmsg" role="status" tabindex="-1"></div></div></div>';
+      trap() + '<p>' + esc(L.statement) + '</p><div><button class="btn red" type="submit">' + esc(L.confirm) + "</button></div>" + privacyLink() + '</form><div id="wdmsg" role="status" tabindex="-1"></div></div></div>';
   };
   function bindWithdraw() {
     const f = $("#wdform"), msg = $("#wdmsg"), L = window.WITHDRAW; if (!f) return;
@@ -2180,7 +2219,7 @@
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
     // Zákon chce tlačítko nápadné a trvale dostupné, proto je na každé stránce.
     (window.WITHDRAW ? '<div class="foot-wd"><a class="btn small" href="#/withdraw">' + esc(WITHDRAW.button) + "</a></div>" : "") +
-    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span></div></div>";
+    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span>" + (window.PRIVACY ? '<a href="#/privacy">' + esc(PRIVACY.title) + "</a>" : "") + "</div></div>";
 
   // ---------- šipka nahoru ----------
   const toTop = document.createElement("button");
@@ -2238,7 +2277,7 @@
     if (p === "links") { go("#/contact", true); return; }
     if (p === "about" || p === "team") { go("#/contact/about", true); return; }
     window.dispatchEvent(new Event("rb:route"));
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], withdraw: ["withdraw"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], withdraw: ["withdraw"], privacy: ["privacy"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
@@ -2256,7 +2295,7 @@
     // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
     if (lastPage) document.querySelectorAll('link[rel="canonical"],link[rel="alternate"][hreflang]').forEach((c) => c.remove());
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
-    if (window.gtag) gtag("event", "page_view", { page_location: location.origin + toUrl(raw), page_title: document.title });
+    pageView();
     // Odkaz s ?parametry drží pozici jen při filtrování na stejné stránce (chipy); příchod z jiné stránky začíná nahoře u nadpisu
     if (!qs || name !== lastPage || name === "home" || name === "product" || (name === "lyrics" && params.get("t"))) window.scrollTo({ top: 0, behavior: name === "lyrics" ? "instant" : "auto" }); // mezi písněmi hned nahoru, bez plynulého posunu
     lastFrom = lastPage; lastPage = name;
@@ -2268,6 +2307,7 @@
     if (name === "cz" && params.has("napsat")) { const k = $("#cz-kontakt"); if (k) k.scrollIntoView({ behavior: "instant" }); const s = $("#czform select"); if (s) s.value = "Ohlas na článek"; }
     if (name === "mezi") bindMezi();
     if (name === "withdraw") bindWithdraw();
+    if (name === "privacy") drawConsent();
     if (name === "product") bindPdp();
     if (name === "shop") bindShop();
     if (name === "release" || name === "artist") document.querySelectorAll(".merch-row .prod").forEach(bindCard);
@@ -2279,6 +2319,8 @@
     if (revealObs) document.querySelectorAll("[data-reveal]").forEach((el) => revealObs.observe(el));
     else document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
   }
+
+  function pageView() { if (window.gtag) gtag("event", "page_view", { page_location: location.origin + toUrl(H()), page_title: document.title }); }
 
   function bind() {
     if ($("#cart") && !$("#cart").hidden) openCart(false);
@@ -2349,4 +2391,5 @@
   document.querySelectorAll('a[href^="#/"]').forEach((a) => a.setAttribute("href", toUrl(a.getAttribute("href"))));
 
   route();
+  consentBar();
 })();

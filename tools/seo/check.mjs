@@ -5,7 +5,7 @@ import fs from "fs"; import vm from "vm"; import path from "path"; import { file
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const { seo } = await import(pathToFileURL(path.join(root, "worker/seo.js")).href);
 let fail = 0;
-for (const f of ["data", "lyrics", "about", "cz", "withdraw", "mezi-radky", "merch", "merch-editorial", "merch-media"]) {
+for (const f of ["data", "lyrics", "about", "cz", "withdraw", "privacy", "mezi-radky", "merch", "merch-editorial", "merch-media"]) {
   const src = fs.readFileSync(path.join(root, "js", f + ".js"), "utf8");
   const c = { window: {} }; vm.createContext(c); vm.runInContext(src, c);
   const pure = (v) => v === null || ["string", "number", "boolean"].includes(typeof v) || (typeof v === "object" && Object.values(v).every(pure));
@@ -51,5 +51,9 @@ for (const p of w.PRODUCTS) {
 }
 if ((await get("/shop/product/neexistuje"))[0] !== 404) { fail++; console.log("CHYBA: neznámý produkt nevrací 404"); }
 console.log(w.PRODUCTS.length + " produktů, " + offers + " cen porovnáno s pokladnou");
+// osobní údaje: stránka existuje a má vyplněného správce
+{ const x = {}; new Function("window", fs.readFileSync(path.join(root, "js/privacy.js"), "utf8"))(x);
+  const [s, t] = await get("/privacy"); if (s !== 200 || !t.includes("<h1>")) { fail++; console.log("CHYBA /privacy", s); }
+  for (const k of ["name", "id", "address"]) if (!x.PRIVACY.seller[k]) { fail++; console.log("NEZVEŘEJŇOVAT: v js/privacy.js chybí seller." + k); } }
 console.log(urls.length + " adres v sitemap.xml, chyb: " + fail);
 process.exit(fail ? 1 : 0);

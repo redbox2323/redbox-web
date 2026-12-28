@@ -39,6 +39,7 @@
     cz: function (C) { return ((C && C.title) || "Texty, hudba a produkce") + " — " + LABEL; },
     // české články Mezi řádky (js/mezi-radky.js); bez článku = seznam
     mezi: function (c) { return c ? c.title + " – Mezi řádky | " + c.author : "Mezi řádky – články Ludwiga Smithe" + end; },
+    privacy: function () { return "Privacy — " + LABEL; },
     withdraw: function (W) { return ((W && W.title) || "Withdraw from contract") + " — " + LABEL; },
     shop: function () { return "Merch — " + LABEL; },
     // artist = jméno interpreta; vlastní kusy labelu mají jen „Red Box Records merch“
