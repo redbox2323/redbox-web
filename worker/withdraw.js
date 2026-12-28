@@ -12,14 +12,14 @@ const T = {
     hello: "Hello,\n\nthis confirms that we received your withdrawal from contract. Its full content:",
     statement: "I hereby withdraw from the contract for the goods below.",
     name: "Name", email: "E-mail", order: "Order", at: "Sent",
-    next: "Please wait for our reply with the return address before sending anything back.\n\nRed Box Records\nhttps://redboxrecords.com",
+    next: "Then send the goods within 14 days to the return address on the parcel label, with a note inside giving your name and order e-mail. You pay the return postage.\n\nRed Box Records\nhttps://redboxrecords.com",
   },
   cs: {
     subject: "Potvrzení: přijali jsme vaše odstoupení od smlouvy",
     hello: "Dobrý den,\n\npotvrzujeme, že jsme přijali vaše odstoupení od smlouvy. Jeho celé znění:",
     statement: "Oznamuji, že odstupuji od smlouvy o koupi níže uvedeného zboží.",
     name: "Jméno", email: "E-mail", order: "Objednávka", at: "Odesláno",
-    next: "Než zboží pošlete zpět, počkejte prosím na naši odpověď s adresou pro vrácení.\n\nRed Box Records\nhttps://redboxrecords.com",
+    next: "Zboží pak do 14 dnů odešlete na adresu pro vrácení uvedenou na štítku balíku a dovnitř vložte lístek se jménem a e-mailem z objednávky. Poštovné za vrácení platíte vy.\n\nRed Box Records\nhttps://redboxrecords.com",
   },
 };
 
