@@ -2143,7 +2143,7 @@
       '<div class="ret"><p class="lead">' + esc(L.lead) + "</p>" +
       L.sections.map((s) => "<section><h2>" + esc(s.h) + "</h2>" + (s.ol ? "<ol>" + s.ol.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ol>" : "") + (s.p || []).map((t) => "<p>" + esc(t) + "</p>").join("") + (s.quote ? "<blockquote>" + esc(s.quote) + "</blockquote>" : "") + "</section>").join("") +
       "<section><h2>" + esc(L.sellerTitle) + "</h2><p>" + val(v.name) + "<br>" + esc(L.idLabel) + ": " + val(v.id) + "<br>" + val(v.address) + "</p></section>" +
-      '<p class="ret-act"><a class="btn red" href="#/contact">' + esc(L.contact) + '</a> <a class="btn" href="' + (lang === "cs" ? "#/returns" : "#/cz/vraceni") + '">' + esc(L.other) + "</a></p></div></div>";
+      '<p class="ret-act"><a class="btn red" href="#/contact">' + esc(L.contact) + '</a></p><p class="muted small"><a href="' + (lang === "cs" ? "#/returns" : "#/cz/vraceni") + '">' + esc(L.other) + "</a></p></div></div>";
   };
 
   // Fotky týmu: černobílé, barva když je fotka uprostřed obrazovky (stejně na mobilu i počítači) nebo pod myší
