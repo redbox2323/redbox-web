@@ -142,7 +142,7 @@ export function merchPages(M, OUT, base, artists, h) {
         (ed(p).idea || pr.front || pr.back ? "<h2>The Design</h2>" + (ed(p).idea ? "<p>" + esc(ed(p).idea) + "</p>" : "") + (pr.front || pr.back ? "<dl>" + (pr.front ? "<dt>Front</dt><dd>" + esc(pr.front) + "</dd>" : "") + (pr.back ? "<dt>Back</dt><dd>" + esc(pr.back) + "</dd>" : "") + "</dl>" : "") : "") +
         (sp ? "<h2>Product Details</h2>" + (sp.model ? "<p>" + esc(sp.model) + "</p>" : "") + (details.length ? ul(details) : "") + sizeTable(p, sp.sizes) + (care.length ? "<h2>Care</h2>" + ul(care) : "") : "") +
         "<h2>Shipping &amp; Returns</h2><p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
-        '<p>Changed your mind? You can return items within 14 days. Damaged or misprinted? We\'ll replace or refund it. <a href="/returns">Returns &amp; refunds</a></p></article>',
+        '<p>Damaged, misprinted or wrong item? We\'ll replace or refund it. Made to order, so other returns are limited to customers in the EU, EEA and UK. <a href="/returns">Returns &amp; refunds</a></p></article>',
     };
   }
 

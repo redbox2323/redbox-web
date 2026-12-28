@@ -1756,7 +1756,7 @@
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
-      '<p>Changed your mind? You can return items within 14 days. Damaged or misprinted? We\'ll replace or refund it. <a href="#/returns">Returns &amp; refunds</a></p>' + POLICY;
+      '<p>Damaged, misprinted or wrong item? We\'ll replace or refund it. Made to order, so other returns are limited to customers in the EU, EEA and UK. <a href="#/returns">Returns &amp; refunds</a></p>' + POLICY;
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
       blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false);
   }
