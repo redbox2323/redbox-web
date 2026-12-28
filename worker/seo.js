@@ -17,7 +17,7 @@ const LABEL = "Red Box Records";
 // ---------- data z js/*.js (worker/site-data.js) ----------
 function loadData(d) {
   if (!Array.isArray(d.ARTISTS) || !Array.isArray(d.RELEASES)) return null;
-  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
+  const data = { S: d.SITE || {}, A: d.ARTISTS, R: d.RELEASES, N: d.NEWS || [], ABOUT: d.ABOUT || null, CZ: d.CZ || null, RET: d.RETURNS || null, MR: (d.MEZI && d.MEZI.clanky) || [], MEZI: d.MEZI || null, C: d.CREDITS || {} };
   const L = d.LYRICS || {};
   data.R.forEach((r) => (r.tracks || []).forEach((t) => {
     t.feat = t.feat || [];
@@ -82,6 +82,8 @@ function workPath(r, t) {
   const own = "/lyrics/album/" + r.slug + "/", c = (t.canon || "").startsWith(own) ? t.canon.slice(own.length) : "";
   return c && !t.slug.startsWith(c) && !c.startsWith(t.slug) ? own + t.slug : t.canon;
 }
+
+const returnsReady = (X) => !!X && ["name", "id", "address"].every((k) => X.seller[k]);
 
 // ---------- stránky ----------
 // Každá stránka vrací { title, desc, html, hash (adresa v SPA), image?, lang?, ld? (JSON-LD), type? }
@@ -367,6 +369,19 @@ function pages(D, base) {
     };
   };
 
+  // Vrácení a reklamace (js/returns.js); bez vyplněného prodávajícího noindex
+  P.returns = (lang) => {
+    const X = D.RET, L = X && X[lang]; if (!L) return null;
+    const v = X.seller, val = (x) => (x ? esc(x) : "<mark>" + esc(L.todo) + "</mark>"), self = lang === "cs" ? "/cz/vraceni" : "/returns";
+    return {
+      title: TITLES.returns(X, lang), desc: clip(L.desc), hash: "#" + self, canonical: self, lang: lang === "cs" ? "cs" : undefined,
+      alt: { en: "/returns", cs: "/cz/vraceni" }, noindex: !returnsReady(X),
+      ld: [crumbs([lang === "cs" ? ["Česky", "/cz"] : ["Merch", "/shop"], [L.title, self]])],
+      html: "<h1>" + esc(L.title) + "</h1>" + paras([L.lead]) + L.sections.map((s) => "<h2>" + esc(s.h) + "</h2>" + (s.ol ? "<ol>" + s.ol.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ol>" : "") + paras(s.p) + (s.quote ? "<blockquote>" + esc(s.quote) + "</blockquote>" : "")).join("") +
+        "<h2>" + esc(L.sellerTitle) + "</h2><p>" + val(v.name) + "<br>" + esc(L.idLabel) + ": " + val(v.id) + "<br>" + val(v.address) + '</p><p><a href="/contact">' + esc(L.contact) + "</a></p>",
+    };
+  };
+
   // Mezi řádky: české články (js/mezi-radky.js)
   const meziLi = (c) => '<li><a href="/cz/mezi-radky/' + c.slug + '">' + esc(c.title) + "</a> — " + esc(c.perex) + " " + esc(c.author) + "</li>";
   P.meziList = () => (!D.MR.length ? null : {
@@ -426,12 +441,14 @@ function pageFor(D, base, path, query = new URLSearchParams()) {
   if (p === "contact" && a === "about" && !b) return Object.assign(P.about(false), { canonical: "/about" });
   if (p === "about" && !a) return P.about(false);
   if (p === "cz" && !a) return P.cz();
+  if (p === "returns" && !a) return P.returns("en");
+  if (p === "cz" && a === "vraceni" && !b) return P.returns("cs");
   if (p === "cz" && a === "mezi-radky" && !b) return P.meziList();
   if (p === "cz" && a === "mezi-radky" && b && !c) return P.mezi(b);
   return null;
 }
 
-const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|links|team)(\/|$)/;
+const NAV_PATHS = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|returns|links|team)(\/|$)/;
 
 // ---------- vložení do index.html ----------
 function inject(shell, pg, D, base, path) {
@@ -464,6 +481,7 @@ function inject(shell, pg, D, base, path) {
 function allPaths(D, shop) {
   const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"]];
   if (D.CZ) out.push(["/cz"]);
+  if (returnsReady(D.RET)) out.push(["/returns"], ["/cz/vraceni"]);
   if (D.MR.length) { out.push(["/cz/mezi-radky", D.MR[0].date]); D.MR.forEach((c) => out.push(["/cz/mezi-radky/" + c.slug, c.date])); }
   // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky „všechny texty z desky“ (noindex) ne
   D.A.forEach((a) => out.push(["/artist/" + a.slug]));

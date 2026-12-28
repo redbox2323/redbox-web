@@ -27,6 +27,7 @@ assets/           obaly desek, fotky umělců, merch
 | `#/shop` | merch s výběrem velikosti a tlačítkem Koupit |
 | `#/links` | rozcestník na sociální sítě labelu i umělců |
 | `#/contact` | formulář + e-mail, pod tím About Us (úvod, tým, Red Box Music, filozofie, odkazy na sítě, společná fotka). Texty v `js/about.js`. `#/contact/about` skočí na About Us (staré `#/about` sem přesměruje) |
+| `#/returns`, `#/cz/vraceni` | vrácení a reklamace merche, anglicky a česky. Texty i údaje prodávajícího jsou v `js/returns.js` |
 | `#/cz` (i `redboxrecords.com/cz`) | česká obchodní stránka: nabídka, mezinárodní tým, česká alba s přehráváním a texty, formulář s přílohou. Texty se editují v `js/cz.js`, alba = desky s `"lang": "cs"` v `data.js` |
 
 ## Jak přidat novou desku

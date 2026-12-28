@@ -43,7 +43,7 @@
   // odkazy v HTML mohou zůstat "#/…" – klik se zachytí a do adresního řádku jde čistá adresa (pushState).
   const slugify = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
   const trackSlugs = (r) => { const seen = {}; return r.tracks.map((x) => { const k = slugify(x.title); seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? k + "-" + seen[k] : k; }); };
-  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|links|team)(\/|$)/;
+  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|returns|links|team)(\/|$)/;
   // "#/x?y" -> "/x?y"
   const toUrl = (h) => {
     const [path, qs] = String(h).replace(/^#?\/?/, "").split("?");
@@ -1756,7 +1756,7 @@
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
-      '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
+      '<p>Changed your mind? You can return items within 14 days. Damaged or misprinted? We\'ll replace or refund it. <a href="#/returns">Returns &amp; refunds</a></p>' + POLICY;
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
       blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false);
   }
@@ -1850,8 +1850,8 @@
     if (stock.length === off.length) return "Crossed-out sizes are out of stock in " + esc(c) + " right now.";
     return "Crossed-out sizes are out of stock or aren't made in " + esc(c) + ".";
   }
-  // Doručení a vrácení: řídí se pravidly Printfulu (výroba i doprava), vlastní text nemáme
-  const POLICY = '<p class="muted small">Production and delivery are handled by Printful: <a href="https://www.printful.com/shipping" target="_blank" rel="noopener">shipping times and rates</a> · <a href="https://www.printful.com/policies/returns" target="_blank" rel="noopener">returns and reprints</a>.</p>';
+  // Doručení: výrobu i dopravu zajišťuje Printful. Vrácení má vlastní podmínky (js/returns.js), pravidla Printfulu platí jen mezi ním a námi.
+  const POLICY = '<p class="muted small">Production and delivery are handled by Printful: <a href="https://www.printful.com/shipping" target="_blank" rel="noopener">shipping times and rates</a> · <a href="#/returns">returns and refunds</a>.</p>';
   function pdpMsg(html) { const m = $(".pdp-msg"); if (m) m.innerHTML = html; }
   const ZOOM = 2.4;
   function lightbox(start) {
@@ -2135,6 +2135,17 @@
     (B.studio ? '<figure class="ab-end"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' : "");
   };
 
+  // ---------- vrácení a reklamace (#/returns, #/cz/vraceni), texty v js/returns.js; stejný obsah vrací worker/seo.js ----------
+  pages.returns = (lang) => {
+    const X = window.RETURNS, L = X && X[lang]; if (!L) return pages.notfound();
+    const v = X.seller, val = (x) => (x ? esc(x) : "<mark>" + esc(L.todo) + "</mark>");
+    return '<div class="wrap"' + (lang === "cs" ? ' lang="cs"' : "") + '><header class="page-head"><span class="kicker red">' + esc(L.kicker) + '</span><h1 class="display h1">' + esc(L.title) + "</h1></header>" +
+      '<div class="ret"><p class="lead">' + esc(L.lead) + "</p>" +
+      L.sections.map((s) => "<section><h2>" + esc(s.h) + "</h2>" + (s.ol ? "<ol>" + s.ol.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ol>" : "") + (s.p || []).map((t) => "<p>" + esc(t) + "</p>").join("") + (s.quote ? "<blockquote>" + esc(s.quote) + "</blockquote>" : "") + "</section>").join("") +
+      "<section><h2>" + esc(L.sellerTitle) + "</h2><p>" + val(v.name) + "<br>" + esc(L.idLabel) + ": " + val(v.id) + "<br>" + val(v.address) + "</p></section>" +
+      '<p class="ret-act"><a class="btn red" href="#/contact">' + esc(L.contact) + '</a> <a class="btn" href="' + (lang === "cs" ? "#/returns" : "#/cz/vraceni") + '">' + esc(L.other) + "</a></p></div></div>";
+  };
+
   // Fotky týmu: černobílé, barva když je fotka uprostřed obrazovky (stejně na mobilu i počítači) nebo pod myší
   const photoObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-30% 0px -30% 0px" }) : null;
 
@@ -2145,7 +2156,7 @@
     '<div><p class="lead" style="font-size:18px">' + esc(S.tagline) + "<br>" + esc(S.services) + "</p></div>" +
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
-    '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
+    '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/returns">Returns &amp; refunds</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span></div></div>";
 
   // ---------- šipka nahoru ----------
@@ -2183,6 +2194,7 @@
       return t ? T.song(t, r, a) : T.lyricsAlbum(r, a);
     }
     if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
+    if (name === "returns") return T.returns(window.RETURNS, lang);
     if (name === "contact") return id === "about" ? T.about() : T.contact();
     if (name === "cz") return T.cz(window.CZ);
     if (name === "mezi") return sub && !meziBy(sub) ? T.notfound() : T.mezi(meziBy(sub));
@@ -2203,7 +2215,8 @@
     if (p === "links") { go("#/contact", true); return; }
     if (p === "about" || p === "team") { go("#/contact/about", true); return; }
     window.dispatchEvent(new Event("rb:route"));
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], returns: ["returns", "en"], cz: id === "mezi-radky" ? ["mezi", sub] : id === "vraceni" ? ["returns", "cs"] : ["cz"] };
+    if (p === "cz" && id === "vraceni") lang = "cs";
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
@@ -2217,7 +2230,7 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     document.title = pageTitle(name, id, sub, params, lang);
     // jazyk stránky stejně jako v HTML ze serveru: česká stránka, český detail desky a české texty
-    document.documentElement.lang = name === "cz" || name === "mezi" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
+    document.documentElement.lang = name === "cz" || (name === "returns" && lang === "cs") || name === "mezi" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
     // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
     if (lastPage) document.querySelectorAll('link[rel="canonical"],link[rel="alternate"][hreflang]').forEach((c) => c.remove());
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe

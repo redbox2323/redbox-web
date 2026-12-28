@@ -5,7 +5,7 @@ import fs from "fs"; import vm from "vm"; import path from "path"; import { file
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const { seo } = await import(pathToFileURL(path.join(root, "worker/seo.js")).href);
 let fail = 0;
-for (const f of ["data", "lyrics", "about", "cz", "mezi-radky", "merch", "merch-editorial", "merch-media"]) {
+for (const f of ["data", "lyrics", "about", "cz", "returns", "mezi-radky", "merch", "merch-editorial", "merch-media"]) {
   const src = fs.readFileSync(path.join(root, "js", f + ".js"), "utf8");
   const c = { window: {} }; vm.createContext(c); vm.runInContext(src, c);
   const pure = (v) => v === null || ["string", "number", "boolean"].includes(typeof v) || (typeof v === "object" && Object.values(v).every(pure));
@@ -51,5 +51,11 @@ for (const p of w.PRODUCTS) {
 }
 if ((await get("/shop/product/neexistuje"))[0] !== 404) { fail++; console.log("CHYBA: neznámý produkt nevrací 404"); }
 console.log(w.PRODUCTS.length + " produktů, " + offers + " cen porovnáno s pokladnou");
+// vrácení: obě verze existují, mají stejnou stavbu a vyplněného prodávajícího
+const x = {}; new Function("window", fs.readFileSync(path.join(root, "js/returns.js"), "utf8"))(x);
+const { seller, en, cs } = x.RETURNS, shape = (l) => l.sections.map((s) => [(s.p || []).length, (s.ol || []).length, !!s.quote].join()).join("|");
+for (const [u, l] of [["/returns", en], ["/cz/vraceni", cs]]) { const [s, t] = await get(u); if (s !== 200 || !t.includes("<h1>")) { fail++; console.log("CHYBA", u, s); } if (l.desc.length > 158) { fail++; console.log("CHYBA", u, "desc přes 158 znaků"); } }
+if (shape(en) !== shape(cs)) { fail++; console.log("CHYBA vrácení: anglická a česká verze se liší stavbou"); }
+for (const k of ["name", "id", "address"]) if (!seller[k]) { fail++; console.log("NEZVEŘEJŇOVAT: v js/returns.js chybí seller." + k); }
 console.log(urls.length + " adres v sitemap.xml, chyb: " + fail);
 process.exit(fail ? 1 : 0);
