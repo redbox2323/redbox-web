@@ -6,25 +6,17 @@ const clip = (v, n) => String(v || "").replace(/\r/g, "").trim().slice(0, n);
 const oneLine = (v, n) => clip(v, n).replace(/\s+/g, " ");
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
-const T = {
-  en: {
-    subject: "Confirmation: we received your withdrawal from contract",
-    hello: "Hello,\n\nthis confirms that we received your withdrawal from contract. Its full content:",
-    statement: "I hereby withdraw from the contract for the goods below.",
-    name: "Name", email: "E-mail", order: "Order", at: "Sent",
-    next: "Then send the goods within 14 days to the return address on the parcel label, with a note inside giving your name and order e-mail. You pay the return postage.\n\nRed Box Records\nhttps://redboxrecords.com",
-  },
-  cs: {
-    subject: "Potvrzení: přijali jsme vaše odstoupení od smlouvy",
-    hello: "Dobrý den,\n\npotvrzujeme, že jsme přijali vaše odstoupení od smlouvy. Jeho celé znění:",
-    statement: "Oznamuji, že odstupuji od smlouvy o koupi níže uvedeného zboží.",
-    name: "Jméno", email: "E-mail", order: "Objednávka", at: "Odesláno",
-    next: "Zboží pak do 14 dnů odešlete na adresu pro vrácení uvedenou na štítku balíku a dovnitř vložte lístek se jménem a e-mailem z objednávky. Poštovné za vrácení platíte vy.\n\nRed Box Records\nhttps://redboxrecords.com",
-  },
+// Text pro zákazníka je anglicky jako celý web, oznámení nám česky
+const L = {
+  subject: "Confirmation: we received your withdrawal from contract",
+  hello: "Hello,\n\nthis confirms that we received your withdrawal from contract. Its full content:",
+  statement: "I hereby withdraw from the contract for the goods below.",
+  name: "Name", email: "E-mail", order: "Order", at: "Sent",
+  next: "Please send the goods within 14 days to the return address on the parcel label, with a note inside giving your name and order e-mail. You pay the return postage.\n\nRed Box Records\nhttps://redboxrecords.com",
 };
 
-export const stamp = (d, lang) =>
-  new Intl.DateTimeFormat(lang === "cs" ? "cs-CZ" : "en-GB", { timeZone: "Europe/Prague", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short" }).format(d);
+export const stamp = (d) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Prague", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short" }).format(d);
 
 // Limit na IP i na adresu příjemce, aby přes formulář nešlo zahltit cizí schránku
 async function limited(request, env, email) {
@@ -45,12 +37,11 @@ export async function withdraw(request, env, url) {
   if (form.get("website")) return json({ error: "rejected" }, 400);
 
   const name = oneLine(form.get("name"), 120), email = oneLine(form.get("email"), 200), order = clip(form.get("order"), 2000);
-  const lang = form.get("lang") === "cs" ? "cs" : "en", L = T[lang];
   if (!name || !order || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return json({ error: "missing fields" }, 400);
   if (!env.CONTACT_MAIL) return json({ error: "mail not configured" }, 503);
   if (await limited(request, env, email)) return json({ error: "too many requests" }, 429);
 
-  const at = stamp(new Date(), lang);
+  const at = stamp(new Date());
   const content = [L.statement, "", L.name + ": " + name, L.email + ": " + email, L.order + ":", order, "", L.at + ": " + at].join("\n");
   const confirmation = L.hello + "\n\n----------\n" + content + "\n----------\n\n" + L.next;
   const auto = env.WITHDRAW_CONFIRM === "true" && !!env.CUSTOMER_MAIL;

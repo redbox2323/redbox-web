@@ -1852,7 +1852,7 @@
   }
   // Doručení a vrácení: řídí se pravidly Printfulu (výroba i doprava), vlastní text nemáme
   const POLICY = '<p class="muted small">Production and delivery are handled by Printful: <a href="https://www.printful.com/shipping" target="_blank" rel="noopener">shipping times and rates</a> · <a href="https://www.printful.com/policies/returns" target="_blank" rel="noopener">returns and reprints</a>.</p>' +
-    (window.WITHDRAW ? '<p class="muted small">Consumers in the EU, EEA and UK can withdraw within 14 days of delivery using the <a href="#/withdraw">' + esc(WITHDRAW.en.button) + "</a> button, which is also at the bottom of every page.</p>" : "");
+    (window.WITHDRAW ? '<p class="muted small">Consumers in the EU, EEA and UK can withdraw within 14 days of delivery using the <a href="#/withdraw">' + esc(WITHDRAW.button) + "</a> button, which is also at the bottom of every page.</p>" : "");
   function pdpMsg(html) { const m = $(".pdp-msg"); if (m) m.innerHTML = html; }
   const ZOOM = 2.4;
   function lightbox(start) {
@@ -2136,19 +2136,17 @@
     (B.studio ? '<figure class="ab-end"><img loading="lazy" src="' + esc(B.studio) + '" alt="The Red Box team during an evening recording session in the studio"></figure>' : "");
   };
 
-  // ---------- odstoupení od smlouvy (#/withdraw, #/cz/odstoupeni), texty v js/withdraw.js, odesílá worker/withdraw.js ----------
-  const wdHref = (lang) => (lang === "cs" ? "#/cz/odstoupeni" : "#/withdraw");
-  pages.withdraw = (lang) => {
-    const L = window.WITHDRAW && WITHDRAW[lang]; if (!L) return pages.notfound();
-    return '<div class="wrap"' + (lang === "cs" ? ' lang="cs"' : "") + '><header class="page-head"><span class="kicker red">' + esc(L.kicker) + '</span><h1 class="display h1 wd-h">' + esc(L.title) + "</h1></header>" +
+  // ---------- odstoupení od smlouvy (#/withdraw), texty v js/withdraw.js, odesílá worker/withdraw.js ----------
+  pages.withdraw = () => {
+    const L = window.WITHDRAW; if (!L) return pages.notfound();
+    return '<div class="wrap"><header class="page-head"><span class="kicker red">' + esc(L.kicker) + '</span><h1 class="display h1 wd-h">' + esc(L.title) + "</h1></header>" +
       '<div class="wd"><p class="lead">' + esc(L.lead) + '</p><form class="form" id="wdform"><div class="row2"><label>' + esc(L.name) + '<input name="name" required maxlength="120" autocomplete="name"></label>' +
       "<label>" + esc(L.email) + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
       "<label>" + esc(L.order) + '<textarea name="order" required maxlength="2000" aria-describedby="wdhint"></textarea></label><p class="muted small" id="wdhint">' + esc(L.orderHint) + "</p>" +
-      trap() + '<input type="hidden" name="lang" value="' + lang + '"><p>' + esc(L.statement) + '</p><div><button class="btn red" type="submit">' + esc(L.confirm) + '</button></div></form><div id="wdmsg" role="status" tabindex="-1"></div>' +
-      '<p class="wd-other muted small"><a href="' + wdHref(lang === "cs" ? "en" : "cs") + '">' + esc(L.other) + "</a></p></div></div>";
+      trap() + '<p>' + esc(L.statement) + '</p><div><button class="btn red" type="submit">' + esc(L.confirm) + '</button></div></form><div id="wdmsg" role="status" tabindex="-1"></div></div></div>';
   };
-  function bindWithdraw(lang) {
-    const f = $("#wdform"), msg = $("#wdmsg"), L = window.WITHDRAW && WITHDRAW[lang]; if (!f) return;
+  function bindWithdraw() {
+    const f = $("#wdform"), msg = $("#wdmsg"), L = window.WITHDRAW; if (!f) return;
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = f.querySelector("button[type=submit]"), email = f.email.value.trim();
@@ -2180,8 +2178,8 @@
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
-    // Zákon chce tlačítko nápadné a trvale dostupné, proto je na každé stránce. Web je anglicky, česká verze je jen za odkazem na stránce formuláře
-    (window.WITHDRAW ? '<div class="foot-wd"><a class="btn small" href="#/withdraw">' + esc(WITHDRAW.en.button) + "</a></div>" : "") +
+    // Zákon chce tlačítko nápadné a trvale dostupné, proto je na každé stránce.
+    (window.WITHDRAW ? '<div class="foot-wd"><a class="btn small" href="#/withdraw">' + esc(WITHDRAW.button) + "</a></div>" : "") +
     '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span></div></div>";
 
   // ---------- šipka nahoru ----------
@@ -2219,7 +2217,7 @@
       return t ? T.song(t, r, a) : T.lyricsAlbum(r, a);
     }
     if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
-    if (name === "withdraw") return T.withdraw(window.WITHDRAW, lang);
+    if (name === "withdraw") return T.withdraw(window.WITHDRAW);
     if (name === "contact") return id === "about" ? T.about() : T.contact();
     if (name === "cz") return T.cz(window.CZ);
     if (name === "mezi") return sub && !meziBy(sub) ? T.notfound() : T.mezi(meziBy(sub));
@@ -2240,8 +2238,7 @@
     if (p === "links") { go("#/contact", true); return; }
     if (p === "about" || p === "team") { go("#/contact/about", true); return; }
     window.dispatchEvent(new Event("rb:route"));
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], withdraw: ["withdraw", "en"], cz: id === "mezi-radky" ? ["mezi", sub] : id === "odstoupeni" ? ["withdraw", "cs"] : ["cz"] };
-    if (p === "cz" && id === "odstoupeni") lang = "cs";
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], withdraw: ["withdraw"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
@@ -2255,7 +2252,7 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     document.title = pageTitle(name, id, sub, params, lang);
     // jazyk stránky stejně jako v HTML ze serveru: česká stránka, český detail desky a české texty
-    document.documentElement.lang = name === "cz" || name === "mezi" || (["release", "withdraw"].includes(name) && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
+    document.documentElement.lang = name === "cz" || name === "mezi" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
     // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
     if (lastPage) document.querySelectorAll('link[rel="canonical"],link[rel="alternate"][hreflang]').forEach((c) => c.remove());
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
@@ -2270,7 +2267,7 @@
     if (name === "cz") bindCz();
     if (name === "cz" && params.has("napsat")) { const k = $("#cz-kontakt"); if (k) k.scrollIntoView({ behavior: "instant" }); const s = $("#czform select"); if (s) s.value = "Ohlas na článek"; }
     if (name === "mezi") bindMezi();
-    if (name === "withdraw") bindWithdraw(lang);
+    if (name === "withdraw") bindWithdraw();
     if (name === "product") bindPdp();
     if (name === "shop") bindShop();
     if (name === "release" || name === "artist") document.querySelectorAll(".merch-row .prod").forEach(bindCard);
