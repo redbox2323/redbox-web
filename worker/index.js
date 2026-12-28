@@ -28,7 +28,6 @@ export default {
     if (url.pathname === "/api/stock" && request.method === "GET") return stockResponse(env, ctx);
     if (url.pathname === "/api/stock-report" && request.method === "GET") return stockReportPage(env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
-    if (url.pathname === "/api/printful-costs" && request.method === "GET") return pfCosts(env, url);
     if (url.pathname === "/api/contact" && request.method === "POST") return contact(request, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     // Stránky s textem pro vyhledávače a AI (/artist/x, /release/x, /lyrics/…, sitemap.xml, llms.txt), viz worker/seo.js
@@ -247,27 +246,6 @@ async function pfProducts(env) {
         sync_variant_id: v.id, name: v.name, size: v.size, color: v.color, retail_price: v.retail_price, currency: v.currency,
       })),
     });
-  }
-  return json(out);
-}
-
-// Pomocník pro ceny: odhad nákladů Printfulu (výroba + doprava + DPH) pro každou variantu z katalogu.
-async function pfCosts(env, url) {
-  if (!env.PRINTFUL_API_TOKEN) return json({ error: "PRINTFUL_API_TOKEN not set" }, 503);
-  const country = (url.searchParams.get("country") || "CZ").toUpperCase().slice(0, 2);
-  const h = { Authorization: "Bearer " + env.PRINTFUL_API_TOKEN, ...pfStore(env), "content-type": "application/json" };
-  const out = [];
-  const only = url.searchParams.get("slug");
-  for (const [slug, p] of Object.entries(PRODUCTS)) {
-    if (only && slug !== only) continue;
-    for (const [size, [id]] of Object.entries(p.v)) {
-      const r = await fetch("https://api.printful.com/orders/estimate-costs", {
-        method: "POST", headers: h,
-        body: JSON.stringify({ recipient: { country_code: country, zip: "11000", city: "Praha", address1: "Test 1" }, items: [{ sync_variant_id: id, quantity: 1 }] }),
-      });
-      const d = await r.json();
-      out.push({ slug, size, status: r.status, costs: d.result && d.result.costs, error: d.error });
-    }
   }
   return json(out);
 }
