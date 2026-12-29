@@ -530,7 +530,7 @@
   const sectionArtists = () => '<section class="section"><div class="wrap"><div class="sec-head"><h2 class="display h2">Artists</h2><a class="more" href="#/artists">Roster →</a></div>' +
     '<div class="grid artists">' + A.map(acard).join("") + "</div></div></section>";
   const sectionNews = () => '<section class="section" id="news"><div class="wrap"><div class="sec-head"><h2 class="display h2">News</h2><a class="more" href="#/news">All news →</a></div>' +
-    '<div class="news-list">' + newsItems().filter((n) => !isCz(n.release && release(n.release))).slice(0, 4).map(nitem).join("") + "</div></div></section>";
+    '<div class="news-list">' + newsItems().filter((n) => n.home || !isCz(n.release && release(n.release))).slice(0, 4).map(nitem).join("") + "</div></div></section>";
   // Merch na úvodu: redakce v merch-editorial.js (shop.home), jinak Editor's Picks; jen produkty skladem, první tři
   const homeMerch = () => { const sh = (window.MERCH_EDITORIAL || {}).shop || {}; return oneEach([...(sh.home || []), ...(sh.picks || [])].map(prodBy).filter((p, i, l) => p && isListed(p) && l.indexOf(p) === i)).slice(0, 3); };
   const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Wear the music.</h2>' +
