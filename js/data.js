@@ -447,6 +447,136 @@ window.CREDITS = {
 
 window.RELEASES = [
   {
+    "slug": "ted-uz-bude-lepe",
+    "lang": "cs",
+    "title": "Teď už bude lépe",
+    "artist": "red-box-music",
+    "type": "Album",
+    "date": "2026-12-29",
+    "originalYear": 2026,
+    "writtenYear": null,
+    "remasteredYear": null,
+    "edition": null,
+    "cover": "assets/covers/ted-uz-bude-lepe.jpg",
+    "spotify": "",
+    "links": {
+      "apple": "",
+      "amazon": "",
+      "youtube": "",
+      "bandcamp": "",
+      "tidal": "",
+      "deezer": ""
+    },
+    "buy": {
+      "price": "",
+      "url": ""
+    },
+    "about": "Eleven melodic songs in Czech between alternative folk-rock, indie and acoustic pop. A small live band, a deep male voice and a quiet kind of trust.",
+    "aboutLong": "Teď už bude lépe (It Will Be Better Now) is a 2026 album by Red Box Music, sung in Czech. Its eleven melodic songs move between alternative folk-rock, indie and acoustic pop, carried by the sound of a small live band and a deep, distinctive male voice. Each song stands on its own; together they tell a story about love, making peace with life and no longer being so afraid. It is not a promise of an easier life, more a quiet trust that you don't need to know everything.",
+    "metaDesc": "Teď už bude lépe by Red Box Music: eleven melodic songs in Czech between folk-rock, indie and acoustic pop, with a small live band and a deep male voice.",
+    "genres": [
+      "Folk-Rock",
+      "Indie",
+      "Acoustic Pop"
+    ],
+    "cs": {
+      "about": "Jedenáct melodických písní na pomezí folk-rocku, indie a akustického popu. Malá živá kapela, hluboký mužský hlas a tichá důvěra.",
+      "aboutLong": "Teď už bude lépe je autorské české album Red Box Music z roku 2026. Jedenáct melodických písní na pomezí alternativního folk-rocku, indie a akustického popu stojí na zvuku malé živé kapely a výrazném, hlubokém mužském hlasu. Skladby fungují samostatně, ale společně vytvářejí příběh, který při opakovaném poslechu odhaluje další významy. Není to příslib snadnějšího života. Je to poznání, že po smíření se životem a se sebou už není třeba se tolik bát.",
+      "metaDesc": "Teď už bude lépe od Red Box Music: jedenáct českých písní na pomezí folk-rocku, indie a akustického popu. Malá živá kapela a hluboký mužský hlas.",
+      "tag": "české písně o lásce a smíření"
+    },
+    "tracks": [
+      {
+        "title": "Teď už bude lépe",
+        "spotify": "ted-uz-bude-lepe-01",
+        "duration": 270,
+        "feat": [],
+        "lyrics": "Teď už bude lépe\nTeď všechny věci dostanou svůj řád\nVšechno se změní napořád\n\nTeď už bude lépe\nVšechno půjde jako v pohádkách\nVšechno se zklidní po hádkách\n\nA nad hlavou mám světlo z tvé záře, jež vydáváš\nA když přijdu blíž, světlo té záře ozáří mou tvář\nTak šťastně a rád do té záře se nořím\nTak šťastně a ochotně v té záři jsem\n\nTeď už bude lépe\nTeď všechny věci dostanou svůj spád\nUž jsem tě potkal, mám tě rád\n\nTeď už bude lépe\nŽivot zase dostane svůj řád\nUž jsem tě potkal, už mám rád\n\nA nad hlavou mám světlo z tvé záře, jež vydáváš\nA když přijdu blíž, světlo té záře ozáří mou tvář\nTak šťastně a rád do té záře se nořím\nTak šťastně a ochotně v té záři jsem\n\nTeď už vím, proč jsem tu byl, teď už vím, že život marný\nNení, když jsem pochopil, jak lze ho prožívat den za dnem\n\nA pak se ti pokloním a ty mě přivítáš jako vždy krásná\nA tak se ti pokloním a ty mě přivítáš\nJá se ti pokloním a ty mě přivítáš - krásná!\n\nA nad hlavou mám světlo z tvé záře, jež vydáváš\nA když přijdu blíž, světlo té záře ozáří mou tvář\nTak šťastně a rád do té záře se nořím\nTak šťastně a ochotně v té záři jsem",
+        "preview": ""
+      },
+      {
+        "title": "Chrám lásky",
+        "spotify": "ted-uz-bude-lepe-02",
+        "duration": 216,
+        "feat": [],
+        "lyrics": "Jak dny neúnavně jdou\nNebyl čas se rozhlédnout\nJakou cestou jsem se dal\nAž na horizonty cest\nNechávám se tebou vést\nSvoje ruce do tvých dal\n\nVlastně nevím, jestli jsi byla ráda\nJako já jsem s tebou byl\n\nLásko, dej mi ještě moc\nVyrazit ti na pomoc\nStavět naší lásky chrám\nVíc po tobě nežádám\n\nLásko, dej mi jen dost sil\nAbych chrám ti pro tvou\nVěčnou slávu, lásky chrám\nNaposledy postavil\n\nJak dny neúnavně jdou\nPřišel čas se ohlédnout\nJak jsem vlastně žil\nZrozen s tíhou na bedrech\nZískal s tebou nový dech\nOd země se odrazil\n\nAni nevím, jestli jsi byla ráda\nJako já jsem s tebou byl\n\nBože, dej mi ještě čest\nVystavit ti na počest\nSlavný naší lásky chrám\nVíc po tobě nežádám\n\nBože, dej mi jen dost sil\nAbych chrám ti pro tvou\nVěčnou slávu lásky\nVěčnou slávu, lásky chrám\nNaposledy postavil",
+        "preview": ""
+      },
+      {
+        "title": "Před branou",
+        "spotify": "ted-uz-bude-lepe-03",
+        "duration": 215,
+        "feat": [],
+        "lyrics": "Já už nespěchám, teď už není kam\nDošel jsem až sem před tvůj práh\nCestu děravou nechám za hlavou\nSetřu jenom prach na řasách\n\nLáska kouzelná je na dosah\nJsi ta jediná, pro co jsem žil\nLáska tajemná není jen v snách\nJsi tím důvodem, proč jsem tu byl!\n\nBrány k výšinám se otevřou\nDřív než se rozední pustíš mě dál\nVstoupím jako král s pokorou\n\nJá už nehledám, vedle mě tě mám\nDošel jsem až sem před tvůj chrám\nVšechno, co jsem chtěl, všechno, kam jsem šel\nTo jsem dostal dnes u tvých bran\n\nLáska kouzelná je na dosah\nJsi ta jediná, pro co jsem žil\nLáska tajemná není jen v snách\nJsi tím důvodem, proč jsem tu byl!\n\nDřív než se rozední pustíš mě dál\nJsi ta jediná, s kterou jsem byl\nVstoupím do tvých bran jako král\n\nJá už nefňukám, teď už všechno mám\nDošel jsem až sem před tvůj práh\nCítím se jak král, když mě pozveš dál\nTo jsem vždycky chtěl – tak teď to mám\n\nLáska kouzelná je na dosah\nJsi ta jediná, pro co jsem žil\nLáska tajemná není jen v snách\nJsi tím důvodem, proč jsem tu byl!\n\nDřív než se rozední pustíš mě dál\nJsi ta jediná, s kterou jsem byl\nVstoupím do tvých bran jako král\nJako král",
+        "preview": ""
+      },
+      {
+        "title": "Jsi můj lék",
+        "spotify": "ted-uz-bude-lepe-04",
+        "duration": 191,
+        "feat": [],
+        "lyrics": "Na srdci mám nejeden šrám, podívej na mě, jak zle vypadám\nPřesto jsem s tebou živ a zdráv\nVe tváři prach a jizvy jak vrah a na duši bolesti šedivej mrak\nS tebou jsem jinej, živ a zdráv\n\nŠílená lásko, jsi kouzelný lék\nJak rád bych tě líbal, pil jak živou vodu, dýchal tvůj dech!\nŠílená lásko, jsi kouzelný šém\nZa tvojí krásou šel bych na kraj světa, jo s tebou bych šel,\nS tebou bych šel, s tebou bych šel\n\nNa srdci mám nejeden šrám, podívej na mě, jak zle vypadám\nPřesto se s tebou cítím fajn\nSto let jsem sám a piju jak Dán a břicho mám jak starej kamennej džbán\nStejně se s tebou cítím fajn\n\nMá šílená lásko, jsi kouzelný lék\nJak rád bych tě líbal, pil jak živou vodu, dýchal tvůj dech\nMá šílená lásko, jsi kouzelný šém\nZa tvojí krásou šel bych na kraj světa, jo s tebou bych šel,\nS tebou bych šel, s tebou bych šel\n\nNa srdci mám nejeden šrám, podívej na mě, jak zle vypadám\nPřesto se s tebou cítím fajn\nMám bolavej hřbet a v žaludku vřed a příhod jak za tisíc prašivejch let\nTeprve teď se cítím fajn\n\nMá šílená lásko, jsi kouzelný lék\nJá rád bych tě líbal, pil jak živou vodu, dýchal tvůj dech\nMá šílená lásko, jsi kouzelný šém\nZa tvojí krásou šel bych na kraj světa, s tebou bych šel\nS tebou bych šel, s tebou bych šel\nTak s tebou - bych šel!",
+        "preview": ""
+      },
+      {
+        "title": "Tisíc slov",
+        "spotify": "ted-uz-bude-lepe-05",
+        "duration": 274,
+        "feat": [],
+        "lyrics": "Ani tisíc slov neřekne, jak jsi krásná\nAni tisíc hvězd nesvítí, jak ty jasná\nTy v očích jiskru máš, jiskru, co vše křísí\nAni tisíc slov neřekne všechno, čím jsi\n\nAni tisíc slov neřekne, jak jsi milá\nAni tisíc hvězd nezáří, jak ty bílá\nTy v očích jiskru máš, jiskru, co vše křísí\nAni tisíc slov neřekne všechno, čím jsi\n\nNad tisíce hvězd nechám se vést a poletím s tebou\nA na planetách jak vesmírný prach stanu se tebou\nNáš vesmírný let nás na tisíc let zas v jedno spojí\nTak vroucně a opravdu chci s tebou být\nTak vroucně a opravdu zas jedním být\n\nAni tisíc slov neřekne, jak se směješ\nAni tisíc hvězd nehřeje, jak ty hřeješ\nTy v očích jiskru máš, jiskru, co vše křísí\nAni tisíc slov neřekne všechno, čím jsi\n\nNad tisíce hvězd nechám se vést a poletím s tebou\nA na planetách opustím strach a stanu se tebou\nNáš vesmírný let nás na tisíc let zas v jedno spojí\nTak vroucně a opravdu chci s tebou být\nTak vroucně a opravdu zas jedním být",
+        "preview": ""
+      },
+      {
+        "title": "Teď hned",
+        "spotify": "ted-uz-bude-lepe-06",
+        "duration": 170,
+        "feat": [],
+        "lyrics": "Nemůžu říct\nProč jsem tak dlouho čekal\nJen strach a nic víc\nČíhá tu na člověka\nA když tě mám už na dotek\nPřece bych jen tak neutek!\n\nTeď, jdem do toho teď\nAť zažijem svět\nAť zažijem, co nás čeká\nTeď, vždyť miluju tě, miluju tě\n\nTeď, jdem do toho hned\nAť zažijem svět\nAť vžijem se do člověka\nTeď, vždyť miluju tě, miluju tě\n\nTeď už to vím\nNa co jsem vlastně čekal\nStačil jeden mžik\nHned vím, co jsi za člověka\nA teď, když tě mám už vedle mě\nNení nic lepší na světě\n\nTeď, jdem do toho teď\nAť zažijem svět\nAť zažijem, co nás čeká\nTeď, vždyť miluju tě, miluju tě\n\nTeď, jdem do toho hned\nAť zažijem svět\nAť vžijem se do člověka\nTeď, vždyť miluju tě, miluju tě\n\nTeď, jdem do toho teď\nAť zažijem svět\nAť zažijem, co nás čeká\nTeď, vždyť miluju tě, miluju tě\n\nTeď, jdem do toho hned\nAť zažijem svět\nAť vžijem se do člověka\nTeď, vždyť miluju tě, miluju tě\nMiluju tě!",
+        "preview": ""
+      },
+      {
+        "title": "Nahoře",
+        "spotify": "ted-uz-bude-lepe-07",
+        "duration": 226,
+        "feat": [],
+        "lyrics": "Potkal jsem jí, nad vším stála\nZe všeho se radovala\nZdálo se s ní všechno lehký být\nVlasy dlouhý za ní vlály\nSvětlý oči jen se smály\nZdálo se s ní všechno lehký být\n\nHorní holky, ty se maj\nHorní holky, ty jsou high, high, high\nJen se usmívaj\n\nPotkal jsem jí, nad vším stála\nZe všeho se radovala\nZdálo se s ní všechno lehký být\nVlasy dlouhý za ní vlály\nSvětlý oči jen se smály\nZdálo se s ní všechno lehký být\n\nHorní holky, ty se maj\nHorní holky, ty jsou high, high, high\nJen se usmívaj\n\nLíbej, lásko, líbej mě a sviť\nNemůžu se slunce nabažit!\nLíbej, lásko, dej mi důvod žít\nNemůžu se lásky nabažit\n\nPoznal jsem jí rozevlátou\nTyhle holky tělem matou\nVelkej úsměv mají jako štít\nPozval jsem jí na drink s mátou\nOdvedl ji před devátou\nChápu, každej z vás by ji chtěl mít\n\nHorní holky, ty se maj\nHorní holky, ty jsou high, high, high\nJen se usmívaj\n\nLíbej, lásko, líbej mě a sviť\nNemůžu se slunce nabažit!\nLíbej, lásko, dej mi důvod žít\nNemůžu se lásky, věř mi\nNemůžu se lásky nabažit\n\nLíbej, lásko, líbej mě a sviť\nNemůžu se slunce nabažit!\nLíbej, lásko, dej mi důvod žít\nNemůžu se lásky, zlato\nNemůžu se lásky nabažit!\n\nLíbej, lásko, líbej mě a sviť\nNemůžu se slunce nabažit!\nLíbej, lásko, dej mi důvod žít\nNemůžu se lásky, zlato\nNemůžu se lásky nabažit!",
+        "preview": ""
+      },
+      {
+        "title": "Proč nás to nenapadlo",
+        "spotify": "ted-uz-bude-lepe-08",
+        "duration": 163,
+        "feat": [],
+        "lyrics": "Víš, lásko, to jsme asi na hlavu\nJestli se chceme vážně o všem hádat\nPřitom jsme ze stejného přístavu\nSpolečně mohli bysme skály lámat\n\nVíš, na světě je tolik bolesti\nNež aby my dva ještě přitápěli\nProč si tak hloupě šlapat po štěstí\nVždyť jsme se přece nejvíc\nVždyť jsme se přece nejvíc oba chtěli\n\nProč nás to nenapadlo dřív?\nProč nás to nenapadlo dřív\nProč nás to nenapadlo Proč nás to nenapadlo\nProč nás to nenapadlo Proč nás to nenapadlo dřív\n\nTak my jsme asi pěkně na hlavu\nKdyž chcem se dobrovolně v tomhle máchat\nNikdo z nás nemá asi představu\nCo všechno zlého může zloba páchat\n\nUsměj se na mě, to se uklidní\nJsi moje láska uprostřed ničeho\nAni nevíš, jak jsme si podobní\nJsme tady spolu jeden\nJsme tady spolu jeden pro druhého\n\nProč nás to nenapadlo dřív\nProč nás to nenapadlo dřív\nProč nás to nenapadlo dřív\nProč nás to nenapadlo Proč nás to nenapadlo\nProč nás to nenapadlo dřív\nProč nás to nenapadlo dřív\nProč nás to nenapadlo Proč nás to nenapadlo\nProč nás to nenapadlo Proč nás to nenapadlo dřív\n\nProč nás to nenapadlo dřív?\nProč nás to nenapadlo dřív\nProč nás to nenapadlo Proč nás to nenapadlo\nProč nás to nenapadlo Proč nás to nenapadlo dřív",
+        "preview": ""
+      },
+      {
+        "title": "Prší",
+        "spotify": "ted-uz-bude-lepe-09",
+        "duration": 271,
+        "feat": [],
+        "lyrics": "Velký kapky, vypadá, že prší\nJak ty kapky taky letím sám\nMoje slova už nikdo neuslyší\nJeště ti zazpívám a už se rozplývám\nDomů se dám\n\nVelký kapky, vypadá, že prší\nTo k zemi padá život. A co dál?\nTen koloběh se nikdy nepřeruší\nJeště ti zazpívám a už se rozplývám\nVšechno ti dám\n\nTeď tu stojíš, do očí mi hledíš\nPtáš se, kam se světlo vytrácí\nJá že nemám slov? Tolik jich je na srdci\nO tom, jak měl jsem hodně rád…\nA prším\n\nZahleděl jsem se do krásných očí\nNejhlubší, jaké kdy vesmír zřel\nKéž je žádné slzy nevysuší\nJeště se na mě směj, dnes nic nekončí\nJen tebe jsem měl!\n\nTeď tu stojíš, do očí mi hledíš\nPtáš se, kam se světlo vytrácí\nJá že nemám slov? Tolik jich je na srdci\nO tom, jak měl jsem hodně rád…\nA prším\n\nMokrý vlasy, vypadá, že prší\nJak ty kapky taky letím snem\nMoje slova už tě neutěší\nJeště ti zazpívám a už se rozplývám…\nLásko, děkuji všem!\n\nTeď tu stojíš, do očí mi hledíš\nPtáš se, kam se světlo vytrácí\nJá že nemám slov? Tolik jich je na srdci\nO tom, jak měl jsem hodně rád…\nA prším. A prším!",
+        "preview": ""
+      },
+      {
+        "title": "Stovky mil",
+        "spotify": "ted-uz-bude-lepe-10",
+        "duration": 235,
+        "feat": [],
+        "lyrics": "Já ušel stovky mil a prošel stovky cest\nJá padal do propastí i dotýkal se hvězd\n\nA teď tu stojím u tvých bran\nA teď tu stojím se srdcem dokořán!\n\nJá viděl spousty tváří, poznal spousty měst\nJá mířil k cíli, často jinam nechal jsem se svést\n\nA teď tu stojím u tvých bran\nA teď tu stojím se srdcem dokořán!\n\nSvět jsem prošel sem a tam\nZtrácel čas i sebe sám\nTeď už jasně vidím směr\nTo láska přivedla mě sem\n\nSvět jsem prošel sem a tam\nZtrácel čas i sebe sám\nTeď už jasně vidím směr\nTo láska přivedla mě sem!\n\nJá vedl jiné, jindy nechával se vést\nJá viděl moudro, taky spoustu prázdných gest\nJá cítil život, viděl stromy, kytky kvést\nJá zažil lásku, někdy víc, než mohl snést\n\nSvět jsem prošel sem a tam\nZtrácel čas i sebe sám\nTeď už jasně vidím směr\nTo láska přivedla mě sem\n\nSvět jsem prošel sem a tam\nZtrácel čas i sebe sám\nTeď už jasně vidím směr\nTo láska přivedla mě sem!\nTo láska přivedla mě sem!\nTo láska přivedla mě sem\n\nA teď stojím u tvých bran\nA teď tu stojím, srdce dokořán",
+        "preview": ""
+      },
+      {
+        "title": "Jediný",
+        "spotify": "ted-uz-bude-lepe-11",
+        "duration": 289,
+        "feat": [],
+        "lyrics": "Když hejna vran v mlze se ztrácí\nSluneční žár přestává hřát\nZ dalekých stran domů se vracíš\nVracíš se tam, kde to máš rád\n\nVesmírný vodopád ti nad hlavou krouží\nBrány ti odmyká dvouhlavý had\nJestli jsi miloval a po lásce toužíš\nTiše a v pokoře můžeš jít dál\n\nKdyž na křídlech vran domů se vracíš\nPaprsků rej se promění v prach\nPtáci jak andělé tě vyzvednou vzhůru\nZbývá jen děkovat a nemít strach\n\nVesmírný vodopád ti nad hlavou krouží\nBrány ti odmyká dvouhlavý had\nJestli jsi miloval a po lásce toužíš\nTiše a v pokoře můžeš jít dál\n\nKdyž hejna vran v mlze se ztrácí\nV puklinách skal se zastavil čas\nZ dalekých stran domů se vracíš\nNa rtech té hodiny jen slovo: Jediný\n\nVesmírný vodopád ti nad hlavou krouží\nBrány ti odmyká dvouhlavý had\nJestli jsi miloval a po lásce toužíš\nTiše a v pokoře můžeš jít dál",
+        "preview": ""
+      }
+    ]
+  },
+  {
     "slug": "love-in-loops",
     "title": "Love in Loops",
     "artist": "red-box-music",
@@ -6203,6 +6333,18 @@ window.RELEASES = [
 ];
 
 window.NEWS = [
+  {
+    "slug": "ted-uz-bude-lepe-out-now",
+    "date": "2026-12-29",
+    "title": "Teď už bude lépe – Out Now",
+    "release": "ted-uz-bude-lepe",
+    "image": "",
+    "text": [
+      "Eleven melodic songs in Czech about love, trust and making peace with life.",
+      "The title means It Will Be Better Now. It is not a promise of an easier life. It is what you might say once you have stopped being quite so afraid of it.",
+      "The new Red Box Music album moves between alternative folk-rock, indie and acoustic pop, with a small live band and a deep male voice. The songs work one by one, but played in order they tell a story. The lyrics to all eleven are on this site."
+    ]
+  },
   {
     "slug": "love-in-loops-out-now",
     "date": "2026-12-17",
