@@ -43,7 +43,7 @@
   // odkazy v HTML mohou zůstat "#/…" – klik se zachytí a do adresního řádku jde čistá adresa (pushState).
   const slugify = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "song";
   const trackSlugs = (r) => { const seen = {}; return r.tracks.map((x) => { const k = slugify(x.title); seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? k + "-" + seen[k] : k; }); };
-  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|links|team)(\/|$)/;
+  const SPA_PATH = /^\/(artists?|releases?|lyrics|news|contact|about|cz|cs|shop|merch|links|team|legal|withdraw)(\/|$)/;
   // "#/x?y" -> "/x?y"
   const toUrl = (h) => {
     const [path, qs] = String(h).replace(/^#?\/?/, "").split("?");
@@ -822,7 +822,7 @@
       '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
       '<div class="row2"><label>Demo nebo text <small>(MP3, WAV, PDF, DOC… do 15 MB)</small><input name="file" type="file" accept="audio/*,.pdf,.doc,.docx,.txt,.rtf,.odt"></label>' +
       '<label>Nebo odkaz <small>(YouTube, Spotify, úložiště…)</small><input name="link" type="url" placeholder="https://"></label></div>' +
-      trap() + '<input type="hidden" name="lang" value="cs"><div><button class="btn red" type="submit">Odeslat</button></div><div id="czmsg" role="status"></div></form></div></section>' +
+      trap() + '<input type="hidden" name="lang" value="cs"><div><button class="btn red" type="submit">Odeslat</button></div><p class="form-note">Údaje použijeme jen k odpovědi. <a href="#/legal/cs?s=privacy">Jak nakládáme s údaji</a></p><div id="czmsg" role="status"></div></form></div></section>' +
       "</div>";
   };
   function bindCz() {
@@ -1643,6 +1643,7 @@
       history.replaceState(null, "", location.pathname);
       const n = document.createElement("p"); n.className = "paid lead";
       n.textContent = "Thank you for your order! A confirmation is on its way to your e-mail.";
+      n.insertAdjacentHTML("beforeend", ' <a href="#/legal?s=terms">Terms of sale</a> · <a href="#/legal?s=returns">Returns and complaints</a>');
       root.insertBefore(n, root.firstChild);
     }
   }
@@ -1757,8 +1758,10 @@
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
       '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
+    // GPSR (nařízení EU 2023/988, čl. 19): výrobce s adresou a e-mailem u každého výrobku
+    const co = (window.RB_LEGAL || {}).company, safety = co ? "<p>Manufacturer: " + esc(co.name) + " (Red Box Records), " + esc(co.street + ", " + co.city) + ", Czech Republic, " + mailLink() + "</p><p>Product: " + esc(p.title) + ", ID " + esc(p.slug) + "</p>" : "";
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
-      blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false);
+      blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false) + blk("pdp-safety", "Product Safety", safety, false);
   }
   function musicBlock(p) {
     const m = ed(p).music; if (!m) return "";
@@ -1851,7 +1854,7 @@
     return "Crossed-out sizes are out of stock or aren't made in " + esc(c) + ".";
   }
   // Doručení a vrácení: řídí se pravidly Printfulu (výroba i doprava), vlastní text nemáme
-  const POLICY = '<p class="muted small">Production and delivery are handled by Printful: <a href="https://www.printful.com/shipping" target="_blank" rel="noopener">shipping times and rates</a> · <a href="https://www.printful.com/policies/returns" target="_blank" rel="noopener">returns and reprints</a>.</p>';
+  const POLICY = '<p class="muted small">Production and delivery are handled by Printful: <a href="https://www.printful.com/shipping" target="_blank" rel="noopener">shipping times and rates</a> · <a href="#/legal?s=returns">returns and complaints</a>.</p>';
   function pdpMsg(html) { const m = $(".pdp-msg"); if (m) m.innerHTML = html; }
   const ZOOM = 2.4;
   function lightbox(start) {
@@ -2031,6 +2034,7 @@
       '<label class="cart-country">Ship to<select name="country">' + SHIP.slice().sort((x, y) => countryName(x).localeCompare(countryName(y))).map((c) => '<option value="' + c + '"' + (c === cart.country ? " selected" : "") + ">" + esc(countryName(c)) + "</option>").join("") + "</select></label>" +
       '<dl class="cart-sum"><dt>Subtotal</dt><dd>' + price(sub) + "</dd><dt>Shipping" + (ship && ship.days ? " <small>(" + ship.days + " days after production)</small>" : "") + "</dt><dd>" + (ship ? (ship.err ? "unavailable" : price(ship.eur)) : "…") + '</dd><dt class="tot">Total</dt><dd class="tot">' + (ship && !ship.err ? price(sub + ship.eur) : "…") + "</dd></dl>" +
       '<button type="button" class="btn red pay" data-c="pay"' + (ship && !ship.err ? "" : " disabled") + ">Checkout</button>" +
+      '<p class="cart-note muted">By paying you accept our <a href="#/legal?s=terms">terms of sale</a>. Consumers in the EU, EEA and UK can <a href="#/legal?s=returns">withdraw within 14 days</a> of delivery and pay the return shipping. <a href="#/legal?s=privacy">Personal data</a></p>' +
       '<p class="cart-note muted">Each item is printed on demand just for you, which usually takes 2–5 business days. You pay securely with Stripe.</p>' + POLICY
       : '<p class="muted">Your cart is empty.</p><a class="btn" href="#/shop" data-c="close">Browse merch</a>') + "</div>";
   }
@@ -2125,7 +2129,7 @@
     '<label>Topic<select name="topic"><option>Collaboration</option><option>Production &amp; songwriting</option><option>Remastering</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
     '<label>Link (demo, profile…)<input name="link" type="url" placeholder="https://"></label>' +
     '<label>Message<textarea name="message" required></textarea></label>' +
-    trap() + '<div><button class="btn red" type="submit">Send</button></div><div id="cmsg" role="status"></div></form></div>' +
+    trap() + '<div><button class="btn red" type="submit">Send</button></div><p class="form-note">We use your details only to answer you. <a href="#/legal?s=privacy">How we handle data</a></p><div id="cmsg" role="status"></div></form></div>' +
     '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><div class="mail-row">' + mailLink("big-mail") + copyBtn() + "</div>" +
     '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div>" +
     (about ? '<a class="ab-link ab-meet" href="#/contact/about" data-jump="ab-team">Meet the people behind Red Box <span aria-hidden="true">→</span></a>' : "") + "</aside></div></div>" +
@@ -2138,6 +2142,45 @@
   // Fotky týmu: černobílé, barva když je fotka uprostřed obrazovky (stejně na mobilu i počítači) nebo pod myší
   const photoObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-30% 0px -30% 0px" }) : null;
 
+  // ---------- Právní informace (texty v js/legal.js) ----------
+  pages.legal = (lang) => RB_LEGAL.page(lang, mailLink());
+
+  // ---------- Odstoupení od smlouvy ----------
+  // § 1830a občanského zákoníku (od 1. 1. 2027): údaje -> zvláštní potvrzení -> doklad s obsahem a časem odeslání
+  const WD = {
+    en: { h: "Withdraw from contract", lead: "EU, EEA and UK consumers can withdraw within 14 days of receiving the goods, without giving a reason.", more: "How returns and refunds work", name: "Name", mail: "E-mail for confirmation", order: "Order number or date", items: "Items (empty = the whole order)", next: "Continue", check: "Check your statement", say: "I withdraw from the contract of sale.", ok: "Confirm withdrawal from contract", back: "Edit", wait: "Sending…", done: "Your withdrawal has been received.", after: "Save this confirmation. We will also confirm it by e-mail and send you the return address. Please do not send the goods before that.", save: "Save confirmation", sent: "Sent", fail: "It could not be sent. Please try again or write to ", ret: "legal" },
+    cs: { h: "Odstoupit od smlouvy", lead: "Spotřebitelé v EU, EHP a Velké Británii mohou odstoupit do 14 dnů od převzetí zboží, bez udání důvodu.", more: "Jak funguje vrácení zboží a peněz", name: "Jméno", mail: "E-mail pro potvrzení", order: "Číslo nebo datum objednávky", items: "Zboží (prázdné = celá objednávka)", next: "Pokračovat", check: "Zkontrolujte prohlášení", say: "Odstupuji od kupní smlouvy.", ok: "Potvrdit odstoupení od smlouvy", back: "Upravit", wait: "Odesílám…", done: "Vaše odstoupení jsme přijali.", after: "Potvrzení si uložte. Pošleme vám ho i e-mailem spolu s adresou pro vrácení. Zboží prosím do té doby neposílejte.", save: "Uložit potvrzení", sent: "Odesláno", fail: "Odeslání se nepovedlo. Zkuste to znovu nebo napište na ", ret: "legal/cs" },
+  };
+  pages.withdraw = (lang) => {
+    const t = WD[lang === "cs" ? "cs" : "en"];
+    return '<div class="wrap withdraw"' + (lang === "cs" ? ' lang="cs"' : "") + '><header class="page-head"><h1 class="display h2">' + t.h + '</h1><p class="lead">' + t.lead + ' <a href="#/' + t.ret + '?s=returns">' + t.more + "</a></p></header>" +
+      '<form class="form" id="wform"><div class="row2"><label>' + t.name + '<input name="name" required maxlength="120" autocomplete="name"></label><label>' + t.mail + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
+      "<label>" + t.order + '<input name="order" required maxlength="200"></label><label>' + t.items + '<input name="items" maxlength="1000"></label>' +
+      trap() + '<div><button class="btn red" type="submit">' + t.next + '</button></div></form><div id="wbox" class="wbox" role="status" tabindex="-1"></div></div>';
+  };
+  function bindWithdraw() {
+    const f = $("#wform"), box = $("#wbox"), cs = document.documentElement.lang === "cs", t = WD[cs ? "cs" : "en"];
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      const row = (k, v) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>";
+      f.hidden = true;
+      box.innerHTML = '<h2 class="display h3">' + t.check + "</h2><p>" + t.say + "</p><dl>" + row(t.name, d.name) + row(t.mail, d.email) + row(t.order, d.order) + (d.items ? row(t.items.split(" (")[0], d.items) : "") + '</dl><div class="wbtn"><button type="button" class="btn red" data-w="ok">' + t.ok + '</button><button type="button" class="btn" data-w="back">' + t.back + '</button></div><p class="werr"></p>';
+      box.focus();
+      $("[data-w=back]", box).onclick = () => { box.innerHTML = ""; f.hidden = false; };
+      $("[data-w=ok]", box).onclick = async (ev) => {
+        const b = ev.target; b.disabled = true; b.textContent = t.wait;
+        try {
+          const r = await fetch("/api/withdraw", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...d, lang: cs ? "cs" : "en" }) });
+          const x = await r.json();
+          if (!r.ok || !x.text) throw new Error(x.error);
+          box.innerHTML = '<h2 class="display h3">' + t.done + "</h2><p>" + t.after + "</p><pre>" + esc(x.text) + '</pre><a class="btn" download="' + (cs ? "odstoupeni" : "withdrawal") + "-" + esc(x.sentAt.slice(0, 10)) + '.txt" href="data:text/plain;charset=utf-8,' + encodeURIComponent(x.text) + '">' + t.save + "</a>";
+          box.focus();
+        } catch (_) { b.disabled = false; b.textContent = t.ok; $(".werr", box).innerHTML = t.fail + mailLink(); }
+      };
+    });
+  }
+
   pages.notfound = () => '<div class="wrap"><header class="page-head"><span class="kicker red">404</span><h1 class="display h1">Lost in the mix</h1><p style="margin-top:24px"><a class="btn" href="#/">Back home</a></p></header></div>';
 
   // ---------- patička ----------
@@ -2146,7 +2189,31 @@
     '<div><h4>Explore</h4><ul><li><a href="#/">Home</a></li><li><a href="#/releases">Releases</a></li><li><a href="#/artists">Artists</a></li><li><a href="#/lyrics">Lyrics</a></li><li><a href="#/news">News</a></li></ul></div>' +
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
-    '<div class="legal"><span>© ' + new Date().getFullYear() + " Red Box Records</span></div></div>";
+    '<div class="legal" id="foot-legal"></div></div>';
+  // drobný řádek dole: firma, právní stránka, odstoupení od smlouvy (§ 1830a občanského zákoníku), cookies; na českých stránkách česky
+  function footLegal(cs) {
+    const co = (window.RB_LEGAL || {}).company; if (!co) return;
+    $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + " Red Box Records<small>" + (cs ? "Provozuje " : "Operated by ") + esc(co.name) + "</small></span>" +
+      '<nav aria-label="' + (cs ? "Právní informace" : "Legal") + '"><a href="#/legal' + (cs ? '/cs">Právní informace' : '">Legal') + '</a><a class="wd" href="#/withdraw' + (cs ? '/cs">Odstoupit od smlouvy' : '">Withdraw from contract') + '</a><button type="button" data-consent-open>' + (cs ? "Nastavení cookies" : "Cookie settings") + "</button></nav>";
+  }
+
+  // ---------- souhlas s měřením (Google Analytics se bez něj vůbec nenačte, viz index.html) ----------
+  function consentBar() {
+    if ($("#consent") || !window.RB_CONSENT) return;
+    const cs = document.documentElement.lang === "cs", d = document.createElement("section");
+    d.id = "consent"; d.className = "consent"; d.lang = cs ? "cs" : "en"; d.setAttribute("aria-label", "Cookies");
+    d.innerHTML = "<p>" + (cs ? "Můžeme měřit návštěvnost pomocí cookies Google Analytics? Web funguje i bez nich." : "May we measure visits with Google Analytics cookies? The site works without them.") + ' <a href="#/legal' + (cs ? '/cs?s=cookies">Více' : '?s=cookies">More') + '</a></p><div><button type="button" class="btn small" data-consent="no">' + (cs ? "Odmítnout" : "Decline") + '</button><button type="button" class="btn small" data-consent="yes">' + (cs ? "Povolit" : "Allow") + "</button></div>";
+    document.body.appendChild(d);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-consent-open]")) return consentBar();
+    const b = e.target.closest("[data-consent]"); if (!b) return;
+    $("#consent").remove();
+    const had = !!window.gtag;
+    RB_CONSENT.set(b.dataset.consent === "yes");
+    if (b.dataset.consent === "yes") { if (!had && window.gtag) gtag("event", "page_view", { page_location: location.origin + toUrl(H()), page_title: document.title }); }
+    else if (had) location.reload(); // už načtené měření zastaví jen nové načtení stránky
+  });
 
   // ---------- šipka nahoru ----------
   const toTop = document.createElement("button");
@@ -2184,6 +2251,7 @@
     }
     if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
     if (name === "contact") return id === "about" ? T.about() : T.contact();
+    if (name === "legal" || name === "withdraw") return T[name](id === "cs");
     if (name === "cz") return T.cz(window.CZ);
     if (name === "mezi") return sub && !meziBy(sub) ? T.notfound() : T.mezi(meziBy(sub));
     if (name === "product") return pdp.p && pdp.p.slug === sub ? T.product(pdp.p.title, artName(pdp.p.artist)) : T.product();
@@ -2203,7 +2271,7 @@
     if (p === "links") { go("#/contact", true); return; }
     if (p === "about" || p === "team") { go("#/contact/about", true); return; }
     window.dispatchEvent(new Event("rb:route"));
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], legal: [!id || id === "cs" ? "legal" : "notfound", id], withdraw: [!id || id === "cs" ? "withdraw" : "notfound", id], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
@@ -2217,7 +2285,8 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     document.title = pageTitle(name, id, sub, params, lang);
     // jazyk stránky stejně jako v HTML ze serveru: česká stránka, český detail desky a české texty
-    document.documentElement.lang = name === "cz" || name === "mezi" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
+    document.documentElement.lang = name === "cz" || name === "mezi" || ((name === "legal" || name === "withdraw") && id === "cs") || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
+    footLegal(document.documentElement.lang === "cs");
     // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
     if (lastPage) document.querySelectorAll('link[rel="canonical"],link[rel="alternate"][hreflang]').forEach((c) => c.remove());
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
@@ -2231,6 +2300,8 @@
     if (name === "lyrics") bindLyrics(params);
     if (name === "cz") bindCz();
     if (name === "cz" && params.has("napsat")) { const k = $("#cz-kontakt"); if (k) k.scrollIntoView({ behavior: "instant" }); const s = $("#czform select"); if (s) s.value = "Ohlas na článek"; }
+    if (name === "withdraw") bindWithdraw();
+    if (name === "legal" && params.get("s")) { const el = document.getElementById("l-" + params.get("s")); if (el) el.scrollIntoView({ behavior: "instant", block: "start" }); }
     if (name === "mezi") bindMezi();
     if (name === "product") bindPdp();
     if (name === "shop") bindShop();
@@ -2313,4 +2384,5 @@
   document.querySelectorAll('a[href^="#/"]').forEach((a) => a.setAttribute("href", toUrl(a.getAttribute("href"))));
 
   route();
+  if (window.RB_CONSENT && RB_CONSENT.get() === null) consentBar();
 })();

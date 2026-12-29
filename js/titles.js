@@ -35,6 +35,8 @@
     news: function () { return "News — " + LABEL; },
     post: function (n) { return n.title + " — " + LABEL; },
     contact: function () { return "Contact — " + LABEL; },
+    legal: function (cs) { return (cs ? "Právní informace — " : "Legal — ") + LABEL; },
+    withdraw: function (cs) { return (cs ? "Odstoupit od smlouvy — " : "Withdraw from contract — ") + LABEL; },
     about: function () { return "About us — " + LABEL; },
     cz: function (C) { return ((C && C.title) || "Texty, hudba a produkce") + " — " + LABEL; },
     // české články Mezi řádky (js/mezi-radky.js); bez článku = seznam

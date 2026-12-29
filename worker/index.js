@@ -29,6 +29,7 @@ export default {
     if (url.pathname === "/api/stock-report" && request.method === "GET") return stockReportPage(env);
     if (url.pathname === "/api/printful-products" && request.method === "GET") return pfProducts(env);
     if (url.pathname === "/api/contact" && request.method === "POST") return contact(request, env, url);
+    if (url.pathname === "/api/withdraw" && request.method === "POST") return withdraw(request, env, url);
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     // Stránky s textem pro vyhledávače a AI (/artist/x, /release/x, /lyrics/…, sitemap.xml, llms.txt), viz worker/seo.js
     try { const page = await seo(request, env); if (page) return page; } catch (e) { console.error("seo", e); }
@@ -86,6 +87,41 @@ async function contact(request, env, url) {
     return json({ error: "send failed" }, 502);
   }
   return json({ ok: true });
+}
+
+// ---------- Odstoupení od smlouvy (§ 1830a občanského zákoníku) ----------
+// Prohlášení přijde na e-mail labelu, zákazník hned dostane potvrzení s obsahem a časem ke stažení.
+// Potvrzení musí odejít i na e-mail zákazníka. Free plán Cloudflare neposílá na cizí adresy, proto label
+// jen odpoví (Reply-To = zákazník) a připravený text pošle dál.
+async function withdraw(request, env, url) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+  let d;
+  try { d = await request.json(); } catch { return json({ error: "bad request" }, 400); }
+  if (!d || typeof d !== "object" || d.website) return json({ error: "bad request" }, 400); // robot; nikdy nepředstírat úspěch, jde o právní úkon
+  const name = oneLine(d.name, 120), email = oneLine(d.email, 200), order = oneLine(d.order, 200), items = oneLine(d.items, 1000), cs = d.lang === "cs";
+  if (!name || !order || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "missing fields" }, 400);
+  if (!env.CONTACT_MAIL) return json({ error: "mail not configured" }, 503);
+
+  const now = new Date(), co = globalThis.RB_LEGAL.company;
+  const at = now.toLocaleString(cs ? "cs-CZ" : "en-GB", { timeZone: "Europe/Prague", dateStyle: "long", timeStyle: "medium" }) + (cs ? " (čas v Praze)" : " (Prague time)");
+  const seller = co.name + " (Red Box Records), " + co.street + ", " + co.city + ", IČO " + co.id;
+  const text = (cs
+    ? ["Potvrzení o přijetí odstoupení od smlouvy", "", "Prohlášení: Odstupuji od kupní smlouvy.", "Jméno: " + name, "E-mail: " + email, "Objednávka: " + order, "Zboží: " + (items || "celá objednávka"), "Odesláno: " + at, "", "Prodávající: " + seller]
+    : ["Confirmation of receipt of withdrawal from contract", "", "Statement: I withdraw from the contract of sale.", "Name: " + name, "E-mail: " + email, "Order: " + order, "Items: " + (items || "the whole order"), "Sent: " + at, "", "Seller: " + seller]).join("\n");
+  try {
+    await env.CONTACT_MAIL.send({
+      from: { email: env.CONTACT_FROM || "web@redboxrecords.com", name: "Red Box web" },
+      to: env.CONTACT_TO,
+      replyTo: { email, name },
+      subject: (cs ? "Odstoupení od smlouvy" : "Withdrawal from contract") + " – " + order.slice(0, 80) + " – " + name,
+      text: "CO TEĎ: bez zbytečného odkladu dejte Odpovědět, text pod čarou nechte a doplňte adresu pro vrácení (vratkové centrum Printfulu). Tento odstavec smažte.\nPeníze vraťte ve Stripu do 14 dnů od odstoupení, můžete počkat na zboží nebo doklad o odeslání.\n\n----------\n\n" + text,
+    });
+  } catch (e) {
+    console.log("withdraw mail error", e && e.code, e && e.message);
+    return json({ error: "send failed" }, 502);
+  }
+  return json({ ok: true, sentAt: now.toISOString(), text });
 }
 
 // ---------- Košík: ověření položek a doprava ----------
@@ -163,6 +199,8 @@ async function checkout(request, env, url) {
   f.set("shipping_options[0][shipping_rate_data][display_name]", "Shipping" + (ship.days ? " (" + ship.days + " business days after production)" : ""));
   f.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(Math.round(ship.eur * 100)));
   f.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "eur");
+  // podmínky musí být vidět před zaplacením; odkazy přímo u tlačítka Zaplatit
+  f.set("custom_text[submit][message]", `By paying you place a binding order and accept our [terms of sale](${origin}/legal?s=terms). See also [returns and withdrawal](${origin}/legal?s=returns) and [personal data](${origin}/legal?s=privacy).`);
   f.set("metadata[items]", lines.map((l) => l.syncId + ":" + l.qty).join(","));
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
