@@ -105,7 +105,7 @@ async function withdraw(request, env, url) {
 
   const now = new Date(), co = globalThis.RB_LEGAL.company;
   const at = now.toLocaleString(cs ? "cs-CZ" : "en-GB", { timeZone: "Europe/Prague", dateStyle: "long", timeStyle: "medium" }) + (cs ? " (čas v Praze)" : " (Prague time)");
-  const seller = co.name + " (Red Box Records), " + (cs ? co.addressCs : co.address) + ", IČO " + co.id;
+  const seller = co.name + " (Red Box Records), IČO " + co.id;
   const text = (cs
     ? ["Potvrzení o přijetí odstoupení od smlouvy", "", "Prohlášení: Odstupuji od kupní smlouvy.", "Jméno: " + name, "E-mail: " + email, "Objednávka: " + order, "Zboží: " + (items || "celá objednávka"), "Odesláno: " + at, "", "Prodávající: " + seller]
     : ["Confirmation of receipt of withdrawal from contract", "", "Statement: I withdraw from the contract of sale.", "Name: " + name, "E-mail: " + email, "Order: " + order, "Items: " + (items || "the whole order"), "Sent: " + at, "", "Seller: " + seller]).join("\n");

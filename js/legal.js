@@ -43,8 +43,8 @@
       p("Send the goods back within 14 days, to the address we e-mail you. You pay the return shipping, and you are liable for loss of value if the goods were worn or washed. We refund the price and standard shipping within 14 days of your withdrawal, but we may wait for the goods or proof that you sent them.") +
       h("Other countries") +
       p("We accept only damaged, misprinted, wrong or lost orders, unless your local law gives you more.") +
-      // adresát musí mít firmu, sídlo a e-mail (příloha nařízení vlády č. 29/2023 Sb.), proto je formulář aspoň zavřený
-      "<details><summary>Model withdrawal form</summary><blockquote>To " + CO.name + ", " + CO.address + ", {mail}: I withdraw from my contract of sale of these goods: …<br>Ordered on / received on: …<br>Name, address, date: …</blockquote></details>"],
+      // adresát má mít firmu, sídlo a e-mail (příloha nařízení vlády č. 29/2023 Sb.); sídlo je na přání majitele jen odkazem na údaje o firmě
+      "<details><summary>Model withdrawal form</summary><blockquote>To " + CO.name + " (" + a("/legal?s=company", "company details") + "), {mail}: I withdraw from my contract of sale of these goods: …<br>Ordered on / received on: …<br>Name, address, date: …</blockquote></details>"],
     ["privacy", "Personal data",
       p("The controller of your data is " + CO.name + " (details below). For anything about your data write to {mail}.") +
       h("Contact form") +
@@ -87,7 +87,7 @@
       p("Zboží pošlete do 14 dnů zpět na adresu, kterou vám pošleme e-mailem. Poštovné za vrácení platíte vy a odpovídáte za snížení hodnoty, když zboží nosíte nebo vyperete. Cenu a běžnou dopravu vrátíme do 14 dnů od odstoupení, můžeme ale počkat na zboží nebo doklad o jeho odeslání.") +
       h("Ostatní země") +
       p("Přijímáme jen poškozené, špatně potištěné, zaměněné nebo ztracené objednávky, pokud vám místní zákon nedává víc.") +
-      "<details><summary>Vzorový formulář pro odstoupení</summary><blockquote>Adresát " + CO.name + ", " + CO.addressCs + ", {mail}: Odstupuji od smlouvy o nákupu tohoto zboží: …<br>Datum objednání / převzetí: …<br>Jméno, adresa, datum: …</blockquote></details>"],
+      "<details><summary>Vzorový formulář pro odstoupení</summary><blockquote>Adresát " + CO.name + " (" + a("/legal/cs?s=company", "údaje o firmě") + "), {mail}: Odstupuji od smlouvy o nákupu tohoto zboží: …<br>Datum objednání / převzetí: …<br>Jméno, adresa, datum: …</blockquote></details>"],
     ["privacy", "Osobní údaje",
       p("Správcem vašich údajů je " + CO.name + " (údaje níže). Ve věcech osobních údajů pište na {mail}.") +
       h("Kontaktní formulář") +
