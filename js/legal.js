@@ -34,15 +34,15 @@
       h("Disputes") +
       p("Write to us first and we will try to solve it. Consumers can also use out-of-court dispute resolution by the Czech Trade Inspection Authority (Česká obchodní inspekce), " + a(ADR, "www.coi.cz/informace-o-adr") + ". These terms do not limit the rights that the law of your country gives you as a consumer.")],
     ["returns", "Returns and complaints",
-      p("Return conditions depend on the country you ordered from.") +
+      p("Return conditions depend on the country you ordered from. We accept returns only where the law requires it.") +
       h("Damaged, misprinted, wrong or lost") +
       p("Send a photo and your order date to {mail}, ideally within 30 days of delivery. We will send a new piece or refund you. Usually you do not need to send anything back. In the EU, we are liable by law for defects that appear within two years of delivery.") +
       h("EU, EEA and UK") +
       p("Consumers can withdraw from the contract within 14 days of receiving the goods, without giving a reason, online or by e-mail to {mail}:") +
       p('<a class="btn small" href="/withdraw">Withdraw from contract</a>') +
-      p("Send the goods back within 14 days, to the address we e-mail you. You pay the return shipping, and you are liable for loss of value if the goods were worn or washed. We refund the price and standard shipping within 14 days of your withdrawal, but we may wait for the goods or proof that you sent them.") +
+      ul(["Goods go back to a return centre of our production partner Printful. We will e-mail you the address, so please do not send anything before that.", "You must send them within 14 days of withdrawing, and you pay the return shipping.", "If the goods were worn, washed or damaged, we reduce the refund by the value they lost.", "We refund the price and the cheapest standard shipping within 14 days of your withdrawal, but not before we receive the goods or proof that you sent them."]) +
       h("Other countries") +
-      p("We accept only damaged, misprinted, wrong or lost orders, unless your local law gives you more.") +
+      p("No returns for a changed mind or wrong size, unless your local law gives you that right.") +
       // adresát má mít firmu, sídlo a e-mail (příloha nařízení vlády č. 29/2023 Sb.); sídlo je na přání majitele jen odkazem na údaje o firmě
       "<details><summary>Model withdrawal form</summary><blockquote>To " + CO.name + " (" + a("/legal?s=company", "company details") + "), {mail}: I withdraw from my contract of sale of these goods: …<br>Ordered on / received on: …<br>Name, address, date: …</blockquote></details>"],
     ["privacy", "Personal data",
@@ -78,15 +78,15 @@
       h("Spory") +
       p("Nejdřív nám napište, zkusíme to vyřešit. Spotřebitel se může obrátit i na mimosoudní řešení sporů u České obchodní inspekce, " + a(ADR, "www.coi.cz/informace-o-adr") + ". Podmínky neomezují práva, která vám jako spotřebiteli dává zákon.")],
     ["returns", "Reklamace a vrácení",
-      p("Podmínky vrácení se liší podle země, ze které jste objednali.") +
+      p("Podmínky vrácení se liší podle země, ze které jste objednali. Zboží přijímáme zpět jen tam, kde to vyžaduje zákon.") +
       h("Poškozené, špatně potištěné, zaměněné nebo ztracené zboží") +
       p("Pošlete fotku a datum objednávky na {mail}, ideálně do 30 dnů od doručení. Pošleme nový kus, nebo vrátíme peníze. Obvykle nemusíte nic posílat zpět. V EU ze zákona odpovídáme za vady, které se projeví do dvou let od převzetí.") +
       h("EU, EHP a Velká Británie") +
       p("Spotřebitel může odstoupit od smlouvy do 14 dnů od převzetí zboží bez udání důvodu, online nebo e-mailem na {mail}:") +
       p('<a class="btn small" href="/withdraw/cs">Odstoupit od smlouvy</a>') +
-      p("Zboží pošlete do 14 dnů zpět na adresu, kterou vám pošleme e-mailem. Poštovné za vrácení platíte vy a odpovídáte za snížení hodnoty, když zboží nosíte nebo vyperete. Cenu a běžnou dopravu vrátíme do 14 dnů od odstoupení, můžeme ale počkat na zboží nebo doklad o jeho odeslání.") +
+      ul(["Zboží se vrací do vratkového centra našeho výrobního partnera Printful. Adresu vám pošleme e-mailem, do té doby prosím nic neposílejte.", "Odeslat ho musíte do 14 dnů od odstoupení a poštovné za vrácení platíte vy.", "Když je zboží nošené, vyprané nebo poškozené, snížíme vrácenou částku o to, co ztratilo na hodnotě.", "Cenu a nejlevnější běžnou dopravu vrátíme do 14 dnů od odstoupení, ne však dřív, než zboží dostaneme nebo doložíte jeho odeslání."]) +
       h("Ostatní země") +
-      p("Přijímáme jen poškozené, špatně potištěné, zaměněné nebo ztracené objednávky, pokud vám místní zákon nedává víc.") +
+      p("Vrácení kvůli změně názoru nebo velikosti nepřijímáme, pokud vám toto právo nedává místní zákon.") +
       "<details><summary>Vzorový formulář pro odstoupení</summary><blockquote>Adresát " + CO.name + " (" + a("/legal/cs?s=company", "údaje o firmě") + "), {mail}: Odstupuji od smlouvy o nákupu tohoto zboží: …<br>Datum objednání / převzetí: …<br>Jméno, adresa, datum: …</blockquote></details>"],
     ["privacy", "Osobní údaje",
       p("Správcem vašich údajů je " + CO.name + " (údaje níže). Ve věcech osobních údajů pište na {mail}.") +
