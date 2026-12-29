@@ -430,3 +430,9 @@ body.cart-open{overflow:hidden}
 .foot .legal nav a:hover{color:var(--red)}
 #wform[hidden]{display:none}
 .legal-page summary{cursor:pointer;color:var(--mute);font-size:14px;margin:26px 0 12px}
+/* odstoupení od smlouvy musí být nápadné (§ 1830a odst. 2 občanského zákoníku) */
+.foot .legal{justify-content:flex-start;align-items:center;gap:16px 28px}
+.foot .legal nav{align-items:center}
+body:has(.consent) .foot{padding-bottom:210px}
+.foot .legal nav a.btn{font-size:12px;color:var(--paper);text-decoration:none}
+.foot .legal nav a.btn:hover{color:var(--ink)}

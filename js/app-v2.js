@@ -2184,7 +2184,7 @@
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
     '<div class="legal" id="foot-legal"></div></div>';
   // drobný řádek dole: právní stránka (firma, cookies) a odstoupení od smlouvy (§ 1830a občanského zákoníku)
-  $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + ' Red Box Records</span><nav aria-label="Legal"><a href="#/legal">Legal</a><a href="#/withdraw">Withdraw from contract</a></nav>';
+  $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + ' Red Box Records</span><nav aria-label="Legal"><a href="#/legal">Legal</a><a class="btn small" href="#/withdraw">Withdraw from contract</a></nav>';
 
   // ---------- souhlas s měřením (Google Analytics se bez něj vůbec nenačte, viz index.html) ----------
   function consentBar() {
