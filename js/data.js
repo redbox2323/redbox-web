@@ -453,7 +453,7 @@ window.RELEASES = [
     "artist": "red-box-music",
     "type": "Album",
     "date": "2026-12-29",
-    "originalYear": 2026,
+    "originalYear": 2018,
     "writtenYear": null,
     "remasteredYear": null,
     "edition": null,
@@ -472,7 +472,7 @@ window.RELEASES = [
       "url": ""
     },
     "about": "Eleven melodic songs in Czech between alternative folk-rock, indie and acoustic pop. A small live band, a deep male voice and a quiet kind of trust.",
-    "aboutLong": "Teď už bude lépe (It Will Be Better Now) is a 2026 album by Red Box Music, sung in Czech. Its eleven melodic songs move between alternative folk-rock, indie and acoustic pop, carried by the sound of a small live band and a deep, distinctive male voice. Each song stands on its own; together they tell a story about love, making peace with life and no longer being so afraid. It is not a promise of an easier life, more a quiet trust that you don't need to know everything.",
+    "aboutLong": "Teď už bude lépe (It Will Be Better Now) is a 2018 album by Red Box Music, sung in Czech. Its eleven melodic songs move between alternative folk-rock, indie and acoustic pop, carried by the sound of a small live band and a deep, distinctive male voice. Each song stands on its own; together they tell a story about love, making peace with life and no longer being so afraid. It is not a promise of an easier life, more a quiet trust that you don't need to know everything.",
     "metaDesc": "Teď už bude lépe by Red Box Music: eleven melodic songs in Czech between folk-rock, indie and acoustic pop, with a small live band and a deep male voice.",
     "genres": [
       "Folk-Rock",
@@ -481,7 +481,7 @@ window.RELEASES = [
     ],
     "cs": {
       "about": "Jedenáct melodických písní na pomezí folk-rocku, indie a akustického popu. Malá živá kapela, hluboký mužský hlas a tichá důvěra.",
-      "aboutLong": "Teď už bude lépe je autorské české album Red Box Music z roku 2026. Jedenáct melodických písní na pomezí alternativního folk-rocku, indie a akustického popu stojí na zvuku malé živé kapely a výrazném, hlubokém mužském hlasu. Skladby fungují samostatně, ale společně vytvářejí příběh, který při opakovaném poslechu odhaluje další významy. Není to příslib snadnějšího života. Je to poznání, že po smíření se životem a se sebou už není třeba se tolik bát.",
+      "aboutLong": "Teď už bude lépe je autorské české album Red Box Music z roku 2018. Jedenáct melodických písní na pomezí alternativního folk-rocku, indie a akustického popu stojí na zvuku malé živé kapely a výrazném, hlubokém mužském hlasu. Skladby fungují samostatně, ale společně vytvářejí příběh, který při opakovaném poslechu odhaluje další významy. Není to příslib snadnějšího života. Je to poznání, že po smíření se životem a se sebou už není třeba se tolik bát.",
       "metaDesc": "Teď už bude lépe od Red Box Music: jedenáct českých písní na pomezí folk-rocku, indie a akustického popu. Malá živá kapela a hluboký mužský hlas.",
       "tag": "české písně o lásce a smíření"
     },
@@ -6342,7 +6342,7 @@ window.NEWS = [
     "text": [
       "Eleven melodic songs in Czech about love, trust and making peace with life.",
       "The title means It Will Be Better Now. It is not a promise of an easier life. It is what you might say once you have stopped being quite so afraid of it.",
-      "The new Red Box Music album moves between alternative folk-rock, indie and acoustic pop, with a small live band and a deep male voice. The songs work one by one, but played in order they tell a story. The lyrics to all eleven are on this site."
+      "The Red Box Music album dates from 2018. It moves between alternative folk-rock, indie and acoustic pop, with a small live band and a deep male voice. The songs work one by one, but played in order they tell a story. The lyrics to all eleven are on this site."
     ]
   },
   {
