@@ -1757,7 +1757,7 @@
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
-      '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
+      '<p>Damaged, misprinted or wrong item? <a href="#/contact">Contact us</a> and we\'ll replace or refund it. Please check the size table first: a wrong size can only be returned <a href="#/legal?s=returns">where the law requires it</a>.</p>' + POLICY;
     // GPSR (nařízení EU 2023/988, čl. 19): výrobce s adresou a e-mailem u každého výrobku
     const co = (window.RB_LEGAL || {}).company, safety = co ? "<p>Manufacturer: " + esc(co.name) + " (Red Box Records), " + esc(co.address) + ", " + mailLink() + "</p><p>Product: " + esc(p.title) + ", ID " + esc(p.slug) + "</p>" : "";
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
