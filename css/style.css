@@ -425,7 +425,8 @@ body.cart-open{overflow:hidden}
 .consent .btn{flex:1;justify-content:center}
 @media (max-width:520px){.consent{right:16px;max-width:none}}
 .foot .legal nav{align-items:baseline}
-.foot .legal nav a{font-size:11px;color:var(--mute)}
+.foot .legal nav a{font-size:11px;color:#857d75}
+.form-send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .foot .legal nav a:hover{color:var(--red)}
 #wform[hidden]{display:none}
 .legal-page summary{cursor:pointer;color:var(--mute);font-size:14px;margin:26px 0 12px}

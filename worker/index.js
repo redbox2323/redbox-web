@@ -99,22 +99,20 @@ async function withdraw(request, env, url) {
   let d;
   try { d = await request.json(); } catch { return json({ error: "bad request" }, 400); }
   if (!d || typeof d !== "object" || d.website) return json({ error: "bad request" }, 400); // robot; nikdy nepředstírat úspěch, jde o právní úkon
-  const name = oneLine(d.name, 120), email = oneLine(d.email, 200), order = oneLine(d.order, 200), items = oneLine(d.items, 1000), cs = d.lang === "cs";
+  const name = oneLine(d.name, 120), email = oneLine(d.email, 200), order = oneLine(d.order, 200), items = oneLine(d.items, 1000);
   if (!name || !order || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "missing fields" }, 400);
   if (!env.CONTACT_MAIL) return json({ error: "mail not configured" }, 503);
 
   const now = new Date(), co = globalThis.RB_LEGAL.company;
-  const at = now.toLocaleString(cs ? "cs-CZ" : "en-GB", { timeZone: "Europe/Prague", dateStyle: "long", timeStyle: "medium" }) + (cs ? " (čas v Praze)" : " (Prague time)");
-  const seller = co.name + " (Red Box Records), IČO " + co.id;
-  const text = (cs
-    ? ["Potvrzení o přijetí odstoupení od smlouvy", "", "Prohlášení: Odstupuji od kupní smlouvy.", "Jméno: " + name, "E-mail: " + email, "Objednávka: " + order, "Zboží: " + (items || "celá objednávka"), "Odesláno: " + at, "", "Prodávající: " + seller]
-    : ["Confirmation of receipt of withdrawal from contract", "", "Statement: I withdraw from the contract of sale.", "Name: " + name, "E-mail: " + email, "Order: " + order, "Items: " + (items || "the whole order"), "Sent: " + at, "", "Seller: " + seller]).join("\n");
+  const at = now.toLocaleString("en-GB", { timeZone: "Europe/Prague", dateStyle: "long", timeStyle: "medium" }) + " (Prague time)";
+  const text = ["Confirmation of receipt of withdrawal from contract", "", "Statement: I withdraw from the contract of sale.", "Name: " + name, "E-mail: " + email, "Order: " + order, "Items: " + (items || "the whole order"), "Sent: " + at, "",
+    "Seller: " + co.name + " (Red Box Records), IČO " + co.id].join("\n");
   try {
     await env.CONTACT_MAIL.send({
       from: { email: env.CONTACT_FROM || "web@redboxrecords.com", name: "Red Box web" },
       to: env.CONTACT_TO,
       replyTo: { email, name },
-      subject: (cs ? "Odstoupení od smlouvy" : "Withdrawal from contract") + " – " + order.slice(0, 80) + " – " + name,
+      subject: "Withdrawal from contract – " + order.slice(0, 80) + " – " + name,
       text: "CO TEĎ: bez zbytečného odkladu dejte Odpovědět, text pod čarou nechte a doplňte adresu pro vrácení (vratkové centrum Printfulu). Tento odstavec smažte.\nPeníze vraťte ve Stripu do 14 dnů od odstoupení, můžete počkat na zboží nebo doklad o odeslání.\n\n----------\n\n" + text,
     });
   } catch (e) {

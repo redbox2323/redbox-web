@@ -325,15 +325,13 @@ function pages(D, base) {
   };
 
   // Právní stránky (js/legal.js). E-mail se robotům neukazuje, bez JavaScriptu je tu odkaz na kontakt.
-  P.legal = (cs) => ({
-    title: TITLES.legal(cs), hash: cs ? "#/legal/cs" : "#/legal", lang: cs ? "cs" : undefined, canonical: cs ? "/legal/cs" : "/legal", alt: { en: "/legal", cs: "/legal/cs" },
-    desc: cs ? "Údaje o firmě, obchodní podmínky, reklamace a vrácení, osobní údaje a cookies." : "Company details, terms of sale, returns and complaints, personal data and cookies.",
-    html: globalThis.RB_LEGAL.page(cs ? "cs" : "en", '<a href="/contact">' + (cs ? "e-mail na stránce Kontakt" : "the e-mail address on our contact page") + "</a>"),
+  P.legal = () => ({
+    title: TITLES.legal(), hash: "#/legal", canonical: "/legal", desc: "Terms of sale, returns and complaints, personal data, cookies and company details.",
+    html: globalThis.RB_LEGAL.page('<a href="/contact">the e-mail address on our contact page</a>'),
   });
-  P.withdraw = (cs) => ({
-    title: TITLES.withdraw(cs), hash: cs ? "#/withdraw/cs" : "#/withdraw", lang: cs ? "cs" : undefined, noindex: true,
-    desc: cs ? "Odstoupení od kupní smlouvy do 14 dnů." : "Withdraw from a contract of sale within 14 days.",
-    html: "<h1>" + (cs ? "Odstoupit od smlouvy" : "Withdraw from contract") + '</h1><p><a href="' + (cs ? "/legal/cs?s=returns" : "/legal?s=returns") + '">' + (cs ? "Reklamace a vrácení" : "Returns and complaints") + "</a></p>",
+  P.withdraw = () => ({
+    title: TITLES.withdraw(), hash: "#/withdraw", noindex: true, desc: "Withdraw from a contract of sale within 14 days.",
+    html: '<h1>Withdraw from contract</h1><p><a href="/legal?s=returns">Returns and complaints</a></p>',
   });
 
   P.about = (asContact) => {
@@ -438,7 +436,7 @@ function pageFor(D, base, path, query = new URLSearchParams()) {
   if (p === "contact" && !a) return P.about(true);
   if (p === "contact" && a === "about" && !b) return Object.assign(P.about(false), { canonical: "/about" });
   if (p === "about" && !a) return P.about(false);
-  if ((p === "legal" || p === "withdraw") && (!a || (a === "cs" && !b))) return P[p](a === "cs");
+  if ((p === "legal" || p === "withdraw") && !a) return P[p]();
   if (p === "cz" && !a) return P.cz();
   if (p === "cz" && a === "mezi-radky" && !b) return P.meziList();
   if (p === "cz" && a === "mezi-radky" && b && !c) return P.mezi(b);
@@ -476,7 +474,7 @@ function inject(shell, pg, D, base, path) {
 
 // ---------- sitemap, robots, llms ----------
 function allPaths(D, shop) {
-  const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"], ["/legal"], ["/legal/cs"]];
+  const out = [["/", D.R[0] && D.R[0].date], ["/artists"], ["/releases", D.R[0] && D.R[0].date], ["/lyrics"], ["/news", D.N[0] && D.N[0].date], ["/contact"], ["/about"], ["/legal"]];
   if (D.CZ) out.push(["/cz"]);
   if (D.MR.length) { out.push(["/cz/mezi-radky", D.MR[0].date]); D.MR.forEach((c) => out.push(["/cz/mezi-radky/" + c.slug, c.date])); }
   // jen hlavní (canonical) adresy: /releases?artist=x -> /artist/x, duplicitní texty a stránky „všechny texty z desky“ (noindex) ne

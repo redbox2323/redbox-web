@@ -822,7 +822,7 @@
       '<label>Zpráva<textarea name="message" required placeholder="Pár vět o vás a o tom, co máte v hlavě."></textarea></label>' +
       '<div class="row2"><label>Demo nebo text <small>(MP3, WAV, PDF, DOC… do 15 MB)</small><input name="file" type="file" accept="audio/*,.pdf,.doc,.docx,.txt,.rtf,.odt"></label>' +
       '<label>Nebo odkaz <small>(YouTube, Spotify, úložiště…)</small><input name="link" type="url" placeholder="https://"></label></div>' +
-      trap() + '<input type="hidden" name="lang" value="cs"><div><button class="btn red" type="submit">Odeslat</button></div><p class="form-note">Údaje použijeme jen k odpovědi. <a href="#/legal/cs?s=privacy">Jak nakládáme s údaji</a></p><div id="czmsg" role="status"></div></form></div></section>' +
+      trap() + '<input type="hidden" name="lang" value="cs"><div class="form-send"><button class="btn red" type="submit">Odeslat</button><p class="form-note">Údaje použijeme jen k odpovědi. <a href="#/legal?s=privacy">Jak nakládáme s údaji</a></p></div><div id="czmsg" role="status"></div></form></div></section>' +
       "</div>";
   };
   function bindCz() {
@@ -2129,7 +2129,7 @@
     '<label>Topic<select name="topic"><option>Collaboration</option><option>Production &amp; songwriting</option><option>Remastering</option><option>Demo submission</option><option>Press</option><option>Other</option></select></label>' +
     '<label>Link (demo, profile…)<input name="link" type="url" placeholder="https://"></label>' +
     '<label>Message<textarea name="message" required></textarea></label>' +
-    trap() + '<div><button class="btn red" type="submit">Send</button></div><p class="form-note">We use your details only to answer you. <a href="#/legal?s=privacy">How we handle data</a></p><div id="cmsg" role="status"></div></form></div>' +
+    trap() + '<div class="form-send"><button class="btn red" type="submit">Send</button><p class="form-note">We use your details only to answer you. <a href="#/legal?s=privacy">How we handle data</a></p></div><div id="cmsg" role="status"></div></form></div>' +
     '<aside><span class="kicker" style="display:block;margin-bottom:18px">E-mail</span><div class="mail-row">' + mailLink("big-mail") + copyBtn() + "</div>" +
     '<div class="facts" style="margin-top:40px"><dl><div class="f"><dt>Who we are</dt><dd>' + esc(S.tagline) + '</dd></div><div class="f"><dt>What we do</dt><dd>' + esc(S.services) + "</dd></div></dl></div>" +
     (about ? '<a class="ab-link ab-meet" href="#/contact/about" data-jump="ab-team">Meet the people behind Red Box <span aria-hidden="true">→</span></a>' : "") + "</aside></div></div>" +
@@ -2143,40 +2143,33 @@
   const photoObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-30% 0px -30% 0px" }) : null;
 
   // ---------- Právní informace (texty v js/legal.js) ----------
-  pages.legal = (lang) => RB_LEGAL.page(lang, mailLink());
+  pages.legal = () => RB_LEGAL.page(mailLink());
 
   // ---------- Odstoupení od smlouvy ----------
   // § 1830a občanského zákoníku (od 1. 1. 2027): údaje -> zvláštní potvrzení -> doklad s obsahem a časem odeslání
-  const WD = {
-    en: { h: "Withdraw from contract", lead: "EU, EEA and UK consumers can withdraw within 14 days of receiving the goods, without giving a reason.", more: "How returns and refunds work", name: "Name", mail: "E-mail for confirmation", order: "Order number or date", items: "Items (empty = the whole order)", next: "Continue", check: "Check your statement", say: "I withdraw from the contract of sale.", ok: "Confirm withdrawal from contract", back: "Edit", wait: "Sending…", done: "Your withdrawal has been received.", after: "Save this confirmation. We will also confirm it by e-mail and send you the return address. Please do not send the goods before that.", save: "Save confirmation", sent: "Sent", fail: "It could not be sent. Please try again or write to ", ret: "legal" },
-    cs: { h: "Odstoupit od smlouvy", lead: "Spotřebitelé v EU, EHP a Velké Británii mohou odstoupit do 14 dnů od převzetí zboží, bez udání důvodu.", more: "Jak funguje vrácení zboží a peněz", name: "Jméno", mail: "E-mail pro potvrzení", order: "Číslo nebo datum objednávky", items: "Zboží (prázdné = celá objednávka)", next: "Pokračovat", check: "Zkontrolujte prohlášení", say: "Odstupuji od kupní smlouvy.", ok: "Potvrdit odstoupení od smlouvy", back: "Upravit", wait: "Odesílám…", done: "Vaše odstoupení jsme přijali.", after: "Potvrzení si uložte. Pošleme vám ho i e-mailem spolu s adresou pro vrácení. Zboží prosím do té doby neposílejte.", save: "Uložit potvrzení", sent: "Odesláno", fail: "Odeslání se nepovedlo. Zkuste to znovu nebo napište na ", ret: "legal/cs" },
-  };
-  pages.withdraw = (lang) => {
-    const t = WD[lang === "cs" ? "cs" : "en"];
-    return '<div class="wrap withdraw"' + (lang === "cs" ? ' lang="cs"' : "") + '><header class="page-head"><h1 class="display h2">' + t.h + '</h1><p class="lead">' + t.lead + ' <a href="#/' + t.ret + '?s=returns">' + t.more + "</a></p></header>" +
-      '<form class="form" id="wform"><div class="row2"><label>' + t.name + '<input name="name" required maxlength="120" autocomplete="name"></label><label>' + t.mail + '<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
-      "<label>" + t.order + '<input name="order" required maxlength="200"></label><label>' + t.items + '<input name="items" maxlength="1000"></label>' +
-      trap() + '<div><button class="btn red" type="submit">' + t.next + '</button></div></form><div id="wbox" class="wbox" role="status" tabindex="-1"></div></div>';
-  };
+  pages.withdraw = () => '<div class="wrap withdraw"><header class="page-head"><h1 class="display h2">Withdraw from contract</h1></header>' +
+    '<form class="form" id="wform"><div class="row2"><label>Name<input name="name" required maxlength="120" autocomplete="name"></label><label>E-mail for confirmation<input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>' +
+    '<label>Order number or date<input name="order" required maxlength="200"></label><label>Items (empty = the whole order)<input name="items" maxlength="1000"></label>' +
+    trap() + '<div class="form-send"><button class="btn red" type="submit">Continue</button><p class="form-note"><a href="#/legal?s=returns">How returns and refunds work</a></p></div></form><div id="wbox" class="wbox" role="status" tabindex="-1"></div></div>';
   function bindWithdraw() {
-    const f = $("#wform"), box = $("#wbox"), cs = document.documentElement.lang === "cs", t = WD[cs ? "cs" : "en"];
+    const f = $("#wform"), box = $("#wbox"), OK = "Confirm withdrawal from contract";
     f.addEventListener("submit", (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
       const row = (k, v) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>";
       f.hidden = true;
-      box.innerHTML = '<h2 class="display h3">' + t.check + "</h2><p>" + t.say + "</p><dl>" + row(t.name, d.name) + row(t.mail, d.email) + row(t.order, d.order) + (d.items ? row(t.items.split(" (")[0], d.items) : "") + '</dl><div class="wbtn"><button type="button" class="btn red" data-w="ok">' + t.ok + '</button><button type="button" class="btn" data-w="back">' + t.back + '</button></div><p class="werr"></p>';
+      box.innerHTML = '<h2 class="display h3">Check your statement</h2><p>I withdraw from the contract of sale.</p><dl>' + row("Name", d.name) + row("E-mail", d.email) + row("Order", d.order) + (d.items ? row("Items", d.items) : "") + '</dl><div class="wbtn"><button type="button" class="btn red" data-w="ok">' + OK + '</button><button type="button" class="btn" data-w="back">Edit</button></div><p class="werr"></p>';
       box.focus();
       $("[data-w=back]", box).onclick = () => { box.innerHTML = ""; f.hidden = false; };
       $("[data-w=ok]", box).onclick = async (ev) => {
-        const b = ev.target; b.disabled = true; b.textContent = t.wait;
+        const b = ev.target; b.disabled = true; b.textContent = "Sending…";
         try {
-          const r = await fetch("/api/withdraw", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...d, lang: cs ? "cs" : "en" }) });
+          const r = await fetch("/api/withdraw", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
           const x = await r.json();
           if (!r.ok || !x.text) throw new Error(x.error);
-          box.innerHTML = '<h2 class="display h3">' + t.done + "</h2><p>" + t.after + "</p><pre>" + esc(x.text) + '</pre><a class="btn" download="' + (cs ? "odstoupeni" : "withdrawal") + "-" + esc(x.sentAt.slice(0, 10)) + '.txt" href="data:text/plain;charset=utf-8,' + encodeURIComponent(x.text) + '">' + t.save + "</a>";
+          box.innerHTML = '<h2 class="display h3">Your withdrawal has been received.</h2><p>Save this confirmation. We will also confirm it by e-mail and send you the return address. Please do not send the goods before that.</p><pre>' + esc(x.text) + '</pre><a class="btn" download="withdrawal-' + esc(x.sentAt.slice(0, 10)) + '.txt" href="data:text/plain;charset=utf-8,' + encodeURIComponent(x.text) + '">Save confirmation</a>';
           box.focus();
-        } catch (_) { b.disabled = false; b.textContent = t.ok; $(".werr", box).innerHTML = t.fail + mailLink(); }
+        } catch (_) { b.disabled = false; b.textContent = OK; $(".werr", box).innerHTML = "It could not be sent. Please try again or write to " + mailLink(); }
       };
     });
   }
@@ -2190,19 +2183,15 @@
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
     '<div class="legal" id="foot-legal"></div></div>';
-  // drobný řádek dole: právní stránka (firma, cookies) a odstoupení od smlouvy (§ 1830a občanského zákoníku); na českých stránkách česky
-  function footLegal(cs) {
-    if (!window.RB_LEGAL) return;
-    $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + " Red Box Records</span>" +
-      '<nav aria-label="' + (cs ? "Právní informace" : "Legal") + '"><a href="#/legal' + (cs ? '/cs">Právní informace' : '">Legal') + '</a><a href="#/withdraw' + (cs ? '/cs">Odstoupit od smlouvy' : '">Withdraw from contract') + '</a></nav>';
-  }
+  // drobný řádek dole: právní stránka (firma, cookies) a odstoupení od smlouvy (§ 1830a občanského zákoníku)
+  $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + ' Red Box Records</span><nav aria-label="Legal"><a href="#/legal">Legal</a><a href="#/withdraw">Withdraw from contract</a></nav>';
 
   // ---------- souhlas s měřením (Google Analytics se bez něj vůbec nenačte, viz index.html) ----------
   function consentBar() {
     if ($("#consent") || !window.RB_CONSENT) return;
     const cs = document.documentElement.lang === "cs", d = document.createElement("section");
     d.id = "consent"; d.className = "consent"; d.lang = cs ? "cs" : "en"; d.setAttribute("aria-label", "Cookies");
-    d.innerHTML = "<p>" + (cs ? "Můžeme měřit návštěvnost pomocí cookies Google Analytics? Web funguje i bez nich." : "May we measure visits with Google Analytics cookies? The site works without them.") + ' <a href="#/legal' + (cs ? '/cs?s=cookies">Více' : '?s=cookies">More') + '</a></p><div><button type="button" class="btn small" data-consent="no">' + (cs ? "Odmítnout" : "Decline") + '</button><button type="button" class="btn small" data-consent="yes">' + (cs ? "Povolit" : "Allow") + "</button></div>";
+    d.innerHTML = "<p>" + (cs ? "Můžeme měřit návštěvnost pomocí cookies Google Analytics? Web funguje i bez nich." : "May we measure visits with Google Analytics cookies? The site works without them.") + ' <a href="#/legal?s=cookies">' + (cs ? "Více" : "More") + '</a></p><div><button type="button" class="btn small" data-consent="no">' + (cs ? "Odmítnout" : "Decline") + '</button><button type="button" class="btn small" data-consent="yes">' + (cs ? "Povolit" : "Allow") + "</button></div>";
     document.body.appendChild(d);
   }
   document.addEventListener("click", (e) => {
@@ -2251,7 +2240,6 @@
     }
     if (name === "post") { const n = newsItems().find((x) => x.slug === id); return n ? T.post(n) : T.notfound(); }
     if (name === "contact") return id === "about" ? T.about() : T.contact();
-    if (name === "legal" || name === "withdraw") return T[name](id === "cs");
     if (name === "cz") return T.cz(window.CZ);
     if (name === "mezi") return sub && !meziBy(sub) ? T.notfound() : T.mezi(meziBy(sub));
     if (name === "product") return pdp.p && pdp.p.slug === sub ? T.product(pdp.p.title, artName(pdp.p.artist)) : T.product();
@@ -2271,7 +2259,7 @@
     if (p === "links") { go("#/contact", true); return; }
     if (p === "about" || p === "team") { go("#/contact/about", true); return; }
     window.dispatchEvent(new Event("rb:route"));
-    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], legal: [!id || id === "cs" ? "legal" : "notfound", id], withdraw: [!id || id === "cs" ? "withdraw" : "notfound", id], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
+    const map = { "": ["home"], releases: ["releases"], release: ["release", id], artists: ["artists"], artist: ["artist", id], news: [id ? "post" : "news", id], lyrics: ["lyrics", id], shop: id === "product" ? ["product", sub] : ["shop"], merch: ["shop"], contact: ["contact"], legal: [id ? "notfound" : "legal"], withdraw: [id ? "notfound" : "withdraw"], cz: id === "mezi-radky" ? ["mezi", sub] : ["cz"] };
     const [name, arg] = map[p] || ["notfound"];
     if (!stockReady && ["shop", "product", "release", "artist"].includes(name)) { stockWait.then(route); return; }
     clearInterval(heroTimer); document.onkeydown = null;
@@ -2285,8 +2273,7 @@
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === navKey));
     document.title = pageTitle(name, id, sub, params, lang);
     // jazyk stránky stejně jako v HTML ze serveru: česká stránka, český detail desky a české texty
-    document.documentElement.lang = name === "cz" || name === "mezi" || ((name === "legal" || name === "withdraw") && id === "cs") || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
-    footLegal(document.documentElement.lang === "cs");
+    document.documentElement.lang = name === "cz" || name === "mezi" || (name === "release" && lang === "cs") || (name === "lyrics" && id === "album" && isCz(release(sub))) ? "cs" : "en";
     // canonical z HTML platí jen pro první načtenou stránku; po přechodu by „Sdílet“ v mobilu poslalo starou adresu
     if (lastPage) document.querySelectorAll('link[rel="canonical"],link[rel="alternate"][hreflang]').forEach((c) => c.remove());
     // Google Analytics: zobrazení stránky s čistou adresou (/release/x místo #/release/x), aby šly podstránky v přehledech od sebe
