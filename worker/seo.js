@@ -135,7 +135,7 @@ function pages(D, base) {
     desc: clip(summary(D), 300),
     hash: "#/",
     alt: { en: "/", cs: "/cz" },
-    image: abs(R[0] && R[0].cover),
+    image: abs((R.find((r) => !isCz(r)) || R[0] || {}).cover),
     ld: [orgLd, { "@type": "WebSite", name: LABEL, url: base + "/", publisher: { "@id": base + "/#label" } }],
     html: "<h1>" + LABEL + "</h1><p>" + esc(summary(D)) + "</p>" + (D.S.claim ? "<p>" + esc(D.S.claim) + "</p>" : "") +
       "<h2>Artists</h2><ul>" + A.map((a) => '<li class="seo-rel"><a href="/artist/' + a.slug + '">' + img(a.avatar || a.photo, a.name, 120) + esc(a.name) + "</a> — " + esc(a.tagline || a.genres.join(", ")) + "</li>").join("") + "</ul>" +

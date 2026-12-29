@@ -2,6 +2,7 @@
    v = verze souborů: po novém nahrání MP3 na R2 zvýšit, aby prohlížeč nehrál starou kopii z cache. */
 window.AUDIO_BASE = "https://pub-3e2d0e39690d4c7c90ff942f605c4a21.r2.dev/";
 window.AUDIO = {
+  "ted-uz-bude-lepe": { a: "red-box-music", f: ["01-ted-uz-bude-lepe.m4a","02-chram-lasky.m4a","03-pred-branou.m4a","04-jsi-muj-lek.m4a","05-tisic-slov.m4a","06-ted-hned.m4a","07-nahore.m4a","08-proc-nas-to-nenapadlo.m4a","09-prsi.m4a","10-stovky-mil.m4a","11-jediny.m4a"] },
   "love-in-loops": { a: "red-box-music", f: ["01-shake-shake.m4a","02-dance-with-me.m4a","03-love-your-touch.m4a","04-i-can-speak-arabic.m4a","05-butterfly.m4a","06-only-here-a-while.m4a","07-not-dead-yet.m4a","08-i-m-real.m4a","09-too-much.m4a","10-beautiful-mess.m4a","11-wings.m4a","12-love-in-loops.m4a"] },
   "jak-se-mi-to-mohlo-stat": { a: "red-box-music", f: ["01-jak-se-mi-to-mohlo-stat.m4a","02-alimenty.m4a","03-kliste.m4a","04-slune.m4a","05-jira.m4a","06-ryby.m4a","07-cardas.m4a","08-cerna-dira.m4a","09-zjeveni.m4a","10-ta-sila.m4a","11-doprava.m4a","12-modry-zaby.m4a"] },
   "sex-with-the-machine": { a: "red-box-music", f: ["01-let-s-have-some.m4a","02-technik.m4a","03-happy-funktion.m4a","04-junge-komm.m4a","05-corina-2030.m4a","06-dark-explorer.m4a","07-touch-me-baby.m4a","08-electric-habibi.m4a","09-lazy-monster.m4a","10-so-high.m4a","11-miles-to-go.m4a","12-peace-of-mind.m4a","13-ich-liebe-dich.m4a"] },

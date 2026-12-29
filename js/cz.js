@@ -53,6 +53,7 @@ window.CZ = {
   },
   // popisky českých alb (klíč = slug desky v data.js); deska bez popisku se ukáže taky
   "albums": {
+    "ted-uz-bude-lepe": ["O lásce a smíření", "Jedenáct melodických písní, malá živá kapela a hluboký hlas. Ne příslib snadnějšího života, spíš důvěra, že už není třeba se tolik bát."],
     "jak-se-mi-to-mohlo-stat": ["Písně pro starší a pokročilé", "O životě, vztazích a situacích, kterým se člověk jednou určitě zasměje. Možná."],
     "ta-jarni-obloha": ["Pro děti a jejich dospělé", "Dětský svět plný fantazie, malých dobrodružství a velkých otázek. Od traktoru na poli po hvězdičku Nanao."],
     "zatoulal-se-chlapecek": ["Pro malé tuláky", "O medvědovi, který jen spal, o tabletu, který nejde odložit, a o tátovi, který kdysi začínal v trabantu."],
