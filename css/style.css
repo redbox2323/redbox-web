@@ -403,11 +403,8 @@ body.cart-open{overflow:hidden}
 .cart-note{font-size:13px;margin:0}
 .cart-notice{background:rgba(215,25,32,.12);border-left:3px solid #d71920;color:inherit;padding:10px 12px;margin:0 0 14px;font-size:14px}.cart-notice p{margin:0}.cart-notice p+p{margin-top:6px}
 /* ---------- právní stránky, drobný řádek v patičce, cookies ---------- */
-.foot .legal small{display:block;margin-top:4px;font-size:10px;opacity:.75}
 .foot .legal nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-.foot .legal button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.foot .legal button:hover{color:var(--red)}
-.form-note{font-size:12px;color:var(--mute);margin:0}
+.form-note,.form-note a{font-size:12px;color:var(--mute);margin:0}
 .legal-page,.withdraw{padding-bottom:80px}
 .legal-page>section{max-width:760px;margin-bottom:56px;scroll-margin-top:90px}
 .legal-page h2{margin-bottom:18px}
@@ -428,5 +425,7 @@ body.cart-open{overflow:hidden}
 .consent .btn{flex:1;justify-content:center}
 @media (max-width:520px){.consent{right:16px;max-width:none}}
 .foot .legal nav{align-items:baseline}
-.foot .legal .wd{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.foot .legal nav a{font-size:11px;color:var(--mute)}
+.foot .legal nav a:hover{color:var(--red)}
 #wform[hidden]{display:none}
+.legal-page summary{cursor:pointer;color:var(--mute);font-size:14px;margin:26px 0 12px}

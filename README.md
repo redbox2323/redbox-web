@@ -112,7 +112,7 @@ Na náhledech (workers.dev) mají stránky `noindex`, aby nevznikaly duplicity.
 ## Právní minimum
 - **Texty a firma** (`/legal`, česky `/legal/cs`): jen v `js/legal.js`, používá je web i server. Při změně upravit obě jazykové verze, datum `UPDATED` a zvýšit `legal.js?v=` v `index.html`. Telefon (`phone`) je povinný údaj; dokud je prázdný, řádek se neukazuje.
 - **Odstoupení od smlouvy** (`/withdraw`, `/withdraw/cs`): formulář → zvláštní potvrzení → `POST /api/withdraw`. Přijde e-mail na `CONTACT_TO`; **label na něj musí bez zbytečného odkladu odpovědět** (připravený text potvrzení + adresa pro vrácení). Automatický e-mail zákazníkovi by potřeboval placený plán Cloudflare Workers. Odkaz v patičce nemazat, je povinný od 1. 1. 2027 (§ 1830a občanského zákoníku).
-- **Cookies:** Google Analytics se načte až po souhlasu (`RB_CONSENT` v `index.html`, lišta v `js/app-v2.js`). Nový měřicí nebo reklamní skript přidávat jen tam a dopsat ho do `js/legal.js`.
+- **Cookies:** Google Analytics se načte až po souhlasu (`RB_CONSENT` v `index.html`, lišta v `js/app-v2.js`, změna volby na `/legal` v části Cookies). Nový měřicí nebo reklamní skript přidávat jen tam a dopsat ho do `js/legal.js`.
 - **Podmínky před zaplacením:** odkazy jsou v košíku a u tlačítka Zaplatit ve Stripe (`custom_text` ve `worker/index.js`).
 
 ## Kontaktní formulář

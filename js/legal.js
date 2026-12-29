@@ -8,8 +8,9 @@
   var CO = {
     name: "master market s.r.o.",
     id: "09913033",
-    street: "Jaurisova 515/4, Michle",
-    city: "140 00 Praha 4",
+    // zkrácené sídlo podle majitele; v rejstříku je Jaurisova 515/4, Michle, 140 00 Praha 4
+    address: "Jaurisova 515/4, Prague, Czech Republic, EU",
+    addressCs: "Jaurisova 515/4, Praha, Česká republika, EU",
     file: "C 344543",
     phone: "", // telefon pro zákazníky (povinný údaj, § 1820 občanského zákoníku); prázdné = řádek se neukáže
   };
@@ -21,11 +22,8 @@
   var ADR = "https://www.coi.cz/informace-o-adr/";
 
   var EN = [
-    ["company", "Company details",
-      p("Red Box Records is a brand of <b>" + CO.name + "</b>, which runs this website and is the seller of the merch.") +
-      ul(["Registered office: " + CO.street + ", " + CO.city + ", Czech Republic", "Company ID (IČO): " + CO.id, "Registered in the Commercial Register kept by the Municipal Court in Prague, file no. " + CO.file, "Not registered for VAT in the Czech Republic", "E-mail: {mail}"].concat(CO.phone ? ["Phone: " + CO.phone] : []))],
     ["terms", "Terms of sale",
-      p("These terms apply when you buy merch on redboxrecords.com. The seller is " + CO.name + " (details above).") +
+      p("These terms apply when you buy merch on redboxrecords.com. The seller is " + CO.name + " (details below).") +
       h("Order and contract") +
       p("Put items in the cart, choose the country, check the order and continue to payment. You can change or remove items until you pay. By paying you place a binding order. The contract is concluded when the payment goes through. Contracts are concluded in English. We keep the order details, and you can save or print these terms.") +
       h("Price and payment") +
@@ -36,19 +34,19 @@
       h("Disputes") +
       p("Write to us first and we will try to solve it. Consumers can also use out-of-court dispute resolution by the Czech Trade Inspection Authority (Česká obchodní inspekce), " + a(ADR, "www.coi.cz/informace-o-adr") + ". These terms do not limit the rights that the law of your country gives you as a consumer.")],
     ["returns", "Returns and complaints",
+      p("Return conditions depend on the country you ordered from.") +
       h("Damaged, misprinted, wrong or lost") +
-      p("Write to {mail} with your order date or number, a short description and a photo of the problem. Usually you do not need to send anything back. We will send a new piece free of charge. If that is not possible or would take too long, we will refund you.") +
-      p("Please write within 30 days of delivery (or of the estimated delivery date if the parcel is lost), because that is when we can have it reprinted fastest. This is a request, not a limit on your legal rights: <b>if you are a consumer in the EU, we are liable for defects that appear within two years of delivery</b>. You can ask for repair or replacement, or, where the law allows, a discount or your money back. We confirm every complaint and settle it within 30 days.") +
-      h("Changed your mind or wrong size (EU, EEA and UK consumers)") +
-      p("You can withdraw from the contract within <b>14 days</b> of receiving the goods (the last piece, if they arrive separately), without giving a reason. Use the " + a("/withdraw", "Withdraw from contract") + " button, which is in the footer of every page, or send us any clear statement by e-mail or post before the 14 days end.") +
-      ul(["Send the goods back within 14 days of withdrawing. <b>You pay the return shipping.</b>", "We will send you the return address. It is usually a Printful return centre, not our registered office, so please wait for our e-mail before you send the parcel.", "We refund the price and the standard shipping cost within 14 days of your withdrawal, by the payment method you used. We may wait until we have the goods or proof that you sent them.", "You are liable for any loss of value caused by handling the goods more than needed to check them, for example wearing or washing them."]) +
-      p("We do not exchange sizes. Withdraw and order the right size.") +
-      p("Outside the EU, EEA and UK we do not accept returns for a changed mind or a wrong size, unless the law of your country says otherwise.") +
-      h("Model withdrawal form") +
-      p("You can copy this text, but you do not have to use it:") +
-      "<blockquote>To " + CO.name + ", " + CO.street + ", " + CO.city + ", Czech Republic, {mail}:<br>I hereby give notice that I withdraw from my contract of sale of the following goods: …<br>Ordered on / received on: …<br>Name and address: …<br>Date and signature (signature only on paper): …</blockquote>"],
+      p("Send a photo and your order date to {mail}, ideally within 30 days of delivery. We will send a new piece or refund you. Usually you do not need to send anything back. In the EU, we are liable by law for defects that appear within two years of delivery.") +
+      h("EU, EEA and UK") +
+      p("Consumers can withdraw from the contract within 14 days of receiving the goods, without giving a reason, online or by e-mail to {mail}:") +
+      p('<a class="btn small" href="/withdraw">Withdraw from contract</a>') +
+      p("Send the goods back within 14 days, to the address we e-mail you. You pay the return shipping, and you are liable for loss of value if the goods were worn or washed. We refund the price and standard shipping within 14 days of your withdrawal, but we may wait for the goods or proof that you sent them.") +
+      h("Other countries") +
+      p("We accept only damaged, misprinted, wrong or lost orders, unless your local law gives you more.") +
+      // adresát musí mít firmu, sídlo a e-mail (příloha nařízení vlády č. 29/2023 Sb.), proto je formulář aspoň zavřený
+      "<details><summary>Model withdrawal form</summary><blockquote>To " + CO.name + ", " + CO.address + ", {mail}: I withdraw from my contract of sale of these goods: …<br>Ordered on / received on: …<br>Name, address, date: …</blockquote></details>"],
     ["privacy", "Personal data",
-      p("The controller of your data is " + CO.name + " (details above). For anything about your data write to {mail}.") +
+      p("The controller of your data is " + CO.name + " (details below). For anything about your data write to {mail}.") +
       h("Contact form") +
       p("The website does not store your message in any database. It goes straight to our e-mail inbox. We use your name, e-mail, message and attachment only to answer you and deal with your request (our legitimate interest, or steps before a contract). We keep the message only as long as we need it for that.") +
       h("Orders") +
@@ -62,14 +60,14 @@
       p("Without your consent we use only what the site needs: browser storage for your cart, country, player and display settings, and your cookie choice.") +
       p("If you agree, Google Analytics measures visits with the cookies _ga and _ga_H579SRKBMM, which last up to two years. We ask again after 12 months. YouTube and Spotify may store their own cookies when you start their player.") +
       '<p><button type="button" class="btn small" data-consent-open>Cookie settings</button></p>'],
+    ["company", "Company details",
+      p("Red Box Records is a brand of <b>" + CO.name + "</b>, which runs this website and is the seller of the merch.") +
+      ul(["Registered office: " + CO.address, "Company ID (IČO): " + CO.id, "Registered in the Commercial Register kept by the Municipal Court in Prague, file no. " + CO.file, "Not registered for VAT in the Czech Republic", "E-mail: {mail}"].concat(CO.phone ? ["Phone: " + CO.phone] : []))],
   ];
 
   var CS = [
-    ["company", "Údaje o firmě",
-      p("Red Box Records je značka společnosti <b>" + CO.name + "</b>, která provozuje tento web a prodává merch.") +
-      ul(["Sídlo: " + CO.street + ", " + CO.city, "IČO: " + CO.id, "Zapsáno v obchodním rejstříku u Městského soudu v Praze, sp. zn. " + CO.file, "Nejsme plátci DPH v České republice", "E-mail: {mail}"].concat(CO.phone ? ["Telefon: " + CO.phone] : []))],
     ["terms", "Obchodní podmínky",
-      p("Podmínky platí pro nákup merche na redboxrecords.com. Prodávajícím je " + CO.name + " (údaje výše).") +
+      p("Podmínky platí pro nákup merche na redboxrecords.com. Prodávajícím je " + CO.name + " (údaje níže).") +
       h("Objednávka a smlouva") +
       p("Zboží vložte do košíku, zvolte zemi, objednávku zkontrolujte a pokračujte k platbě. Dokud nezaplatíte, můžete položky měnit i odebrat. Zaplacením odesíláte závaznou objednávku a smlouva je uzavřená, jakmile platba projde. Smlouvu uzavíráme v angličtině. Údaje o objednávce uchováváme a tyto podmínky si můžete uložit nebo vytisknout.") +
       h("Cena a platba") +
@@ -80,19 +78,18 @@
       h("Spory") +
       p("Nejdřív nám napište, zkusíme to vyřešit. Spotřebitel se může obrátit i na mimosoudní řešení sporů u České obchodní inspekce, " + a(ADR, "www.coi.cz/informace-o-adr") + ". Podmínky neomezují práva, která vám jako spotřebiteli dává zákon.")],
     ["returns", "Reklamace a vrácení",
+      p("Podmínky vrácení se liší podle země, ze které jste objednali.") +
       h("Poškozené, špatně potištěné, zaměněné nebo ztracené zboží") +
-      p("Napište na {mail} datum nebo číslo objednávky, krátký popis a přiložte fotku vady. Obvykle nemusíte nic posílat zpět. Zdarma vám pošleme nový kus. Když to nejde nebo by to trvalo příliš dlouho, vrátíme peníze.") +
-      p("Ozvěte se prosím do 30 dnů od doručení (u ztracené zásilky od předpokládaného doručení), protože tehdy zařídíme nový kus nejrychleji. Je to prosba, vaše zákonná práva tím neomezujeme: <b>spotřebitelům v EU odpovídáme za vady, které se projeví do dvou let od převzetí</b>. Můžete chtít opravu nebo výměnu a v zákonem daných případech slevu nebo vrácení peněz. Každou reklamaci potvrdíme a vyřídíme do 30 dnů.") +
-      h("Rozmysleli jste si to nebo nesedí velikost (spotřebitelé v EU, EHP a Velké Británii)") +
-      p("Od smlouvy můžete odstoupit do <b>14 dnů</b> od převzetí zboží (posledního kusu, když přijde po částech), bez udání důvodu. Použijte tlačítko " + a("/withdraw/cs", "Odstoupit od smlouvy") + ", které je v patičce každé stránky, nebo nám před koncem lhůty pošlete jakékoli jasné prohlášení e-mailem či poštou.") +
-      ul(["Zboží pošlete zpět do 14 dnů od odstoupení. <b>Náklady na vrácení hradíte vy.</b>", "Adresu pro vrácení vám pošleme. Obvykle je to vratkové centrum Printfulu, ne naše sídlo, proto s odesláním počkejte na náš e-mail.", "Cenu a nejlevnější běžnou dopravu vrátíme do 14 dnů od odstoupení stejným způsobem, jakým jste platili. Můžeme počkat, až zboží dostaneme nebo doložíte jeho odeslání.", "Odpovídáte za snížení hodnoty, když se zbožím zacházíte jinak, než je nutné k jeho vyzkoušení, například ho nosíte nebo vyperete."]) +
-      p("Velikosti neměníme. Od smlouvy odstupte a objednejte si správnou velikost.") +
-      p("Mimo EU, EHP a Velkou Británii vrácení kvůli změně názoru nebo velikosti nepřijímáme, pokud zákon vaší země neurčuje jinak.") +
-      h("Vzorový formulář pro odstoupení") +
-      p("Text můžete zkopírovat, ale nemusíte ho použít:") +
-      "<blockquote>Adresát: " + CO.name + ", " + CO.street + ", " + CO.city + ", {mail}<br>Oznamuji, že odstupuji od smlouvy o nákupu tohoto zboží: …<br>Datum objednání / datum obdržení: …<br>Jméno a adresa: …<br>Datum a podpis (podpis jen na papíře): …</blockquote>"],
+      p("Pošlete fotku a datum objednávky na {mail}, ideálně do 30 dnů od doručení. Pošleme nový kus, nebo vrátíme peníze. Obvykle nemusíte nic posílat zpět. V EU ze zákona odpovídáme za vady, které se projeví do dvou let od převzetí.") +
+      h("EU, EHP a Velká Británie") +
+      p("Spotřebitel může odstoupit od smlouvy do 14 dnů od převzetí zboží bez udání důvodu, online nebo e-mailem na {mail}:") +
+      p('<a class="btn small" href="/withdraw/cs">Odstoupit od smlouvy</a>') +
+      p("Zboží pošlete do 14 dnů zpět na adresu, kterou vám pošleme e-mailem. Poštovné za vrácení platíte vy a odpovídáte za snížení hodnoty, když zboží nosíte nebo vyperete. Cenu a běžnou dopravu vrátíme do 14 dnů od odstoupení, můžeme ale počkat na zboží nebo doklad o jeho odeslání.") +
+      h("Ostatní země") +
+      p("Přijímáme jen poškozené, špatně potištěné, zaměněné nebo ztracené objednávky, pokud vám místní zákon nedává víc.") +
+      "<details><summary>Vzorový formulář pro odstoupení</summary><blockquote>Adresát " + CO.name + ", " + CO.addressCs + ", {mail}: Odstupuji od smlouvy o nákupu tohoto zboží: …<br>Datum objednání / převzetí: …<br>Jméno, adresa, datum: …</blockquote></details>"],
     ["privacy", "Osobní údaje",
-      p("Správcem vašich údajů je " + CO.name + " (údaje výše). Ve věcech osobních údajů pište na {mail}.") +
+      p("Správcem vašich údajů je " + CO.name + " (údaje níže). Ve věcech osobních údajů pište na {mail}.") +
       h("Kontaktní formulář") +
       p("Web vaši zprávu neukládá do žádné databáze, jde rovnou do naší e-mailové schránky. Jméno, e-mail, zprávu a přílohu použijeme jen k odpovědi a vyřízení vaší žádosti (oprávněný zájem nebo jednání o smlouvě). Zprávu si necháváme jen po dobu, kdy ji k tomu potřebujeme.") +
       h("Objednávky") +
@@ -106,6 +103,9 @@
       p("Bez souhlasu používáme jen to, co web potřebuje: úložiště prohlížeče pro košík, zemi, nastavení přehrávače a zobrazení a vaši volbu cookies.") +
       p("Když souhlasíte, měří návštěvnost Google Analytics pomocí cookies _ga a _ga_H579SRKBMM s platností až dva roky. Znovu se zeptáme po 12 měsících. YouTube a Spotify mohou uložit vlastní cookies, když spustíte jejich přehrávač.") +
       '<p><button type="button" class="btn small" data-consent-open>Nastavení cookies</button></p>'],
+    ["company", "Údaje o firmě",
+      p("Red Box Records je značka společnosti <b>" + CO.name + "</b>, která provozuje tento web a prodává merch.") +
+      ul(["Sídlo: " + CO.addressCs, "IČO: " + CO.id, "Zapsáno v obchodním rejstříku u Městského soudu v Praze, sp. zn. " + CO.file, "Nejsme plátci DPH v České republice", "E-mail: {mail}"].concat(CO.phone ? ["Telefon: " + CO.phone] : []))],
   ];
 
   globalThis.RB_LEGAL = {
@@ -117,7 +117,7 @@
       var base = cs ? "/legal/cs" : "/legal";
       return '<div class="wrap legal-page"' + (cs ? ' lang="cs"' : "") + '><header class="page-head"><h1 class="display h2">' + (cs ? "Právní informace" : "Legal") + "</h1>" +
         '<p class="muted small">' + (cs ? "Platí od " + +d[2] + ". " + +d[1] + ". " + d[0] : "Last updated " + UPDATED) + " · " + (cs ? '<a href="/legal" lang="en" hreflang="en">English</a>' : '<a href="/legal/cs" lang="cs" hreflang="cs">Česky</a>') + "</p>" +
-        '<p class="legal-toc">' + L.map(function (s) { return '<a href="' + base + "?s=" + s[0] + '">' + s[1] + "</a>"; }).join("") + "</p></header>" +
+        '<p class="legal-toc">' + L.filter(function (s) { return s[0] !== "company"; }).map(function (s) { return '<a href="' + base + "?s=" + s[0] + '">' + s[1] + "</a>"; }).join("") + "</p></header>" +
         L.map(function (s) { return '<section id="l-' + s[0] + '"><h2 class="display h3">' + s[1] + "</h2>" + s[2] + "</section>"; }).join("").split("{mail}").join(mail) + "</div>";
     },
   };

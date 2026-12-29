@@ -1759,7 +1759,7 @@
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
       '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
     // GPSR (nařízení EU 2023/988, čl. 19): výrobce s adresou a e-mailem u každého výrobku
-    const co = (window.RB_LEGAL || {}).company, safety = co ? "<p>Manufacturer: " + esc(co.name) + " (Red Box Records), " + esc(co.street + ", " + co.city) + ", Czech Republic, " + mailLink() + "</p><p>Product: " + esc(p.title) + ", ID " + esc(p.slug) + "</p>" : "";
+    const co = (window.RB_LEGAL || {}).company, safety = co ? "<p>Manufacturer: " + esc(co.name) + " (Red Box Records), " + esc(co.address) + ", " + mailLink() + "</p><p>Product: " + esc(p.title) + ", ID " + esc(p.slug) + "</p>" : "";
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
       blk("pdp-care", "Care", care.length ? "<ul>" + care.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "", false) + blk("pdp-ship", "Shipping &amp; Returns", ship, false) + blk("pdp-safety", "Product Safety", safety, false);
   }
@@ -2190,11 +2190,11 @@
     '<div><h4>Artists</h4><ul>' + A.map((a) => '<li><a href="#/artist/' + a.slug + '">' + esc(a.name) + "</a></li>").join("") + "</ul></div>" +
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
     '<div class="legal" id="foot-legal"></div></div>';
-  // drobný řádek dole: firma, právní stránka, odstoupení od smlouvy (§ 1830a občanského zákoníku), cookies; na českých stránkách česky
+  // drobný řádek dole: právní stránka (firma, cookies) a odstoupení od smlouvy (§ 1830a občanského zákoníku); na českých stránkách česky
   function footLegal(cs) {
-    const co = (window.RB_LEGAL || {}).company; if (!co) return;
-    $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + " Red Box Records<small>" + (cs ? "Provozuje " : "Operated by ") + esc(co.name) + "</small></span>" +
-      '<nav aria-label="' + (cs ? "Právní informace" : "Legal") + '"><a href="#/legal' + (cs ? '/cs">Právní informace' : '">Legal') + '</a><a class="wd" href="#/withdraw' + (cs ? '/cs">Odstoupit od smlouvy' : '">Withdraw from contract') + '</a><button type="button" data-consent-open>' + (cs ? "Nastavení cookies" : "Cookie settings") + "</button></nav>";
+    if (!window.RB_LEGAL) return;
+    $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + " Red Box Records</span>" +
+      '<nav aria-label="' + (cs ? "Právní informace" : "Legal") + '"><a href="#/legal' + (cs ? '/cs">Právní informace' : '">Legal') + '</a><a href="#/withdraw' + (cs ? '/cs">Odstoupit od smlouvy' : '">Withdraw from contract') + '</a></nav>';
   }
 
   // ---------- souhlas s měřením (Google Analytics se bez něj vůbec nenačte, viz index.html) ----------
