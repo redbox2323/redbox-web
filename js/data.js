@@ -6338,7 +6338,6 @@ window.NEWS = [
     "date": "2026-12-29",
     "title": "Teď už bude lépe – Out Now",
     "release": "ted-uz-bude-lepe",
-    "home": true, // česká deska: novinka se ukáže i v News na úvodní stránce (jinak tam české desky nejsou)
     "image": "",
     "text": [
       "Eleven melodic songs in Czech about love, trust and making peace with life.",
