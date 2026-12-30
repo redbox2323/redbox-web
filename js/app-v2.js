@@ -1334,7 +1334,9 @@
   const prodDate = (p) => [ed(p).music && ed(p).music.release, ...COLLS.filter((c) => c.products.includes(p.slug)).map((c) => c.release)].filter(Boolean).map(relDate).sort().pop() || "";
   const shopQ = { view: "", a: "", coll: "", type: "", fit: "", size: "", color: "", price: "", sort: "featured" };
   // Výpis po 16 kusech (4 řady na desktopu); počet načtených se pamatuje pro návrat z detailu
-  const PAGE = 16, shownBy = {};
+  const PAGE = 24, shownBy = {};
+  // PAGE je násobek 2, 3 i 4 sloupců, takže načtená část končí vždy celou řadou
+  let moreObs = null;
   const shopShown = () => shownBy[H()] || PAGE;
   const SHOP_KEYS = Object.keys(shopQ);
   const cardColor = {}; // barva změněná na kartě (drží se i po návratu z detailu)
@@ -1369,9 +1371,23 @@
     if (shopQ.coll) { const c = collBy(shopQ.coll); return c ? c.products.indexOf(p.slug) : 0; }
     const so = ed(p).sortOrder; return so != null ? so : 1000 + Math.min(...pcSlugs(p.slug).map((s) => P.findIndex((x) => x.slug === s)).filter((i) => i >= 0));
   }
+  // Výpis všech interpretů: ruční výběr shop.featured, pak interpreti rovnoměrně promíchaní; světlé výchozí barvy, hrnky a samolepky až za ostatními
+  let mixMap = null;
+  function mixRank(p) {
+    if (shopQ.a || shopQ.coll) return featuredRank(p);
+    if (!mixMap) {
+      const top = SHOP.featured || [], n = {}, seen = {};
+      const late = (x) => { const c = x.colors.find((y) => y.n === startColor(x)) || x.colors[0], h = ((c && c.hex) || "#000000").slice(1), v = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return (!ed(x).hideColour && c && c.n && Math.min(...v) > 140) || ["Mug", "Enamel mug", "Sticker"].includes(x.kind); };
+      const rest = P.filter((x) => !top.includes(x.slug)), key = (x) => x.artist + (late(x) ? "|late" : "");
+      rest.forEach((x) => { n[key(x)] = (n[key(x)] || 0) + 1; });
+      mixMap = {}; top.forEach((s, i) => { mixMap[s] = i; });
+      rest.forEach((x) => { const k = key(x); seen[k] = (seen[k] || 0) + 1; mixMap[x.slug] = (late(x) ? 3000 : 1000) + (seen[k] - 0.5) / n[k] * 1000; });
+    }
+    return Math.min(...pcSlugs(p.slug).map((s) => mixMap[s]).filter((x) => x != null));
+  }
   function sorted(list) {
     const minP = (p) => Math.min(...matchVariants(p).map((x) => x.v));
-    const by = { featured: (a, b) => featuredRank(a) - featuredRank(b), newest: (a, b) => (prodDate(b) > prodDate(a) ? 1 : prodDate(b) < prodDate(a) ? -1 : featuredRank(a) - featuredRank(b)), "price-asc": (a, b) => minP(a) - minP(b), "price-desc": (a, b) => minP(b) - minP(a) }[shopQ.sort] || (() => 0);
+    const by = { featured: (a, b) => mixRank(a) - mixRank(b), newest: (a, b) => (prodDate(b) > prodDate(a) ? 1 : prodDate(b) < prodDate(a) ? -1 : mixRank(a) - mixRank(b)), "price-asc": (a, b) => minP(a) - minP(b), "price-desc": (a, b) => minP(b) - minP(a) }[shopQ.sort] || (() => 0);
     return [...list].sort(by);
   }
   // Barva karty: změněná na kartě > odpovídá filtru barvy > výchozí
@@ -1449,7 +1465,7 @@
     }).join("") + "</div></section>";
   };
   const picksRow = () => {
-    const list = oneEach((SHOP.picks || []).map(prodBy).filter((p) => p && isListed(p))).slice(0, 8);
+    const list = oneEach((SHOP.picks || []).map(prodBy).filter((p) => p && isListed(p))).slice(0, 12);
     if (list.length < 3) return "";
     return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">Editor\'s Picks</h2></div><div class="grid shop picks">' + list.map((p) => prodCard(p)).join("") + "</div></section>";
   };
@@ -1628,7 +1644,8 @@
     shopKey = key;
     if (shopTop) { shopTop = false; const all = $("#all"); if (all) { all.scrollIntoView({ block: "start" }); requestAnimationFrame(() => all.scrollIntoView({ block: "start" })); } }
     const more = root.querySelector(".more-btn");
-    if (more) more.addEventListener("click", () => {
+    if (moreObs) { moreObs.disconnect(); moreObs = null; }
+    const loadMore = (focus) => {
       const list = sorted(oneEach(P.filter((p) => shopMatch(p)))), from = shopShown(), to = Math.min(list.length, from + PAGE);
       shownBy[H()] = to;
       const grid = root.querySelector(".shop-all .grid.shop"), tmp = document.createElement("div");
@@ -1637,8 +1654,21 @@
       [...tmp.children].forEach((el) => { grid.appendChild(el); bindCard(el); });
       const row = root.querySelector(".more-row");
       if (to >= list.length) row.remove(); else { row.querySelector("p").textContent = "Showing " + to + " of " + list.length; more.textContent = "Show " + Math.min(PAGE, list.length - to) + " more"; }
-      const f = first && first.querySelector(".pt"); if (f) f.focus({ preventScroll: true });
-    });
+      const f = focus && first && first.querySelector(".pt"); if (f) f.focus({ preventScroll: true });
+    };
+    if (more) {
+      more.addEventListener("click", () => loadMore(true));
+      // Další produkty se načtou samy kus před koncem výpisu; tlačítko zůstává jako záloha
+      if ("IntersectionObserver" in window) {
+        const row = root.querySelector(".more-row");
+        moreObs = new IntersectionObserver((es) => {
+          if (!row.isConnected || !es.some((e) => e.isIntersecting)) return;
+          moreObs.unobserve(row); loadMore(false);
+          if (row.isConnected) moreObs.observe(row); // znovu změří, jestli je konec pořád blízko
+        }, { rootMargin: "0px 0px 1000px 0px" });
+        moreObs.observe(row);
+      }
+    }
     if (returning) {
       const y = shopRet.y, to = () => window.scrollTo(0, y);
       to(); requestAnimationFrame(to); setTimeout(to, 250);
