@@ -1334,7 +1334,9 @@
   const prodDate = (p) => [ed(p).music && ed(p).music.release, ...COLLS.filter((c) => c.products.includes(p.slug)).map((c) => c.release)].filter(Boolean).map(relDate).sort().pop() || "";
   const shopQ = { view: "", a: "", coll: "", type: "", fit: "", size: "", color: "", price: "", sort: "featured" };
   // Výpis po 16 kusech (4 řady na desktopu); počet načtených se pamatuje pro návrat z detailu
-  const PAGE = 16, shownBy = {};
+  const PAGE = 24, shownBy = {};
+  // PAGE je násobek 2, 3 i 4 sloupců, takže načtená část končí vždy celou řadou
+  let moreObs = null;
   const shopShown = () => shownBy[H()] || PAGE;
   const SHOP_KEYS = Object.keys(shopQ);
   const cardColor = {}; // barva změněná na kartě (drží se i po návratu z detailu)
@@ -1642,7 +1644,8 @@
     shopKey = key;
     if (shopTop) { shopTop = false; const all = $("#all"); if (all) { all.scrollIntoView({ block: "start" }); requestAnimationFrame(() => all.scrollIntoView({ block: "start" })); } }
     const more = root.querySelector(".more-btn");
-    if (more) more.addEventListener("click", () => {
+    if (moreObs) { moreObs.disconnect(); moreObs = null; }
+    const loadMore = (focus) => {
       const list = sorted(oneEach(P.filter((p) => shopMatch(p)))), from = shopShown(), to = Math.min(list.length, from + PAGE);
       shownBy[H()] = to;
       const grid = root.querySelector(".shop-all .grid.shop"), tmp = document.createElement("div");
@@ -1651,8 +1654,21 @@
       [...tmp.children].forEach((el) => { grid.appendChild(el); bindCard(el); });
       const row = root.querySelector(".more-row");
       if (to >= list.length) row.remove(); else { row.querySelector("p").textContent = "Showing " + to + " of " + list.length; more.textContent = "Show " + Math.min(PAGE, list.length - to) + " more"; }
-      const f = first && first.querySelector(".pt"); if (f) f.focus({ preventScroll: true });
-    });
+      const f = focus && first && first.querySelector(".pt"); if (f) f.focus({ preventScroll: true });
+    };
+    if (more) {
+      more.addEventListener("click", () => loadMore(true));
+      // Další produkty se načtou samy kus před koncem výpisu; tlačítko zůstává jako záloha
+      if ("IntersectionObserver" in window) {
+        const row = root.querySelector(".more-row");
+        moreObs = new IntersectionObserver((es) => {
+          if (!row.isConnected || !es.some((e) => e.isIntersecting)) return;
+          moreObs.unobserve(row); loadMore(false);
+          if (row.isConnected) moreObs.observe(row); // znovu změří, jestli je konec pořád blízko
+        }, { rootMargin: "0px 0px 1000px 0px" });
+        moreObs.observe(row);
+      }
+    }
     if (returning) {
       const y = shopRet.y, to = () => window.scrollTo(0, y);
       to(); requestAnimationFrame(to); setTimeout(to, 250);
