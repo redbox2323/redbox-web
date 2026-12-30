@@ -20,6 +20,7 @@ MODEL = ("Women's", "Men's", "Women's 2", "Men's 2", "Women's Lifestyle", "Men's
 slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 MAINV1 = 'v1 main'
+PHOTO_SIZE = {83: '18″×18″'}
 POST, SAVE, LAST = threading.Lock(), threading.Lock(), []
 
 
@@ -176,20 +177,24 @@ def prepare(p, slug):
     sv = [v for v in api('/store/products/%d' % p['id'])['result']['sync_variants'] if (v['color'] or '') not in SKIP.get(p['id'], ())]
     first = {}
     for v in sv: first.setdefault(v['color'] or '', v)
-    v0 = sv[0]; pid = v0['product']['product_id']; ids = {v['variant_id']: c for c, v in first.items()}
+    v0 = sv[0]; pid = v0['product']['product_id']; nth = 0
+    if pid in PHOTO_SIZE:   # výrobek bez barev: fotí se velikost, pro kterou má Printful nejvíc záběrů
+        nth = next(i for i, v in enumerate(sv) if v['size'] == PHOTO_SIZE[pid]); v0 = sv[nth]; first = {v0['color'] or '': v0}
+    ids = {v['variant_id']: c for c, v in first.items()}
     want = {**SHOTS[pid], **OVERRIDE.get(slug, {})}
     files = {f['type']: f for f in v0['files'] if f['type'] != 'preview'}
     if pid in (300, 367, 382) and 'printfile-preview' in files['default']['preview_url']:   # vzor přes celý výrobek: umí jen starší generátor (v1)
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, files['default']['preview_url'])}
     pls = next(x for x in pages('/v2/sync-products/%d/sync-variants' % p['id']) if x['id'] == v0['id'])['placements']
+    if nth: k = len({x['placement'] for x in pls}); pls = pls[nth * k:(nth + 1) * k]   # v2 vrací plochy všech velikostí za sebou
     pls = list({x['placement']: x for x in reversed(pls)}.values())[::-1]   # hrnek: stejná plocha dvakrát -> první
-    if any('printfile-preview' in f['preview_url'] for f in files.values()):   # motiv složený v editoru: náhled celé plochy, který generátor v2 nepřijme
+    if pid in (257, 262, 320) or any('printfile-preview' in f['preview_url'] for f in files.values()):   # motiv složený v editoru: náhled celé plochy (257, 320: potisk přesahuje šitou plochu; 262: v2 nevrací fotky), který generátor v2 nepřijme
         spec = []
         for x in pls:
             f = files.get(x['placement']) or files['default']; pf = 'printfile-preview' in f['preview_url']
-            spec.append((x['placement'], f['preview_url'], None if pf else x['layers'][0]['position'], (f.get('width'), f.get('height'))))
+            spec.append((x['placement'], f['preview_url'], None if pf or x['layers'][0]['position'].get('width') is None else x['layers'][0]['position'], (f.get('width'), f.get('height'))))
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, spec)}
-    tech = lambda pl: 'uv' if pl['technique'].startswith('uv') or pl['technique'] == 'phone-case' else 'sublimation' if pl['technique'] == 'mug' else 'digital' if pl['technique'] == 'framed-poster' else pl['technique']
+    tech = lambda pl: 'uv' if pl['technique'].startswith('uv') or pl['technique'] == 'phone-case' else 'sublimation' if pl['technique'] == 'mug' else 'digital' if pl['technique'] in ('framed-poster', 'sticker') else pl['technique']
     def layers(pl):
         art, pos = files.get(pl['placement']) or files['default'], [pl['layers'][0]['position']]
         if (slug, pl['placement']) in ART:
@@ -199,7 +204,7 @@ def prepare(p, slug):
         o = pl['layers'][0]['layer_options']
         area = next((g for g in groups if g['placement'] == pl['placement']), None)
         if area:   # zaokrouhlení v editoru: motiv o tisícinu palce přes plochu generátor odmítne
-            pos = [{**x, 'width': x['width'] * k, 'height': x['height'] * k, 'top': max(0, min(x['top'], area['print_area_height'] - x['height'] * k)), 'left': max(0, min(x['left'], area['print_area_width'] - x['width'] * k))} for x in pos for k in [min(1, area['print_area_height'] / x['height'], area['print_area_width'] / x['width'])]]
+            pos = [{**x, 'width': x['width'] * k, 'height': x['height'] * k, 'top': max(0, min(x['top'], area['print_area_height'] - x['height'] * k - .001)), 'left': max(0, min(x['left'], area['print_area_width'] - x['width'] * k - .001))} for x in pos for k in [min(1, area['print_area_height'] / x['height'], area['print_area_width'] / x['width'])]]
         return [{'type': 'file', 'url': art['preview_url'], 'position': x, **({'layer_options': o} if o else {})} for x in pos]
     pl, technique = pls[0], tech(pls[0])
     groups = [s for s in pages('/v2/catalog-products/%d/mockup-styles' % pid) if s['placement'] == pl['placement'] and s['technique'] == technique]
@@ -212,7 +217,8 @@ def prepare(p, slug):
         if i: by.setdefault(i, key)
         elif cw: print('  ', slug, 'style not offered:', key, cw, flush=True)
     big = None if pid == 300 else find('Default', 'Handle on Right') if pid == 19 else find('Transparent', 'Transparent') if pid == 304 else find('Flat', 'Flat') if pid == 186 else styles(pid, pl['placement'], technique, ids, False)[0]
-    body = lambda st: {'source': 'catalog', 'catalog_product_id': pid, 'catalog_variant_ids': list(ids), 'mockup_style_ids': st,
+    sew = [{'name': 'stitch_color', 'value': 'black'}] if any(x['technique'] == 'cut-sew' for x in pls) else []   # šité kusy: generátor chce barvu nití
+    body = lambda st: {**({'product_options': sew} if sew else {}), 'source': 'catalog', 'catalog_product_id': pid, 'catalog_variant_ids': list(ids), 'mockup_style_ids': st,
                        'placements': [{'placement': x['placement'], 'technique': tech(x), 'print_area_type': 'simple', 'layers': layers(x)} for x in pls]}
     return {'slug': slug, 'first': first, 'ids': ids, 'by': by, 'big': big, 'body': body(list(dict.fromkeys(list(by) + [big] * bool(big))))}
 

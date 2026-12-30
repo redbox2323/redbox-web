@@ -8,6 +8,7 @@
 
    Pole (všechna volitelná):
      published      false = produkt se v katalogu nezobrazí (detail funguje jen s ?preview=1)
+     hideColour     true = neukazovat barvu (celoplošný potisk na bílé látce)
      replacedBy     slug nástupce: odkaz na tento (nezveřejněný) produkt otevře nástupce
      featured, sortOrder   zařazení do výběru a místní pořadí (zatím jen evidence, použije etapa 2)
      collections    ["magic-fragments"] – slug kolekce / alba
@@ -30,30 +31,62 @@
 window.MERCH_EDITORIAL = {
   version: "2026-12-18",
   // ---- VÝLOHA OBCHODU (#/shop) ----
-  // hero: kampaň nahoře. image.desktop / image.mobile = vlastní fotka (2400×900 / 1080×1350); bez ní se složí z obalu alba a fotek výrobků.
+  // heroes: kampaně nahoře, víc než jedna se střídá jako slider (pořadí = pořadí snímků). image.desktop / image.mobile = vlastní fotka (2400×760 / 1080×1300); bez ní se složí z obalu alba a fotek výrobků.
   //   focus = ohnisko ořezu (CSS object-position), overlay 0–1 = síla přechodu, align left|center|right, accent = barva akcentu,
   //   logo = cesta k logu (volitelné), actions = až dvě tlačítka { label, href } nebo { label, play: "slug alba" }. Prázdné pole se nezobrazí.
   // collections: výběry. featured = zobrazit ve Featured Collections (3–4). products = pořadí ve výběru. release = album (obal + přehrání).
   // picks: Editor's Picks (6–8, ruční pořadí). artists: přepis hlavičky interpreta (jinak fotka a text z profilu umělce).
   shop: {
     subtitle: "Original clothing, art and objects inspired by the music of Red Box Records.",
-    hero: {
-      kicker: "New collection",
-      title: "Love in Loops",
-      text: "Pixel hearts and the album artwork from the new Red Box Music record, on a sweatshirt, a beanie and socks.",
-      release: "love-in-loops",
-      products: ["rbm-hearts-crew", "rbm-heart-beanie", "rbm-loops-socks"],
-      image: { desktop: "", mobile: "", focus: "50% 50%" },
-      overlay: 0.6,
-      align: "left",
-      accent: "#d71920",
-      logo: "",
-      actions: [
-        { label: "Shop the collection", href: "#/shop?coll=love-in-loops" },
-        { label: "Play the album", play: "love-in-loops" },
-      ],
-    },
+    heroes: [
+      {
+        kicker: "Ludwig Smith · New collection",
+        title: "Turn the Lights\u00a0On",
+        text: "Lightboxes, neon hearts and a guitarist in a violet spotlight.",
+        release: "turn-the-lights-on",
+        image: { desktop: "assets/banners/turn-the-lights-on.webp", mobile: "assets/banners/turn-the-lights-on-m.webp", focus: "50% 50%" },
+        align: "left",
+        accent: "#c9a6ff",
+        actions: [
+          { label: "Shop the collection", href: "#/shop?coll=turn-the-lights-on" },
+          { label: "Play the album", play: "turn-the-lights-on" },
+        ],
+      },
+      {
+        kicker: "Ludwig Smith · New collection",
+        title: "Into Unseen Worlds",
+        text: "Streams of light and hidden layers from the album cover.",
+        release: "into-unseen-worlds",
+        image: { desktop: "assets/banners/into-unseen-worlds.webp", mobile: "assets/banners/into-unseen-worlds-m.webp", focus: "50% 50%" },
+        align: "left",
+        accent: "#6fd6e8",
+        actions: [
+          { label: "Shop the collection", href: "#/shop?coll=into-unseen-worlds" },
+          { label: "Play the album", play: "into-unseen-worlds" },
+        ],
+      },
+      {
+        kicker: "New collection",
+        title: "Love in Loops",
+        text: "Pixel hearts and the album artwork from the new Red Box Music record, on a sweatshirt, a beanie and socks.",
+        release: "love-in-loops",
+        products: ["rbm-hearts-crew", "rbm-heart-beanie", "rbm-loops-socks"],
+        image: { desktop: "", mobile: "", focus: "50% 50%" },
+        overlay: 0.6,
+        align: "left",
+        accent: "#d71920",
+        logo: "",
+        actions: [
+          { label: "Shop the collection", href: "#/shop?coll=love-in-loops" },
+          { label: "Play the album", play: "love-in-loops" },
+        ],
+      },
+    ],
     collections: [
+      { slug: "turn-the-lights-on", title: "Turn the Lights On", artist: "ludwig-smith", release: "turn-the-lights-on", featured: true,
+        text: "Lightboxes, neon hearts and a guitarist in a violet spotlight.", products: ["ls-lightbox-4719", "ls-spotlight-1717", "ls-neon-heart-6400", "ls-guitarist-emb-cap-b682", "ls-halo-5082", "ls-sunrise-5161", "ls-lookback-m2480", "ls-genres-tote-ec8000", "ls-lightbox-3001", "ls-louder-1717", "ls-neon-hearts-6400", "ls-lights-emb-cap-6245cm", "ls-shadows-3501", "ls-fireworks-3001", "ls-fusion-1717", "ls-lights-polo-sols11362", "ls-downtempo-emb-beanie-nelson", "ls-lights-pillow", "ls-midnight-mug", "ls-disco-airpods", "ls-lights-holo-sticker", "ls-lights-sticker-sheet", "ls-lights-tee"] },
+      { slug: "into-unseen-worlds", title: "Into Unseen Worlds", artist: "ludwig-smith", release: "into-unseen-worlds", featured: true,
+        text: "Streams of light and hidden layers from the album cover.", products: ["ls-unseen-4719", "ls-unseen-5082", "ls-mirror-teal-1717", "ls-missing-orange-6400", "ls-streams-crew-aop", "ls-burn-3001", "ls-dream-orange-emb-beanie-nelson", "ls-layers-3501", "ls-soft-1566", "ls-opens-tote-w101", "ls-mirror-navy-1717", "ls-streams-tee-aop", "ls-missing-navy-6400", "ls-unseen-polo-64800l", "ls-unseen-white-emb-cap-6245cm", "ls-unseen-navy-emb-cap-6245cm", "ls-unseen-emb-cap-ccwc0", "ls-dream-navy-emb-beanie-nelson", "ls-unseen-drawstring", "ls-layers-laptop", "ls-words-orange-mug", "ls-words-blue-mug", "ls-unseen-sticker-sheet", "ls-unseen-framed"] },
       { slug: "love-in-loops", title: "Love in Loops", artist: "red-box-music", release: "love-in-loops", featured: true,
         text: "Pixel hearts from the new Red Box Music album.", products: ["rbm-hearts-crew", "rbm-heart-beanie", "rbm-loops-socks"] },
       { slug: "system-songs", title: "System Songs", artist: "west-coast-mess", release: "system-songs", featured: true,
@@ -77,8 +110,6 @@ window.MERCH_EDITORIAL = {
       { slug: "friendly-fire", title: "Friendly Fire", artist: "taylor-milles", release: "friendly-fire", text: "A line from Friendly Fire.", products: ["tm-enamel-mug"] },
       { slug: "connections", title: "Connections", artist: "ludwig-smith", release: "connections", text: "The Connections artwork on the back.", products: ["ls-connections-hoodie"] },
       { slug: "afterglow", title: "Afterglow Is Gone", artist: "ludwig-smith", release: "afterglow-is-gone", text: "The glowing window.", products: ["ls-afterglow-tee"] },
-      { slug: "turn-the-lights-on", title: "Turn the Lights On", artist: "ludwig-smith", release: "turn-the-lights-on", text: "The lightbox.", products: ["ls-lights-tee"] },
-      { slug: "into-unseen-worlds", title: "Into Unseen Worlds", artist: "ludwig-smith", release: "into-unseen-worlds", text: "Album art for the wall.", products: ["ls-unseen-framed"] },
       { slug: "sex-with-the-machine", title: "Sex with the Machine", artist: "red-box-music", release: "sex-with-the-machine", text: "The album cover on a tote.", products: ["rbm-machine-tote"] },
       { slug: "ancient-china", title: "Songs of Ancient China", artist: "red-box-music", release: "songs-of-ancient-china", text: "On a mug and on the wall.", products: ["rbm-china-mug", "rbm-china-framed"] },
       { slug: "love-your-chakras", title: "Love Your Chakras", artist: "red-box-music", release: "love-your-chakras", text: "On a mug.", products: ["rbm-chakras-mug"] },
@@ -95,6 +126,16 @@ window.MERCH_EDITORIAL = {
   // Produkty zůstávají samostatné (vlastní slug, ceny, sklad, Printful); spojuje se jen zobrazení. První položka = výchozí.
   // title = společný název bez barvy, label = "Thread" (výšivka) / "Print" (potisk). Kontrola a hledání nových dvojic: node tools/merch/check-print-colors.mjs
   printColors: [
+    { title: "World Behind the Mirror Tee", label: "Print", items: [
+      { slug: "ls-mirror-teal-1717", name: "Teal", hex: "#2fc4d2" }, { slug: "ls-mirror-navy-1717", name: "Navy", hex: "#1f2450" }] },
+    { title: "Nothing Missing Women's Tee", label: "Print", items: [
+      { slug: "ls-missing-orange-6400", name: "Orange", hex: "#f47a20" }, { slug: "ls-missing-navy-6400", name: "Navy", hex: "#1f2450" }] },
+    { title: "Into Unseen Worlds Embroidered Cap", label: "Thread", items: [
+      { slug: "ls-unseen-white-emb-cap-6245cm", name: "White", hex: "#ffffff" }, { slug: "ls-unseen-navy-emb-cap-6245cm", name: "Navy", hex: "#1f2450" }] },
+    { title: "Dream Logic Embroidered Beanie", label: "Thread", items: [
+      { slug: "ls-dream-orange-emb-beanie-nelson", name: "White and Orange", hex: "linear-gradient(135deg,#ffffff 50%,#f0561d 50%)" }, { slug: "ls-dream-navy-emb-beanie-nelson", name: "Navy and White", hex: "linear-gradient(135deg,#1f2450 50%,#ffffff 50%)" }] },
+    { title: "Before Words Mug", label: "Print", items: [
+      { slug: "ls-words-orange-mug", name: "Orange", hex: "#f47a20" }, { slug: "ls-words-blue-mug", name: "Blue", hex: "#1d8fc4" }] },
     { title: "LS 01 Embroidered Cap", label: "Thread", items: [
       { slug: "ls-box-white-emb-cap-6245cm", name: "White", hex: "#ffffff" }, { slug: "ls-box-grey-emb-cap-6245cm", name: "Grey", hex: "#7d8790" }] },
     { title: "WCM W Embroidered Vintage Cap", label: "Thread", items: [
@@ -228,6 +269,55 @@ window.MERCH_EDITORIAL = {
     // ---- Mikiny a trička s potiskem zad: fotky zad z generátoru mockupů Printfulu (karta ukazuje u mikin záda jako první) ----
     "wcm-reallife-hoodie": {"published": true, "collections": ["real-life"], "print": {"front": "WCM logo on the chest", "back": "Real Life Shit album artwork"}, "music": {"release": "real-life-shit"}, "presentation": {"byColor": {"Black": {"gallery": ["mockup", "black-back"], "primary": "black-back", "hover": "mockup"}, "Charcoal Heather": {"gallery": ["mockup", "charcoal-heather-back"], "primary": "charcoal-heather-back", "hover": "mockup"}, "Vintage Black": {"gallery": ["mockup", "vintage-black-back"], "primary": "vintage-black-back", "hover": "mockup"}, "Carbon Grey": {"gallery": ["mockup", "carbon-grey-back"], "primary": "carbon-grey-back", "hover": "mockup"}}}, "media": {"black-back": {"src": "assets/merch/wcm-reallife-hoodie-black-model-back.webp", "color": "Black", "role": "back", "alt": "Back of the hoodie in Black", "w": 800, "h": 800}, "charcoal-heather-back": {"src": "assets/merch/wcm-reallife-hoodie-charcoal-heather-model-back.webp", "color": "Charcoal Heather", "role": "back", "alt": "Back of the hoodie in Charcoal Heather", "w": 800, "h": 800}, "vintage-black-back": {"src": "assets/merch/wcm-reallife-hoodie-vintage-black-back.webp", "color": "Vintage Black", "role": "back", "alt": "Back of the hoodie in Vintage Black", "w": 800, "h": 800}, "carbon-grey-back": {"src": "assets/merch/wcm-reallife-hoodie-carbon-grey-model-back.webp", "color": "Carbon Grey", "role": "back", "alt": "Back of the hoodie in Carbon Grey", "w": 800, "h": 800}}},
     "ls-connections-hoodie": {"published": true, "collections": ["connections"], "print": {"front": "Ludwig Smith wordmark", "back": "Connections album artwork"}, "music": {"release": "connections"}, "presentation": {"byColor": {"Black": {"gallery": ["mockup", "black-back"], "primary": "black-back", "hover": "mockup"}, "Navy Blazer": {"gallery": ["mockup", "navy-blazer-back"], "primary": "navy-blazer-back", "hover": "mockup"}, "Vintage Black": {"gallery": ["mockup", "vintage-black-back"], "primary": "vintage-black-back", "hover": "mockup"}}}, "media": {"black-back": {"src": "assets/merch/ls-connections-hoodie-black-model-back.webp", "color": "Black", "role": "back", "alt": "Back of the hoodie in Black", "w": 800, "h": 800}, "navy-blazer-back": {"src": "assets/merch/ls-connections-hoodie-navy-blazer-model-back.webp", "color": "Navy Blazer", "role": "back", "alt": "Back of the hoodie in Navy Blazer", "w": 800, "h": 800}, "vintage-black-back": {"src": "assets/merch/ls-connections-hoodie-vintage-black-back.webp", "color": "Vintage Black", "role": "back", "alt": "Back of the hoodie in Vintage Black", "w": 800, "h": 800}}},
+    // ---- Ludwig Smith: Turn the Lights On (2026-12-30) ----
+    "ls-lightbox-4719": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
+    "ls-sunrise-5161": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "0OOkHFbY6w5C6eX8XftcqB"}},
+    "ls-lookback-m2480": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}, "print": {"back": "“DON'T LOOK BACK” in large white letters"}},
+    "ls-spotlight-1717": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-lightbox-3001": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
+    "ls-halo-5082": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "34wANn61AAjx6ca3qX4PJn"}},
+    "ls-louder-1717": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-fusion-1717": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-fireworks-3001": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "1RbJV91LvrZJgc8aO1flnj"}},
+    "ls-shadows-3501": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "0fHXCh2iOkUAFsoQsKgqdG"}},
+    "ls-lights-polo-sols11362": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
+    "ls-neon-heart-6400": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6mhLyX4bLfv216gJVCVw8e"}},
+    "ls-neon-hearts-6400": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6mhLyX4bLfv216gJVCVw8e"}},
+    "ls-guitarist-emb-cap-b682": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-lights-emb-cap-6245cm": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
+    "ls-downtempo-emb-beanie-nelson": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-genres-tote-ec8000": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-midnight-mug": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6hhbgyBfVSoHa5sBW3U7g2"}},
+    "ls-lights-pillow": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}, "print": {"front": "The “TURN THE LIGHTS ON” lightbox, switched on, on violet", "back": "The same lightbox, switched off"}},
+    "ls-disco-airpods": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "66ec3GoB2CRPHpwKfBrlcM"}},
+    "ls-lights-holo-sticker": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
+    "ls-lights-sticker-sheet": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
+    "ls-unseen-4719": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    // Záda jsou v Printfulu zatím bez potisku (bílá): zveřejnit až po doplnění motivu na záda
+    "ls-streams-crew-aop": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
+    "ls-soft-1566": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "5lVIOBUQEAov9cReK8euB6"}, "print": {"back": "“SOFT HAPPINESS” above a sound wave that calms into a straight line"}},
+    "ls-unseen-5082": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-mirror-teal-1717": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
+    "ls-mirror-navy-1717": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
+    "ls-burn-3001": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "18ZleWsvMHhIeaVEUiVxUL"}},
+    // Záda jsou v Printfulu zatím bez potisku (bílá): zveřejnit až po doplnění motivu na záda
+    "ls-streams-tee-aop": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
+    "ls-layers-3501": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
+    "ls-missing-orange-6400": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "6n2ootCU8Bs9qoaUSW6oxb"}},
+    "ls-missing-navy-6400": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "6n2ootCU8Bs9qoaUSW6oxb"}},
+    "ls-unseen-polo-64800l": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-unseen-white-emb-cap-6245cm": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-unseen-navy-emb-cap-6245cm": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-unseen-emb-cap-ccwc0": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-dream-orange-emb-beanie-nelson": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1iDTGEJVqdQaZitC8oMtxS"}},
+    "ls-dream-navy-emb-beanie-nelson": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1iDTGEJVqdQaZitC8oMtxS"}},
+    "ls-opens-tote-w101": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4ah5UMZo1GKKxGTm3pfmkS"}},
+    // Motiv nesahá až ke krajům (dole bílý pruh): zveřejnit až po roztažení motivu v Printfulu
+    "ls-unseen-drawstring": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-layers-laptop": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
+    "ls-words-orange-mug": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4tfiRHs0pvD9HxPctV1ehU"}},
+    "ls-words-blue-mug": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4tfiRHs0pvD9HxPctV1ehU"}},
+    "ls-unseen-sticker-sheet": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
     // Pilot skladu: Road to Light Tour Tee (worker/stock.js hlídá sklad v Printfulu). Pořadí barev podle zadání 03; Khaki zůstává za nimi.
     "tm-wordmark-m2580": { published: true, presentation: { defaultColor: "Bone", fallbackColor: "White" } },
     "tm-wordmark-6400": { published: true, presentation: { defaultColor: "Heather Blue Lagoon", fallbackColor: "Sage" } },
@@ -241,6 +331,48 @@ window.MERCH_EDITORIAL = {
 window.MERCH_EDITORIAL.prints = {
   "ls-afterglow-tee": { front: "The glowing window from the Afterglow Is Gone cover" },
   "ls-lights-tee": { front: "“TURN THE LIGHTS ON” in a black lightbox frame" },
+  "ls-lightbox-4719": { front: "The “TURN THE LIGHTS ON” lightbox, glowing white" },
+  "ls-sunrise-5161": { front: "“ONE MORE SUNRISE” under a thin horizon line and a rising sun" },
+  "ls-spotlight-1717": { front: "A guitarist in silhouette under a violet spotlight" },
+  "ls-lightbox-3001": { front: "The “TURN THE LIGHTS ON” lightbox, glowing white" },
+  "ls-halo-5082": { front: "“HALO RISING” under a floating halo" },
+  "ls-louder-1717": { front: "“LOVE IS LOUDER IN THE QUIET” on a lightbox, the last line dimmed in violet" },
+  "ls-fusion-1717": { front: "“FUSION” on a small lightbox" },
+  "ls-fireworks-3001": { front: "“FIREWORKS IN MY BLOOD” in white, the last word in red" },
+  "ls-shadows-3501": { front: "“DANCING IN THE SHADOWS” in white, the last word in violet" },
+  "ls-lights-polo-sols11362": { front: "A small “TURN THE LIGHTS ON” lightbox on the left chest" },
+  "ls-neon-heart-6400": { front: "“NEON HEARTS” inside a violet neon heart" },
+  "ls-neon-hearts-6400": { front: "“NEON HEARTS” in white and red" },
+  "ls-guitarist-emb-cap-b682": { front: "A guitarist in a spotlight, embroidered in white, black and purple" },
+  "ls-lights-emb-cap-6245cm": { front: "The “TURN THE LIGHTS ON” lightbox embroidered in white thread" },
+  "ls-downtempo-emb-beanie-nelson": { front: "“DOWNTEMPO” on the cuff, embroidered in white thread" },
+  "ls-genres-tote-ec8000": { front: "A four-line lightbox: “DOWNTEMPO / TRIP-HOP / ACID SYNTH / SPACE POP”" },
+  "ls-midnight-mug": { front: "“COFFEE AT MIDNIGHT” on a lightbox" },
+  "ls-disco-airpods": { front: "“SILENT DISCO” on a lightbox" },
+  "ls-lights-holo-sticker": { front: "The “TURN THE LIGHTS ON” lightbox on holographic vinyl" },
+  "ls-lights-sticker-sheet": { front: "A sheet of stickers: lightboxes, the neon heart, the halo and the guitarist" },
+  "ls-unseen-4719": { front: "The streams of light from the Into Unseen Worlds cover, with the album lettering" },
+  "ls-streams-crew-aop": { front: "The streams of light from the album cover, across the front and sleeves", back: "Plain black" },
+  "ls-unseen-5082": { front: "The figure from the album cover facing the light, with the album lettering" },
+  "ls-mirror-teal-1717": { front: "“WORLD BEHIND THE MIRROR” with a teal reflection breaking into lines" },
+  "ls-mirror-navy-1717": { front: "“WORLD BEHIND THE MIRROR” with a navy reflection breaking into lines" },
+  "ls-burn-3001": { front: "“LET ME BURN” glowing from red to yellow" },
+  "ls-streams-tee-aop": { front: "The streams of light from the album cover, across the front and sleeves", back: "Plain black" },
+  "ls-layers-3501": { front: "“INTO HIDDEN LAYERS” with outlines echoing in the cover colours" },
+  "ls-missing-orange-6400": { front: "“NOTHING MISSING” in white with an orange line in place of the I" },
+  "ls-missing-navy-6400": { front: "“NOTHING MISSING” in white with a navy line in place of the I" },
+  "ls-unseen-polo-64800l": { front: "“INTO UNSEEN WORLDS” small in blue on the left chest" },
+  "ls-unseen-white-emb-cap-6245cm": { front: "“INTO UNSEEN WORLDS” embroidered in white thread" },
+  "ls-unseen-navy-emb-cap-6245cm": { front: "“INTO UNSEEN WORLDS” embroidered in navy thread" },
+  "ls-unseen-emb-cap-ccwc0": { front: "“INTO UNSEEN WORLDS” in two lines, embroidered in navy thread" },
+  "ls-dream-orange-emb-beanie-nelson": { front: "“DREAM LOGIC” on the cuff, the second word upside down in orange thread" },
+  "ls-dream-navy-emb-beanie-nelson": { front: "“DREAM LOGIC” on the cuff in navy and white thread, the second word upside down" },
+  "ls-opens-tote-w101": { front: "“EVERYTHING OPENS OPENS OPENS OPENS”, each line wider and in its own colour" },
+  "ls-unseen-drawstring": { front: "The full Into Unseen Worlds cover with the album lettering" },
+  "ls-layers-laptop": { front: "“INTO HIDDEN LAYERS” over the streams of light from the album cover" },
+  "ls-words-orange-mug": { front: "Two orange quotation marks above “BEFORE WORDS”" },
+  "ls-words-blue-mug": { front: "Two blue quotation marks above “BEFORE WORDS”" },
+  "ls-unseen-sticker-sheet": { front: "A sheet of stickers: the album cover and the song titles" },
   "ls-notebook": { front: "“Write small. Mean big.” · LUDWIG SMITH, with a green spine stripe" },
   "ls-unseen-framed": { front: "Into Unseen Worlds album art · INTO UNSEEN WORLDS · Ludwig Smith · 2026" },
   "ls-ymw-crew": { front: "“YOU / ME / WE” in tall stacked letters" },
