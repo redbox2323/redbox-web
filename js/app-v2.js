@@ -1574,7 +1574,7 @@
       (badge ? '<span class="badge">' + esc(badge) + "</span>" : "") + (g.hover ? '<span class="pdots" aria-hidden="true"><i class="on"></i><i></i></span>' : "") + "</div>" +
       '<div class="pb">' + (cardArtist && !shopQ.a ? '<div class="pa">' + esc(artName(p.artist)) + "</div>" : "") + '<a class="pt" href="' + prodUrl(p, c0) + '">' + esc(title) + '</a><div class="pp">' + cardPrice(prices.length ? prices : colorPrices(p, c0)) + "</div>" +
       (ed(p).cardText ? '<div class="pd">' + esc(ed(p).cardText) + "</div>" : "") +
-      (list.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + swatchBtns(p, list, c0) + '<span class="cname"><span class="sr">Colour: </span>' + esc(c0) + "</span></div>" : list.length === 1 && list[0].n ? '<div class="cname solo">' + esc(list[0].n) + "</div>" : "") +
+      (list.length > 1 ? '<div class="swatches" role="group" aria-label="Colour">' + swatchBtns(p, list, c0) + '<span class="cname"><span class="sr">Colour: </span>' + esc(c0) + "</span></div>" : list.length === 1 && list[0].n && !ed(p).hideColour ? '<div class="cname solo">' + esc(list[0].n) + "</div>" : "") +
       (pcs.length ? '<div class="pcr"><span>' + esc(pcGroup(p).label) + ": <b>" + esc(pcs.find((x) => x.slug === p.slug).name) + '</b></span><div class="swatches ps" role="group" aria-label="' + esc(pcGroup(p).label) + ' colour">' + pcBtns(pcs, p.slug) + "</div></div>" : "") +
       (S.checkout ? '<div class="qa"><button type="button" class="btn small add"' + (one ? "" : ' aria-expanded="false"') + ">" + (one ? "Add to cart" : "Quick add") + "</button>" +
         (one ? "" : '<div class="qsizes" role="group" aria-label="Choose a size for ' + esc(p.title) + '" hidden>' + p.sizes.map((z) => '<button type="button"' + (vPrice(p, c0, z) == null ? " disabled" : "") + ">" + esc(z) + "</button>").join("") + '<button type="button" class="qx" aria-label="Close sizes">✕</button></div>') + "</div>"
@@ -1839,7 +1839,7 @@
     $(".pdp-opts", root).innerHTML =
       (pdp.note ? '<p class="pdp-note" role="status">' + esc(pdp.note) + "</p>" : "") +
       styleBlock(p) + printBlock(p) +
-      (list.length > 1 ? '<fieldset class="pdp-f"><legend>Colour: <b>' + esc(c) + '</b></legend><div class="swatches big">' + swatchBtns(p, list, c) + "</div></fieldset>" : list.length === 1 && c ? '<p class="pdp-f">Colour: <b>' + esc(c) + "</b></p>" : "") +
+      (list.length > 1 ? '<fieldset class="pdp-f"><legend>Colour: <b>' + esc(c) + '</b></legend><div class="swatches big">' + swatchBtns(p, list, c) + "</div></fieldset>" : list.length === 1 && c && !ed(p).hideColour ? '<p class="pdp-f">Colour: <b>' + esc(c) + "</b></p>" : "") +
       (c == null ? '<p class="pdp-note">This product is currently unavailable.</p>' : "") +
       (oneSize ? (p.sizes[0] && p.sizes[0] !== "One size" ? '<p class="pdp-f">Size: <b>' + esc(p.sizes[0]) + "</b></p>" : "") :
         '<fieldset class="pdp-f" id="pdp-size"><legend>Size' + (pdp.z ? ": <b>" + esc(pdp.z) + "</b>" : "") + '</legend><div class="sizes">' + p.sizes.map((z) => { const off = c == null || vPrice(p, c, z) == null; return '<button type="button" data-z="' + esc(z) + '" aria-pressed="' + (z === pdp.z) + '"' + (off ? ' disabled title="Not available in ' + esc(c || "this colour") + '"' : "") + (z === pdp.z ? ' class="on"' : "") + ">" + esc(z) + "</button>"; }).join("") + "</div>" +

@@ -192,7 +192,7 @@ def prepare(p, slug):
         spec = []
         for x in pls:
             f = files.get(x['placement']) or files['default']; pf = 'printfile-preview' in f['preview_url']
-            spec.append((x['placement'], f['preview_url'], None if pf else x['layers'][0]['position'], (f.get('width'), f.get('height'))))
+            spec.append((x['placement'], f['preview_url'], None if pf or x['layers'][0]['position'].get('width') is None else x['layers'][0]['position'], (f.get('width'), f.get('height'))))
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, spec)}
     tech = lambda pl: 'uv' if pl['technique'].startswith('uv') or pl['technique'] == 'phone-case' else 'sublimation' if pl['technique'] == 'mug' else 'digital' if pl['technique'] in ('framed-poster', 'sticker') else pl['technique']
     def layers(pl):
