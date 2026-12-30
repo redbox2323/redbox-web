@@ -337,3 +337,35 @@ body.fp-open{overflow:hidden}
 .prod .pcr{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 12px/1.2 var(--mono);color:var(--mute)}
 .prod .pcr b{color:var(--paper);font-weight:500}
 .prod .pcr .swatches{flex:none}
+
+/* Banner s vlastní fotkou: ztmavit jen plochu pod textem, potisky zůstanou čitelné */
+.shop-hero.photo::after{background:linear-gradient(90deg,rgba(14,12,12,.55) 0%,rgba(14,12,12,.2) 34%,rgba(14,12,12,0) 50%),linear-gradient(180deg,rgba(14,12,12,0) 72%,rgba(14,12,12,.75) 100%)}
+@media (min-width:701px){.shop-hero.photo .ahero-claim{max-width:33ch}.shop-hero.photo .h1{font-size:clamp(46px,6.4vw,92px);max-width:5em}}
+/* na širokých obrazovkách výška roste s šířkou, ať ořez nesebere hlavy */
+@media (min-width:1000px){.ahero.shop-hero.photo{min-height:max(clamp(250px,36vh,360px),min(22vw,600px))}}
+@media (max-width:700px){.shop-hero.photo::after{background:linear-gradient(180deg,rgba(14,12,12,0) 35%,rgba(14,12,12,.55) 60%,rgba(14,12,12,.92) 100%)}}
+
+@media (max-width:700px){.shop-hero.photo .h1{font-size:clamp(38px,11.2vw,72px)}}
+
+/* tablet: obrázek pro mobil, postavy nahoře a text pod nimi */
+@media (min-width:701px) and (max-width:900px){.ahero.shop-hero.photo{min-height:640px}.shop-hero.photo .sh-bg img{object-position:50% 0}.shop-hero.photo::after{background:linear-gradient(180deg,rgba(14,12,12,0) 45%,rgba(14,12,12,.6) 68%,rgba(14,12,12,.92) 100%)}.shop-hero.photo .wrap > *{max-width:none!important}}
+
+/* Slider kampaní: snímky leží přes sebe, výška je společná */
+.sh-slider{position:relative}
+.sh-slides{display:grid}
+.sh-slide{grid-area:1/1;display:grid;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.sh-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.sh-nav{position:absolute;right:var(--pad);bottom:10px;z-index:3;display:flex;align-items:center}
+.sh-nav button{border:0;background:none;padding:0;height:36px;cursor:pointer;color:#fff}
+.sh-dot{width:46px;display:grid;align-items:center;padding:0 4px!important}
+.sh-dot::before,.sh-dot em{content:"";grid-area:1/1;height:3px;border-radius:2px}
+.sh-dot::before{width:100%;background:rgba(255,255,255,.4)}
+.sh-dot em{width:0;background:#fff}
+.sh-dot.on em{width:100%}
+.sh-slider.run .sh-dot.on em{animation:shProg 7s linear both}
+@keyframes shProg{from{width:0}to{width:100%}}
+.sh-pause{width:36px;display:grid;place-items:center}
+.sh-pause::before{content:"";width:10px;height:12px;border:solid #fff;border-width:0 3px;box-sizing:border-box}
+.sh-slider.stopped .sh-pause::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+@media (max-width:700px){.sh-slider .ahero.shop-hero{min-height:500px}.sh-slider .shop-hero .wrap{padding-bottom:52px}.sh-nav{left:calc(var(--pad) - 10px);right:auto}}
+@media (prefers-reduced-motion:reduce){.sh-slide,.sh-slide.on{transition:none}}

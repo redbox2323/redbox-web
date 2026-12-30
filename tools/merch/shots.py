@@ -32,9 +32,26 @@ SHOTS = {
  682: {'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 3', 'Front'), 'fabric': ('Product details', 'Product details')},
  186: {'model': (M, 'Left'), 'left': ('Flat', 'Sock Outside'), 'right': ('Flat', 'Sock Inside'), 'life': ("Women's Lifestyle", 'Left'), 'life2': ('Flat lifestyle', 'Left')},
  300: {'front': ('Flat', 'Front'), 'right': ('Flat', 'Handle on Right'), 'left': ('Lifestyle 2', 'Handle on Left'), 'life': ('Lifestyle 3', 'Front'), 'life2': ('Lifestyle', 'Handle on Right')},
+ 71: {'back': ('Ghost', 'Back'), 'model': ("Women's 3", 'Front'), 'model-back': ("Women's 3", 'Back'), 'left': ("Men's 2", 'Left Front'), 'right': ("Women's 4", 'Right Front'), 'life': ("Men's Lifestyle", 'Front')},
+ 356: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': (M, 'Left Front'), 'right': (W, 'Right Front'), 'life': ("Women's Lifestyle", 'Front')},
+ 734: {'model': (W, 'Front'), 'model-back': ("Men's 2", 'Back'), 'left': ("Men's 2", 'Left Front'), 'right': ("Men's 2", 'Right Front'), 'life': ("Women's Lifestyle", 'Front')},
+ 892: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': (M, 'Left Front'), 'right': (W, 'Right Front'), 'life': ('Duet', 'Front')},
+ 532: {'back': ('Flat', 'Back'), 'model': (W, 'Front'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front'), 'life': (M, 'Front'), 'fabric': ('Product details', 'Product details')},
+ 605: {'left': ('Flat 2', 'Front'), 'right': ('Flat 3', 'Front'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 3', 'Front')},
+ 83: {'back': ('Default', 'Back'), 'model': ('Person', 'Front'), 'life': ('Lifestyle', 'Front Lifestyle 2'), 'life2': ('Lifestyle 4', 'Front')},
+ 505: {'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},
+ 673: {'left': ('Flat Lifestyle', 'Front'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 4', 'Front')},
+ 839: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': ('Ghost', 'Left'), 'right': ('Ghost', 'Right'), 'life': (M, 'Back')},
+ 320: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': (M, 'Left Front'), 'right': (W, 'Right Front'), 'life': ("Men's Lifestyle", 'Front')},
+ 257: {'back': ('Flat', 'Back'), 'model': (M, 'Front'), 'model-back': (M, 'Back'), 'left': (M, 'Left'), 'right': (M, 'Right'), 'life': ("Men's 4", 'Front')},
+ 262: {'back': ('Default', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Front'), 'life': ("Women's Lifestyle", 'Front')},
+ 394: {'life': ('Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
+ 403: {'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},
 }
 # Odchylky: záběr, který by opakoval hlavní fotku, se nahradí jiným (None = vynechat)
 OVERRIDE = {
+ 'ls-soft-1566': {'back': None, 'front': ('Ghost', 'Front')},   # motiv je na zádech, hlavní fotka jsou záda
+ 'ls-lookback-m2480': {'back': None, 'front': ('Ghost', 'Front')},   # motiv je na zádech, hlavní fotka jsou záda
  'tm-wordmark-6400': {'life': ("Women's 3", 'Front')},
  'mr-signature-6400': {'life': ("Women's 3", 'Front')},
  'mr-sunray-1012': {'left': None},
