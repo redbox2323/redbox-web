@@ -52,6 +52,19 @@ window.MERCH_EDITORIAL = {
         ],
       },
       {
+        kicker: "Ludwig Smith · New collection",
+        title: "Into Unseen Worlds",
+        text: "Streams of light and hidden layers from the album cover.",
+        release: "into-unseen-worlds",
+        image: { desktop: "assets/banners/into-unseen-worlds.webp", mobile: "assets/banners/into-unseen-worlds-m.webp", focus: "50% 50%" },
+        align: "left",
+        accent: "#6fd6e8",
+        actions: [
+          { label: "Shop the collection", href: "#/shop?coll=into-unseen-worlds" },
+          { label: "Play the album", play: "into-unseen-worlds" },
+        ],
+      },
+      {
         kicker: "New collection",
         title: "Love in Loops",
         text: "Pixel hearts and the album artwork from the new Red Box Music record, on a sweatshirt, a beanie and socks.",
