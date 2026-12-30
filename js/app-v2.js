@@ -1369,9 +1369,23 @@
     if (shopQ.coll) { const c = collBy(shopQ.coll); return c ? c.products.indexOf(p.slug) : 0; }
     const so = ed(p).sortOrder; return so != null ? so : 1000 + Math.min(...pcSlugs(p.slug).map((s) => P.findIndex((x) => x.slug === s)).filter((i) => i >= 0));
   }
+  // Výpis všech interpretů: ruční výběr shop.featured, pak interpreti rovnoměrně promíchaní; světlé výchozí barvy, hrnky a samolepky až za ostatními
+  let mixMap = null;
+  function mixRank(p) {
+    if (shopQ.a || shopQ.coll) return featuredRank(p);
+    if (!mixMap) {
+      const top = SHOP.featured || [], n = {}, seen = {};
+      const late = (x) => { const c = x.colors.find((y) => y.n === startColor(x)) || x.colors[0], h = ((c && c.hex) || "#000000").slice(1), v = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return (!ed(x).hideColour && c && c.n && Math.min(...v) > 140) || ["Mug", "Enamel mug", "Sticker"].includes(x.kind); };
+      const rest = P.filter((x) => !top.includes(x.slug)), key = (x) => x.artist + (late(x) ? "|late" : "");
+      rest.forEach((x) => { n[key(x)] = (n[key(x)] || 0) + 1; });
+      mixMap = {}; top.forEach((s, i) => { mixMap[s] = i; });
+      rest.forEach((x) => { const k = key(x); seen[k] = (seen[k] || 0) + 1; mixMap[x.slug] = (late(x) ? 3000 : 1000) + (seen[k] - 0.5) / n[k] * 1000; });
+    }
+    return Math.min(...pcSlugs(p.slug).map((s) => mixMap[s]).filter((x) => x != null));
+  }
   function sorted(list) {
     const minP = (p) => Math.min(...matchVariants(p).map((x) => x.v));
-    const by = { featured: (a, b) => featuredRank(a) - featuredRank(b), newest: (a, b) => (prodDate(b) > prodDate(a) ? 1 : prodDate(b) < prodDate(a) ? -1 : featuredRank(a) - featuredRank(b)), "price-asc": (a, b) => minP(a) - minP(b), "price-desc": (a, b) => minP(b) - minP(a) }[shopQ.sort] || (() => 0);
+    const by = { featured: (a, b) => mixRank(a) - mixRank(b), newest: (a, b) => (prodDate(b) > prodDate(a) ? 1 : prodDate(b) < prodDate(a) ? -1 : mixRank(a) - mixRank(b)), "price-asc": (a, b) => minP(a) - minP(b), "price-desc": (a, b) => minP(b) - minP(a) }[shopQ.sort] || (() => 0);
     return [...list].sort(by);
   }
   // Barva karty: změněná na kartě > odpovídá filtru barvy > výchozí
@@ -1449,7 +1463,7 @@
     }).join("") + "</div></section>";
   };
   const picksRow = () => {
-    const list = oneEach((SHOP.picks || []).map(prodBy).filter((p) => p && isListed(p))).slice(0, 8);
+    const list = oneEach((SHOP.picks || []).map(prodBy).filter((p) => p && isListed(p))).slice(0, 12);
     if (list.length < 3) return "";
     return '<section class="shop-sec"><div class="sec-head"><h2 class="display h3">Editor\'s Picks</h2></div><div class="grid shop picks">' + list.map((p) => prodCard(p)).join("") + "</div></section>";
   };

@@ -35,7 +35,7 @@ window.MERCH_EDITORIAL = {
   //   focus = ohnisko ořezu (CSS object-position), overlay 0–1 = síla přechodu, align left|center|right, accent = barva akcentu,
   //   logo = cesta k logu (volitelné), actions = až dvě tlačítka { label, href } nebo { label, play: "slug alba" }. Prázdné pole se nezobrazí.
   // collections: výběry. featured = zobrazit ve Featured Collections (3–4). products = pořadí ve výběru. release = album (obal + přehrání).
-  // picks: Editor's Picks (6–8, ruční pořadí). artists: přepis hlavičky interpreta (jinak fotka a text z profilu umělce).
+  // picks: Editor's Picks (12, dvě řady po šesti, ruční pořadí). artists: přepis hlavičky interpreta (jinak fotka a text z profilu umělce).
   shop: {
     subtitle: "Original clothing, art and objects inspired by the music of Red Box Records.",
     heroes: [
@@ -116,7 +116,17 @@ window.MERCH_EDITORIAL = {
     ],
     // Merch na úvodní stránce webu (3 kusy; produkt mimo sklad se přeskočí a doplní z Editor's Picks)
     home: ["wcm-pig-tee", "tm-road-tee", "rbm-hearts-crew"],
-    picks: ["wcm-13-jersey", "mr-ticket-sticker", "tm-enamel-mug", "ls-notebook", "rbm-heart-beanie", "wcm-calm-white-3001"],
+    picks: ["ls-streams-crew-aop", "ls-spotlight-1717", "ls-lookback-m2480", "ls-unseen-4719", "ls-sunrise-5161", "ls-lights-pillow", "rbm-hearts-crew", "wcm-13-jersey", "mr-sunray-tote-ec8000", "tm-hats-bottle", "rbm-loops-socks", "wcm-classic-trucker-6006"],
+    // featured: první řady výpisu All Products při řazení Featured; zbytek se promíchá mezi interprety sám, světlé kusy a hrnky až na konec.
+    featured: [
+      "ls-streams-tee-aop", "ls-lightbox-4719", "ls-burn-3001", "ls-neon-heart-6400",
+      "ls-unseen-drawstring", "ls-mirror-teal-1717", "ls-guitarist-emb-cap-b682", "ls-layers-3501",
+      "rbm-vinyl-hoodie", "wcm-13-mess-tee-1717", "mr-sunray-6682", "tm-hat-zip-ls14003",
+      "ls-signal-m2580", "rbm-machine-tote", "wcm-trucker", "tm-stack-5082",
+      "ls-louder-1717", "wcm-pig-hoodie", "mr-signature-m2580", "rbm-redbox-tee",
+      "ls-layers-laptop", "tm-beanie", "wcm-w-gold-emb-zip-ls14003", "rbm-decibel-tee",
+      "ls-dream-orange-emb-beanie-nelson", "mr-sunray-orange-emb-cap-6245cm", "tm-pick-m2580", "rbm-level-beanie",
+    ],
     artists: {
       "red-box-records": { title: "Red Box Records", text: "The label's own pieces: the varsity bomber and every cover from 2025–2026 on one poster.", image: "assets/artists/red-box-music-hero.jpg" },
     },
@@ -270,9 +280,9 @@ window.MERCH_EDITORIAL = {
     "wcm-reallife-hoodie": {"published": true, "collections": ["real-life"], "print": {"front": "WCM logo on the chest", "back": "Real Life Shit album artwork"}, "music": {"release": "real-life-shit"}, "presentation": {"byColor": {"Black": {"gallery": ["mockup", "black-back"], "primary": "black-back", "hover": "mockup"}, "Charcoal Heather": {"gallery": ["mockup", "charcoal-heather-back"], "primary": "charcoal-heather-back", "hover": "mockup"}, "Vintage Black": {"gallery": ["mockup", "vintage-black-back"], "primary": "vintage-black-back", "hover": "mockup"}, "Carbon Grey": {"gallery": ["mockup", "carbon-grey-back"], "primary": "carbon-grey-back", "hover": "mockup"}}}, "media": {"black-back": {"src": "assets/merch/wcm-reallife-hoodie-black-model-back.webp", "color": "Black", "role": "back", "alt": "Back of the hoodie in Black", "w": 800, "h": 800}, "charcoal-heather-back": {"src": "assets/merch/wcm-reallife-hoodie-charcoal-heather-model-back.webp", "color": "Charcoal Heather", "role": "back", "alt": "Back of the hoodie in Charcoal Heather", "w": 800, "h": 800}, "vintage-black-back": {"src": "assets/merch/wcm-reallife-hoodie-vintage-black-back.webp", "color": "Vintage Black", "role": "back", "alt": "Back of the hoodie in Vintage Black", "w": 800, "h": 800}, "carbon-grey-back": {"src": "assets/merch/wcm-reallife-hoodie-carbon-grey-model-back.webp", "color": "Carbon Grey", "role": "back", "alt": "Back of the hoodie in Carbon Grey", "w": 800, "h": 800}}},
     "ls-connections-hoodie": {"published": true, "collections": ["connections"], "print": {"front": "Ludwig Smith wordmark", "back": "Connections album artwork"}, "music": {"release": "connections"}, "presentation": {"byColor": {"Black": {"gallery": ["mockup", "black-back"], "primary": "black-back", "hover": "mockup"}, "Navy Blazer": {"gallery": ["mockup", "navy-blazer-back"], "primary": "navy-blazer-back", "hover": "mockup"}, "Vintage Black": {"gallery": ["mockup", "vintage-black-back"], "primary": "vintage-black-back", "hover": "mockup"}}}, "media": {"black-back": {"src": "assets/merch/ls-connections-hoodie-black-model-back.webp", "color": "Black", "role": "back", "alt": "Back of the hoodie in Black", "w": 800, "h": 800}, "navy-blazer-back": {"src": "assets/merch/ls-connections-hoodie-navy-blazer-model-back.webp", "color": "Navy Blazer", "role": "back", "alt": "Back of the hoodie in Navy Blazer", "w": 800, "h": 800}, "vintage-black-back": {"src": "assets/merch/ls-connections-hoodie-vintage-black-back.webp", "color": "Vintage Black", "role": "back", "alt": "Back of the hoodie in Vintage Black", "w": 800, "h": 800}}},
     // ---- Ludwig Smith: Turn the Lights On (2026-12-30) ----
-    "ls-lightbox-4719": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
-    "ls-sunrise-5161": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "0OOkHFbY6w5C6eX8XftcqB"}},
-    "ls-lookback-m2480": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}, "print": {"back": "“DON'T LOOK BACK” in large white letters"}},
+    "ls-lightbox-4719": {"presentation": {"defaultColor": "Navy"}, "published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
+    "ls-sunrise-5161": {"presentation": {"defaultColor": "Cobalt"}, "published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "0OOkHFbY6w5C6eX8XftcqB"}},
+    "ls-lookback-m2480": {"presentation": {"defaultColor": "Cardinal"}, "published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}, "print": {"back": "“DON'T LOOK BACK” in large white letters"}},
     "ls-spotlight-1717": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
     "ls-lightbox-3001": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "6yep2lnsY5SKFrWIfMHU1Q"}},
     "ls-halo-5082": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on", "track": "34wANn61AAjx6ca3qX4PJn"}},
@@ -294,15 +304,17 @@ window.MERCH_EDITORIAL = {
     "ls-lights-sticker-sheet": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
     "ls-unseen-4719": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
     // Záda jsou v Printfulu zatím bez potisku (bílá): zveřejnit až po doplnění motivu na záda
+    "wcm-13-jersey": {"hideColour": true},
+    "wcm-13-jersey-y": {"hideColour": true},
     "ls-streams-crew-aop": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
     "ls-soft-1566": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "5lVIOBUQEAov9cReK8euB6"}, "print": {"back": "“SOFT HAPPINESS” above a sound wave that calms into a straight line"}},
     "ls-unseen-5082": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
-    "ls-mirror-teal-1717": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
+    "ls-mirror-teal-1717": {"presentation": {"defaultColor": "Mystic Blue"}, "published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
     "ls-mirror-navy-1717": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
-    "ls-burn-3001": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "18ZleWsvMHhIeaVEUiVxUL"}},
+    "ls-burn-3001": {"presentation": {"defaultColor": "Maroon"}, "published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "18ZleWsvMHhIeaVEUiVxUL"}},
     // Záda jsou v Printfulu zatím bez potisku (bílá): zveřejnit až po doplnění motivu na záda
     "ls-streams-tee-aop": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
-    "ls-layers-3501": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
+    "ls-layers-3501": {"presentation": {"defaultColor": "Navy"}, "published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
     "ls-missing-orange-6400": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "6n2ootCU8Bs9qoaUSW6oxb"}},
     "ls-missing-navy-6400": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "6n2ootCU8Bs9qoaUSW6oxb"}},
     "ls-unseen-polo-64800l": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
@@ -311,7 +323,7 @@ window.MERCH_EDITORIAL = {
     "ls-unseen-emb-cap-ccwc0": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
     "ls-dream-orange-emb-beanie-nelson": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1iDTGEJVqdQaZitC8oMtxS"}},
     "ls-dream-navy-emb-beanie-nelson": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1iDTGEJVqdQaZitC8oMtxS"}},
-    "ls-opens-tote-w101": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4ah5UMZo1GKKxGTm3pfmkS"}},
+    "ls-opens-tote-w101": {"presentation": {"defaultColor": "Burgundy"}, "published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4ah5UMZo1GKKxGTm3pfmkS"}},
     // Motiv nesahá až ke krajům (dole bílý pruh): zveřejnit až po roztažení motivu v Printfulu
     "ls-unseen-drawstring": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
     "ls-layers-laptop": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
