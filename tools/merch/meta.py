@@ -51,7 +51,8 @@ SLUGS = {
 }
 # Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM; přesné kopie tm-hats-bottle, 2× wcm-w-black-emb-cap-18-1248, wcm-classic-jersey-sols11939); přehled skladu je nehlásí jako nové
 IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627,
-          510949849, 510856972, 510856851, 510851216]
+          510949849, 510856972, 510856851, 510851216,
+          514428341]   # přesná kopie ls-burn-3001
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
  "wcm-glitch-chest-m2580",
@@ -143,6 +144,53 @@ M = {
  "ls-ymw-tee-y": ("ludwig-smith","kids","Tee","YOU ME WE Kids Tee","Kids' tee with the big YOU ME WE type."),
  "ls-afterglow-tee": ("ludwig-smith","unisex","Tee","Afterglow Window Tee","Black tee with the glowing window from Afterglow Is Gone."),
  "ls-lights-tee": ("ludwig-smith","unisex","Tee","Turn the Lights On Tee","White tee with the Turn the Lights On lightbox."),
+ # Ludwig Smith, kolekce Turn the Lights On (2026-12-30)
+ "ls-lightbox-4719": ("ludwig-smith","unisex","Hoodie","Lightbox Hoodie","Oversized heavyweight hoodie with the glowing Turn the Lights On lightbox across the chest."),
+ "ls-sunrise-5161": ("ludwig-smith","unisex","Hoodie","One More Sunrise Hoodie","Oversized hoodie with ONE MORE SUNRISE under a rising-sun line, fading from red to yellow."),
+ "ls-lookback-m2480": ("ludwig-smith","unisex","Sweatshirt","Don't Look Back Sweatshirt","Premium crewneck with DON'T LOOK BACK in large white letters on the back."),
+ "ls-spotlight-1717": ("ludwig-smith","unisex","Tee","Spotlight Tee","Garment-dyed heavyweight tee with a guitarist standing in a violet spotlight."),
+ "ls-lightbox-3001": ("ludwig-smith","unisex","Tee","Lightbox Tee","Soft jersey tee with the glowing Turn the Lights On lightbox on the chest."),
+ "ls-halo-5082": ("ludwig-smith","unisex","Tee","Halo Rising Tee","Oversized faded tee with a glowing halo and the words HALO RISING on the chest."),
+ "ls-louder-1717": ("ludwig-smith","unisex","Tee","Love Is Louder Tee","Garment-dyed heavyweight tee with LOVE IS LOUDER IN THE QUIET on a three-line lightbox."),
+ "ls-fusion-1717": ("ludwig-smith","unisex","Tee","Fusion Tee","Garment-dyed heavyweight tee with a small FUSION lightbox on the chest."),
+ "ls-fireworks-3001": ("ludwig-smith","unisex","Tee","Fireworks in My Blood Tee","Soft jersey tee with FIREWORKS IN MY BLOOD in white and red."),
+ "ls-shadows-3501": ("ludwig-smith","unisex","Tee","Dancing in the Shadows Long Sleeve Tee","Soft long sleeve tee with DANCING IN THE SHADOWS in white and violet."),
+ "ls-lights-polo-sols11362": ("ludwig-smith","unisex","Polo","Turn the Lights On Polo","Premium pique polo with a small Turn the Lights On lightbox on the left chest."),
+ "ls-neon-heart-6400": ("ludwig-smith","women","Tee","Neon Heart Women's Tee","Relaxed women's tee with NEON HEARTS inside a violet neon heart."),
+ "ls-neon-hearts-6400": ("ludwig-smith","women","Tee","Neon Hearts Women's Tee","Relaxed women's tee with NEON HEARTS in white and red letters."),
+ "ls-guitarist-emb-cap-b682": ("ludwig-smith","acc","Cap","Guitarist Embroidered Corduroy Cap","Corduroy cap with a guitarist in a spotlight embroidered in white, black and purple."),
+ "ls-lights-emb-cap-6245cm": ("ludwig-smith","acc","Cap","Turn the Lights On Embroidered Cap","Classic dad cap with the Turn the Lights On lightbox embroidered in white thread."),
+ "ls-downtempo-emb-beanie-nelson": ("ludwig-smith","acc","Beanie","Downtempo Embroidered Beanie","Organic ribbed beanie with DOWNTEMPO embroidered on the cuff in white thread."),
+ "ls-genres-tote-ec8000": ("ludwig-smith","acc","Bag","Four Genres Tote","Organic cotton tote bag with Downtempo, Trip-Hop, Acid Synth and Space Pop on a four-line lightbox."),
+ "ls-midnight-mug": ("ludwig-smith","acc","Mug","Coffee at Midnight Mug","Glossy black mug with a COFFEE AT MIDNIGHT lightbox."),
+ "ls-lights-pillow": ("ludwig-smith","acc","Pillow","Turn the Lights On Pillow","Two-sided pillow: the Turn the Lights On lightbox glowing on one side and switched off on the other."),
+ "ls-disco-airpods": ("ludwig-smith","acc","Case","Silent Disco AirPods Case","Rubber case for AirPods or AirPods Pro with a SILENT DISCO lightbox."),
+ "ls-lights-holo-sticker": ("ludwig-smith","acc","Sticker","Turn the Lights On Holographic Sticker","Holographic sticker with the Turn the Lights On lightbox that changes colour with the light."),
+ "ls-lights-sticker-sheet": ("ludwig-smith","acc","Sticker","Turn the Lights On Sticker Sheet","A sheet of stickers from the Turn the Lights On album: lightboxes, the neon heart, the halo and the guitarist."),
+ # Ludwig Smith, kolekce Into Unseen Worlds (2026-12-30)
+ "ls-unseen-4719": ("ludwig-smith","unisex","Hoodie","Into Unseen Worlds Hoodie","Oversized heavyweight hoodie with the streams of light from the Into Unseen Worlds cover and the original album lettering."),
+ "ls-streams-crew-aop": ("ludwig-smith","unisex","Sweatshirt","Light Streams All-Over Sweatshirt","Recycled sweatshirt covered front, back and sleeves with the streams of light from the Into Unseen Worlds cover."),
+ "ls-soft-1566": ("ludwig-smith","unisex","Sweatshirt","Soft Happiness Sweatshirt","Garment-dyed sweatshirt with SOFT HAPPINESS on the back and a sound wave that calms into a straight line."),
+ "ls-unseen-5082": ("ludwig-smith","unisex","Tee","Into Unseen Worlds Faded Tee","Oversized faded tee with the figure from the Into Unseen Worlds cover standing in front of the light."),
+ "ls-mirror-teal-1717": ("ludwig-smith","unisex","Tee","World Behind the Mirror Tee – Teal","Garment-dyed heavyweight tee with WORLD BEHIND THE MIRROR in white and its reflection breaking into teal lines."),
+ "ls-mirror-navy-1717": ("ludwig-smith","unisex","Tee","World Behind the Mirror Tee – Navy","Garment-dyed heavyweight tee with WORLD BEHIND THE MIRROR in white and its reflection breaking into navy lines."),
+ "ls-burn-3001": ("ludwig-smith","unisex","Tee","Let Me Burn Tee","Soft jersey tee with LET ME BURN glowing from red to yellow, cut by lines of heat."),
+ "ls-streams-tee-aop": ("ludwig-smith","unisex","Tee","Light Streams All-Over Tee","Crew neck tee covered front, back and sleeves with the streams of light from the Into Unseen Worlds cover."),
+ "ls-layers-3501": ("ludwig-smith","unisex","Tee","Into Hidden Layers Long Sleeve Tee","Soft long sleeve tee with INTO HIDDEN LAYERS in white and its outlines echoing in the colours of the album cover."),
+ "ls-missing-orange-6400": ("ludwig-smith","women","Tee","Nothing Missing Women's Tee – Orange","Relaxed women's tee with NOTHING MISSING in white, where one orange line stands in for the letter I."),
+ "ls-missing-navy-6400": ("ludwig-smith","women","Tee","Nothing Missing Women's Tee – Navy","Relaxed women's tee with NOTHING MISSING in white, where one navy line stands in for the letter I."),
+ "ls-unseen-polo-64800l": ("ludwig-smith","women","Polo","Into Unseen Worlds Women's Polo","Women's pique polo with INTO UNSEEN WORLDS printed small in blue on the left chest."),
+ "ls-unseen-white-emb-cap-6245cm": ("ludwig-smith","acc","Cap","Into Unseen Worlds Embroidered Cap – White","Classic dad cap with INTO UNSEEN WORLDS embroidered in white thread."),
+ "ls-unseen-navy-emb-cap-6245cm": ("ludwig-smith","acc","Cap","Into Unseen Worlds Embroidered Cap – Navy","Classic dad cap with INTO UNSEEN WORLDS embroidered in navy thread."),
+ "ls-unseen-emb-cap-ccwc0": ("ludwig-smith","acc","Cap","Into Unseen Worlds Embroidered Washed Cap","Washed cotton cap with INTO UNSEEN WORLDS embroidered in navy thread across two lines."),
+ "ls-dream-orange-emb-beanie-nelson": ("ludwig-smith","acc","Beanie","Dream Logic Embroidered Beanie – Orange","Organic ribbed beanie with DREAM LOGIC embroidered on the cuff, the second word upside down in orange thread."),
+ "ls-dream-navy-emb-beanie-nelson": ("ludwig-smith","acc","Beanie","Dream Logic Embroidered Beanie – Navy","Organic ribbed beanie with DREAM LOGIC embroidered on the cuff in navy and white thread, the second word upside down."),
+ "ls-opens-tote-w101": ("ludwig-smith","acc","Bag","Everything Opens Tote","Cotton tote bag with long handles and EVERYTHING OPENS, where the word opens wider with every line."),
+ "ls-unseen-drawstring": ("ludwig-smith","acc","Bag","Into Unseen Worlds Drawstring Bag","Drawstring bag with the full Into Unseen Worlds cover and album lettering."),
+ "ls-layers-laptop": ("ludwig-smith","acc","Sleeve","Into Hidden Layers Laptop Sleeve","Padded laptop sleeve with INTO HIDDEN LAYERS over the streams of light from the album cover."),
+ "ls-words-orange-mug": ("ludwig-smith","acc","Mug","Before Words Mug – Orange","White ceramic mug with a coloured inside, two orange quotation marks and BEFORE WORDS."),
+ "ls-words-blue-mug": ("ludwig-smith","acc","Mug","Before Words Mug – Blue","White ceramic mug with a coloured inside, two blue quotation marks and BEFORE WORDS."),
+ "ls-unseen-sticker-sheet": ("ludwig-smith","acc","Sticker","Into Unseen Worlds Sticker Sheet","A sheet of stickers from the Into Unseen Worlds album: the cover and the song titles."),
  "ls-connections-hoodie": ("ludwig-smith","unisex","Hoodie","Connections Hoodie","Black hoodie with the logo on the chest and Connections artwork on the back."),
  "ls-notebook": ("ludwig-smith","acc","Notebook","Write Small. Mean Big. Notebook","Spiral notebook with dotted pages for lyrics and ideas."),
  "ls-unseen-framed": ("ludwig-smith","acc","Poster","Into Unseen Worlds Framed Poster","Album art, 30×40 cm, in a black frame."),
@@ -283,6 +331,13 @@ M = {
 }
 # Barvy, které se na web nedávají (id produktu v Printfulu -> barvy): potisk v barvě látky, nebo barva patří jiné kopii téhož slugu.
 SKIP = {
+ 514429797: ["Athletic Heather"],     # ls-unseen-4719: bílý název alba na světle šedé zaniká
+ 514429573: ["Black", "True Navy", "Navy"],  # ls-mirror-navy-1717: tmavě modrý odraz na tmavé látce není vidět (tyto barvy má tyrkysová verze)
+ 514429673: ["Faded Eucalyptus"],     # ls-unseen-5082: bílý název alba na světlé látce zaniká
+ 514428047: ["Black"],              # ls-unseen-emb-cap-ccwc0: tmavě modrá nit na černé není vidět
+ 514425445: ["Heather Red", "Pink"],  # ls-neon-heart-6400: na červené zmizí HEARTS, na růžové NEON
+ 514424734: ["True Royal"],           # ls-shadows-3501: fialové SHADOWS na modré není vidět
+ 514424403: ["Cardinal"],             # ls-fireworks-3001: červené BLOOD na červené
  510943763: ["Forest Green"],
  510947497: ["White"],
  510931179: ["Forest Green"],
