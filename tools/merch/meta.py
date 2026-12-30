@@ -52,7 +52,8 @@ SLUGS = {
 # Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM; přesné kopie tm-hats-bottle, 2× wcm-w-black-emb-cap-18-1248, wcm-classic-jersey-sols11939); přehled skladu je nehlásí jako nové
 IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627,
           510949849, 510856972, 510856851, 510851216,
-          514428341]   # přesná kopie ls-burn-3001
+          514428341,   # přesná kopie ls-burn-3001 (smazaná)
+          514426975]   # starý vak s bílým pruhem, nahradil ho 514439625
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
  "wcm-glitch-chest-m2580",
@@ -169,13 +170,13 @@ M = {
  "ls-lights-sticker-sheet": ("ludwig-smith","acc","Sticker","Turn the Lights On Sticker Sheet","A sheet of stickers from the Turn the Lights On album: lightboxes, the neon heart, the halo and the guitarist."),
  # Ludwig Smith, kolekce Into Unseen Worlds (2026-12-30)
  "ls-unseen-4719": ("ludwig-smith","unisex","Hoodie","Into Unseen Worlds Hoodie","Oversized heavyweight hoodie with the streams of light from the Into Unseen Worlds cover and the original album lettering."),
- "ls-streams-crew-aop": ("ludwig-smith","unisex","Sweatshirt","Light Streams All-Over Sweatshirt","Recycled sweatshirt covered front, back and sleeves with the streams of light from the Into Unseen Worlds cover."),
+ "ls-streams-crew-aop": ("ludwig-smith","unisex","Sweatshirt","Light Streams All-Over Sweatshirt","Recycled sweatshirt with the streams of light from the Into Unseen Worlds cover across the front and sleeves, and a plain black back."),
  "ls-soft-1566": ("ludwig-smith","unisex","Sweatshirt","Soft Happiness Sweatshirt","Garment-dyed sweatshirt with SOFT HAPPINESS on the back and a sound wave that calms into a straight line."),
  "ls-unseen-5082": ("ludwig-smith","unisex","Tee","Into Unseen Worlds Faded Tee","Oversized faded tee with the figure from the Into Unseen Worlds cover standing in front of the light."),
  "ls-mirror-teal-1717": ("ludwig-smith","unisex","Tee","World Behind the Mirror Tee – Teal","Garment-dyed heavyweight tee with WORLD BEHIND THE MIRROR in white and its reflection breaking into teal lines."),
  "ls-mirror-navy-1717": ("ludwig-smith","unisex","Tee","World Behind the Mirror Tee – Navy","Garment-dyed heavyweight tee with WORLD BEHIND THE MIRROR in white and its reflection breaking into navy lines."),
  "ls-burn-3001": ("ludwig-smith","unisex","Tee","Let Me Burn Tee","Soft jersey tee with LET ME BURN glowing from red to yellow, cut by lines of heat."),
- "ls-streams-tee-aop": ("ludwig-smith","unisex","Tee","Light Streams All-Over Tee","Crew neck tee covered front, back and sleeves with the streams of light from the Into Unseen Worlds cover."),
+ "ls-streams-tee-aop": ("ludwig-smith","unisex","Tee","Light Streams All-Over Tee","Crew neck tee with the streams of light from the Into Unseen Worlds cover across the front and sleeves, and a plain black back."),
  "ls-layers-3501": ("ludwig-smith","unisex","Tee","Into Hidden Layers Long Sleeve Tee","Soft long sleeve tee with INTO HIDDEN LAYERS in white and its outlines echoing in the colours of the album cover."),
  "ls-missing-orange-6400": ("ludwig-smith","women","Tee","Nothing Missing Women's Tee – Orange","Relaxed women's tee with NOTHING MISSING in white, where one orange line stands in for the letter I."),
  "ls-missing-navy-6400": ("ludwig-smith","women","Tee","Nothing Missing Women's Tee – Navy","Relaxed women's tee with NOTHING MISSING in white, where one navy line stands in for the letter I."),

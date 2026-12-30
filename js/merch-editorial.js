@@ -8,6 +8,7 @@
 
    Pole (všechna volitelná):
      published      false = produkt se v katalogu nezobrazí (detail funguje jen s ?preview=1)
+     hideColour     true = neukazovat barvu (celoplošný potisk na bílé látce)
      replacedBy     slug nástupce: odkaz na tento (nezveřejněný) produkt otevře nástupce
      featured, sortOrder   zařazení do výběru a místní pořadí (zatím jen evidence, použije etapa 2)
      collections    ["magic-fragments"] – slug kolekce / alba
@@ -293,14 +294,14 @@ window.MERCH_EDITORIAL = {
     "ls-lights-sticker-sheet": {"published": true, "collections": ["turn-the-lights-on"], "music": {"release": "turn-the-lights-on"}},
     "ls-unseen-4719": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
     // Záda jsou v Printfulu zatím bez potisku (bílá): zveřejnit až po doplnění motivu na záda
-    "ls-streams-crew-aop": {"published": false, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
+    "ls-streams-crew-aop": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
     "ls-soft-1566": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "5lVIOBUQEAov9cReK8euB6"}, "print": {"back": "“SOFT HAPPINESS” above a sound wave that calms into a straight line"}},
     "ls-unseen-5082": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
     "ls-mirror-teal-1717": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
     "ls-mirror-navy-1717": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "2los43VEcpcBMH9AHaBGKh"}},
     "ls-burn-3001": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "18ZleWsvMHhIeaVEUiVxUL"}},
     // Záda jsou v Printfulu zatím bez potisku (bílá): zveřejnit až po doplnění motivu na záda
-    "ls-streams-tee-aop": {"published": false, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
+    "ls-streams-tee-aop": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds"}},
     "ls-layers-3501": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
     "ls-missing-orange-6400": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "6n2ootCU8Bs9qoaUSW6oxb"}},
     "ls-missing-navy-6400": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "6n2ootCU8Bs9qoaUSW6oxb"}},
@@ -312,7 +313,7 @@ window.MERCH_EDITORIAL = {
     "ls-dream-navy-emb-beanie-nelson": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1iDTGEJVqdQaZitC8oMtxS"}},
     "ls-opens-tote-w101": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4ah5UMZo1GKKxGTm3pfmkS"}},
     // Motiv nesahá až ke krajům (dole bílý pruh): zveřejnit až po roztažení motivu v Printfulu
-    "ls-unseen-drawstring": {"published": false, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
+    "ls-unseen-drawstring": {"hideColour": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1NavVpSRzTqqy3PX7iD8se"}},
     "ls-layers-laptop": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "1RT7se2Z8Tl6BH1SMA58Ig"}},
     "ls-words-orange-mug": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4tfiRHs0pvD9HxPctV1ehU"}},
     "ls-words-blue-mug": {"published": true, "collections": ["into-unseen-worlds"], "music": {"release": "into-unseen-worlds", "track": "4tfiRHs0pvD9HxPctV1ehU"}},
@@ -351,12 +352,12 @@ window.MERCH_EDITORIAL.prints = {
   "ls-lights-holo-sticker": { front: "The “TURN THE LIGHTS ON” lightbox on holographic vinyl" },
   "ls-lights-sticker-sheet": { front: "A sheet of stickers: lightboxes, the neon heart, the halo and the guitarist" },
   "ls-unseen-4719": { front: "The streams of light from the Into Unseen Worlds cover, with the album lettering" },
-  "ls-streams-crew-aop": { front: "The streams of light from the album cover, printed all over" },
+  "ls-streams-crew-aop": { front: "The streams of light from the album cover, across the front and sleeves", back: "Plain black" },
   "ls-unseen-5082": { front: "The figure from the album cover facing the light, with the album lettering" },
   "ls-mirror-teal-1717": { front: "“WORLD BEHIND THE MIRROR” with a teal reflection breaking into lines" },
   "ls-mirror-navy-1717": { front: "“WORLD BEHIND THE MIRROR” with a navy reflection breaking into lines" },
   "ls-burn-3001": { front: "“LET ME BURN” glowing from red to yellow" },
-  "ls-streams-tee-aop": { front: "The streams of light from the album cover, printed all over" },
+  "ls-streams-tee-aop": { front: "The streams of light from the album cover, across the front and sleeves", back: "Plain black" },
   "ls-layers-3501": { front: "“INTO HIDDEN LAYERS” with outlines echoing in the cover colours" },
   "ls-missing-orange-6400": { front: "“NOTHING MISSING” in white with an orange line in place of the I" },
   "ls-missing-navy-6400": { front: "“NOTHING MISSING” in white with a navy line in place of the I" },
