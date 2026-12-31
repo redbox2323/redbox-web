@@ -1,4 +1,4 @@
-import json, math, os, re, subprocess, io, tempfile
+import datetime, json, math, os, re, subprocess, io, tempfile
 from PIL import Image
 from meta import M, SLUGS, POSITIONED, SKIP
 from pfids import load_ids, save_ids
@@ -27,6 +27,9 @@ slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 os.makedirs(WEB + '/assets/merch', exist_ok=True)
 products, catalog, ids = [], {}, {}
 LIVE = {a[0]: a[1] for c in json.loads(open(WEB + '/worker/products.js', encoding='utf-8').read().split('export const PRODUCTS = ', 1)[1].rstrip().rstrip(';')).values() for a in c['v'].values()}
+# Den, kdy produkt přibyl na web (řazení Newest v obchodě): stávající si datum nechá, nový dostane dnešek (UTC)
+ADDED = {q['slug']: q.get('added') for q in json.loads(open(WEB + '/js/merch.js', encoding='utf-8').read().split('window.PRODUCTS = ', 1)[1].rstrip().rstrip(';'))}
+TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 for p in data.values():
     ext = p['external_id']
     m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])  # nové produkty: slug je na konci názvu (… #wcm-glitch-original-3001), external_id je hash
@@ -71,7 +74,7 @@ for p in data.values():
         v[col + '|' + sz] = [x['id'], cena, x['variant_id']]
     if not v: print('NA WEB NEJDE, žádná varianta nemá použitelnou cenu:', slug); ids[slug].remove(p['id']); continue
     merge(products, catalog, {'slug': slug, 'artist': art, 'aud': aud, 'kind': kind, 'title': title, 'description': desc,
-                     'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}}, v)
+                     'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}, 'added': ADDED.get(slug) or TODAY}, v)
 for q in products: q['sizes'].sort(key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 100)
 if ADD:  # ponech dosavadní produkty, nahraď jen ty se stejným slugem
     keep = [q for q in json.loads(open(WEB + '/js/merch.js', encoding='utf-8').read().split('window.PRODUCTS = ', 1)[1].rstrip().rstrip(';')) if q['slug'] not in catalog]
