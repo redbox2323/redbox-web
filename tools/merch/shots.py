@@ -47,6 +47,11 @@ SHOTS = {
  262: {'back': ('Default', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Front'), 'life': ("Women's Lifestyle", 'Front')},
  394: {'life': ('Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  403: {'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},
+ 653: {'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},
+ 755: {'back': ('Flat', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front'), 'life': (W2, 'Front'), 'fabric': ('Product details', 'Product details')},
+ 252: {'back': ('Flat', 'Back'), 'model': (W, 'Front'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front'), 'life': ("Women's Lifestyle", 'Front')},
+ 1638: {'back': ('Flat', 'Back')},
+ 1710: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front')},
 }
 # Odchylky: záběr, který by opakoval hlavní fotku, se nahradí jiným (None = vynechat)
 OVERRIDE = {
