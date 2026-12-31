@@ -69,7 +69,7 @@ SLUGS = {
  "6b365f3a44d527": "ls-letitbe-tote-ec8000",
  "6b365db6903502": "ls-ymw-pillow",
  "6b365dc8c564e2": "ls-ymw-mug",
- "6b365cda8ed141": "ls-ymw-pint-glass",
+ "6b366b4dc27784": "ls-ymw-pint-glass",
  "6b365d3e8f9ef7": "ls-ymw-sticker-sheet",
 }
 # Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM; přesné kopie tm-hats-bottle, 2× wcm-w-black-emb-cap-18-1248, wcm-classic-jersey-sols11939); přehled skladu je nehlásí jako nové
@@ -77,6 +77,7 @@ IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 5112
           510949849, 510856972, 510856851, 510851216,
           514428341,   # přesná kopie ls-burn-3001 (smazaná)
           514631852,   # druhá kopie ls-ymw-sticker-sheet (stejný aršík)
+         514631318,   # první kopie ls-ymw-pint-glass s cenou 19 €, na webu je 514647421
           514426975]   # starý vak s bílým pruhem, nahradil ho 514439625
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
