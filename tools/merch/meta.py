@@ -48,11 +48,36 @@ SLUGS = {
  "6b29192bd559d5": "rbm-db-polo-w",
  "6b29189a778014": "rbm-square-polo",
  "6b292f56d50e38": "rbm-vu-mug",   # nový návrh 21. 12. (511221525); kopie 511219627 (nízká cena) a 511203562 (logo z jedné strany) na web nejdou
+ # Ludwig Smith, kolekce You Me We (2026-12-31)
+ "6b36600315c237": "ls-ymw-art-4719",
+ "6b365f7f813668": "ls-ymw-mirror-5082",
+ "6b365f63320cf2": "ls-letitbe-1717",
+ "6b365eff5b7068": "ls-queen-black-6400",
+ "6b365f1b27a0a3": "ls-queen-white-6400",
+ "6b365ee062e3e1": "ls-youme-m2480",
+ "6b365e28b95c34": "ls-storm-5161",
+ "6b365e55923932": "ls-twohearts-3501",
+ "6b365e0ee18b43": "ls-play-3001",
+ "6b365fe3de2521": "ls-ymw-art-ls15000",
+ "6b365ead81b332": "ls-ymw-polo-64800l",
+ "6b365e8fadb638": "ls-ymw-art-cap-6245cm",
+ "6b365d03675027": "ls-ymw-emb-cap-6245cm",
+ "6b36601bca6158": "ls-ymw-art-cap-f5550",
+ "6b365ec82db987": "ls-ymw-emb-cap-ua",
+ "6b365fb0f1e435": "ls-ymw-mirror-emb-trucker-6606",
+ "6b365e78a415b5": "ls-ymw-emb-beanie-nelson",
+ "6b365f3a44d527": "ls-letitbe-tote-ec8000",
+ "6b365db6903502": "ls-ymw-pillow",
+ "6b365dc8c564e2": "ls-ymw-mug",
+ "6b366b4dc27784": "ls-ymw-pint-glass",
+ "6b365d3e8f9ef7": "ls-ymw-sticker-sheet",
 }
 # Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM; přesné kopie tm-hats-bottle, 2× wcm-w-black-emb-cap-18-1248, wcm-classic-jersey-sols11939); přehled skladu je nehlásí jako nové
 IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627,
           510949849, 510856972, 510856851, 510851216,
           514428341,   # přesná kopie ls-burn-3001 (smazaná)
+          514631852,   # druhá kopie ls-ymw-sticker-sheet (stejný aršík)
+         514631318,   # první kopie ls-ymw-pint-glass s cenou 19 €, na webu je 514647421
           514426975]   # starý vak s bílým pruhem, nahradil ho 514439625
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
@@ -168,6 +193,29 @@ M = {
  "ls-disco-airpods": ("ludwig-smith","acc","Case","Silent Disco AirPods Case","Rubber case for AirPods or AirPods Pro with a SILENT DISCO lightbox."),
  "ls-lights-holo-sticker": ("ludwig-smith","acc","Sticker","Turn the Lights On Holographic Sticker","Holographic sticker with the Turn the Lights On lightbox that changes colour with the light."),
  "ls-lights-sticker-sheet": ("ludwig-smith","acc","Sticker","Turn the Lights On Sticker Sheet","A sheet of stickers from the Turn the Lights On album: lightboxes, the neon heart, the halo and the guitarist."),
+ # Ludwig Smith, kolekce You Me We (2026-12-31)
+ "ls-ymw-art-4719": ("ludwig-smith","unisex","Hoodie","YOU ME WE Artwork Hoodie","Oversized heavyweight hoodie with YOU ME WE in tall stacked letters, filled with the pink and turquoise album artwork."),
+ "ls-ymw-mirror-5082": ("ludwig-smith","unisex","Tee","YOU ME WE Mirror Faded Tee","Oversized faded tee with YOU ME in white and WE as its upside-down reflection in turquoise."),
+ "ls-letitbe-1717": ("ludwig-smith","unisex","Tee","Let It Be Love Tee","Garment-dyed heavyweight tee with LET IT BE in white and LOVE fading from pink to turquoise."),
+ "ls-queen-black-6400": ("ludwig-smith","women","Tee","Queen of Diamonds Women's Tee – Black","Relaxed women's tee with QUEEN OF DIAMONDS in black and a small pink diamond over the letter I."),
+ "ls-queen-white-6400": ("ludwig-smith","women","Tee","Queen of Diamonds Women's Tee – White","Relaxed women's tee with QUEEN OF DIAMONDS in white and a small pink diamond over the letter I."),
+ "ls-youme-m2480": ("ludwig-smith","unisex","Sweatshirt","YOU ME / WE Sweatshirt","Premium sweatshirt with YOU ME in turquoise and pink on the chest and WE on the back."),
+ "ls-storm-5161": ("ludwig-smith","unisex","Hoodie","After the Storm Hoodie","Oversized hoodie with AFTER THE STORM in one quiet white line across the chest."),
+ "ls-twohearts-3501": ("ludwig-smith","unisex","Tee","Two Hearts Made of Love Long Sleeve Tee","Soft long sleeve tee with TWO HEARTS MADE OF LOVE in white."),
+ "ls-play-3001": ("ludwig-smith","unisex","Tee","It's Just a Play Called Love Tee","Soft cotton tee with IT'S JUST A PLAY CALLED LOVE in black, one word in pink."),
+ "ls-ymw-art-ls15000": ("ludwig-smith","unisex","Tee","YOU ME WE Artwork Tee","Cotton tee with YOU ME WE in tall stacked letters, filled with the pink and turquoise album artwork."),
+ "ls-ymw-polo-64800l": ("ludwig-smith","women","Polo","YOU ME WE Women's Polo","Women's pique polo with YOU ME WE printed small in pink, violet and blue on the left chest."),
+ "ls-ymw-art-cap-6245cm": ("ludwig-smith","acc","Cap","YOU ME WE Artwork Dad Cap","Classic dad cap with YOU ME WE in stacked letters, printed with the pink and turquoise album artwork."),
+ "ls-ymw-emb-cap-6245cm": ("ludwig-smith","acc","Cap","YMW Embroidered Dad Cap","Classic dad cap with YMW embroidered in blue thread, ending in a red full stop."),
+ "ls-ymw-art-cap-f5550": ("ludwig-smith","acc","Cap","YOU ME WE Artwork Baseball Cap","Six-panel baseball cap with YOU ME WE in stacked letters, printed with the pink and turquoise album artwork."),
+ "ls-ymw-emb-cap-ua": ("ludwig-smith","acc","Cap","YOU ME WE Embroidered Under Armour Cap","Under Armour dad cap with YOU ME WE embroidered in pink, violet and blue thread."),
+ "ls-ymw-mirror-emb-trucker-6606": ("ludwig-smith","acc","Cap","YOU ME WE Mirror Embroidered Trucker Cap","Retro trucker cap with YOU ME embroidered in white and WE as its upside-down reflection in blue."),
+ "ls-ymw-emb-beanie-nelson": ("ludwig-smith","acc","Beanie","YOU ME WE Embroidered Beanie","Organic ribbed beanie with YOU ME WE embroidered on the cuff in white and pink thread."),
+ "ls-letitbe-tote-ec8000": ("ludwig-smith","acc","Bag","Let It Be Love Tote","Organic cotton tote bag with LET IT BE in white and LOVE fading from pink to turquoise."),
+ "ls-ymw-pillow": ("ludwig-smith","acc","Pillow","YOU ME WE Pillow","Two-sided pillow with YOU ME WE in big letters over a pink, navy and turquoise gradient."),
+ "ls-ymw-mug": ("ludwig-smith","acc","Mug","YOU ME WE Mug","Glossy white mug with YOU ME WE in stacked letters in pink, violet and blue."),
+ "ls-ymw-pint-glass": ("ludwig-smith","acc","Glass","YOU ME WE Pint Glass","16 oz pint glass with YOU ME WE in stacked letters fading from turquoise to pink, and LUDWIG SMITH underneath."),
+ "ls-ymw-sticker-sheet": ("ludwig-smith","acc","Sticker","YOU ME WE Sticker Sheet","A sheet of stickers from the You Me We album: the type, the mirror and four song lines."),
  # Ludwig Smith, kolekce Into Unseen Worlds (2026-12-30)
  "ls-unseen-4719": ("ludwig-smith","unisex","Hoodie","Into Unseen Worlds Hoodie","Oversized heavyweight hoodie with the streams of light from the Into Unseen Worlds cover and the original album lettering."),
  "ls-streams-crew-aop": ("ludwig-smith","unisex","Sweatshirt","Light Streams All-Over Sweatshirt","Recycled sweatshirt with the streams of light from the Into Unseen Worlds cover across the front and sleeves, and a plain black back."),
@@ -332,6 +380,8 @@ M = {
 }
 # Barvy, které se na web nedávají (id produktu v Printfulu -> barvy): potisk v barvě látky, nebo barva patří jiné kopii téhož slugu.
 SKIP = {
+ 514633638: ["Red"],                  # ls-ymw-emb-cap-ua: růžové YOU na červené není vidět
+ 514635139: ["Royal Blue"],           # ls-ymw-art-cap-f5550: tmavě modrá část motivu na modré zaniká
  514429797: ["Athletic Heather"],     # ls-unseen-4719: bílý název alba na světle šedé zaniká
  514429573: ["Black", "True Navy", "Navy"],  # ls-mirror-navy-1717: tmavě modrý odraz na tmavé látce není vidět (tyto barvy má tyrkysová verze)
  514429673: ["Faded Eucalyptus"],     # ls-unseen-5082: bílý název alba na světlé látce zaniká

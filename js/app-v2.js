@@ -1270,7 +1270,7 @@
     const get = (id) => (id === "mockup" ? mock : media[id] && media[id].src && (!media[id].color || media[id].color === cn) ? { id, ...media[id] } : null);
     const auto = ((window.MERCH_MEDIA || {})[p.slug] || {})[cn];
     if (auto) {
-      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug", Polo: "polo", Tank: "tank top", Cap: "cap", Beanie: "beanie", Bag: "bag", Bottle: "bottle", Pillow: "pillow", Case: "case", Sleeve: "sleeve", Sticker: "sticker" }[p.kind] || "product";
+      const noun = { Tee: "tee", Hoodie: "hoodie", Sweatshirt: "sweatshirt", Jersey: "jersey", Bodysuit: "bodysuit", Mug: "mug", Polo: "polo", Tank: "tank top", Cap: "cap", Beanie: "beanie", Bag: "bag", Bottle: "bottle", Pillow: "pillow", Case: "case", Sleeve: "sleeve", Sticker: "sticker", Glass: "glass" }[p.kind] || "product";
       const ALT = { main: p.title, front: "Front of the " + noun, fabric: "Detail of the " + noun, back: "Back of the " + noun, detail: "Close-up of the print", model: "Worn by a model, front", "model-back": "Worn by a model, back", left: "The " + noun + " from the left", right: "The " + noun + " from the right", life: "The " + noun + " in use", life2: "The " + noun + " in use, another view" };
       ["main", ...SHOTS].forEach((k) => { if (auto[k]) media["auto-" + k] = { src: "assets/merch/" + auto[k], color: cn, role: k, alt: ALT[k] + (cn ? " in " + cn : "") + (k === "main" ? "" : ", " + p.title), w: 800, h: 800 }; });
     }
@@ -1301,7 +1301,7 @@
     ["tees", "T-Shirts", (p) => /^(Tee|Polo|Tank)$/.test(p.kind)], ["hoodies", "Hoodies", (p) => p.kind === "Hoodie"], ["sweatshirts", "Sweatshirts", (p) => p.kind === "Sweatshirt"],
     ["jackets", "Jackets", (p) => p.kind === "Jacket"], ["jerseys", "Jerseys", (p) => p.kind === "Jersey"], ["headwear", "Headwear", (p) => /^(Cap|Beanie)$/.test(p.kind)],
     ["accessories", "Accessories", (p) => /^(Bag|Sticker|Patch|Notebook|Socks|Case|Sleeve)$/.test(p.kind)], ["prints", "Art Prints", (p) => p.kind === "Poster"],
-    ["home", "Home", (p) => /^(Mug|Bottle|Pillow)$/.test(p.kind)], ["kids", "Kids", (p) => p.aud === "kids"],
+    ["home", "Home", (p) => /^(Mug|Bottle|Pillow|Glass)$/.test(p.kind)], ["kids", "Kids", (p) => p.aud === "kids"],
   ];
   // Střih ve filtru: unisex kusy patří k pánským i dámským, samostatná kategorie Unisex není
   const FITS = [["men", "Men"], ["women", "Women"], ["kids", "Kids"]];
@@ -1770,7 +1770,7 @@
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
-  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=17").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=19").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
   let pdpShip = null, pdpBack = false, pdpSwap = false; // pdpSwap = právě se jen mění barva potisku
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
   const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };

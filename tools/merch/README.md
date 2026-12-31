@@ -4,7 +4,7 @@
 2. Nové produkty doplň do `meta.py` (umělec, Unisex/Women/Kids/Accessories, typ, název, popis).
 3. `python3 build.py` stáhne obrázky do `assets/merch/` a vygeneruje `js/merch.js` + `worker/products.js`.
 
-Cena = náklad varianty v Printfulu bez DPH × 1,21 (DPH) × 1,30 (30 %), nahoru na 0,50 €, pro každou barvu a velikost zvlášť (`pricing.py`). Retail price z Printfulu se na web nekopíruje. Nové varianty nacení `build.py`, dosavadní ceny nemění. Kontrola: `prices.py` (jen vypíše rozdíly). Zápis: `prices.py --apply`, jen se souhlasem majitele, pak zvedni `?v=` u `js/merch.js`. Doprava se počítá zvlášť v košíku.
+Cena na webu = Retail price z Printfulu, pro každou barvu a velikost zvlášť, vyšší i nižší. Web nic nedopočítává. Minimum (náklad bez DPH × 1,21 × 1,30, `pricing.py`) je jen kontrola: co je pod ním, nahlas majiteli, ať cenu opraví v Printfulu; nová varianta pod minimem na web nejde. `build.py` přebírá ceny sám. Porovnání web × Printful: `prices.py`, kontrola minima: `--minimum`, převzetí: `--only … --apply`, pak zvedni `?v=` u `js/merch.js`. Doprava se počítá zvlášť v košíku.
 
 Produkty v Printfulu se stejným `#slugem` na konci názvu jsou na webu jeden produkt (`merge.py`, test `test_merge.py`). Barva se mezi nimi nesmí opakovat.
 

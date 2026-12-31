@@ -1,13 +1,14 @@
-# Kontrola cen na webu podle pravidla v pricing.py: každé variantě (barva + velikost) zjistí v Printfulu její náklad.
-#   python tools/merch/prices.py                  # jen vypíše rozdíly, nic nemění
-#   python tools/merch/prices.py --only slug1,slug2
-#   python tools/merch/prices.py --apply          # zapíše jen zvýšení cen, které jsou pod pravidlem (jen se souhlasem majitele)
-#   python tools/merch/prices.py --apply --lower  # zapíše i snížení cen, které jsou nad pravidlem
-# Potřebuje PRINTFUL_API_TOKEN. Nic neobjednává ani v Printfulu nemění. Celý web trvá i přes hodinu (limit Printfulu).
-# Retail price z Printfulu se na web nekopíruje.
+# Ceny na webu = Retail price z Printfulu (barva + velikost zvlášť). Skript je porovná a na pokyn převezme, nic nepočítá.
+#   python tools/merch/prices.py                              # jen vypíše rozdíly web × Printful, nic nemění
+#   python tools/merch/prices.py --only slug1,slug2           # jen vybrané produkty
+#   python tools/merch/prices.py --only slug1,slug2 --minimum # navíc u všech variant zkontroluje minimum (náklad × 1,21 × 1,30)
+#   python tools/merch/prices.py --only slug1,slug2 --apply   # převezme ceny z Printfulu, i nižší (jen se souhlasem majitele)
+# Před snížením se vždy ověří minimum. Cena pod minimem nebo neověřená se nepřevezme, na webu zůstane dosavadní a vypíše se.
+# Potřebuje PRINTFUL_API_TOKEN. Nic neobjednává ani v Printfulu nemění. Kontrola minima je pomalá (limit Printfulu).
 import json, os, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-from pricing import price
+from pfids import load_ids
+from pricing import problem
 
 WEB = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 HEAD = {'Authorization': 'Bearer ' + os.environ['PRINTFUL_API_TOKEN'], 'X-PF-Store-Id': '19230658', 'Content-Type': 'application/json'}
@@ -26,6 +27,18 @@ def cost(vid):
     raise RuntimeError('rate limited %d' % vid)
 
 
+def retail(pid):
+    """{sync_variant_id: (retail, měna)} jednoho produktu v Printfulu"""
+    for _ in range(60):
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request('https://api.printful.com/store/products/%d' % pid, headers=HEAD), timeout=60))['result']
+            return {v['id']: (float(v['retail_price'] or 0), v['currency']) for v in r['sync_variants']}
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500: raise
+            time.sleep(10)
+    raise RuntimeError('rate limited %d' % pid)
+
+
 def load(f, k):
     h, d = open(WEB + f, encoding='utf-8').read().split(k, 1)
     return h + k, json.loads(d.rstrip().rstrip(';'))
@@ -38,16 +51,23 @@ def save(f, h, d):
 def main():
     A = sys.argv
     only = set(A[A.index('--only') + 1].split(',')) if '--only' in A else None
+    if '--apply' in A and not only: sys.exit('--apply jen s --only, ať se omylem nezmění celý obchod')
     ph, cat = load('/worker/products.js', 'export const PRODUCTS = ')
     mh, web = load('/js/merch.js', 'window.PRODUCTS = ')
-    todo = [(s, k, a) for s, c in cat.items() if not only or s in only for k, a in c['v'].items()]
-    with ThreadPoolExecutor(5) as ex: costs = list(ex.map(lambda t: cost(t[2][0]), todo))
+    if only and only - set(cat): sys.exit('neznámé: ' + ', '.join(sorted(only - set(cat))))
+    pids = sorted({i for s, l in load_ids().items() if s in cat and (not only or s in only) for i in l})
+    pf = {}
+    with ThreadPoolExecutor(3) as ex:
+        for r in ex.map(retail, pids): pf.update(r)
+    todo = [(s, k, a, *pf.get(a[0], (0, 'EUR'))) for s, c in cat.items() if not only or s in only for k, a in c['v'].items()]
+    ask = [t for t in todo if '--minimum' in A or ('--apply' in A and 0 < t[3] < t[2][1])]
+    with ThreadPoolExecutor(5) as ex: costs = dict(zip((t[2][0] for t in ask), ex.map(lambda t: cost(t[2][0]), ask)))
     n = 0
-    for (s, k, a), c in zip(todo, costs):
-        if c is None: print('NEOVĚŘENO', s, k, 'web', a[1]); continue
-        if a[1] != price(c):
-            print(s, k, 'náklad', c, 'web', a[1], '->', price(c), 'POD PRAVIDLEM' if a[1] < price(c) else 'nad pravidlem')
-            if a[1] < price(c) or '--lower' in A: a[1] = price(c); n += 1
+    for s, k, a, r, cur in todo:
+        c = costs.get(a[0]); why = problem(r, cur, c)
+        if not why and a[0] in costs and c is None: why = 'minimum neověřeno (vyprodáno)' if r < a[1] else None
+        if why: print('NEPŘEVZATO', s, k, 'web', a[1], 'Printful', r, why); continue
+        if a[1] != r: print(s, k, 'web', a[1], '->', r, 'NIŽŠÍ' if r < a[1] else ''); a[1] = r; n += 1
     print(len(todo), 'variant,', n, 'ke změně')
     if '--apply' in A and n:
         for p in web: p['prices'] = {k: cat[p['slug']]['v'][k][1] for k in p['prices']}
