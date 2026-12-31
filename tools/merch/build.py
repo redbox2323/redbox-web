@@ -4,7 +4,7 @@ from meta import M, SLUGS, POSITIONED, SKIP
 from pfids import load_ids, save_ids
 from merge import merge
 from pricing import problem
-# Cena na webu = Retail price z Printfulu, nic se nedopočítává. Pod minimem (pricing.py): nová varianta se vynechá, varianta na webu si nechá dosavadní cenu; obojí se vypíše.
+# Cena na webu = Retail price z Printfulu, nic se nedopočítává. Varianta, která už na webu je dráž, si vyšší cenu nechá (snižuje jen prices.py --apply --lower). Pod minimem (pricing.py): nová varianta se vynechá, varianta na webu si nechá dosavadní cenu; obojí se vypíše.
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
 os.chdir(HERE)
@@ -52,6 +52,8 @@ for p in data.values():
             print('CENA:', slug, x['name'], x['retail'], why, '– na webu zůstává ' + str(LIVE[x['id']]) if x['id'] in LIVE else '– vynecháno')
             if x['id'] not in LIVE: continue
             cena = LIVE[x['id']]
+        elif LIVE.get(x['id'], 0) > cena:
+            print('CENA: na webu zůstává vyšší', slug, x['name'], LIVE[x['id']], 'Printful', cena); cena = LIVE[x['id']]
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:
             img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
