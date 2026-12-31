@@ -1,5 +1,6 @@
-# Stáhne z Printful API store produkty, varianty, mockupy a náklady (do CZ) -> data.json. Potřebuje PRINTFUL_API_TOKEN.
+# Stáhne z Printful API store produkty, varianty, mockupy a náklady (do CZ, 'cost_max' = dražší z CZ / USA) -> data.json. Potřebuje PRINTFUL_API_TOKEN.
 import json,subprocess,time,os
+from pricing import RECIPIENTS
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 H=['-H','Authorization: Bearer '+os.environ['PRINTFUL_API_TOKEN'],'-H','X-PF-Store-Id: 19230658']
 def get(u):
@@ -27,12 +28,14 @@ for p in lst:
     vs=[]
     for v in d['sync_variants']:
         for _ in range(4):  # občasná chyba API (result je text) -> zkusit znovu
-            c=post('https://api.printful.com/orders/estimate-costs',{"recipient":{"country_code":"CZ","zip":"11000","city":"Praha","address1":"Test 1"},"items":[{"sync_variant_id":v['id'],"quantity":1}]})
+            c=post('https://api.printful.com/orders/estimate-costs',{"recipient":RECIPIENTS[0],"items":[{"sync_variant_id":v['id'],"quantity":1}]})
             if isinstance(c.get('result'),dict): break
             print('retry',v['id'],str(c.get('result') or c.get('error'))[:120],flush=True); time.sleep(5)
         if not isinstance(c.get('result'),dict): c={'error':c.get('result') or c.get('error')}
+        u=post('https://api.printful.com/orders/estimate-costs',{"recipient":RECIPIENTS[1],"items":[{"sync_variant_id":v['id'],"quantity":1}]}).get('result')
+        cm=[float(x['costs']['subtotal']) for x in (c.get('result'),u) if isinstance(x,dict)]
         prev=[f['preview_url'] for f in v['files'] if f['type']=='preview']
-        vs.append({'id':v['id'],'variant_id':v['variant_id'],'retail':float(v['retail_price'] or 0),'currency':v.get('currency') or 'EUR','name':v['name'],'size':v.get('size'),'color':v.get('color'),'costs':c.get('result',{}).get('costs'),'err':c.get('error'),'preview':prev[0] if prev else None,'product':v.get('product')})
+        vs.append({'id':v['id'],'variant_id':v['variant_id'],'retail':float(v['retail_price'] or 0),'currency':v.get('currency') or 'EUR','name':v['name'],'size':v.get('size'),'color':v.get('color'),'costs':c.get('result',{}).get('costs'),'cost_max':max(cm) if cm else None,'err':c.get('error'),'preview':prev[0] if prev else None,'product':v.get('product')})
         time.sleep(0.4)
     out[str(p['id'])]={'id':p['id'],'external_id':p['external_id'],'name':p['name'],'thumb':d['sync_product']['thumbnail_url'],'variants':vs}
     json.dump(out,open(OUT,'w'))

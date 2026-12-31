@@ -20,8 +20,8 @@ MODEL = ("Women's", "Men's", "Women's 2", "Men's 2", "Women's Lifestyle", "Men's
 slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 MAINV1 = 'v1 main'
-PHOTO_SIZE = {83: '18″×18″', 601: 'iPhone 16 Pro'}
-BLEED = (84, 474, 601)   # potisk přes celou plochu přesahuje okraj: generátor v2 by ho zmenšil a nechal bílé okraje
+PHOTO_SIZE = {83: '18″×18″', 601: 'iPhone 16 Pro', 686: 'Samsung Galaxy S25 Ultra'}
+BLEED = (84, 474, 601, 686)   # potisk přes celou plochu přesahuje okraj: generátor v2 by ho zmenšil a nechal bílé okraje
 POST, SAVE, LAST = threading.Lock(), threading.Lock(), []
 
 
@@ -201,9 +201,9 @@ def prepare(p, slug):
         if (slug, pl['placement']) in ART:
             src, p2 = ART[slug, pl['placement']]; pos = p2 or pos
             art = next(f for f in api('/store/products/%d' % src)['result']['sync_variants'][0]['files'] if f['type'] != 'preview')
-        if pid == 1439: pos = [{'left': 0, 'top': 0, 'width': 3.5, 'height': 2.25}]   # soubor nášivky pokrývá celou plochu
+        if pid == 1439 and v0['size'].startswith('Rectangle 3.5'): pos = [{'left': 0, 'top': 0, 'width': 3.5, 'height': 2.25}]   # soubor nášivky pokrývá celou plochu
         o = pl['layers'][0]['layer_options']
-        area = next((g for g in groups if g['placement'] == pl['placement']), None)
+        area = next((g for g in groups if g['placement'] == pl['placement'] and any(not m.get('restricted_to_variants') or set(ids) & set(m['restricted_to_variants']) for m in g['mockup_styles'])), None)   # nášivka: každá velikost má svou plochu
         if area:   # zaokrouhlení v editoru: motiv o tisícinu palce přes plochu generátor odmítne
             pos = [{**x, 'width': x['width'] * k, 'height': x['height'] * k, 'top': max(0, min(x['top'], area['print_area_height'] - x['height'] * k - .001)), 'left': max(0, min(x['left'], area['print_area_width'] - x['width'] * k - .001))} for x in pos for k in [min(1, area['print_area_height'] / x['height'], area['print_area_width'] / x['width'])]]
         return [{'type': 'file', 'url': art['preview_url'], 'position': x, **({'layer_options': o} if o else {})} for x in pos]

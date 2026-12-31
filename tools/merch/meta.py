@@ -71,6 +71,28 @@ SLUGS = {
  "6b365dc8c564e2": "ls-ymw-mug",
  "6b366b4dc27784": "ls-ymw-pint-glass",
  "6b365d59702f62": "ls-ymw-sticker-sheet",
+ # Ludwig Smith, kolekce Afterglow Is Gone (2026-12-31)
+ "6b36a67863f993": "ls-glow-art-4719",
+ "6b36a65d6c4e67": "ls-glow-white-5082",
+ "6b36a609b340e4": "ls-glow-green-5082",
+ "6b36a643d47331": "ls-glow-m2580",
+ "6b36a5a695cfe7": "ls-fine-white-1717",
+ "6b36a5803f1585": "ls-fine-black-1717",
+ "6b36a5ec0f2a45": "ls-fine-m2580",
+ "6b36a5362b71a1": "ls-smalltalk-white-6400",
+ "6b36a520f19759": "ls-smalltalk-black-6400",
+ "6b36a55439a8c8": "ls-smalltalk-m2580",
+ "6b36a500a2e964": "ls-empty-1566",
+ "6b36a39bb8be89": "ls-window-m2580",
+ "6b36a3d23f87f6": "ls-window-3001",
+ "6b36a424eac365": "ls-glow-cover-1717",
+ "6b36a4cc7228c5": "ls-window-polo-64800l",
+ "6b36a45aa75914": "ls-stayleave-emb-cap-6245cm",
+ "6b36a478a84df2": "ls-stayleave-cap-f5550",
+ "6b36a43da39c57": "ls-signal-emb-beanie-nelson",
+ "6b36a49e4b2f77": "ls-window-emb-beanie-82404",
+ "6b36a3fc12acb8": "ls-nothingtosay-tote-w101",
+ "6b36a3e8e19bb1": "ls-window-emb-patch-velcro",
  # Ludwig Smith, kolekce Connections (2026-12-31)
  "6b368b3c282d83": "ls-conn-art-4719",
  "6b368b242fc124": "ls-conn-faded-5082",
@@ -91,6 +113,7 @@ SLUGS = {
  "6b36892e646d62": "ls-nothing-orange-mug",
  "6b36891c856925": "ls-nothing-blue-mug",
  "6b3688d19213d4": "ls-callme-iphone",
+ "6b36a3165dbe15": "ls-callme-samsung",
  "6b3688b98b2648": "ls-before-notebook",
  "6b3688a38e3926": "ls-yourside-1717",
  "6b3688768275e7": "ls-conn-socks",
@@ -101,6 +124,7 @@ IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 5112
           514428341,   # přesná kopie ls-burn-3001 (smazaná)
           514631757,   # kopie ls-ymw-sticker-sheet s cenou 12 €, na webu je 514631852
          514631318,   # první kopie ls-ymw-pint-glass s cenou 19 €, na webu je 514647421
+          514681713,   # první kryt ls-callme-samsung s bílým pruhem po stranách, na webu je 514722809
           514426975]   # starý vak s bílým pruhem, nahradil ho 514439625
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
@@ -216,6 +240,28 @@ M = {
  "ls-disco-airpods": ("ludwig-smith","acc","Case","Silent Disco AirPods Case","Rubber case for AirPods or AirPods Pro with a SILENT DISCO lightbox."),
  "ls-lights-holo-sticker": ("ludwig-smith","acc","Sticker","Turn the Lights On Holographic Sticker","Holographic sticker with the Turn the Lights On lightbox that changes colour with the light."),
  "ls-lights-sticker-sheet": ("ludwig-smith","acc","Sticker","Turn the Lights On Sticker Sheet","A sheet of stickers from the Turn the Lights On album: lightboxes, the neon heart, the halo and the guitarist."),
+ # Ludwig Smith, kolekce Afterglow Is Gone (2026-12-31)
+ "ls-glow-art-4719": ("ludwig-smith","unisex","Hoodie","Afterglow Window Hoodie","Oversized heavyweight hoodie with the glowing green window from the Afterglow Is Gone cover."),
+ "ls-glow-white-5082": ("ludwig-smith","unisex","Tee","Afterglow Is Gone Faded Tee – White","Oversized faded tee with AFTERGLOW IS GONE in white."),
+ "ls-glow-green-5082": ("ludwig-smith","unisex","Tee","Afterglow Is Gone Faded Tee – Green","Oversized faded tee with AFTERGLOW in green and IS GONE in black."),
+ "ls-glow-m2580": ("ludwig-smith","unisex","Hoodie","Afterglow Is Gone Hoodie","Premium pullover hoodie with AFTERGLOW IS GONE in white."),
+ "ls-fine-white-1717": ("ludwig-smith","unisex","Tee","Everyone's Fine Tee – White","Garment-dyed heavyweight tee with EVERYONE'S FINE five times in white and EXCEPT FOR ME in green."),
+ "ls-fine-black-1717": ("ludwig-smith","unisex","Tee","Everyone's Fine Tee – Black","Garment-dyed heavyweight tee with EVERYONE'S FINE five times and EXCEPT FOR ME in bold, all in black."),
+ "ls-fine-m2580": ("ludwig-smith","unisex","Hoodie","Everyone's Fine Hoodie","Premium pullover hoodie with EVERYONE'S FINE five times in white and EXCEPT FOR ME in green."),
+ "ls-smalltalk-white-6400": ("ludwig-smith","women","Tee","Small Talk Kills Me Women's Tee – White","Relaxed women's tee with SMALL TALK in small white letters and KILLS ME in bold green."),
+ "ls-smalltalk-black-6400": ("ludwig-smith","women","Tee","Small Talk Kills Me Women's Tee – Black","Relaxed women's tee with SMALL TALK in small black letters and KILLS ME in bold green."),
+ "ls-smalltalk-m2580": ("ludwig-smith","unisex","Hoodie","Small Talk Kills Me Hoodie","Premium pullover hoodie with SMALL TALK in small white letters and KILLS ME in bold green."),
+ "ls-empty-1566": ("ludwig-smith","unisex","Sweatshirt","Perfectly Empty Sweatshirt","Garment-dyed sweatshirt with a small green window on the chest and PERFECTLY EMPTY under a large window on the back."),
+ "ls-window-m2580": ("ludwig-smith","unisex","Hoodie","Window Hoodie","Premium pullover hoodie with the outline of the Afterglow Is Gone window in white."),
+ "ls-window-3001": ("ludwig-smith","unisex","Tee","Window Tee","Soft cotton tee with a large outline of the Afterglow Is Gone window in white."),
+ "ls-glow-cover-1717": ("ludwig-smith","unisex","Tee","Afterglow Is Gone Cover Tee","Garment-dyed heavyweight tee with the full Afterglow Is Gone album cover on the chest."),
+ "ls-window-polo-64800l": ("ludwig-smith","women","Polo","Window Women's Polo","Women's pique polo with a small green window printed on the left chest."),
+ "ls-stayleave-emb-cap-6245cm": ("ludwig-smith","acc","Cap","Stay / Leave Embroidered Dad Cap","Classic dad cap with STAY / LEAVE embroidered in black and green thread."),
+ "ls-stayleave-cap-f5550": ("ludwig-smith","acc","Cap","Stay / Leave Baseball Cap","Six-panel baseball cap with STAY / LEAVE printed in white and green."),
+ "ls-signal-emb-beanie-nelson": ("ludwig-smith","acc","Beanie","Signal Lost Embroidered Beanie","Organic ribbed beanie with SIGNAL LOST embroidered on the cuff, the letters getting smaller as the signal fades."),
+ "ls-window-emb-beanie-82404": ("ludwig-smith","acc","Beanie","Window Embroidered Cuffed Beanie","Cuffed knit beanie with the Afterglow Is Gone window embroidered in green thread."),
+ "ls-nothingtosay-tote-w101": ("ludwig-smith","acc","Bag","Nothing to Say Tote","Cotton tote bag with NOTHING TO SAY, NOT TODAY inside the green album window."),
+ "ls-window-emb-patch-velcro": ("ludwig-smith","acc","Patch","Window Tactical Patch","Embroidered hook-and-loop patch with the Afterglow Is Gone window in green thread, 7.6 × 7.6 cm."),
  # Ludwig Smith, kolekce Connections (2026-12-31)
  "ls-conn-art-4719": ("ludwig-smith","unisex","Hoodie","Connections Artwork Hoodie","Oversized heavyweight hoodie with the couple from the Connections cover glowing in orange and blue, and the album lettering underneath."),
  "ls-conn-faded-5082": ("ludwig-smith","unisex","Tee","Connections Faded Tee","Oversized faded tee with LUDWIG SMITH and the CONNECTIONS lettering in a turquoise, yellow and violet gradient."),
@@ -236,6 +282,7 @@ M = {
  "ls-nothing-orange-mug": ("ludwig-smith","acc","Mug","Doing Nothing Next to You Mug – Orange","White ceramic mug with a coloured inside, DOING NOTHING in orange and NEXT TO YOU in navy."),
  "ls-nothing-blue-mug": ("ludwig-smith","acc","Mug","Doing Nothing Next to You Mug – Blue","White ceramic mug with a coloured inside, DOING NOTHING in blue and NEXT TO YOU in navy."),
  "ls-callme-iphone": ("ludwig-smith","acc","Case","Call Me When You Get Home iPhone Case","Glossy tough case for iPhone with CALL ME WHEN YOU GET HOME over the coloured circles of the Connections album."),
+ "ls-callme-samsung": ("ludwig-smith","acc","Case","Call Me When You Get Home Samsung Case","Glossy tough case for Samsung Galaxy with CALL ME WHEN YOU GET HOME over the coloured circles of the Connections album."),
  "ls-before-notebook": ("ludwig-smith","acc","Notebook","Before You Say It Notebook","Spiral notebook with dotted pages and BEFORE YOU SAY IT over the coloured circles of the Connections album."),
  "ls-yourside-1717": ("ludwig-smith","unisex","Tee","Your Side of Town Tee","Garment-dyed heavyweight tee with a blue and orange skyline joined by one line, and YOUR SIDE OF TOWN in white."),
  "ls-conn-socks": ("ludwig-smith","acc","Socks","Connections Socks","Socks with black feet and the coloured circles of the Connections album on the leg."),
@@ -426,6 +473,10 @@ M = {
 }
 # Barvy, které se na web nedávají (id produktu v Printfulu -> barvy): potisk v barvě látky, nebo barva patří jiné kopii téhož slugu.
 SKIP = {
+ 514728410: ["Denim"],   # ls-fine-white-1717: zelené EXCEPT FOR ME na šedomodré látce zaniká
+ 514729155: ["Maroon", "Purple"],   # ls-fine-m2580: zelené EXCEPT FOR ME na vínové a fialové zaniká
+ 514725706: ["Dark Wildland Camo"],   # ls-stayleave-cap-f5550: lomítko a část písmen v maskáči zaniká
+ 514724526: ["Bottle Green"],        # ls-nothingtosay-tote-w101: zelené NOT TODAY na zelené není vidět
  514682171: ["Graphite", "Navy"],      # ls-overthink-1717: tmavě modré OVER na tmavé látce není vidět
  514684897: ["Faded Bone", "Faded White"],  # ls-conn-faded-5082: jméno a světlá část názvu na světlé látce zanikají
  514633638: ["Red"],                  # ls-ymw-emb-cap-ua: růžové YOU na červené není vidět

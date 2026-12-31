@@ -1,5 +1,8 @@
 # Pravidlo cen merche (majitel 31. 12. 2026): cena na webu = Retail price z Printfulu, u každé varianty (barva + velikost) zvlášť.
 # Web si cenu nikdy nepočítá. Minimum slouží jen ke kontrole: náklad Printfulu bez DPH × 1,21 (DPH) × 1,30 (30 %).
+# Náklad = dražší ze dvou: doručení do ČR (výroba v EU) a do USA (majitel 31. 12. 2026). Marže 30–40 % je v pořádku.
+RECIPIENTS = ({'country_code': 'CZ', 'zip': '11000', 'city': 'Praha', 'address1': 'Test 1'},
+              {'country_code': 'US', 'state_code': 'CA', 'zip': '90001', 'city': 'Los Angeles', 'address1': 'Test 1'})
 from decimal import Decimal, ROUND_CEILING
 
 

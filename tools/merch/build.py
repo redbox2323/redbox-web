@@ -50,7 +50,7 @@ for p in data.values():
     for x in p['variants']:
         if (x['color'] or '') in SKIP.get(p['id'], ()): continue
         if not x['costs']: print('BEZ CENY (do CZ se nedoručuje), vynecháno:', x['name']); continue
-        cena, why = x['retail'], problem(x['retail'], x.get('currency', 'EUR'), x['costs']['subtotal'])
+        cena, why = x['retail'], problem(x['retail'], x.get('currency', 'EUR'), x.get('cost_max') or x['costs']['subtotal'])
         if why:
             print('CENA:', slug, x['name'], x['retail'], why, '– na webu zůstává ' + str(LIVE[x['id']]) if x['id'] in LIVE else '– vynecháno')
             if x['id'] not in LIVE: continue
