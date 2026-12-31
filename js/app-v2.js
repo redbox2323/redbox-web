@@ -1769,7 +1769,7 @@
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
-  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=20").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=21").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
   let pdpShip = null, pdpBack = false, pdpSwap = false; // pdpSwap = právě se jen mění barva potisku
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
   const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };

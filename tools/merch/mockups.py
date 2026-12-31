@@ -20,8 +20,8 @@ MODEL = ("Women's", "Men's", "Women's 2", "Men's 2", "Women's Lifestyle", "Men's
 slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 MAINV1 = 'v1 main'
-PHOTO_SIZE = {83: '18″×18″', 601: 'iPhone 16 Pro'}
-BLEED = (84, 474, 601)   # potisk přes celou plochu přesahuje okraj: generátor v2 by ho zmenšil a nechal bílé okraje
+PHOTO_SIZE = {83: '18″×18″', 601: 'iPhone 16 Pro', 686: 'Samsung Galaxy S25 Ultra'}
+BLEED = (84, 474, 601, 686)   # potisk přes celou plochu přesahuje okraj: generátor v2 by ho zmenšil a nechal bílé okraje
 POST, SAVE, LAST = threading.Lock(), threading.Lock(), []
 
 

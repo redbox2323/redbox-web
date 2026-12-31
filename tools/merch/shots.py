@@ -47,6 +47,7 @@ SHOTS = {
  262: {'back': ('Default', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Front'), 'life': ("Women's Lifestyle", 'Front')},
  84: {'left': ('Flat', 'Front'), 'model': ('Multi-product', 'Front'), 'right': ('On Hanger', 'Front'), 'life': ('Lifestyle 2', 'Mockup'), 'life2': ('Flat Lifestyle', 'Mockup')},
  474: {'left': ('Lifestyle 2', 'Front'), 'right': ('Lifestyle 4', 'Front'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 3', 'Front'), 'fabric': ('Product details', 'Product detail 2')},
+ 686: {'right': ('Flat', 'Front'), 'left': ('Lifestyle 2', 'Front'), 'model': ('Lifestyle 5', 'Front'), 'life': ('Lifestyle 8', 'Front'), 'life2': ('Lifestyle 3', 'Front')},
  601: {'right': ('Lifestyle', 'Right'), 'left': ('Lifestyle 2', 'Front'), 'model': ('Lifestyle 3', 'Front'), 'life': ('Lifestyle 4', 'Front'), 'life2': ('Lifestyle 5', 'Front')},
  394: {'life': ('Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  403: {'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},

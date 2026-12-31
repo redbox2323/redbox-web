@@ -91,6 +91,7 @@ SLUGS = {
  "6b36892e646d62": "ls-nothing-orange-mug",
  "6b36891c856925": "ls-nothing-blue-mug",
  "6b3688d19213d4": "ls-callme-iphone",
+ "6b36a3165dbe15": "ls-callme-samsung",
  "6b3688b98b2648": "ls-before-notebook",
  "6b3688a38e3926": "ls-yourside-1717",
  "6b3688768275e7": "ls-conn-socks",
@@ -101,6 +102,7 @@ IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 5112
           514428341,   # přesná kopie ls-burn-3001 (smazaná)
           514631757,   # kopie ls-ymw-sticker-sheet s cenou 12 €, na webu je 514631852
          514631318,   # první kopie ls-ymw-pint-glass s cenou 19 €, na webu je 514647421
+          514681713,   # první kryt ls-callme-samsung s bílým pruhem po stranách, na webu je 514722809
           514426975]   # starý vak s bílým pruhem, nahradil ho 514439625
 # Mikiny založené přes API: náhled ze Sync API nezná polohu loga, hlavní fotka je mockup se správnou polohou (build.py ji nepřepíše)
 POSITIONED = {
@@ -236,6 +238,7 @@ M = {
  "ls-nothing-orange-mug": ("ludwig-smith","acc","Mug","Doing Nothing Next to You Mug – Orange","White ceramic mug with a coloured inside, DOING NOTHING in orange and NEXT TO YOU in navy."),
  "ls-nothing-blue-mug": ("ludwig-smith","acc","Mug","Doing Nothing Next to You Mug – Blue","White ceramic mug with a coloured inside, DOING NOTHING in blue and NEXT TO YOU in navy."),
  "ls-callme-iphone": ("ludwig-smith","acc","Case","Call Me When You Get Home iPhone Case","Glossy tough case for iPhone with CALL ME WHEN YOU GET HOME over the coloured circles of the Connections album."),
+ "ls-callme-samsung": ("ludwig-smith","acc","Case","Call Me When You Get Home Samsung Case","Glossy tough case for Samsung Galaxy with CALL ME WHEN YOU GET HOME over the coloured circles of the Connections album."),
  "ls-before-notebook": ("ludwig-smith","acc","Notebook","Before You Say It Notebook","Spiral notebook with dotted pages and BEFORE YOU SAY IT over the coloured circles of the Connections album."),
  "ls-yourside-1717": ("ludwig-smith","unisex","Tee","Your Side of Town Tee","Garment-dyed heavyweight tee with a blue and orange skyline joined by one line, and YOUR SIDE OF TOWN in white."),
  "ls-conn-socks": ("ludwig-smith","acc","Socks","Connections Socks","Socks with black feet and the coloured circles of the Connections album on the leg."),
