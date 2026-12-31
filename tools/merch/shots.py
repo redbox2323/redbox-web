@@ -24,6 +24,7 @@ SHOTS = {
  713: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Back'), 'left': (W, 'Left'), 'right': ('Ghost', 'Right'), 'life': ("Women's Lifestyle", 'Front')},
  1686: {'back': ('Flat', 'Back'), 'left': ('Flat', 'Left Front'), 'right': ('Flat', 'Right Front')},
  1678: {},
+ 1677: {},
  1439: {'back': ('Flat', 'Back')},
  340: {'back': ('Ghost', 'Back'), 'model': (M, 'Front'), 'model-back': (M, 'Back'), 'left': (M, 'Left'), 'right': ("Men's 3", 'Right Front'), 'life': ("Men's Lifestyle", 'Front')},
  294: {'back': ('Ghost', 'Back'), 'model': (M, 'Front'), 'model-back': (M, 'Back'), 'left': (M, 'Left Front'), 'right': (M, 'Right Front'), 'life': ("Men's Lifestyle", 'Front')},
