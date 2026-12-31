@@ -9,23 +9,28 @@
 import json, os, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from pfids import load_ids
-from pricing import problem
+from pricing import RECIPIENTS, problem
 
 WEB = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 HEAD = {'Authorization': 'Bearer ' + os.environ['PRINTFUL_API_TOKEN'], 'X-PF-Store-Id': '19230658', 'Content-Type': 'application/json'}
 
 
-def cost(vid):
-    """náklad varianty bez DPH a dopravy; None = Printful ho teď nespočítá (vyprodáno)"""
-    body = json.dumps({'recipient': {'country_code': 'CZ', 'zip': '11000', 'city': 'Praha', 'address1': 'Test 1'}, 'items': [{'sync_variant_id': vid, 'quantity': 1}]}).encode()
+def cost_to(vid, recipient):
+    body = json.dumps({'recipient': recipient, 'items': [{'sync_variant_id': vid, 'quantity': 1}]}).encode()
     for _ in range(60):
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request('https://api.printful.com/orders/estimate-costs', data=body, headers=HEAD), timeout=60))['result']['costs']['subtotal']
+            return float(json.load(urllib.request.urlopen(urllib.request.Request('https://api.printful.com/orders/estimate-costs', data=body, headers=HEAD), timeout=60))['result']['costs']['subtotal'])
         except urllib.error.HTTPError as e:
             if e.code == 400: return None
             if e.code != 429 and e.code < 500: raise
             time.sleep(10)
     raise RuntimeError('rate limited %d' % vid)
+
+
+def cost(vid):
+    """dražší z nákladů EU / USA bez DPH a dopravy; None = Printful ho teď nespočítá (vyprodáno)"""
+    c = [x for x in (cost_to(vid, r) for r in RECIPIENTS) if x]
+    return max(c) if c else None
 
 
 def retail(pid):
