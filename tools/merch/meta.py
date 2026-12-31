@@ -71,6 +71,29 @@ SLUGS = {
  "6b365dc8c564e2": "ls-ymw-mug",
  "6b366b4dc27784": "ls-ymw-pint-glass",
  "6b365d59702f62": "ls-ymw-sticker-sheet",
+ # Ludwig Smith, kolekce Connections (2026-12-31)
+ "6b368b3c282d83": "ls-conn-art-4719",
+ "6b368b242fc124": "ls-conn-faded-5082",
+ "6b368b0dc46b63": "ls-sametime-1717",
+ "6b368aef54b207": "ls-knew-orange-6400",
+ "6b368ac07f8bb4": "ls-knew-black-6400",
+ "6b368a87a82268": "ls-twopeople-1566",
+ "6b368a627a9ea8": "ls-connline-1566",
+ "6b368a47b7b915": "ls-connline-polo-64800l",
+ "6b368a276325b6": "ls-profiles-emb-cap-6245cm",
+ "6b368a0963e5a2": "ls-connline-cap-6245cm",
+ "6b3689e32e0957": "ls-easy-emb-beanie-nelson",
+ "6b3689caaae632": "ls-onestop-3501",
+ "6b3689b489eb61": "ls-conn-cover-1717",
+ "6b368995845eb2": "ls-allthistime-tote",
+ "6b368976be5409": "ls-profiles-3001",
+ "6b368950879085": "ls-overthink-1717",
+ "6b36892e646d62": "ls-nothing-orange-mug",
+ "6b36891c856925": "ls-nothing-blue-mug",
+ "6b3688d19213d4": "ls-callme-iphone",
+ "6b3688b98b2648": "ls-before-notebook",
+ "6b3688a38e3926": "ls-yourside-1717",
+ "6b3688768275e7": "ls-conn-socks",
 }
 # Produkty v Printfulu, které na web schválně nejdou (zdvojené kopie RBM; přesné kopie tm-hats-bottle, 2× wcm-w-black-emb-cap-18-1248, wcm-classic-jersey-sols11939); přehled skladu je nehlásí jako nové
 IGNORE = [511182841, 511198907, 511202571, 511203384, 511203470, 511203562, 511219627,
@@ -193,6 +216,29 @@ M = {
  "ls-disco-airpods": ("ludwig-smith","acc","Case","Silent Disco AirPods Case","Rubber case for AirPods or AirPods Pro with a SILENT DISCO lightbox."),
  "ls-lights-holo-sticker": ("ludwig-smith","acc","Sticker","Turn the Lights On Holographic Sticker","Holographic sticker with the Turn the Lights On lightbox that changes colour with the light."),
  "ls-lights-sticker-sheet": ("ludwig-smith","acc","Sticker","Turn the Lights On Sticker Sheet","A sheet of stickers from the Turn the Lights On album: lightboxes, the neon heart, the halo and the guitarist."),
+ # Ludwig Smith, kolekce Connections (2026-12-31)
+ "ls-conn-art-4719": ("ludwig-smith","unisex","Hoodie","Connections Artwork Hoodie","Oversized heavyweight hoodie with the couple from the Connections cover glowing in orange and blue, and the album lettering underneath."),
+ "ls-conn-faded-5082": ("ludwig-smith","unisex","Tee","Connections Faded Tee","Oversized faded tee with LUDWIG SMITH and the CONNECTIONS lettering in a turquoise, yellow and violet gradient."),
+ "ls-sametime-1717": ("ludwig-smith","unisex","Tee","Same Time Tee","Garment-dyed heavyweight tee with SAME TIME in widely spaced letters fading from blue to orange and violet."),
+ "ls-knew-orange-6400": ("ludwig-smith","women","Tee","I Already Knew Women's Tee – Orange","Relaxed women's tee with BEFORE YOU SAY IT in small white letters and I ALREADY KNEW in bold orange."),
+ "ls-knew-black-6400": ("ludwig-smith","women","Tee","I Already Knew Women's Tee – Black","Relaxed women's tee with BEFORE YOU SAY IT, I ALREADY KNEW in black."),
+ "ls-twopeople-1566": ("ludwig-smith","unisex","Sweatshirt","Just Two People Sweatshirt","Garment-dyed sweatshirt with two white profiles on the chest and JUST TWO PEOPLE across the back."),
+ "ls-connline-1566": ("ludwig-smith","unisex","Sweatshirt","Connection Line Sweatshirt","Garment-dyed sweatshirt with two small circles joined by one line, blue on one side and orange on the other."),
+ "ls-connline-polo-64800l": ("ludwig-smith","women","Polo","Connection Line Women's Polo","Women's pique polo with two small circles joined by a blue and orange line on the left chest."),
+ "ls-profiles-emb-cap-6245cm": ("ludwig-smith","acc","Cap","Two Profiles Embroidered Dad Cap","Classic dad cap with two facing profiles embroidered in blue and orange thread."),
+ "ls-connline-cap-6245cm": ("ludwig-smith","acc","Cap","Connection Line Dad Cap","Classic dad cap with two circles joined by a blue and orange line, printed on the front."),
+ "ls-easy-emb-beanie-nelson": ("ludwig-smith","acc","Beanie","Easy Embroidered Beanie","Organic ribbed beanie with EASY embroidered on the cuff in white thread."),
+ "ls-onestop-3501": ("ludwig-smith","unisex","Tee","One Stop Later Long Sleeve Tee","Soft long sleeve tee with ONE STOP in white, a thin orange line and LATER in orange at the end of it."),
+ "ls-conn-cover-1717": ("ludwig-smith","unisex","Tee","Connections Cover Tee","Garment-dyed heavyweight tee with the full Connections album cover on the chest."),
+ "ls-allthistime-tote": ("ludwig-smith","acc","Bag","All This Time All-Over Tote","All-over printed tote bag with ALL THIS TIME over the coloured circles of the Connections album."),
+ "ls-profiles-3001": ("ludwig-smith","unisex","Tee","Two Profiles Tee","Soft cotton tee with two facing profiles forming one white circle."),
+ "ls-overthink-1717": ("ludwig-smith","unisex","Tee","I'll Probably Overthink Tee","Garment-dyed heavyweight tee with I'LL PROBABLY OVERTHINK in white and navy."),
+ "ls-nothing-orange-mug": ("ludwig-smith","acc","Mug","Doing Nothing Next to You Mug – Orange","White ceramic mug with a coloured inside, DOING NOTHING in orange and NEXT TO YOU in navy."),
+ "ls-nothing-blue-mug": ("ludwig-smith","acc","Mug","Doing Nothing Next to You Mug – Blue","White ceramic mug with a coloured inside, DOING NOTHING in blue and NEXT TO YOU in navy."),
+ "ls-callme-iphone": ("ludwig-smith","acc","Case","Call Me When You Get Home iPhone Case","Glossy tough case for iPhone with CALL ME WHEN YOU GET HOME over the coloured circles of the Connections album."),
+ "ls-before-notebook": ("ludwig-smith","acc","Notebook","Before You Say It Notebook","Spiral notebook with dotted pages and BEFORE YOU SAY IT over the coloured circles of the Connections album."),
+ "ls-yourside-1717": ("ludwig-smith","unisex","Tee","Your Side of Town Tee","Garment-dyed heavyweight tee with a blue and orange skyline joined by one line, and YOUR SIDE OF TOWN in white."),
+ "ls-conn-socks": ("ludwig-smith","acc","Socks","Connections Socks","Socks with black feet and the coloured circles of the Connections album on the leg."),
  # Ludwig Smith, kolekce You Me We (2026-12-31)
  "ls-ymw-art-4719": ("ludwig-smith","unisex","Hoodie","YOU ME WE Artwork Hoodie","Oversized heavyweight hoodie with YOU ME WE in tall stacked letters, filled with the pink and turquoise album artwork."),
  "ls-ymw-mirror-5082": ("ludwig-smith","unisex","Tee","YOU ME WE Mirror Faded Tee","Oversized faded tee with YOU ME in white and WE as its upside-down reflection in turquoise."),
@@ -380,6 +426,8 @@ M = {
 }
 # Barvy, které se na web nedávají (id produktu v Printfulu -> barvy): potisk v barvě látky, nebo barva patří jiné kopii téhož slugu.
 SKIP = {
+ 514682171: ["Graphite", "Navy"],      # ls-overthink-1717: tmavě modré OVER na tmavé látce není vidět
+ 514684897: ["Faded Bone", "Faded White"],  # ls-conn-faded-5082: jméno a světlá část názvu na světlé látce zanikají
  514633638: ["Red"],                  # ls-ymw-emb-cap-ua: růžové YOU na červené není vidět
  514635139: ["Royal Blue"],           # ls-ymw-art-cap-f5550: tmavě modrá část motivu na modré zaniká
  514429797: ["Athletic Heather"],     # ls-unseen-4719: bílý název alba na světle šedé zaniká

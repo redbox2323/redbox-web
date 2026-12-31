@@ -45,6 +45,9 @@ SHOTS = {
  320: {'back': ('Ghost', 'Back'), 'model': (W, 'Front'), 'model-back': (W, 'Back'), 'left': (M, 'Left Front'), 'right': (W, 'Right Front'), 'life': ("Men's Lifestyle", 'Front')},
  257: {'back': ('Flat', 'Back'), 'model': (M, 'Front'), 'model-back': (M, 'Back'), 'left': (M, 'Left'), 'right': (M, 'Right'), 'life': ("Men's 4", 'Front')},
  262: {'back': ('Default', 'Back'), 'model': (W, 'Front'), 'model-back': (M, 'Front'), 'life': ("Women's Lifestyle", 'Front')},
+ 84: {'left': ('Flat', 'Front'), 'model': ('Multi-product', 'Front'), 'right': ('On Hanger', 'Front'), 'life': ('Lifestyle 2', 'Mockup'), 'life2': ('Flat Lifestyle', 'Mockup')},
+ 474: {'left': ('Lifestyle 2', 'Front'), 'right': ('Lifestyle 4', 'Front'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 3', 'Front'), 'fabric': ('Product details', 'Product detail 2')},
+ 601: {'right': ('Lifestyle', 'Right'), 'left': ('Lifestyle 2', 'Front'), 'model': ('Lifestyle 3', 'Front'), 'life': ('Lifestyle 4', 'Front'), 'life2': ('Lifestyle 5', 'Front')},
  394: {'life': ('Lifestyle', 'Front'), 'fabric': ('Product details', 'Product details')},
  403: {'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},
  653: {'left': ('Flat', 'Left'), 'right': ('Flat', 'Right'), 'life': ('Lifestyle', 'Front'), 'life2': ('Lifestyle 2', 'Front')},
@@ -55,6 +58,8 @@ SHOTS = {
 }
 # Odchylky: záběr, který by opakoval hlavní fotku, se nahradí jiným (None = vynechat)
 OVERRIDE = {
+ 'ls-connline-1566': {'life': (M, 'Front')},   # motiv je jen vepředu
+ 'ls-conn-socks': {'model': ("Men's 3", 'Left'), 'left': ('On Model', 'Left'), 'right': ('Flat Lifestyle 3', 'Right'), 'life': ("Women's Lifestyle 2", 'Left'), 'life2': ('Flat lifestyle', 'Left')},
  'ls-soft-1566': {'back': None, 'front': ('Ghost', 'Front')},   # motiv je na zádech, hlavní fotka jsou záda
  'ls-lookback-m2480': {'back': None, 'front': ('Ghost', 'Front')},   # motiv je na zádech, hlavní fotka jsou záda
  'tm-wordmark-6400': {'life': ("Women's 3", 'Front')},

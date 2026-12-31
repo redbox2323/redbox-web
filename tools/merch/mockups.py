@@ -20,7 +20,8 @@ MODEL = ("Women's", "Men's", "Women's 2", "Men's 2", "Women's Lifestyle", "Men's
 slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 MAINV1 = 'v1 main'
-PHOTO_SIZE = {83: '18″×18″'}
+PHOTO_SIZE = {83: '18″×18″', 601: 'iPhone 16 Pro'}
+BLEED = (84, 474, 601)   # potisk přes celou plochu přesahuje okraj: generátor v2 by ho zmenšil a nechal bílé okraje
 POST, SAVE, LAST = threading.Lock(), threading.Lock(), []
 
 
@@ -186,9 +187,9 @@ def prepare(p, slug):
     if pid in (300, 367, 382) and 'printfile-preview' in files['default']['preview_url']:   # vzor přes celý výrobek: umí jen starší generátor (v1)
         return {'slug': slug, 'first': first, 'ids': ids, 'by': {cw: k for k, cw in want.items() if cw}, 'big': MAINV1, 'v1': (pid, files['default']['preview_url'])}
     pls = next(x for x in pages('/v2/sync-products/%d/sync-variants' % p['id']) if x['id'] == v0['id'])['placements']
-    if nth: k = len({x['placement'] for x in pls}); pls = pls[nth * k:(nth + 1) * k]   # v2 vrací plochy všech velikostí za sebou
+    if nth: k = len({x['placement'] for x in pls}); pls = pls[nth * k:(nth + 1) * k] or pls   # v2 vrací plochy všech velikostí za sebou
     pls = list({x['placement']: x for x in reversed(pls)}.values())[::-1]   # hrnek: stejná plocha dvakrát -> první
-    if pid in (257, 262, 320) or any('printfile-preview' in f['preview_url'] for f in files.values()):   # motiv složený v editoru: náhled celé plochy (257, 320: potisk přesahuje šitou plochu; 262: v2 nevrací fotky), který generátor v2 nepřijme
+    if pid in (257, 262, 320) + BLEED or slug == 'ls-conn-socks' or any('printfile-preview' in f['preview_url'] for f in files.values()):   # motiv složený v editoru: náhled celé plochy (257, 320: potisk přesahuje šitou plochu; 262: v2 nevrací fotky), který generátor v2 nepřijme
         spec = []
         for x in pls:
             f = files.get(x['placement']) or files['default']; pf = 'printfile-preview' in f['preview_url']
