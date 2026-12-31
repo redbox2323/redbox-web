@@ -1329,9 +1329,8 @@
   }
   const SIZE_ORDER = ["12M", "18M", "24M", "2", "3", "4", "5/6", "8", "10", "12", "14", "16", "18", "20", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
   const sizeRank = (z) => { const i = SIZE_ORDER.indexOf(z); return i < 0 ? 999 : i; };
-  const relDate = (s) => (release(s) ? release(s).date : "");
-  // Datum novosti: nejnovější album, ke kterému je výrobek přiřazen (výběr nebo hudební vazba)
-  const prodDate = (p) => [ed(p).music && ed(p).music.release, ...COLLS.filter((c) => c.products.includes(p.slug)).map((c) => c.release)].filter(Boolean).map(relDate).sort().pop() || "";
+  // Datum novosti: den, kdy výrobek přibyl na web (added v js/merch.js, píše build.py); u spojené karty nejnovější z barev potisku
+  const prodDate = (p) => pcSlugs(p.slug).map((s) => (prodBy(s) || {}).added || "").sort().pop() || "";
   const shopQ = { view: "", a: "", coll: "", type: "", fit: "", size: "", color: "", price: "", sort: "featured" };
   // Výpis po 16 kusech (4 řady na desktopu); počet načtených se pamatuje pro návrat z detailu
   const PAGE = 24, shownBy = {};
@@ -1770,7 +1769,7 @@
 
   // ---------- Detail produktu: #/shop/product/<slug>?c=<barva> ----------
   let specsP = null;
-  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=19").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
+  const loadSpecs = () => (specsP = specsP || fetch("assets/merch/specs.json?v=20").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch((e) => { specsP = null; throw e; }));
   let pdpShip = null, pdpBack = false, pdpSwap = false; // pdpSwap = právě se jen mění barva potisku
   const pdp = { p: null, c: null, z: null, qty: 1, i: 0, busy: false, note: "" };
   const prodColl = (p) => { const own = COLLS.filter((c) => c.products.includes(p.slug)), r = ed(p).music && ed(p).music.release; return own.find((c) => c.release === r) || own.find((c) => !c.featured) || own[0] || null; };

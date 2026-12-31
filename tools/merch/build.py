@@ -1,10 +1,10 @@
-import json, math, os, re, subprocess, io, tempfile
+import datetime, json, math, os, re, subprocess, io, tempfile
 from PIL import Image
 from meta import M, SLUGS, POSITIONED, SKIP
 from pfids import load_ids, save_ids
 from merge import merge
 from pricing import problem
-# Cena na webu = Retail price z Printfulu, nic se nedopočítává. Pod minimem (pricing.py): nová varianta se vynechá, varianta na webu si nechá dosavadní cenu; obojí se vypíše.
+# Cena na webu = Retail price z Printfulu, nic se nedopočítává. Varianta, která už na webu je dráž, si vyšší cenu nechá (snižuje jen prices.py --apply --lower). Pod minimem (pricing.py): nová varianta se vynechá, varianta na webu si nechá dosavadní cenu; obojí se vypíše.
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, '..', '..'))
 os.chdir(HERE)
@@ -27,6 +27,9 @@ slugify = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 os.makedirs(WEB + '/assets/merch', exist_ok=True)
 products, catalog, ids = [], {}, {}
 LIVE = {a[0]: a[1] for c in json.loads(open(WEB + '/worker/products.js', encoding='utf-8').read().split('export const PRODUCTS = ', 1)[1].rstrip().rstrip(';')).values() for a in c['v'].values()}
+# Den, kdy produkt přibyl na web (řazení Newest v obchodě): stávající si datum nechá, nový dostane dnešek (UTC)
+ADDED = {q['slug']: q.get('added') for q in json.loads(open(WEB + '/js/merch.js', encoding='utf-8').read().split('window.PRODUCTS = ', 1)[1].rstrip().rstrip(';'))}
+TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 for p in data.values():
     ext = p['external_id']
     m = re.search(r'#([a-z0-9-]+)\s*$', p['name'])  # nové produkty: slug je na konci názvu (… #wcm-glitch-original-3001), external_id je hash
@@ -52,6 +55,8 @@ for p in data.values():
             print('CENA:', slug, x['name'], x['retail'], why, '– na webu zůstává ' + str(LIVE[x['id']]) if x['id'] in LIVE else '– vynecháno')
             if x['id'] not in LIVE: continue
             cena = LIVE[x['id']]
+        elif LIVE.get(x['id'], 0) > cena:
+            print('CENA: na webu zůstává vyšší', slug, x['name'], LIVE[x['id']], 'Printful', cena); cena = LIVE[x['id']]
         col = x['color'] or ''; sz = x['size'] or ''
         if col not in [c['n'] for c in colors]:
             img = 'assets/merch/%s-%s.webp' % (slug, slugify(col) or 'x')
@@ -69,7 +74,7 @@ for p in data.values():
         v[col + '|' + sz] = [x['id'], cena, x['variant_id']]
     if not v: print('NA WEB NEJDE, žádná varianta nemá použitelnou cenu:', slug); ids[slug].remove(p['id']); continue
     merge(products, catalog, {'slug': slug, 'artist': art, 'aud': aud, 'kind': kind, 'title': title, 'description': desc,
-                     'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}}, v)
+                     'colors': colors, 'sizes': sizes, 'prices': {k: a[1] for k, a in v.items()}, 'added': ADDED.get(slug) or TODAY}, v)
 for q in products: q['sizes'].sort(key=lambda s: SIZE_ORDER.index(s) if s in SIZE_ORDER else 100)
 if ADD:  # ponech dosavadní produkty, nahraď jen ty se stejným slugem
     keep = [q for q in json.loads(open(WEB + '/js/merch.js', encoding='utf-8').read().split('window.PRODUCTS = ', 1)[1].rstrip().rstrip(';')) if q['slug'] not in catalog]
