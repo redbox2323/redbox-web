@@ -1828,7 +1828,7 @@
     const fit = sp && sp.sizes ? sizeTable(p, sp.sizes) : "";
     const ship = "<p>Made to order: each piece is printed for you after you order, which usually takes 2–5 business days. Shipping is calculated by destination and shown in the cart before you pay.</p>" +
       '<p id="pdp-ship-est" class="muted">' + (pdpShip ? "Delivery to " + esc(countryName(cart.country)) + ": usually " + esc(pdpShip.days) + " business days after production, shipping from " + price(pdpShip.eur) + "." : "") + "</p>" +
-      '<p>Wrong size, damaged or misprinted? <a href="#/contact">Contact us</a> and we\'ll sort it out.</p>' + POLICY;
+      '<p>Damaged, misprinted or wrong item? <a href="#/contact">Contact us</a> and we\'ll replace or refund it. Please check the size table first: a wrong size can only be returned <a href="#/legal?s=returns">where the law requires it</a>.</p>' + POLICY;
     // GPSR (nařízení EU 2023/988, čl. 19): výrobce s adresou a e-mailem u každého výrobku
     const co = (window.RB_LEGAL || {}).company, safety = co ? "<p>Manufacturer: " + esc(co.name) + " (Red Box Records), " + esc(co.address) + ", " + mailLink() + "</p><p>Product: " + esc(p.title) + ", ID " + esc(p.slug) + "</p>" : "";
     return blk("pdp-design", "The Design", design, true) + blk("pdp-details", "Product Details", det, true) + blk("size-fit", "Size &amp; Fit", fit, false) +
@@ -2255,7 +2255,7 @@
     '<div><h4>Label</h4><ul><li><a href="#/contact/about">About Us</a></li><li><a href="#/shop">Merch shop</a></li><li><a href="#/contact">Contact</a></li></ul></div></div>' +
     '<div class="legal" id="foot-legal"></div></div>';
   // drobný řádek dole: právní stránka (firma, cookies) a odstoupení od smlouvy (§ 1830a občanského zákoníku)
-  $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + ' Red Box Records</span><nav aria-label="Legal"><a href="#/legal">Legal</a><a href="#/withdraw">Withdraw from contract</a></nav>';
+  $("#foot-legal").innerHTML = "<span>© " + new Date().getFullYear() + ' Red Box Records</span><nav aria-label="Legal"><a href="#/legal">Legal</a><a class="btn small" href="#/withdraw">Withdraw from contract</a></nav>';
 
   // ---------- souhlas s měřením (Google Analytics se bez něj vůbec nenačte, viz index.html) ----------
   function consentBar() {
