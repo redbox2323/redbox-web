@@ -372,9 +372,9 @@ a.player-title[href]:hover,.player-sub a:hover{text-decoration:underline}
 .swatches .cname{font:500 12px/1 var(--mono);color:var(--mute);margin-left:4px}
 .sizes button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
 .shop-empty{padding:0 0 100px}
-.merch-soon img{filter:none;object-fit:contain;background:#e9e4dc}
-.merch-soon a{display:block}
-.merch-soon figcaption{color:var(--ink)!important}
+.merch-sec .merch-soon img{filter:none;object-fit:contain;background:#e9e4dc}
+.merch-soon a{display:block;text-decoration:none}
+.merch-sec .merch-soon figcaption{position:static;margin-top:10px;line-height:1.3;color:var(--paper)}
 body.cart-open{overflow:hidden}
 .cart{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;justify-content:flex-end}
 .cart[hidden]{display:none}

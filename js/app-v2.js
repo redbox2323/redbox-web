@@ -533,10 +533,12 @@
     '<div class="news-list">' + newsItems().filter((n) => !isCz(n.release && release(n.release))).slice(0, 4).map(nitem).join("") + "</div></div></section>";
   // Merch na úvodu: redakce v merch-editorial.js (shop.home), jinak Editor's Picks; jen produkty skladem, první tři
   const homeMerch = () => { const sh = (window.MERCH_EDITORIAL || {}).shop || {}; return oneEach([...(sh.home || []), ...(sh.picks || [])].map(prodBy).filter((p, i, l) => p && isListed(p) && l.indexOf(p) === i)).slice(0, 3); };
+  // Popisek pod fotkou: interpret; když jsou všechny tři kusy od jednoho, název kolekce
+  const homeCap = (p, i, l) => { const c = l.every((x) => x.artist === p.artist) && COLLS.find((x) => x.products.includes(p.slug)); return c ? c.title : artName(p.artist); };
   const sectionMerch = () => '<section class="section merch-sec"><div class="wrap merch-band"><div><span class="kicker red">Merch</span><h2 class="display h2" style="margin:16px 0 20px">Wear the music.</h2>' +
     '<p class="lead muted">Tees, hoodies, caps, posters and mugs with the artwork of our records. For adults and kids, printed on demand and shipped worldwide.</p>' +
     '<div class="row"><a class="btn red" href="#/shop">Shop merch</a></div></div>' +
-    '<div class="merch-soon">' + homeMerch().map((p) => '<a href="' + prodUrl(p, startColor(p)) + '"><figure><img loading="lazy" src="' + gallery(p, startColor(p)).primary.src + '" alt="' + esc(p.title) + '"><figcaption>' + esc(artName(p.artist)) + "</figcaption></figure></a>").join("") + "</div></div></section>";
+    '<div class="merch-soon">' + homeMerch().map((p, i, l) => '<a href="' + prodUrl(p, startColor(p)) + '"><figure><img loading="lazy" src="' + gallery(p, startColor(p)).primary.src + '" alt="' + esc(p.title) + '"><figcaption>' + esc(homeCap(p, i, l)) + "</figcaption></figure></a>").join("") + "</div></div></section>";
 
   const HOME = {};
 
@@ -1401,7 +1403,7 @@
   const prodImgs = (slugs, n) => slugs.map(prodBy).filter((p) => p && isListed(p)).slice(0, n).map((p) => { const g = gallery(p, startColor(p)); return '<img src="' + g.primary.src + '" alt="" width="800" height="800">'; }).join("");
   // Kampaně nahoře (SHOP.heroes): víc než jedna = slider. Střídá se sám, zastaví ho myš, fokus nebo tlačítko pauzy (bindHeroSlider).
   function shopHero() {
-    const heroes = (SHOP.heroes || [SHOP.hero]).filter((h) => h && h.title);
+    const heroes = (SHOP.heroes || [SHOP.hero]).filter((h) => h && (h.title || collBy(h.coll))).map((h) => (h.title ? h : { ...h, title: collBy(h.coll).title }));
     if (shopQ.a || (shopQ.coll && shopQ.coll !== "core" && collBy(shopQ.coll)) || heroes.length < 2) return heroHtml(heroes[0] || {});
     return '<section class="sh-slider" aria-roledescription="carousel" aria-label="Collections"><div class="sh-slides">' +
       heroes.map((h, i) => '<div class="sh-slide' + (i ? "" : " on") + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + heroes.length + '"' + (i ? " inert" : "") + ">" + heroHtml(h, i) + "</div>").join("") +
@@ -1409,12 +1411,12 @@
       heroes.map((h, i) => '<button type="button" class="sh-dot' + (i ? "" : " on") + '" data-slide="' + i + '" aria-label="Show ' + esc(h.title) + '"' + (i ? "" : ' aria-current="true"') + "><em></em></button>").join("") + "</div></section>";
   }
   function heroHtml(h, n) {
-    const c = shopQ.coll && shopQ.coll !== "core" && collBy(shopQ.coll), a = shopQ.a;
+    const own = shopQ.coll && shopQ.coll !== "core" && collBy(shopQ.coll), a = shopQ.a, c = own || (!a && collBy(h.coll));   // h.coll = snímek slideru s bannerem kolekce
     let d;
     if (c) {
       const r = release(c.release);
       d = { kind: "coll", kicker: artName(c.artist) + " · Collection", title: c.title, text: c.text, bg: r && r.cover, blur: true, imgs: prodImgs(c.products, 3),
-        actions: r ? [{ label: "Play the album", play: r.slug }] : [] };
+        actions: [...(own ? [] : [{ label: "Shop the collection", href: shopHref({ a: c.artist, coll: c.slug }) }]), ...(r ? [{ label: "Play the album", play: r.slug }] : [])] };
     } else if (a) {
       const ar = artist(a), o = (SHOP.artists || {})[a] || {};
       d = { kind: "artist", kicker: "Merch", title: o.title || artName(a), text: o.text || "", bg: o.image || (ar && (ar.hero || ar.header)), focus: o.focus || "50% 28%", flip: o.flip !== false,

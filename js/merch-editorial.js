@@ -34,6 +34,7 @@ window.MERCH_EDITORIAL = {
   // heroes: kampaně nahoře, víc než jedna se střídá jako slider (pořadí = pořadí snímků). image.desktop / image.mobile = vlastní fotka (2400×760 / 1080×1300); bez ní se složí z obalu alba a fotek výrobků.
   //   focus = ohnisko ořezu (CSS object-position), overlay 0–1 = síla přechodu, align left|center|right, accent = barva akcentu,
   //   logo = cesta k logu (volitelné), actions = až dvě tlačítka { label, href } nebo { label, play: "slug alba" }. Prázdné pole se nezobrazí.
+  //   { coll: "slug kolekce" } = stejný banner jako nahoře na stránce kolekce, nic dalšího se nevyplňuje (Ludek 1. 1. 2027: pro nové kolekce používat tohle, ne zvláštní banner).
   // collections: výběry. featured = zobrazit ve Featured Collections (3–4). products = pořadí ve výběru. release = album (obal + přehrání).
   // picks: Editor's Picks (12, dvě řady po šesti, ruční pořadí). artists: přepis hlavičky interpreta (jinak fotka a text z profilu umělce).
   shop: {
@@ -65,22 +66,7 @@ window.MERCH_EDITORIAL = {
           { label: "Play the album", play: "into-unseen-worlds" },
         ],
       },
-      {
-        kicker: "New collection",
-        title: "Love in Loops",
-        text: "Pixel hearts and the album artwork from the new Red Box Music record, on a sweatshirt, a beanie and socks.",
-        release: "love-in-loops",
-        products: ["rbm-hearts-crew", "rbm-heart-beanie", "rbm-loops-socks"],
-        image: { desktop: "", mobile: "", focus: "50% 50%" },
-        overlay: 0.6,
-        align: "left",
-        accent: "#d71920",
-        logo: "",
-        actions: [
-          { label: "Shop the collection", href: "#/shop?coll=love-in-loops" },
-          { label: "Play the album", play: "love-in-loops" },
-        ],
-      },
+      { coll: "connections" },
     ],
     collections: [
       { slug: "turn-the-lights-on", title: "Turn the Lights On", artist: "ludwig-smith", release: "turn-the-lights-on", featured: true,
@@ -115,7 +101,7 @@ window.MERCH_EDITORIAL = {
       { slug: "love-your-chakras", title: "Love Your Chakras", artist: "red-box-music", release: "love-your-chakras", text: "On a mug.", products: ["rbm-chakras-mug"] },
     ],
     // Merch na úvodní stránce webu (3 kusy; produkt mimo sklad se přeskočí a doplní z Editor's Picks)
-    home: ["wcm-pig-tee", "tm-road-tee", "rbm-hearts-crew"],
+    home: ["ls-ymw-mirror-5082", "ls-conn-cover-1717", "ls-glow-art-4719"],
     picks: ["ls-streams-crew-aop", "ls-spotlight-1717", "ls-lookback-m2480", "ls-unseen-4719", "ls-sunrise-5161", "ls-lights-pillow", "rbm-hearts-crew", "wcm-13-jersey", "mr-sunray-tote-ec8000", "tm-hats-bottle", "rbm-loops-socks", "wcm-classic-trucker-6006"],
     // featured: první řady výpisu All Products při řazení Featured; zbytek se promíchá mezi interprety sám, světlé kusy a hrnky až na konec.
     featured: [
